@@ -1,0 +1,9 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Les jeux de Chou'zy{% endblock %}
+
+{% block contenu %}
+    <h1 class="visuellement-cache">Les jeux de Chou'zy</h1>
+    {# Le jeu est pensé en 1600 × 900 (16/9) et se met lui-même à l'échelle du cadre. #}
+    <iframe class="cadre-jeu" src="{{ asset('jeux/shouzy-games/index.html') }}" title="Shou'zy Games, les mini-jeux de Chou'zy" allow="fullscreen; autoplay"></iframe>
+{% endblock %}

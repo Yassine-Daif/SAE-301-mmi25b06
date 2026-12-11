@@ -18,7 +18,15 @@ Application Symfony d'un atelier de pâtisserie healthy à Troyes : zone enfants
 
 ## Démarrer en local
 
-Prérequis : Docker Desktop.
+Prérequis : Docker Desktop et Git.
+
+Le jeu des enfants (Shou'zy Games, de Jovany) est un dépôt à part, branché en sous-module
+dans `public/jeux/shouzy-games`. Cloner le projet avec `--recurse-submodules`, ou après un
+clone simple :
+
+```powershell
+git submodule update --init
+```
 
 ```powershell
 docker compose up -d
@@ -78,6 +86,17 @@ docker compose exec web php bin/console doctrine:migrations:migrate
 docker compose exec web composer require nom/du-paquet
 ```
 
+Mettre à jour le jeu des enfants avec la dernière version poussée par Jovany, puis
+enregistrer la nouvelle version dans le projet :
+
+```powershell
+git submodule update --remote public/jeux/shouzy-games
+```
+
+```powershell
+git commit -m "Mise à jour de Shou'zy Games" public/jeux/shouzy-games
+```
+
 Lancer les tests automatiques (base séparée `chouzy_test`, recréée à chaque classe de test) :
 
 ```powershell
@@ -100,6 +119,8 @@ docker compose down -v
 - `src/Controller` : une classe par domaine ; `src/Controller/Admin` pour EasyAdmin.
 - `templates/` : un layout par parcours (`layouts/grands`, `layouts/enfants`, `layouts/compte`)
   et des composants (`templates/components/`) pour brancher les maquettes sans toucher au PHP.
+- `public/jeux/shouzy-games` : le jeu de Jovany (HTML/JS statique, sous-module git), affiché
+  dans la page `/enfants/jeux`. Ne pas le modifier ici : les changements se font dans son dépôt.
 - `tests/` : tests des règles (`Service/`) et des parcours complets (`Controller/`).
 
 Ce qui reste à faire : voir [RESTE-A-FAIRE.md](RESTE-A-FAIRE.md).

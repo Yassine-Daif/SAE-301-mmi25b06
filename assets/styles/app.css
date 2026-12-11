@@ -194,3 +194,6 @@ td.nombre, th.nombre { text-align: right; }
 .jauge { height: 32px; border-radius: 16px; background: var(--couleur-fond-doux); overflow: hidden; border: 1px solid var(--couleur-bord); }
 .jauge span { display: block; height: 100%; background: var(--couleur-accent); transition: width .3s; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Jeux de Chou'zy (cadre 16/9, le plus grand possible sous l'en-tête de la zone enfants) */
+.cadre-jeu { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 140px); border: 0; border-radius: var(--rayon); background: #000; }

@@ -17,6 +17,11 @@ automatiques passent. Rien n'est en ligne.
   Aucun script de déploiement n'est prêt, c'est voulu.
 - **Inviter le prof** comme collaborateur sur GitHub (son identifiant et ton accord avant).
 
+- **Jeu des enfants (Shou'zy Games)** : en cours chez Jovany. Il est affiché dans
+  `/enfants/jeux` ; la mise à jour se fait avec `git submodule update --remote` (voir README).
+  Ses scores sont gardés dans le navigateur (localStorage), pas encore dans le profil de l'enfant.
+  Il charge ses polices depuis Google Fonts : à héberger en local avant la mise en ligne (RGPD).
+
 ## Limites connues (choix assumés pour la SAE)
 
 - **Paiement simulé.** Aucune banque n'est appelée ; les remboursements sont seulement notés.

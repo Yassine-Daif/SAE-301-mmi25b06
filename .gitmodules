@@ -1,0 +1,4 @@
+[submodule "public/jeux/shouzy-games"]
+	path = public/jeux/shouzy-games
+	url = https://github.com/jovanybailleul-ui/shouzy-games.git
+	branch = main

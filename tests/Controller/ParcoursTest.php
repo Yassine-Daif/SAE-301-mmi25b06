@@ -26,7 +26,7 @@ final class ParcoursTest extends WebTestCase
 
     public static function pagesPubliques(): iterable
     {
-        foreach (['/', '/ateliers', '/creneaux', '/offres', '/recettes', '/partenaires', '/boutique', '/panier', '/connexion', '/inscription', '/confort', '/offrir', '/enfants', '/enfants/labo'] as $url) {
+        foreach (['/', '/ateliers', '/creneaux', '/offres', '/recettes', '/partenaires', '/boutique', '/panier', '/connexion', '/inscription', '/confort', '/offrir', '/enfants', '/enfants/labo', '/enfants/jeux'] as $url) {
             yield $url => [$url];
         }
     }

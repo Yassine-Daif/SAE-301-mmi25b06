@@ -157,6 +157,16 @@ final class EnfantsController extends AbstractController
         return $this->afficher('enfants/labo.html.twig');
     }
 
+    /**
+     * Shou'zy Games, les mini-jeux de Jovany : un projet statique à part (sous-module git dans
+     * public/jeux/shouzy-games), affiché dans un cadre pour garder l'en-tête et le bouton Quitter.
+     */
+    #[Route('/jeux', name: 'app_enfants_jeux')]
+    public function jeux(): Response
+    {
+        return $this->afficher('enfants/jeux.html.twig');
+    }
+
     #[Route('/ateliers', name: 'app_enfants_ateliers')]
     public function ateliers(ActiviteRepository $activites, DemandeEnfantRepository $demandes): Response
     {

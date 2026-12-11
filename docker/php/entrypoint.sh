@@ -21,6 +21,10 @@ if [ -f composer.json ]; then
 
     php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration || true
 
+    if [ ! -f public/jeux/shouzy-games/index.html ]; then
+        echo "[chouzy] jeu des enfants absent : lancer « git submodule update --init » sur la machine hôte."
+    fi
+
     if [ -f src/Command/FixturesSiVideCommand.php ]; then
         php bin/console app:fixtures-si-vide || true
     fi
