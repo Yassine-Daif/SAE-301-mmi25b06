@@ -1,0 +1,14 @@
+{# Rappel du créneau, affiché à chaque étape de la réservation. Variable : creneau. #}
+<aside class="panneau colonne-collante pile">
+    <h2>{{ creneau.activite.titre }}</h2>
+    <p><strong>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr')|capitalize }}</strong>
+        · {{ creneau.activite.dureeMinutes|duree }}</p>
+    <p><twig:Places :creneau="creneau" /></p>
+    <ul class="liste-simple texte-doux">
+        {% if creneau.ageMinEffectif %}<li>À partir de {{ creneau.ageMinEffectif }} ans{{ creneau.activite.ageMax ? ', jusqu\'à ' ~ creneau.activite.ageMax ~ ' ans' }}</li>{% endif %}
+        {% if creneau.accompagnementObligatoireEffectif %}<li>Un adulte accompagne l'enfant</li>{% endif %}
+        {% if creneau.enfantsMax %}<li>{{ creneau.enfantsMax }} enfants maximum</li>{% endif %}
+        <li>Réservation possible jusqu'au {{ creneau.dateLimiteEffective|format_datetime(pattern: "d MMM 'à' H'h'mm", locale: 'fr') }}</li>
+        <li>Annulation gratuite jusqu'au {{ creneau.limiteAnnulationGratuite|format_datetime(pattern: "d MMM 'à' H'h'mm", locale: 'fr') }}</li>
+    </ul>
+</aside>

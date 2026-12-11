@@ -1,0 +1,7 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block contenu %}
+    <p>Bonjour {{ reservation.utilisateur.prenom }},</p>
+    <p>{{ message }}</p>
+    <p>{{ reservation.creneau.activite.titre }} · {{ reservation.creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr') }} · {{ reservation.numero }}</p>
+{% endblock %}

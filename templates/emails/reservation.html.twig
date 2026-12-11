@@ -1,0 +1,19 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block contenu %}
+    {% set creneau = reservation.creneau %}
+    <p>Bonjour {{ reservation.utilisateur.prenom }},</p>
+    {% if reservation.statut == 'liste_attente' %}
+        <p>Vous êtes inscrit en liste d'attente ({{ reservation.positionAttente }}{{ reservation.positionAttente == 1 ? 're' : 'e' }}) pour <strong>{{ creneau.activite.titre }}</strong>. Rien n'est payé. Nous vous écrirons si une place se libère.</p>
+    {% else %}
+        <p>Votre réservation <strong>{{ reservation.numero }}</strong> est confirmée.</p>
+    {% endif %}
+    <p><strong>{{ creneau.activite.titre }}</strong><br>
+        {{ creneau.debut|format_datetime(pattern: "EEEE d MMMM yyyy 'à' H'h'mm", locale: 'fr')|capitalize }}<br>
+        Participants : {{ reservation.participants|map(p => p.prenom)|join(', ') }}</p>
+    {% if reservation.statut != 'liste_attente' %}
+        <p>Total : {{ reservation.montantTotal|prix }}{{ reservation.statut == 'sur_place' ? ' (à payer sur place)' }}</p>
+        <p>Annulation gratuite jusqu'au {{ creneau.limiteAnnulationGratuite|format_datetime(pattern: "d MMMM 'à' H'h'mm", locale: 'fr') }}.</p>
+    {% endif %}
+    <p><a href="{{ url('app_reservation_detail', {numero: reservation.numero}) }}">Voir ma réservation</a></p>
+{% endblock %}

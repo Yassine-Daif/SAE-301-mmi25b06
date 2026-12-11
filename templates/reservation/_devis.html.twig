@@ -1,0 +1,15 @@
+{# Détail du prix, ligne par ligne. Variable : devis (TarifCalculateur::calculer). #}
+<table>
+    <caption class="visuellement-cache">Détail du prix</caption>
+    {% for ligne in devis.lignes %}
+        <tr><td>{{ ligne.quantite }} × {{ ligne.tarif.libelle }} ({{ ligne.prixUnitaire|prix }})</td><td class="nombre">{{ ligne.sousTotal|prix }}</td></tr>
+    {% endfor %}
+    {% for remise in devis.remises %}
+        <tr><td>{{ remise.libelle }}</td><td class="nombre">− {{ remise.montant|prix }}</td></tr>
+    {% endfor %}
+    <tr><th>Total</th><th class="nombre">{{ devis.total|prix }}</th></tr>
+    {% if devis.carteCadeau %}
+        <tr><td>Payé par carte cadeau</td><td class="nombre">− {{ devis.carteCadeau|prix }}</td></tr>
+        <tr><th>Reste à payer</th><th class="nombre">{{ devis.aPayer|prix }}</th></tr>
+    {% endif %}
+</table>

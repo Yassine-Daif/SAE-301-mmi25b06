@@ -1,0 +1,176 @@
+<?php
+
+namespace App\Tests\Controller;
+
+use App\Entity\Activite;
+use App\Entity\Produit;
+use App\Entity\Recette;
+use App\Entity\Tarif;
+use App\Tests\BaseDeDemo;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+/** Parcours de bout en bout, comme un vrai visiteur (requêtes HTTP simulées). */
+final class ParcoursTest extends WebTestCase
+{
+    use BaseDeDemo;
+
+    private KernelBrowser $client;
+
+    protected function setUp(): void
+    {
+        $this->client = self::createClient();
+        self::chargerBase(self::$kernel);
+    }
+
+    public static function pagesPubliques(): iterable
+    {
+        foreach (['/', '/ateliers', '/creneaux', '/offres', '/recettes', '/partenaires', '/boutique', '/panier', '/connexion', '/inscription', '/confort', '/offrir', '/enfants', '/enfants/labo'] as $url) {
+            yield $url => [$url];
+        }
+    }
+
+    #[DataProvider('pagesPubliques')]
+    public function testPagePublique(string $url): void
+    {
+        $this->client->request('GET', $url);
+        self::assertResponseIsSuccessful();
+    }
+
+    public function testPagesDetail(): void
+    {
+        foreach ([
+            '/ateliers/'.self::em()->getRepository(Activite::class)->findOneBy([])->getSlug(),
+            '/recettes/'.self::em()->getRepository(Recette::class)->findOneBy([])->getSlug(),
+            '/boutique/'.self::em()->getRepository(Produit::class)->findOneBy([])->getSlug(),
+        ] as $url) {
+            $this->client->request('GET', $url);
+            self::assertResponseIsSuccessful($url);
+        }
+    }
+
+    public function testEspaceCompteDemandeConnexion(): void
+    {
+        $this->client->request('GET', '/compte');
+        self::assertResponseRedirects('/connexion');
+    }
+
+    public function testPagesDuCompte(): void
+    {
+        $this->client->loginUser(self::utilisateur('sophie@exemple.fr'));
+        foreach (['/compte', '/compte/reservations', '/compte/commandes', '/compte/cartes-cadeaux', '/compte/informations', '/compte/profils/ajouter', '/profils'] as $url) {
+            $this->client->request('GET', $url);
+            self::assertResponseIsSuccessful($url);
+        }
+        // Le détail d'une de ses réservations.
+        $this->client->request('GET', '/compte/reservations');
+        $this->client->click($this->client->getCrawler()->selectLink('Détail')->link());
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h2', 'Participants');
+    }
+
+    public function testReservationEnTroisEtapes(): void
+    {
+        $this->client->loginUser(self::utilisateur('lucas@exemple.fr'));
+        $creneau = self::creneauPresqueComplet();
+        $enfant = self::em()->getRepository(Tarif::class)->findOneBy(['code' => 'enfant'])->getId();
+
+        // Étape 1 : une formule enfant, un participant ajouté à la main.
+        $this->client->request('GET', '/reservation/creneau/'.$creneau->getId());
+        self::assertResponseIsSuccessful();
+        $this->client->submitForm('Continuer vers le récapitulatif', [
+            "formules[$enfant]" => 1,
+            'autres[0][prenom]' => 'Mila',
+            'autres[0][type]' => 'enfant',
+            'autres[0][age]' => 8,
+        ]);
+        self::assertResponseRedirects('/reservation/creneau/'.$creneau->getId().'/recapitulatif');
+
+        // Étape 2 : code partenaire.
+        $this->client->followRedirect();
+        $this->client->submitForm('Appliquer', ['code' => 'coachjulie']);
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('.message-success', 'COACHJULIE');
+        self::assertSelectorTextContains('table', '40,80 €'); // 48 € - 15 %
+
+        // Étape 3 : paiement simulé, carte refusée puis acceptée.
+        $this->client->clickLink('Continuer vers le paiement (40,80 €)');
+        $champs = ['paiement[titulaire]' => 'Lucas Martin', 'paiement[expiration]' => '12/30', 'paiement[cvc]' => '123', 'paiement[conditions]' => true];
+        $this->client->submitForm('Confirmer la réservation (40,80 €)', $champs + ['paiement[numero]' => '4000 0000 0000 0002']);
+        self::assertSelectorTextContains('.message-error', 'refusé');
+        $this->client->submitForm('Confirmer la réservation (40,80 €)', $champs + ['paiement[numero]' => '4242 4242 4242 4242']);
+        self::assertResponseRedirects();
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('.message-success', 'Réservation confirmée');
+        self::assertEmailCount(1);
+    }
+
+    public function testZoneEnfantsVerrouilleeParLeCodeParent(): void
+    {
+        $sophie = self::utilisateur('sophie@exemple.fr');
+        $this->client->loginUser($sophie);
+        $lena = $sophie->getProfilsEnfants()[0];
+
+        $this->entrerDansLaZone($lena->getId());
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('header', 'Salut '.$lena->getPrenom());
+
+        // Une page hors de la zone renvoie vers « Quitter ».
+        $this->client->request('GET', '/boutique');
+        self::assertResponseRedirects('/enfants/quitter');
+
+        $this->client->request('GET', '/enfants/quitter');
+        $this->client->submitForm('Valider', ['code' => '0000']);
+        self::assertSelectorTextContains('.message-error', 'pas le bon code');
+        $this->client->submitForm('Valider', ['code' => '1234']);
+        self::assertResponseRedirects('/espace');
+
+        $this->client->request('GET', '/boutique');
+        self::assertResponseIsSuccessful();
+    }
+
+    public function testRecetteTermineeDonneUnBadge(): void
+    {
+        $sophie = self::utilisateur('sophie@exemple.fr');
+        $this->client->loginUser($sophie);
+        $theo = array_values(array_filter($sophie->getProfilsEnfants(), static fn ($p) => $p->getBadgesObtenus()->isEmpty()))[0];
+        $recette = self::em()->getRepository(Recette::class)->findOneBy(['visibleEnfants' => true]);
+        $nbEtapes = $recette->getEtapes()->count();
+
+        $this->entrerDansLaZone($theo->getId());
+        $this->client->request('GET', '/enfants/recettes/'.$recette->getSlug().'/etape/'.$nbEtapes);
+        $this->client->submitForm('J\'ai fini ! 🎉');
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('h1', 'Bravo '.$theo->getPrenom());
+        if ($recette->getBadge()) {
+            self::assertSelectorTextContains('.badges', $recette->getBadge()->getNom());
+        }
+    }
+
+    public function testAchatBoutique(): void
+    {
+        $this->client->loginUser(self::utilisateur('nora@exemple.fr'));
+        $produit = self::em()->getRepository(Produit::class)->findOneBy(['slug' => 'carnet-recettes']);
+        $stock = $produit->getStock();
+
+        $this->client->request('GET', '/boutique/carnet-recettes');
+        $this->client->submitForm('Ajouter au panier', ['quantite' => 2]);
+        $this->client->request('GET', '/commande');
+        $this->client->submitForm('Payer '.number_format($produit->getPrix() * 2 / 100, $produit->getPrix() % 100 ? 2 : 0, ',', ' ').' €', [
+            'paiement[titulaire]' => 'Nora', 'paiement[numero]' => '4242424242424242', 'paiement[expiration]' => '01/31', 'paiement[cvc]' => '999', 'paiement[conditions]' => true,
+        ]);
+        self::assertResponseRedirects();
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('h1', 'Merci');
+
+        self::em()->clear();
+        self::assertSame($stock - 2, self::em()->getRepository(Produit::class)->findOneBy(['slug' => 'carnet-recettes'])->getStock());
+    }
+
+    private function entrerDansLaZone(int $profil): void
+    {
+        $crawler = $this->client->request('GET', '/enfants');
+        $this->client->submit($crawler->filter(\sprintf('button[name="profil"][value="%d"]', $profil))->form());
+    }
+}

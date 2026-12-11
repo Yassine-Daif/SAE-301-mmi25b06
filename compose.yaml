@@ -38,6 +38,7 @@ services:
             MARIADB_PASSWORD: chouzy
         volumes:
             - chouzy-db:/var/lib/mysql
+            - ./docker/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
     phpmyadmin:
         image: phpmyadmin:5

@@ -1,0 +1,24 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}Reporter{% endblock %}
+
+{% block compte %}
+    <h1>Reporter {{ reservation.creneau.activite.titre }}</h1>
+    <p>Actuellement : {{ reservation.creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr') }}. Un seul report est possible.</p>
+    {% if possibles %}
+        <form method="post" class="pile formulaire">
+            <input type="hidden" name="_token" value="{{ csrf_token('reporter') }}">
+            <fieldset>
+                <legend>Nouvelle date ({{ reservation.nbPlaces }} place{{ reservation.nbPlaces > 1 ? 's' }})</legend>
+                {% for c in possibles %}
+                    <label class="ligne"><input type="radio" name="creneau" value="{{ c.id }}" required>
+                        {{ c.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr')|capitalize }} · <twig:Places :creneau="c" /></label>
+                {% endfor %}
+            </fieldset>
+            <button type="submit" class="bouton-large">Confirmer le report</button>
+        </form>
+    {% else %}
+        <p>Aucun autre créneau de cet atelier n'a assez de places pour le moment.</p>
+    {% endif %}
+    <p><a href="{{ path('app_reservation_detail', {numero: reservation.numero}) }}">Retour</a></p>
+{% endblock %}

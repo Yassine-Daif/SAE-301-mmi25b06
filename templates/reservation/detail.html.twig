@@ -1,0 +1,55 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}Réservation {{ reservation.numero }}{% endblock %}
+
+{% block compte %}
+    {% set creneau = reservation.creneau %}
+    <h1>{{ creneau.activite.titre }}</h1>
+    <p><strong>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM yyyy 'à' H'h'mm", locale: 'fr')|capitalize }}</strong>
+        · Réservation {{ reservation.numero }} · <span class="etiquette">{{ reservation.statutLibelle }}</span></p>
+
+    {% if reservation.statut == 'liste_attente' %}
+        <p class="message message-info">Vous êtes {{ reservation.positionAttente }}{{ reservation.positionAttente == 1 ? 're' : 'e' }} sur la liste d'attente. Rien n'est payé.</p>
+    {% elseif reservation.statut == 'place_proposee' %}
+        <p class="message message-warning">Une place s'est libérée pour vous ! Confirmez avant le {{ reservation.expirationProposition|format_datetime(pattern: "d MMMM 'à' H'h'mm", locale: 'fr') }}.</p>
+        <p><a class="bouton bouton-large" href="{{ path('app_reservation_confirmer_place', {numero: reservation.numero}) }}">Confirmer et payer ({{ reservation.montantTotal|prix }})</a></p>
+    {% elseif reservation.statut == 'sur_place' %}
+        <p class="message message-info">À payer sur place le jour de l'atelier : {{ reservation.resteAPayer|prix }}.</p>
+    {% endif %}
+
+    <h2>Participants</h2>
+    <ul>{% for p in reservation.participants %}<li>{{ p.prenom }} · {{ p.enfant ? p.age ~ ' ans' : 'adulte' }}</li>{% endfor %}</ul>
+    {% if reservation.remarques %}<p><strong>Remarques :</strong> {{ reservation.remarques }}</p>{% endif %}
+
+    <h2>Prix</h2>
+    <table>
+        {% for ligne in reservation.lignes %}
+            <tr><td>{{ ligne.quantite }} × {{ ligne.libelle }}</td><td class="nombre">{{ ligne.sousTotal|prix }}</td></tr>
+        {% endfor %}
+        {% if reservation.montantReduction %}<tr><td>Réductions{{ reservation.codeReduction ? ' (dont code ' ~ reservation.codeReduction ~ ')' }}</td><td class="nombre">− {{ reservation.montantReduction|prix }}</td></tr>{% endif %}
+        <tr><th>Total</th><th class="nombre">{{ reservation.montantTotal|prix }}</th></tr>
+        {% if reservation.montantCarteCadeau %}<tr><td>Dont carte cadeau</td><td class="nombre">{{ reservation.montantCarteCadeau|prix }}</td></tr>{% endif %}
+        {% if reservation.montantRembourse %}<tr><td>Remboursé</td><td class="nombre">{{ reservation.montantRembourse|prix }}</td></tr>{% endif %}
+    </table>
+
+    {% if reservation.statut not in ['annulee', 'expiree'] and not creneau.passe %}
+        <h2>Changer de programme</h2>
+        <p>
+            {% if reservation.annulableGratuitement %}
+                Annulation gratuite et remboursée jusqu'au {{ creneau.limiteAnnulationGratuite|format_datetime(pattern: "d MMMM 'à' H'h'mm", locale: 'fr') }}.
+            {% elseif reservation.confirmee %}
+                Le délai d'annulation gratuite est passé : une annulation ne sera pas remboursée.
+            {% endif %}
+        </p>
+        <div class="ligne">
+            {% if reservation.reportable %}
+                <a class="bouton bouton-secondaire" href="{{ path('app_reservation_reporter', {numero: reservation.numero}) }}">Reporter à une autre date</a>
+            {% endif %}
+            <form method="post" action="{{ path('app_reservation_annuler', {numero: reservation.numero}) }}" onsubmit="return confirm('Annuler cette réservation ?')">
+                <input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ reservation.id) }}">
+                <button class="bouton-secondaire bouton">{{ reservation.confirmee ? 'Annuler la réservation' : 'Quitter la liste' }}</button>
+            </form>
+        </div>
+    {% endif %}
+    <p style="margin-top:2rem"><a href="{{ path('app_compte_reservations') }}">Toutes mes réservations</a></p>
+{% endblock %}

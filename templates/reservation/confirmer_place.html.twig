@@ -1,0 +1,10 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}Confirmer ma place{% endblock %}
+
+{% block compte %}
+    <h1>Une place pour vous : {{ reservation.creneau.activite.titre }}</h1>
+    <p>{{ reservation.creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr')|capitalize }} · {{ reservation.nbPlaces }} place{{ reservation.nbPlaces > 1 ? 's' }} ·
+        à confirmer avant le {{ reservation.expirationProposition|format_datetime(pattern: "d MMMM 'à' H'h'mm", locale: 'fr') }}.</p>
+    {{ include('partials/_paiement.html.twig', {bouton: 'Confirmer (' ~ reservation.montantTotal|prix ~ ')'}) }}
+{% endblock %}

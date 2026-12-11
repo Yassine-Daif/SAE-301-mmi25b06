@@ -1,0 +1,15 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Paiement{% endblock %}
+
+{% block contenu %}
+    <twig:EtapesParcours :etapes="etapes" :courante="3" />
+    <h1>Paiement</h1>
+    <div class="deux-colonnes">
+        <section class="pile">
+            {{ include('reservation/_devis.html.twig') }}
+            {{ include('partials/_paiement.html.twig', {bouton: devis.aPayer > 0 ? 'Confirmer la réservation (' ~ devis.aPayer|prix ~ ')' : 'Confirmer la réservation'}) }}
+        </section>
+        {{ include('reservation/_resume_creneau.html.twig') }}
+    </div>
+{% endblock %}

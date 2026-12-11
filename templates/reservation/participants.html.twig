@@ -1,0 +1,71 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Réserver : {{ creneau.activite.titre }}{% endblock %}
+
+{% block contenu %}
+    <twig:EtapesParcours :etapes="etapes" :courante="1" />
+    <h1>Qui vient à l'atelier ?</h1>
+
+    {% if erreurs %}
+        <div class="message message-error" role="alert">
+            <ul>{% for e in erreurs %}<li>{{ e }}</li>{% endfor %}</ul>
+        </div>
+    {% endif %}
+
+    <div class="deux-colonnes">
+        <form method="post" class="pile formulaire" novalidate>
+            <input type="hidden" name="_token" value="{{ csrf_token('reservation') }}">
+
+            <fieldset>
+                <legend>1. Les formules</legend>
+                <p class="champ-aide">Chaque formule compte des places. Exemple : « Duo parent-enfant » = 1 adulte + 1 enfant.</p>
+                {% for tarif in creneau.activite.tarifsActifs %}
+                    <div class="ligne-entre">
+                        <label for="f{{ tarif.id }}"><strong>{{ tarif.libelle }}</strong> · {{ tarif.prix|prix }}<br>
+                            <span class="texte-doux">{{ tarif.critere }} ({{ tarif.nbPlaces }} place{{ tarif.nbPlaces > 1 ? 's' }})</span></label>
+                        <input type="number" id="f{{ tarif.id }}" name="formules[{{ tarif.id }}]" min="0" max="10" value="{{ brouillon.formules[tarif.id] ?? 0 }}" style="width:5rem">
+                    </div>
+                {% endfor %}
+                <p class="champ-aide"><a href="{{ path('app_offres') }}#conditions">Conditions et réduction 2e enfant</a></p>
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Les participants</legend>
+                {% set choisis = brouillon.participants|map(p => p.profil)|filter(id => id) %}
+                {% for profil in profils %}
+                    {% set age = profil.enfant ? profil.age(creneau.debut) : null %}
+                    <label class="ligne">
+                        <input type="checkbox" name="profils[]" value="{{ profil.id }}" {{ profil.id in choisis ? 'checked' }}>
+                        <span aria-hidden="true">{{ profil.avatar }}</span> {{ profil.prenom }}
+                        <span class="texte-doux">{{ profil.enfant ? 'enfant, ' ~ age ~ ' ans le jour de l\'atelier' : 'adulte' }}</span>
+                    </label>
+                {% endfor %}
+                <details {{ brouillon.autres ? 'open' }}>
+                    <summary>Ajouter une autre personne (un copain, une mamie…)</summary>
+                    {% for i in 0..2 %}
+                        {% set autre = brouillon.autres[i] ?? {} %}
+                        <div class="ligne">
+                            <label class="visuellement-cache" for="a{{ i }}p">Prénom</label>
+                            <input id="a{{ i }}p" name="autres[{{ i }}][prenom]" placeholder="Prénom" value="{{ autre.prenom ?? '' }}">
+                            <label class="visuellement-cache" for="a{{ i }}t">Enfant ou adulte</label>
+                            <select id="a{{ i }}t" name="autres[{{ i }}][type]">
+                                <option value="enfant" {{ (autre.type ?? '') == 'enfant' ? 'selected' }}>Enfant</option>
+                                <option value="adulte" {{ (autre.type ?? '') == 'adulte' ? 'selected' }}>Adulte</option>
+                            </select>
+                            <label class="visuellement-cache" for="a{{ i }}a">Âge</label>
+                            <input id="a{{ i }}a" type="number" min="1" max="17" name="autres[{{ i }}][age]" placeholder="Âge" value="{{ autre.age ?? '' }}" style="width:5rem">
+                        </div>
+                    {% endfor %}
+                </details>
+            </fieldset>
+
+            <div class="champ">
+                <label for="remarques">Allergies ou remarques (facultatif)</label>
+                <textarea id="remarques" name="remarques" rows="3">{{ brouillon.remarques }}</textarea>
+            </div>
+
+            <button type="submit" class="bouton-large">Continuer vers le récapitulatif</button>
+        </form>
+        {{ include('reservation/_resume_creneau.html.twig') }}
+    </div>
+{% endblock %}

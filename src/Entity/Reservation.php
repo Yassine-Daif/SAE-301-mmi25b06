@@ -105,6 +105,10 @@ class Reservation
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?CarteCadeau $carteCadeau = null;
 
+    /** Partie du total payée avec la carte cadeau (centimes), recréditée en cas d'annulation gratuite. */
+    #[ORM\Column]
+    private int $montantCarteCadeau = 0;
+
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $modePaiement = null;
 
@@ -335,6 +339,24 @@ class Reservation
         $this->carteCadeau = $carteCadeau;
 
         return $this;
+    }
+
+    public function getMontantCarteCadeau(): int
+    {
+        return $this->montantCarteCadeau;
+    }
+
+    public function setMontantCarteCadeau(int $montantCarteCadeau): static
+    {
+        $this->montantCarteCadeau = $montantCarteCadeau;
+
+        return $this;
+    }
+
+    /** Ce qui reste à payer par carte ou sur place. */
+    public function getResteAPayer(): int
+    {
+        return $this->montantTotal - $this->montantCarteCadeau;
     }
 
     public function getModePaiement(): ?string

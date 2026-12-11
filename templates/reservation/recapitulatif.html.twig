@@ -1,0 +1,52 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Récapitulatif{% endblock %}
+
+{% block contenu %}
+    <twig:EtapesParcours :etapes="etapes" :courante="2" />
+    <h1>Vérifiez votre réservation</h1>
+    <div class="deux-colonnes">
+        <section class="pile">
+            <h2>Participants ({{ devis.nbPlaces }} place{{ devis.nbPlaces > 1 ? 's' }})</h2>
+            <ul>
+                {% for p in brouillon.participants %}
+                    <li>{{ p.prenom }} · {{ p.enfant ? p.age ~ ' ans' : 'adulte' }}</li>
+                {% endfor %}
+            </ul>
+            {% if brouillon.remarques %}<p><strong>Remarques :</strong> {{ brouillon.remarques }}</p>{% endif %}
+            <p><a href="{{ path('app_reservation_participants', {id: creneau.id}) }}">Modifier</a></p>
+
+            <h2>Prix</h2>
+            {{ include('reservation/_devis.html.twig') }}
+
+            {% if not brouillon.attente %}
+                <form method="post" class="ligne">
+                    <input type="hidden" name="_token" value="{{ csrf_token('reservation') }}">
+                    <label for="code">Code partenaire ou carte cadeau</label>
+                    <input id="code" name="code" autocomplete="off" placeholder="COACHJULIE, CHZ-…">
+                    <button type="submit" name="action" value="code" class="bouton bouton-secondaire">Appliquer</button>
+                    {% if brouillon.code or brouillon.carte %}
+                        <button type="submit" name="action" value="retirer" class="bouton-lien">Retirer les codes</button>
+                    {% endif %}
+                </form>
+            {% endif %}
+
+            <h2>Conditions</h2>
+            <ul>
+                <li>Annulation gratuite et remboursée jusqu'au {{ creneau.limiteAnnulationGratuite|format_datetime(pattern: "d MMMM 'à' H'h'mm", locale: 'fr') }} ({{ creneau.delaiAnnulationHeures }} h avant). Après, la réservation n'est pas remboursée.</li>
+                <li>Un report gratuit sur un autre créneau du même atelier.</li>
+            </ul>
+
+            {% if brouillon.attente %}
+                <div class="message message-warning">Le créneau est complet. Vous pouvez vous inscrire en liste d'attente, sans rien payer. Si une place se libère, vous recevez un e-mail et avez 2 heures pour confirmer et payer.</div>
+                <form method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('reservation') }}">
+                    <button type="submit" name="action" value="attente" class="bouton-large">M'inscrire en liste d'attente</button>
+                </form>
+            {% else %}
+                <a class="bouton bouton-large" href="{{ path('app_reservation_paiement', {id: creneau.id}) }}">Continuer vers le paiement ({{ devis.aPayer|prix }})</a>
+            {% endif %}
+        </section>
+        {{ include('reservation/_resume_creneau.html.twig') }}
+    </div>
+{% endblock %}
