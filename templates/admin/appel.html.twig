@@ -1,0 +1,28 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Appel · {{ creneau.activite.titre }}, {{ creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' HH'h'mm", locale: 'fr') }}{% endblock %}
+
+{% block main %}
+    <p>{{ presents }} présent(s) sur {{ participants|length }} · {{ creneau.placesPrises }} / {{ creneau.capacite }} places.</p>
+    {% if participants %}
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('appel' ~ creneau.id) }}">
+            <table class="table">
+                <thead><tr><th>Présent</th><th>Participant</th><th>Réservation</th><th>Remarques</th></tr></thead>
+                <tbody>
+                {% for p in participants %}
+                    <tr>
+                        <td><input type="checkbox" id="p{{ p.id }}" name="presents[]" value="{{ p.id }}" {{ p.present ? 'checked' }} style="width:2rem;height:2rem"></td>
+                        <td><label for="p{{ p.id }}" style="font-size:1.2em"><strong>{{ p.prenom }}</strong> {{ p.enfant ? '(' ~ p.age ~ ' ans)' : '(adulte)' }}</label></td>
+                        <td>{{ p.reservation.utilisateur }}{{ p.reservation.statut == 'sur_place' ? ' · à encaisser ' ~ p.reservation.resteAPayer|prix }}</td>
+                        <td>{{ p.reservation.remarques }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <twig:ea:Button type="submit" color="primary">Enregistrer l'appel</twig:ea:Button>
+        </form>
+    {% else %}
+        <p>Aucun participant.</p>
+    {% endif %}
+{% endblock %}

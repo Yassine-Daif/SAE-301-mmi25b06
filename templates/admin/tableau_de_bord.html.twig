@@ -1,0 +1,62 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Aujourd'hui, {{ 'now'|format_date(pattern: 'EEEE d MMMM', locale: 'fr') }}{% endblock %}
+
+{% block main %}
+    <h2>Ateliers du jour</h2>
+    {% for c in du_jour %}
+        <p><strong>{{ c.debut|date('H\\hi') }} · {{ c.activite.titre }}</strong> · {{ c.placesPrises }} / {{ c.capacite }} places ·
+            {{ c.reservationsOccupantes|reduce((n, r) => n + r.participants|length, 0) }} participants
+            {% set allergies = c.reservationsOccupantes|filter(r => r.remarques)|map(r => r.remarques) %}
+            {% if allergies %}· <strong>Remarques :</strong> {{ allergies|join(' ; ') }}{% endif %}
+            · <a href="{{ path('admin_creneau_appel', {id: c.id}) }}">Faire l'appel</a></p>
+    {% else %}
+        <p>Pas d'atelier aujourd'hui.</p>
+    {% endfor %}
+    {% if a_encaisser %}<p><a href="{{ path('admin_reservation_index', {filters: {statut: {comparison: '=', value: ['sur_place']}}}) }}">{{ a_encaisser }} réservation(s) à encaisser sur place</a></p>{% endif %}
+
+    <h2>Commandes à préparer ({{ commandes|length }})</h2>
+    <ul>
+        {% for c in commandes %}
+            <li><a href="{{ path('admin_commande_detail', {entityId: c.id}) }}">{{ c.numero }}</a> · {{ c.utilisateur }} ·
+                {{ c.lignes|map(l => l.quantite ~ ' × ' ~ l.libelle)|join(', ') }} · {{ c.dateCommande|format_date(pattern: 'd MMM', locale: 'fr') }}</li>
+        {% else %}
+            <li>Aucune commande en attente.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Créneaux presque complets (30 prochains jours)</h2>
+    <table class="table">
+        <thead><tr><th>Créneau</th><th>Remplissage</th><th>Liste d'attente</th></tr></thead>
+        <tbody>
+        {% for c in presque_complets %}
+            <tr>
+                <td><a href="{{ path('admin_creneau_detail', {entityId: c.id}) }}">{{ c.activite.titre }}, {{ c.debut|format_datetime(pattern: "EEE d MMM HH'h'mm", locale: 'fr') }}</a></td>
+                <td>{{ c.placesPrises }} / {{ c.capacite }}{{ c.complet ? ' · complet' }}</td>
+                <td>{{ c.listeAttente|length }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="3">Aucun.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Listes d'attente</h2>
+    <ul>
+        {% for c in attentes %}
+            <li><a href="{{ path('admin_creneau_detail', {entityId: c.id}) }}">{{ c.activite.titre }}, {{ c.debut|format_datetime(pattern: "EEE d MMM HH'h'mm", locale: 'fr') }}</a> :
+                {{ c.reservations|filter(r => r.statut in ['liste_attente', 'place_proposee'])|map(r => r.utilisateur ~ ' (' ~ r.nbPlaces ~ ' pl., ' ~ r.statutLibelle|lower ~ ')')|join(', ') }}</li>
+        {% else %}
+            <li>Personne en attente.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Stocks bas</h2>
+    <ul>
+        {% for p in stocks_bas %}
+            <li><a href="{{ path('admin_produit_edit', {entityId: p.id}) }}">{{ p.nom }}</a> : {{ p.stock ? p.stock ~ ' en stock' : 'épuisé' }}</li>
+        {% else %}
+            <li>Tous les stocks sont bons.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

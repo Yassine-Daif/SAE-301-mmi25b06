@@ -1,0 +1,11 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Créer une série de créneaux{% endblock %}
+
+{% block main %}
+    <p>Exemple : l'atelier cookies tous les mercredis et samedis à 14 h, du 6 janvier au 30 juin. Les conditions (âge, accompagnement, délai d'annulation) sont celles de l'atelier ; vous pourrez modifier chaque créneau ensuite.</p>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <twig:ea:Button type="submit" color="primary">Créer les créneaux</twig:ea:Button>
+    {{ form_end(form) }}
+{% endblock %}

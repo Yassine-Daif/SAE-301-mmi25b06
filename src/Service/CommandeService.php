@@ -65,4 +65,29 @@ final class CommandeService
 
         return $commande;
     }
+
+    /**
+     * Le gérant change le statut d'une commande. « Prête » prévient le client par e-mail ;
+     * « Annulée » remet les articles en stock (remboursement simulé).
+     */
+    public function changerStatut(Commande $commande, string $statut): void
+    {
+        if (!\in_array($statut, Commande::STATUTS, true) || Commande::STATUT_ANNULEE === $commande->getStatut()) {
+            throw new \DomainException('Ce changement de statut n\'est pas possible.');
+        }
+        $this->em->wrapInTransaction(function () use ($commande, $statut) {
+            if (Commande::STATUT_ANNULEE === $statut) {
+                foreach ($commande->getLignes() as $ligne) {
+                    if ($produit = $ligne->getProduit()) {
+                        $produit = $this->em->find(Produit::class, $produit->getId(), LockMode::PESSIMISTIC_WRITE);
+                        $produit->setStock($produit->getStock() + $ligne->getQuantite());
+                    }
+                }
+            }
+            $commande->setStatut($statut);
+        });
+        if (Commande::STATUT_PRETE === $statut) {
+            $this->notificateur->envoyer($commande->getUtilisateur()->getEmail(), 'Votre commande '.$commande->getNumero().' est prête', 'commande_prete', ['commande' => $commande]);
+        }
+    }
 }

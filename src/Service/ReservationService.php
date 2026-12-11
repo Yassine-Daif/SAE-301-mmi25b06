@@ -239,6 +239,37 @@ final class ReservationService
         return $message;
     }
 
+    /** Le gérant encaisse une réservation « à payer sur place » (le jour de l'atelier). */
+    public function encaisserSurPlace(Reservation $reservation): void
+    {
+        if (Reservation::STATUT_SUR_PLACE !== $reservation->getStatut()) {
+            throw new \DomainException('Cette réservation n\'est pas à payer sur place.');
+        }
+        $reservation->setStatut(Reservation::STATUT_CONFIRMEE)->setDatePaiement(new \DateTimeImmutable());
+        $this->em->flush();
+    }
+
+    /**
+     * Le gérant annule un créneau (atelier impossible) : toutes les réservations sont annulées
+     * et remboursées, chaque client reçoit un e-mail.
+     *
+     * @return int nombre de réservations annulées
+     */
+    public function annulerCreneau(Creneau $creneau): int
+    {
+        $creneau->setStatut(Creneau::STATUT_ANNULE);
+        $this->em->flush();
+        $nb = 0;
+        foreach ($creneau->getReservations()->toArray() as $reservation) {
+            if (!\in_array($reservation->getStatut(), [Reservation::STATUT_ANNULEE, Reservation::STATUT_EXPIREE], true)) {
+                $this->annuler($reservation, true);
+                ++$nb;
+            }
+        }
+
+        return $nb;
+    }
+
     /** @return list<Creneau> créneaux où la réservation peut être reportée (même atelier, assez de places, âges OK) */
     public function creneauxPourReport(Reservation $reservation, array $candidats): array
     {
