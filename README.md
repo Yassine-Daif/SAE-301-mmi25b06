@@ -34,6 +34,24 @@ données de démo. Compter environ 1 à 2 minutes, puis :
 | phpMyAdmin | http://localhost:8302 |
 | Mailpit (e-mails reçus) | http://localhost:8025 |
 
+## Comptes de démo
+
+Créés par les fixtures (données fictives, uniquement en local).
+
+| Rôle | E-mail | Mot de passe | Pour tester |
+|---|---|---|---|
+| Gérant | gerant@chouzy.fr | gerant2026 | back-office `/admin` |
+| Parent | sophie@exemple.fr | chouzy2026 | 2 enfants (Léna 8 ans, Théo 5 ans), réservations, commande, code parent `1234` |
+| Grand-mère | martine@exemple.fr | chouzy2026 | profil mode confort, en liste d'attente |
+| Adulte | lucas@exemple.fr | chouzy2026 | compte sans enfant |
+
+Paiement simulé : carte `4242 4242 4242 4242` (acceptée), `4000 0000 0000 0002` (refusée),
+date future et code à 3 chiffres au choix. Codes partenaires : `COACHJULIE`, `COACHTOM`,
+`INESHEALTHY`. Carte cadeau : `CHZ-4F7K-2026`.
+
+Situations prêtes à montrer : mercredi 14 h presque complet (6/8), mercredi 16 h complet avec
+2 personnes en liste d'attente, ateliers du jour pour l'appel, stocks bas, commandes à préparer.
+
 Suivre le démarrage :
 
 ```powershell
@@ -60,6 +78,12 @@ docker compose exec web php bin/console doctrine:migrations:migrate
 docker compose exec web composer require nom/du-paquet
 ```
 
+Lancer les tests automatiques (base séparée `chouzy_test`, recréée à chaque classe de test) :
+
+```powershell
+docker compose exec web php bin/phpunit
+```
+
 Repartir d'une base vide (supprime toutes les données locales) :
 
 ```powershell
@@ -70,9 +94,15 @@ docker compose down -v
 
 - `docker/` : image PHP + Apache, vhost, script de démarrage (local uniquement).
 - `src/Entity` : les données (ateliers, créneaux, tarifs, réservations, produits, recettes…).
-- `src/Service` : les règles métier (calcul des tarifs, réservation, panier, paiement simulé).
+- `src/Service` : les règles métier. `ReservationService` contient toutes les règles de
+  réservation (places, âge, accompagnement, date limite, liste d'attente, annulation, report) ;
+  `TarifCalculateur` le calcul du prix ; `CommandeService` la boutique.
 - `src/Controller` : une classe par domaine ; `src/Controller/Admin` pour EasyAdmin.
-- `templates/` : layouts par parcours et composants réutilisables.
+- `templates/` : un layout par parcours (`layouts/grands`, `layouts/enfants`, `layouts/compte`)
+  et des composants (`templates/components/`) pour brancher les maquettes sans toucher au PHP.
+- `tests/` : tests des règles (`Service/`) et des parcours complets (`Controller/`).
+
+Ce qui reste à faire : voir [RESTE-A-FAIRE.md](RESTE-A-FAIRE.md).
 
 ## Secrets
 

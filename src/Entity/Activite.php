@@ -127,12 +127,12 @@ class Activite
      * @var Collection<int, Tarif>
      */
     #[ORM\ManyToMany(targetEntity: Tarif::class, inversedBy: 'activites')]
-    #[ORM\OrderBy(['ordre' => 'ASC'])]
+    #[ORM\OrderBy(['ordre' => \SortDirection::Ascending])]
     private Collection $tarifs;
 
     /** @var Collection<int, Creneau> */
     #[ORM\OneToMany(targetEntity: Creneau::class, mappedBy: 'activite')]
-    #[ORM\OrderBy(['debut' => 'ASC'])]
+    #[ORM\OrderBy(['debut' => \SortDirection::Ascending])]
     private Collection $creneaux;
 
     /** La recette réalisée pendant l'atelier, que l'enfant peut refaire dans sa zone. */

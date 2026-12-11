@@ -96,7 +96,7 @@ class Creneau
 
     /** @var Collection<int, Reservation> */
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'creneau')]
-    #[ORM\OrderBy(['dateCreation' => 'ASC'])]
+    #[ORM\OrderBy(['dateCreation' => \SortDirection::Ascending])]
     private Collection $reservations;
 
     public function __construct()
@@ -180,9 +180,13 @@ class Creneau
         return $this->capacite > 0 ? $this->getPlacesPrises() / $this->capacite : 1.0;
     }
 
+    /**
+     * Complet = plus aucune place. La limite d'enfants n'entre pas en compte : un atelier
+     * pour adultes a « 0 enfant » et reste ouvert aux adultes (ReservationService vérifie les enfants).
+     */
     public function isComplet(): bool
     {
-        return 0 === $this->getPlacesRestantes() || 0 === $this->getPlacesEnfantsRestantes();
+        return 0 === $this->getPlacesRestantes();
     }
 
     public function isPresqueComplet(): bool

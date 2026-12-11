@@ -67,7 +67,7 @@ export default class extends Controller {
         if (this.sucre === 0 && !this.contenuTarget.children.length) {
             this.messageTarget.textContent = 'Le bol est vide.';
         } else if (pourcent > 66) {
-            this.messageTarget.textContent = 'Oh là, beaucoup trop de sucre ! Retire le sucre blanc et essaie la banane.';
+            this.messageTarget.textContent = 'Oh là, beaucoup trop de sucre ! Vide le bol et sucre plutôt avec un fruit.';
         } else if (this.sucreAjoute) {
             this.messageTarget.textContent = 'Pas mal ! Et si tu remplaçais le sucre ajouté par un fruit ?';
         } else {

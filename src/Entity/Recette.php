@@ -72,7 +72,7 @@ class Recette
 
     /** @var Collection<int, EtapeRecette> */
     #[ORM\OneToMany(targetEntity: EtapeRecette::class, mappedBy: 'recette', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    #[ORM\OrderBy(['ordre' => 'ASC'])]
+    #[ORM\OrderBy(['ordre' => \SortDirection::Ascending])]
     #[Assert\Valid]
     private Collection $etapes;
 

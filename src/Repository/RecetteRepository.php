@@ -21,7 +21,7 @@ class RecetteRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('r')
             ->andWhere($enfants ? 'r.visibleEnfants = true' : 'r.visibleGrands = true')
-            ->orderBy('r.titre', 'ASC')
+            ->orderBy('r.titre')
             ->getQuery()->getResult();
     }
 }

@@ -24,7 +24,7 @@ class ProduitRepository extends ServiceEntityRepository
             ->addSelect('c')
             ->leftJoin('p.categorie', 'c')
             ->andWhere('p.actif = true')
-            ->orderBy('p.enAvant', 'DESC')->addOrderBy('p.nom', 'ASC');
+            ->orderBy('p.enAvant', \SortDirection::Descending)->addOrderBy('p.nom');
         if ($categorie) {
             $qb->andWhere('p.categorie = :categorie')->setParameter('categorie', $categorie);
         }

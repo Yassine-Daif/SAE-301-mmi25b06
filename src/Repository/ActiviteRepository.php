@@ -30,7 +30,7 @@ class ActiviteRepository extends ServiceEntityRepository
             ->leftJoin('a.creneaux', 'c')
             ->leftJoin('c.reservations', 'r')
             ->andWhere('a.actif = true')
-            ->orderBy('a.titre', 'ASC');
+            ->orderBy('a.titre');
         if ($public) {
             $qb->andWhere('a.public = :public')->setParameter('public', $public);
         }
@@ -47,7 +47,7 @@ class ActiviteRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('a')
             ->andWhere('a.actif = true')
             ->andWhere('a.public != :adulte')->setParameter('adulte', Activite::PUBLIC_ADULTE)
-            ->orderBy('a.titre', 'ASC')
+            ->orderBy('a.titre')
             ->getQuery()->getResult();
     }
 }

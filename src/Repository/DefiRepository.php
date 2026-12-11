@@ -23,7 +23,7 @@ class DefiRepository extends ServiceEntityRepository
 
         return $this->createQueryBuilder('d')
             ->andWhere('d.dateDebut <= :jour AND d.dateFin >= :jour')->setParameter('jour', $aujourdhui)
-            ->orderBy('d.dateDebut', 'DESC')
+            ->orderBy('d.dateDebut', \SortDirection::Descending)
             ->setMaxResults(1)
             ->getQuery()->getOneOrNullResult();
     }

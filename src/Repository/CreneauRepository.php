@@ -28,7 +28,7 @@ class CreneauRepository extends ServiceEntityRepository
             ->andWhere('a.actif = true')
             ->setParameter('debut', $debut)->setParameter('fin', $fin)
             ->setParameter('annule', Creneau::STATUT_ANNULE)
-            ->orderBy('c.debut', 'ASC');
+            ->orderBy('c.debut');
         if ($public) {
             $qb->andWhere('a.public = :public')->setParameter('public', $public);
         }
@@ -45,7 +45,7 @@ class CreneauRepository extends ServiceEntityRepository
             ->andWhere('c.debut > :maintenant')->setParameter('maintenant', new \DateTimeImmutable())
             ->andWhere('c.statut = :ouvert')->setParameter('ouvert', Creneau::STATUT_OUVERT)
             ->andWhere('a.actif = true')
-            ->orderBy('c.debut', 'ASC')
+            ->orderBy('c.debut')
             // pas de jointure sur les réservations ici : avec une limite, Doctrine couperait les collections
             ->setMaxResults($nombre)
             ->getQuery()->getResult();
@@ -61,7 +61,7 @@ class CreneauRepository extends ServiceEntityRepository
             ->andWhere('c != :creneau')->setParameter('creneau', $creneau)
             ->andWhere('c.debut > :maintenant')->setParameter('maintenant', new \DateTimeImmutable())
             ->andWhere('c.statut = :ouvert')->setParameter('ouvert', Creneau::STATUT_OUVERT)
-            ->orderBy('c.debut', 'ASC')
+            ->orderBy('c.debut')
             ->getQuery()->getResult();
     }
 }

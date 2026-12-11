@@ -1,0 +1,33 @@
+# Ce qui reste à faire
+
+État au 11 décembre 2026. Le socle demandé fonctionne en local (Docker) et 50 tests
+automatiques passent. Rien n'est en ligne.
+
+## À faire pour la version finale
+
+- **Intégrer les maquettes V1.** Le style actuel est volontairement neutre
+  (`assets/styles/app.css`). Chaque parcours a son layout et les blocs répétés sont des
+  composants Twig (`templates/components/`), donc l'intégration touche surtout le CSS et les
+  templates.
+- **Images.** Les fixtures n'ont pas de photos : les pages affichent des cadres gris. Les
+  images s'ajoutent depuis le back-office (ateliers, produits, recettes, partenaires) et sont
+  enregistrées dans `public/uploads/`.
+- **Mise en ligne sur le VPS.** Seulement quand la version locale est validée : base MariaDB,
+  `.env.local` avec `APP_ENV=prod`, un vrai `APP_SECRET` et `MAILER_DSN`, puis les migrations.
+  Aucun script de déploiement n'est prêt, c'est voulu.
+- **Inviter le prof** comme collaborateur sur GitHub (son identifiant et ton accord avant).
+
+## Limites connues (choix assumés pour la SAE)
+
+- **Paiement simulé.** Aucune banque n'est appelée ; les remboursements sont seulement notés.
+  Une vraie boutique utiliserait Stripe ou un équivalent.
+- **Pas de tâche planifiée (cron).** Une place proposée depuis la liste d'attente expire quand
+  quelqu'un ouvre la fiche, la réservation ou le tableau de bord. Sur le VPS, une tâche
+  planifiée (Symfony Scheduler) pourrait le faire toutes les 10 minutes.
+- **Défi des enfants** : le bouton « J'ai réussi » donne le badge, sans envoi de photo.
+- **Abonnement trimestriel** : affiché sur la page Offres, pas vendu en ligne (à l'atelier).
+- **Livraison** : retrait à l'atelier seulement, pas d'adresse ni de frais de port.
+- **Mot de passe oublié** : pas encore de lien de réinitialisation par e-mail
+  (`symfonycasts/reset-password-bundle` le ferait en quelques fichiers).
+- **E-mails** : envoyés tout de suite (pas de file d'attente Messenger). En local, Mailpit les
+  attrape tous.

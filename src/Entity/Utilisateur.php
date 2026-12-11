@@ -61,17 +61,17 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 
     /** @var Collection<int, Profil> */
     #[ORM\OneToMany(targetEntity: Profil::class, mappedBy: 'utilisateur', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private Collection $profils;
 
     /** @var Collection<int, Reservation> */
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'utilisateur')]
-    #[ORM\OrderBy(['dateCreation' => 'DESC'])]
+    #[ORM\OrderBy(['dateCreation' => \SortDirection::Descending])]
     private Collection $reservations;
 
     /** @var Collection<int, Commande> */
     #[ORM\OneToMany(targetEntity: Commande::class, mappedBy: 'utilisateur')]
-    #[ORM\OrderBy(['dateCommande' => 'DESC'])]
+    #[ORM\OrderBy(['dateCommande' => \SortDirection::Descending])]
     private Collection $commandes;
 
     public function __construct()

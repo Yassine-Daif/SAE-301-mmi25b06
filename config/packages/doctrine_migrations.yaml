@@ -3,3 +3,5 @@ doctrine_migrations:
     migrations_paths:
         'App\Migrations': '%kernel.project_dir%/src/Migrations'
     enable_profiler: false
+    # MariaDB valide tout seul chaque ALTER/CREATE TABLE : une transaction globale ne protège rien.
+    transactional: false
