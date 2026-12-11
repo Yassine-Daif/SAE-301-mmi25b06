@@ -1,0 +1,6 @@
+# Le code tourne dans Linux (Docker, VPS) : fins de ligne LF partout, même depuis Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

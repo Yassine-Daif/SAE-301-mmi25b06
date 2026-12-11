@@ -1,0 +1,64 @@
+# Environnement LOCAL de Chou'zy. Lancer : docker compose up -d
+# Site : http://localhost:8301 · phpMyAdmin : http://localhost:8302 · Mailpit : http://localhost:8025
+#
+# Les mots de passe ci-dessous ne servent qu'à ce Docker local (base jetable),
+# jamais au VPS : ceux de production iront dans un .env.local non commité.
+services:
+    web:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: chouzy-web
+        restart: unless-stopped
+        ports:
+            - "8301:80"
+        depends_on:
+            - db
+        environment:
+            DB_NAME: chouzy
+            DB_USER: chouzy
+            DB_PASSWORD: chouzy
+            DATABASE_URL: "mysql://chouzy:chouzy@db:3306/chouzy?serverVersion=10.11.0-MariaDB&charset=utf8mb4"
+            MAILER_DSN: "smtp://mailpit:1025"
+        volumes:
+            - ./:/var/www/app
+            # vendor/ et var/ dans des volumes Docker : évite la lenteur du partage Windows <-> Docker
+            - chouzy-vendor:/var/www/app/vendor
+            - chouzy-var:/var/www/app/var
+
+    db:
+        # Même version que le VPS (MariaDB 10.11)
+        image: mariadb:10.11
+        container_name: chouzy-db
+        restart: unless-stopped
+        environment:
+            MARIADB_ROOT_PASSWORD: root
+            MARIADB_DATABASE: chouzy
+            MARIADB_USER: chouzy
+            MARIADB_PASSWORD: chouzy
+        volumes:
+            - chouzy-db:/var/lib/mysql
+
+    phpmyadmin:
+        image: phpmyadmin:5
+        container_name: chouzy-pma
+        restart: unless-stopped
+        ports:
+            - "8302:80"
+        environment:
+            PMA_HOST: db
+            PMA_USER: chouzy
+            PMA_PASSWORD: chouzy
+
+    mailpit:
+        # Attrape tous les e-mails envoyés par le site (confirmation, liste d'attente…)
+        image: axllent/mailpit
+        container_name: chouzy-mail
+        restart: unless-stopped
+        ports:
+            - "8025:8025"
+
+volumes:
+    chouzy-db:
+    chouzy-vendor:
+    chouzy-var:
