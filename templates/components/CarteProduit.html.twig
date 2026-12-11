@@ -1,0 +1,21 @@
+{# Composant <twig:CarteProduit :produit="produit" /> #}
+{% props produit %}
+<article class="carte">
+    <div class="vignette" aria-hidden="true">Photo : {{ produit.nom }}</div>
+    <h2 class="h3"><a href="{{ path('app_boutique_produit', {slug: produit.slug}) }}">{{ produit.nom }}</a></h2>
+    <p class="texte-doux">{{ produit.categorie }}</p>
+    <div class="bas ligne-entre">
+        <span class="prix">{{ produit.prix|prix }}</span>
+        {% if not produit.enStock %}
+            <span class="places-complet">Épuisé</span>
+        {% elseif produit.stockBas %}
+            <span class="places-peu">Plus que {{ produit.stock }}</span>
+        {% endif %}
+    </div>
+    {% if produit.enStock %}
+        <form method="post" action="{{ path('app_panier_ajouter', {id: produit.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+            <button type="submit" class="bouton-large">Ajouter au panier</button>
+        </form>
+    {% endif %}
+</article>

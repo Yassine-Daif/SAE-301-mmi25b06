@@ -1,0 +1,18 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Mes badges{% endblock %}
+
+{% block contenu %}
+    <h1>Mes badges</h1>
+    {% if not profil_enfant %}<p class="texte-doux">Sans compte, tes badges ne sont pas gardés.</p>{% endif %}
+    <ul class="badges">
+        {% for badge in badges %}
+            {% set obtenu = profil_enfant and profil_enfant.aLeBadge(badge) %}
+            <li class="carte centre {{ obtenu ? '' : 'badge-cache' }}">
+                <span style="font-size:3rem; {{ obtenu ? '' : 'filter:grayscale(1); opacity:.4' }}" aria-hidden="true">{{ badge.icone }}</span>
+                <strong>{{ badge.nom }}</strong>
+                <span class="texte-doux">{{ obtenu ? 'Gagné !' : badge.indice ?? badge.description }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

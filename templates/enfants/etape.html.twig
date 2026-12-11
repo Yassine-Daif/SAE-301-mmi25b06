@@ -1,0 +1,44 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}{{ recette.titre }} · étape {{ n }}{% endblock %}
+
+{% block contenu %}
+    {% set texte = mode == 'duo' and etape.texteDuo ? etape.texteDuo : etape.texte %}
+    <p>{{ recette.titre }} · Étape {{ n }} sur {{ total }}</p>
+    <div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="{{ n }}" aria-label="Avancement de la recette"><span style="width: {{ (n / total * 100)|round }}%"></span></div>
+
+    <div class="etape-enfant" style="margin-top:1.5rem" data-controller="lecture">
+        <div class="pile">
+            {% if etape.aideAdulte %}<p class="message message-warning"><span aria-hidden="true">✋</span> Demande à un grand de t'aider.</p>{% endif %}
+            <p class="texte-etape" data-lecture-target="texte" style="font-size:1.4em">{{ texte }}</p>
+            <button type="button" class="bouton bouton-secondaire" data-action="lecture#lire">🔊 Écouter</button>
+            {% if etape.astuce %}<p><strong>Astuce :</strong> {{ etape.astuce }}</p>{% endif %}
+        </div>
+        <div class="pile">
+            <div class="vignette" aria-hidden="true">{{ etape.media ?: 'Image de l\'étape ' ~ n }}</div>
+            {% if etape.listeIngredients %}<ul>{% for i in etape.listeIngredients %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+            {% if etape.minuteurSecondes %}
+                <div class="panneau centre" data-controller="minuteur" data-minuteur-secondes-value="{{ etape.minuteurSecondes }}">
+                    <p class="minuteur" data-minuteur-target="affichage" aria-live="polite">{{ '%d:%02d'|format(etape.minuteurSecondes // 60, etape.minuteurSecondes % 60) }}</p>
+                    <button type="button" data-action="minuteur#basculer" data-minuteur-target="bouton">Lancer le minuteur</button>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <nav class="ligne-entre" style="margin-top:2rem" aria-label="Étapes">
+        {% if n > 1 %}
+            <a class="bouton bouton-secondaire" href="{{ path('app_enfants_recette_etape', {slug: recette.slug, n: n - 1}) }}">← Avant</a>
+        {% else %}
+            <a class="bouton bouton-secondaire" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}">← Ingrédients</a>
+        {% endif %}
+        {% if n < total %}
+            <a class="bouton" href="{{ path('app_enfants_recette_etape', {slug: recette.slug, n: n + 1}) }}">Suivant →</a>
+        {% else %}
+            <form method="post" action="{{ path('app_enfants_recette_bravo', {slug: recette.slug}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
+                <button type="submit">J'ai fini ! 🎉</button>
+            </form>
+        {% endif %}
+    </nav>
+{% endblock %}

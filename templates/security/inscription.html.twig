@@ -1,0 +1,19 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block contenu %}
+    <h1>Créer un compte</h1>
+    <p>Vous ajouterez ensuite les membres de votre famille (enfants, grands-parents).</p>
+    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+        {{ form_row(form.prenom) }}
+        {{ form_row(form.nom) }}
+        {{ form_row(form.email) }}
+        {{ form_row(form.telephone) }}
+        {{ form_row(form.motDePasse.first) }}
+        {{ form_row(form.motDePasse.second) }}
+        {{ form_row(form.modeConfort) }}
+        <button type="submit" class="bouton-large">Créer mon compte</button>
+    {{ form_end(form) }}
+    <p>Déjà un compte ? <a href="{{ path('app_connexion') }}">Se connecter</a></p>
+{% endblock %}

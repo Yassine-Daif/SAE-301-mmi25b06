@@ -1,0 +1,20 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}{{ recette.titre }}{% endblock %}
+
+{% block contenu %}
+    <div class="etape-enfant">
+        <div class="pile">
+            <h1>{{ recette.titre }}</h1>
+            <p>{{ recette.resume }}</p>
+            <p>{{ recette.dureeMinutes|duree }} · pour {{ recette.portions }} · {{ recette.etapes|length }} étapes</p>
+            {% if recette.sucreEnMoins %}<p class="etiquette">{{ recette.sucreEnMoins }} % de sucre en moins</p>{% endif %}
+            <a class="bouton bouton-large" href="{{ path('app_enfants_recette_etape', {slug: recette.slug, n: 1}) }}">C'est parti !</a>
+        </div>
+        <div class="panneau">
+            <h2>Prépare tes ingrédients</h2>
+            <ul>{% for i in recette.listeIngredients %}<li>{{ i }}</li>{% endfor %}</ul>
+            {% if mode == 'duo' %}<p><strong>Avec ton grand :</strong> lisez la liste ensemble.</p>{% endif %}
+        </div>
+    </div>
+{% endblock %}

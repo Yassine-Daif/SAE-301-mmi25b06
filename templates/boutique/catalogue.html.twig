@@ -1,0 +1,21 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Boutique{% endblock %}
+
+{% block contenu %}
+    <h1>Boutique</h1>
+    <p>Le matériel de nos ateliers, à retirer à l'atelier (12 rue de la Pâtisserie, Troyes).</p>
+    <nav aria-label="Rayons" class="ligne" style="margin-bottom:1.5rem">
+        <a class="bouton {{ categorie ? 'bouton-secondaire' }}" href="{{ path('app_boutique') }}">Tout</a>
+        {% for c in categories %}
+            <a class="bouton {{ categorie != c ? 'bouton-secondaire' }}" href="{{ path('app_boutique', {categorie: c.slug}) }}" {{ categorie == c ? 'aria-current="page"' }}>{{ c.nom }}</a>
+        {% endfor %}
+    </nav>
+    <div class="grille">
+        {% for produit in produits %}
+            <twig:CarteProduit :produit="produit" />
+        {% else %}
+            <p>Aucun produit dans ce rayon.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

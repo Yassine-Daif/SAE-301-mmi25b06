@@ -162,6 +162,26 @@ class Profil
         return $this->badgesObtenus;
     }
 
+    public function addBadgeObtenu(BadgeObtenu $badgeObtenu): static
+    {
+        if (!$this->badgesObtenus->contains($badgeObtenu)) {
+            $this->badgesObtenus->add($badgeObtenu);
+            $badgeObtenu->setProfil($this);
+        }
+
+        return $this;
+    }
+
+    public function addRecetteTerminee(RecetteTerminee $recetteTerminee): static
+    {
+        if (!$this->recettesTerminees->contains($recetteTerminee)) {
+            $this->recettesTerminees->add($recetteTerminee);
+            $recetteTerminee->setProfil($this);
+        }
+
+        return $this;
+    }
+
     public function aLeBadge(Badge $badge): bool
     {
         return $this->badgesObtenus->exists(static fn ($i, BadgeObtenu $b) => $b->getBadge() === $badge);

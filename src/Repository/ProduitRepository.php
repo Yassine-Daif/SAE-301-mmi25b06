@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Produit;
+use App\Entity\Categorie;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -14,5 +15,20 @@ class ProduitRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Produit::class);
+    }
+
+    /** @return list<Produit> */
+    public function findBoutique(?Categorie $categorie = null): array
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->addSelect('c')
+            ->leftJoin('p.categorie', 'c')
+            ->andWhere('p.actif = true')
+            ->orderBy('p.enAvant', 'DESC')->addOrderBy('p.nom', 'ASC');
+        if ($categorie) {
+            $qb->andWhere('p.categorie = :categorie')->setParameter('categorie', $categorie);
+        }
+
+        return $qb->getQuery()->getResult();
     }
 }

@@ -1,0 +1,10 @@
+{# Composant <twig:FilAriane :liens="{'Ateliers': path('app_ateliers'), 'Cookies géants': null}" /> #}
+{% props liens %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane">
+    <ol>
+        <li><a href="{{ path('app_accueil') }}">Accueil</a></li>
+        {% for texte, url in liens %}
+            <li>{% if url %}<a href="{{ url }}">{{ texte }}</a>{% else %}<span aria-current="page">{{ texte }}</span>{% endif %}</li>
+        {% endfor %}
+    </ol>
+</nav>

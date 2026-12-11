@@ -1,0 +1,29 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Zone enfants{% endblock %}
+
+{% block contenu %}
+    <h1 class="centre">Qui cuisine ?</h1>
+    <form method="post" action="{{ path('app_enfants_entrer') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
+        <ul class="profils">
+            {% for enfant in enfants %}
+                <li><button type="submit" name="profil" value="{{ enfant.id }}" class="profil-bouton">
+                    <span class="avatar" aria-hidden="true">{{ enfant.avatar ?: '🙂' }}</span>
+                    <strong>{{ enfant.prenom }}</strong><span>{{ enfant.age }} ans</span>
+                </button></li>
+            {% endfor %}
+            <li><button type="submit" name="mode" value="duo" class="profil-bouton">
+                <span class="avatar" aria-hidden="true">👩‍👧</span><strong>Mode duo</strong><span>4-5 ans, avec un grand</span>
+            </button></li>
+            <li><button type="submit" name="mode" value="apprenti" class="profil-bouton">
+                <span class="avatar" aria-hidden="true">🧑‍🍳</span><strong>Mode apprenti</strong><span>6-11 ans</span>
+            </button></li>
+        </ul>
+    </form>
+    {% if not app.user %}
+        <p class="centre texte-doux">Sans compte, tes badges ne sont pas gardés. <a href="{{ path('app_connexion') }}">Un parent peut se connecter</a>.</p>
+    {% elseif not app.user.codeParent %}
+        <p class="centre texte-doux">Parent : choisissez un code parent dans votre espace pour verrouiller la zone enfants.</p>
+    {% endif %}
+{% endblock %}

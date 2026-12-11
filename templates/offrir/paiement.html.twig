@@ -1,0 +1,18 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Paiement de la carte cadeau{% endblock %}
+
+{% block contenu %}
+    <h1>Paiement de la carte cadeau</h1>
+    <div class="deux-colonnes">
+        <section>{{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ cadeau.montant|prix}) }}</section>
+        <aside class="panneau colonne-collante pile">
+            <h2>Aperçu</h2>
+            <p><strong>Pour {{ cadeau.destinataire }}</strong></p>
+            <p>{{ cadeau.libelle }} · {{ cadeau.montant|prix }}</p>
+            {% if cadeau.message %}<p><em>« {{ cadeau.message }} »</em></p>{% endif %}
+            <p>{{ cadeau.envoi == 'email' ? 'Envoyée par e-mail à ' ~ cadeau.email : 'À imprimer' }}</p>
+            <a href="{{ path('app_offrir') }}">Modifier</a>
+        </aside>
+    </div>
+{% endblock %}

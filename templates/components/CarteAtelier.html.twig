@@ -1,0 +1,24 @@
+{#
+    Composant <twig:CarteAtelier :activite="activite" />
+    Les cinq infos qui décident (wireframe Catalogue) : public, durée, prix, places restantes, bio.
+#}
+{% props activite, titreNiveau = 'h2' %}
+{% set prochain = activite.creneauxAVenir|filter(c => c.reservable)|first %}
+<article class="carte">
+    <div class="vignette" aria-hidden="true">Photo : {{ activite.titre }}</div>
+    <div class="ligne">
+        <span class="etiquette">{{ activite.publicLibelle }}</span>
+        {% if activite.bio %}<span class="etiquette">Bio</span>{% endif %}
+        {% if activite.sucreEnMoins %}<span class="etiquette">−{{ activite.sucreEnMoins }} % de sucre</span>{% endif %}
+    </div>
+    <{{ titreNiveau }}><a href="{{ path('app_atelier', {slug: activite.slug}) }}">{{ activite.titre }}</a></{{ titreNiveau }}>
+    <p>{{ activite.accroche }}</p>
+    <p class="texte-doux">
+        {{ activite.dureeMinutes|duree }}
+        {% if prochain %} · prochain : {{ prochain.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr') }}{% endif %}
+    </p>
+    <div class="bas ligne-entre">
+        {% if activite.prixMin %}<span class="prix">{{ activite.tarifsActifs|length > 1 ? 'dès ' }}{{ activite.prixMin|prix }}</span>{% endif %}
+        {% if prochain %}<twig:Places :creneau="prochain" />{% else %}<span class="texte-doux">Pas de date pour l'instant</span>{% endif %}
+    </div>
+</article>

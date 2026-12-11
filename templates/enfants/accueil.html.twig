@@ -1,0 +1,15 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Zone enfants{% endblock %}
+
+{% block contenu %}
+    <h1>On cuisine quoi aujourd'hui ?</h1>
+    <p>Tu es en mode <strong>{{ mode }}</strong>{{ mode == 'duo' ? ' : on cuisine avec un grand' }}.</p>
+    <div class="grille">
+        <a class="carte grosse-tuile" href="{{ path('app_enfants_recettes') }}"><span aria-hidden="true">🧁</span> Les recettes</a>
+        <a class="carte grosse-tuile" href="{{ path('app_enfants_badges') }}"><span aria-hidden="true">🏅</span> Mes badges{{ profil_enfant ? ' (' ~ profil_enfant.badgesObtenus|length ~ ')' }}</a>
+        <a class="carte grosse-tuile" href="{{ path('app_enfants_defi') }}"><span aria-hidden="true">⭐</span> Le défi{{ defi ? ' : ' ~ defi.titre }}</a>
+        <a class="carte grosse-tuile" href="{{ path('app_enfants_labo') }}"><span aria-hidden="true">🧪</span> Le labo du sucre</a>
+        <a class="carte grosse-tuile" href="{{ path('app_enfants_ateliers') }}"><span aria-hidden="true">👨‍🍳</span> Les ateliers</a>
+    </div>
+{% endblock %}

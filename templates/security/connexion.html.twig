@@ -1,0 +1,33 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block contenu %}
+    <div class="deux-colonnes">
+        <section class="formulaire">
+            <h1>Connexion</h1>
+            {% if erreur %}
+                <div class="message message-error" role="alert">{{ erreur.messageKey|trans(erreur.messageData, 'security') }}</div>
+            {% endif %}
+            <form method="post" action="{{ path('app_connexion') }}" class="pile">
+                <div class="champ">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" value="{{ dernier_email }}" autocomplete="email" required autofocus>
+                </div>
+                <div class="champ">
+                    <label for="motDePasse">Mot de passe</label>
+                    <input type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" required>
+                </div>
+                <label class="choix"><input type="checkbox" name="_remember_me"> Rester connecté sur cet appareil</label>
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+                {% if app.request.query.get('retour') %}<input type="hidden" name="_target_path" value="{{ app.request.query.get('retour') }}">{% endif %}
+                <button type="submit" class="bouton-large">Se connecter</button>
+            </form>
+        </section>
+        <aside class="panneau pile">
+            <h2>Pas encore de compte ?</h2>
+            <p>Un seul compte pour toute la famille : vous réservez pour vos enfants, ils retrouvent leurs badges.</p>
+            <a class="bouton bouton-secondaire bouton-large" href="{{ path('app_inscription') }}">Créer un compte</a>
+        </aside>
+    </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Événements et partenaires{% endblock %}
+
+{% block contenu %}
+    <h1>Événements et partenaires</h1>
+    <p>Des professionnels de la santé et du sport animent des soirées chez Chou'zy et partagent leur code de réduction.</p>
+    <div class="grille">
+        {% for partenaire in partenaires %}
+            <article class="carte">
+                <div class="vignette" aria-hidden="true">Portrait : {{ partenaire.nom }}</div>
+                <h2 class="h3">{{ partenaire.nom }}</h2>
+                <p class="texte-doux">{{ partenaire.metier }}</p>
+                <p>{{ partenaire.description }}</p>
+                {% for activite in partenaire.activites|filter(a => a.actif) %}
+                    <p><a href="{{ path('app_atelier', {slug: activite.slug}) }}">{{ activite.titre }}</a></p>
+                {% endfor %}
+                {% for reduction in partenaire.reductions|filter(r => r.utilisable) %}
+                    <p>Code <strong>{{ reduction.code }}</strong> : {{ reduction.valeurLibelle }}{{ reduction.dateFin ? ' jusqu\'au ' ~ reduction.dateFin|format_date(pattern: 'd MMMM', locale: 'fr') }}</p>
+                {% endfor %}
+                {% if partenaire.lien %}<a class="bas" href="{{ partenaire.lien }}" rel="noopener">Son site</a>{% endif %}
+            </article>
+        {% endfor %}
+    </div>
+{% endblock %}

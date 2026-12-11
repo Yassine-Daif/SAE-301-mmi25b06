@@ -15,4 +15,13 @@ class RecetteRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Recette::class);
     }
+
+    /** @return list<Recette> */
+    public function findVisibles(bool $enfants): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere($enfants ? 'r.visibleEnfants = true' : 'r.visibleGrands = true')
+            ->orderBy('r.titre', 'ASC')
+            ->getQuery()->getResult();
+    }
 }

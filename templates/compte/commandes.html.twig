@@ -1,0 +1,23 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}Mes commandes{% endblock %}
+
+{% block compte %}
+    <h1>Mes commandes</h1>
+    <table>
+        <thead><tr><th>Numéro</th><th>Date</th><th>Articles</th><th>Statut</th><th class="nombre">Total</th></tr></thead>
+        <tbody>
+        {% for c in commandes %}
+            <tr>
+                <td><a href="{{ path('app_compte_commande', {numero: c.numero}) }}">{{ c.numero }}</a></td>
+                <td>{{ c.dateCommande|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
+                <td>{{ c.nbArticles }}</td>
+                <td>{{ c.statutLibelle }}</td>
+                <td class="nombre">{{ c.total|prix }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Aucune commande. <a href="{{ path('app_boutique') }}">Voir la boutique</a></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

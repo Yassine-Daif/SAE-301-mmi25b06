@@ -1,0 +1,47 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Nos ateliers{% endblock %}
+
+{% block contenu %}
+    <h1>Nos ateliers</h1>
+    <div class="avec-filtres">
+        {# Filtres en GET : l'adresse se partage et le bouton Retour fonctionne. #}
+        <form method="get" class="panneau pile" aria-label="Filtrer les ateliers">
+            <fieldset>
+                <legend>Pour qui</legend>
+                <label class="choix"><input type="radio" name="public" value="" {{ not filtres.public ? 'checked' }}> Tous</label>
+                {% for libelle, valeur in publics %}
+                    <label class="choix"><input type="radio" name="public" value="{{ valeur }}" {{ filtres.public == valeur ? 'checked' }}> {{ libelle }}</label>
+                {% endfor %}
+            </fieldset>
+            <fieldset>
+                <legend>Quand</legend>
+                <label class="choix"><input type="radio" name="quand" value="" {{ not filtres.quand ? 'checked' }}> Tous les jours</label>
+                {% for valeur, libelle in quands %}
+                    <label class="choix"><input type="radio" name="quand" value="{{ valeur }}" {{ filtres.quand == valeur ? 'checked' }}> {{ libelle }}</label>
+                {% endfor %}
+            </fieldset>
+            <fieldset>
+                <legend>Niveau</legend>
+                <label class="choix"><input type="radio" name="niveau" value="" {{ not filtres.niveau ? 'checked' }}> Tous</label>
+                {% for libelle, valeur in niveaux %}
+                    <label class="choix"><input type="radio" name="niveau" value="{{ valeur }}" {{ filtres.niveau == valeur ? 'checked' }}> {{ libelle }}</label>
+                {% endfor %}
+            </fieldset>
+            <button type="submit" class="bouton-large">Filtrer</button>
+            <a href="{{ path('app_ateliers') }}">Effacer les filtres</a>
+        </form>
+
+        <section aria-live="polite">
+            <p class="texte-doux">{{ activites|length }} atelier{{ activites|length > 1 ? 's' }} · trié{{ activites|length > 1 ? 's' }} par prochaine date</p>
+            {% if activites is empty %}
+                <p>Aucun atelier ne correspond à ces filtres. <a href="{{ path('app_ateliers') }}">Voir tous les ateliers</a></p>
+            {% endif %}
+            <div class="grille">
+                {% for activite in activites %}
+                    <twig:CarteAtelier :activite="activite" />
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

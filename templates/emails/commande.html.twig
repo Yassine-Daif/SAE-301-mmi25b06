@@ -1,0 +1,11 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block contenu %}
+    <p>Bonjour {{ commande.utilisateur.prenom }},</p>
+    <p>Merci pour votre commande <strong>{{ commande.numero }}</strong>. Elle est payée et nous la préparons.</p>
+    <ul>
+        {% for ligne in commande.lignes %}<li>{{ ligne.quantite }} × {{ ligne.libelle }} : {{ ligne.sousTotal|prix }}</li>{% endfor %}
+    </ul>
+    <p><strong>Total : {{ commande.total|prix }}</strong></p>
+    <p>Nous vous écrirons quand elle sera prête à retirer à l'atelier.</p>
+{% endblock %}

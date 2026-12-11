@@ -1,0 +1,32 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Qui cuisine aujourd'hui ?{% endblock %}
+
+{% block contenu %}
+    <h1 class="centre">Qui cuisine aujourd'hui ?</h1>
+    <p class="centre texte-doux">L'âge enregistré ouvre le bon espace : mode duo pour les 4-5 ans, apprenti dès 6 ans,
+        zone grands pour les parents, mode confort pour les grands-parents.</p>
+    <ul class="profils">
+        {% for profil in app.user.profils %}
+            <li>
+                <form method="post" action="{{ path('app_profil_choisir', {id: profil.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('profil') }}">
+                    <button type="submit" class="profil-bouton">
+                        <span class="avatar" aria-hidden="true">{{ profil.avatar ?: '🙂' }}</span>
+                        <strong>{{ profil.prenom }}</strong>
+                        <span>
+                            {%- if profil.enfant -%}
+                                {{ profil.age }} ans · mode {{ profil.modeEnfant }}
+                            {%- elseif profil.type == 'confort' -%}
+                                Mode confort
+                            {%- else -%}
+                                Zone grands
+                            {%- endif -%}
+                        </span>
+                    </button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+    <p class="centre"><a href="{{ path('app_compte') }}">Gérer les profils dans l'espace parent</a></p>
+{% endblock %}

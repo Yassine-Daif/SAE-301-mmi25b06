@@ -1,0 +1,26 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Les ateliers{% endblock %}
+
+{% block contenu %}
+    <h1>Les ateliers à l'atelier Chou'zy</h1>
+    <p>Un atelier te plaît ? Montre-le à tes parents !</p>
+    <div class="grille">
+        {% for activite in activites %}
+            <div class="carte pile">
+                <div class="vignette" aria-hidden="true">{{ activite.titre }}</div>
+                <strong>{{ activite.titre }}</strong>
+                <span>{{ activite.accroche }}</span>
+                {% if activite.ageMin %}<span class="texte-doux">À partir de {{ activite.ageMin }} ans</span>{% endif %}
+                {% if activite.id in demandees %}
+                    <span class="etiquette">Demande envoyée ✓</span>
+                {% else %}
+                    <form method="post" action="{{ path('app_enfants_demander', {id: activite.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
+                        <button type="submit">Montre à tes parents</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

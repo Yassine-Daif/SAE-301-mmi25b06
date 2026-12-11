@@ -1,0 +1,41 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Les créneaux{% endblock %}
+
+{% block contenu %}
+    {% set dimanche = lundi|date_modify('+6 days') %}
+    <div class="ligne-entre">
+        <h1>Les créneaux</h1>
+        <p class="ligne">
+            {% if semaine_precedente %}<a class="bouton bouton-secondaire" href="{{ path('app_creneaux', {semaine: semaine_precedente|date('Y-m-d'), public: public}) }}">Semaine précédente</a>{% endif %}
+            <strong>Du {{ lundi|format_datetime(pattern: 'd MMMM', locale: 'fr') }} au {{ dimanche|format_datetime(pattern: 'd MMMM', locale: 'fr') }}</strong>
+            <a class="bouton bouton-secondaire" href="{{ path('app_creneaux', {semaine: lundi|date_modify('+7 days')|date('Y-m-d'), public: public}) }}">Semaine suivante</a>
+        </p>
+    </div>
+
+    <form method="get" class="ligne" aria-label="Filtrer par public">
+        <input type="hidden" name="semaine" value="{{ lundi|date('Y-m-d') }}">
+        <label class="choix"><input type="radio" name="public" value="" {{ not public ? 'checked' }}> Tous</label>
+        {% for libelle, valeur in publics %}
+            <label class="choix"><input type="radio" name="public" value="{{ valeur }}" {{ public == valeur ? 'checked' }}> {{ libelle }}</label>
+        {% endfor %}
+        <button type="submit" class="bouton-secondaire bouton">Filtrer</button>
+    </form>
+
+    <div class="agenda" style="margin-top:1rem">
+        {% for date, creneaux in jours %}
+            <section class="agenda-jour" aria-label="{{ date|format_datetime(pattern: 'EEEE d MMMM', locale: 'fr') }}">
+                <h2 class="h3">{{ date|format_datetime(pattern: 'EEE d', locale: 'fr')|capitalize }}</h2>
+                {% for creneau in creneaux %}
+                    <a class="agenda-bloc" href="{{ path('app_atelier', {slug: creneau.activite.slug}) }}">
+                        <strong>{{ creneau.debut|date('G\\hi') }}</strong> · {{ creneau.activite.titre }}<br>
+                        <span class="texte-doux">{{ creneau.activite.publicLibelle }}</span><br>
+                        {% if creneau.passe %}<span class="texte-doux">Terminé</span>{% else %}<twig:Places :creneau="creneau" />{% endif %}
+                    </a>
+                {% else %}
+                    <p class="texte-doux">Pas d'atelier</p>
+                {% endfor %}
+            </section>
+        {% endfor %}
+    </div>
+{% endblock %}

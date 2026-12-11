@@ -1,0 +1,19 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Commande confirmée{% endblock %}
+
+{% block contenu %}
+    <twig:EtapesParcours :etapes="['Panier', 'Paiement', 'Confirmation']" :courante="3" />
+    <div class="pile formulaire">
+        <h1>Merci, votre commande est payée</h1>
+        <p>Numéro de commande : <strong>{{ commande.numero }}</strong>. Un e-mail de confirmation vous a été envoyé.</p>
+        <table>
+            {% for ligne in commande.lignes %}
+                <tr><td>{{ ligne.quantite }} × {{ ligne.libelle }}</td><td class="nombre">{{ ligne.sousTotal|prix }}</td></tr>
+            {% endfor %}
+            <tr><th>Total payé</th><th class="nombre">{{ commande.total|prix }}</th></tr>
+        </table>
+        <p>Nous préparons votre commande. Vous recevrez un e-mail quand elle sera prête à retirer à l'atelier.</p>
+        <p class="ligne"><a class="bouton" href="{{ path('app_compte_commandes') }}">Mes commandes</a> <a href="{{ path('app_boutique') }}">Retour à la boutique</a></p>
+    </div>
+{% endblock %}

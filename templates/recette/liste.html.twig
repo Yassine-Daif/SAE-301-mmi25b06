@@ -1,0 +1,18 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Recettes{% endblock %}
+
+{% block contenu %}
+    <h1>Recettes</h1>
+    <p>Les recettes de nos ateliers, à refaire à la maison. Les mêmes existent en version pas à pas dans la zone enfants.</p>
+    <div class="grille">
+        {% for recette in recettes %}
+            <article class="carte">
+                <div class="vignette" aria-hidden="true">Photo : {{ recette.titre }}</div>
+                <h2 class="h3"><a href="{{ path('app_recette', {slug: recette.slug}) }}">{{ recette.titre }}</a></h2>
+                <p>{{ recette.resume }}</p>
+                <p class="texte-doux bas">{{ recette.dureeMinutes|duree }} · {{ recette.portions }} parts{{ recette.sucreEnMoins ? ' · −' ~ recette.sucreEnMoins ~ ' % de sucre' }}</p>
+            </article>
+        {% endfor %}
+    </div>
+{% endblock %}

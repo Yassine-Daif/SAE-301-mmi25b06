@@ -1,0 +1,18 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Offrir un atelier{% endblock %}
+
+{% block contenu %}
+    <h1>Offrir un atelier</h1>
+    <p>La personne choisira elle-même son jour. Valable 1 an.</p>
+    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.tarif) }}
+        {{ form_row(form.montantLibre) }}
+        {{ form_row(form.destinataire) }}
+        {{ form_row(form.message, {attr: {placeholder: 'Pour mon petit chef préféré. Bisous, Mamie.'}}) }}
+        {{ form_row(form.envoi) }}
+        {{ form_row(form.emailDestinataire) }}
+        <button type="submit" class="bouton-large">Continuer vers le paiement</button>
+    {{ form_end(form) }}
+{% endblock %}

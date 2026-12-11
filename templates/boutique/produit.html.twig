@@ -1,0 +1,27 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}{{ produit.nom }}{% endblock %}
+
+{% block contenu %}
+    <twig:FilAriane :liens="{'Boutique': path('app_boutique'), (produit.categorie.nom ?? 'Produits'): produit.categorie ? path('app_boutique', {categorie: produit.categorie.slug}) : null, (produit.nom): null}" />
+    <div class="deux-colonnes">
+        <div class="vignette" aria-hidden="true">Photo : {{ produit.nom }}</div>
+        <div class="pile">
+            <h1>{{ produit.nom }}</h1>
+            <p class="prix">{{ produit.prix|prix }}</p>
+            <p>{{ produit.description }}</p>
+            {% if produit.enStock %}
+                <p class="{{ produit.stockBas ? 'places-peu' : 'places-ok' }}">{{ produit.stockBas ? 'Plus que ' ~ produit.stock ~ ' en stock' : 'En stock' }}</p>
+                <form method="post" action="{{ path('app_panier_ajouter', {id: produit.id}) }}" class="ligne">
+                    <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                    <label for="quantite" class="visuellement-cache">Quantité</label>
+                    <input type="number" id="quantite" name="quantite" value="1" min="1" max="{{ produit.stock }}" style="width:6rem">
+                    <button type="submit">Ajouter au panier</button>
+                </form>
+            {% else %}
+                <p class="places-complet">Épuisé pour le moment.</p>
+            {% endif %}
+            <p class="texte-doux">Retrait à l'atelier, sans frais.</p>
+        </div>
+    </div>
+{% endblock %}

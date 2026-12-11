@@ -1,0 +1,10 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block contenu %}
+    <p>Bonjour {{ carte.destinataire }},</p>
+    <p>{{ carte.acheteur ? carte.acheteur.prenom : 'Quelqu\'un' }} vous offre un atelier de pâtisserie chez Chou'zy ({{ carte.libelle }}, {{ carte.montantInitial|prix }}).</p>
+    {% if carte.message %}<p><em>« {{ carte.message }} »</em></p>{% endif %}
+    <p>Votre code : <strong style="font-size: 20px;">{{ carte.code }}</strong></p>
+    <p>Choisissez votre atelier sur le site, puis saisissez ce code au récapitulatif de la réservation.
+        Valable jusqu'au {{ carte.dateExpiration|format_date(pattern: 'd MMMM yyyy', locale: 'fr') }}.</p>
+{% endblock %}

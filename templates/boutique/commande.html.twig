@@ -1,0 +1,24 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Commande{% endblock %}
+
+{% block contenu %}
+    <twig:EtapesParcours :etapes="['Panier', 'Paiement', 'Confirmation']" :courante="2" />
+    <h1>Paiement de votre commande</h1>
+    <div class="deux-colonnes">
+        <section>
+            {{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ total|prix}) }}
+        </section>
+        <aside class="panneau colonne-collante pile">
+            <h2>Votre commande</h2>
+            <ul class="liste-simple">
+                {% for ligne in lignes %}
+                    <li class="ligne-entre"><span>{{ ligne.quantite }} × {{ ligne.produit.nom }}</span><span>{{ ligne.sousTotal|prix }}</span></li>
+                {% endfor %}
+            </ul>
+            <p class="ligne-entre"><strong>Total</strong><span class="prix">{{ total|prix }}</span></p>
+            <p class="texte-doux">À retirer à l'atelier sous 15 jours. Nous vous prévenons par e-mail quand elle est prête.</p>
+            <a href="{{ path('app_panier') }}">Modifier le panier</a>
+        </aside>
+    </div>
+{% endblock %}

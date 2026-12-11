@@ -1,0 +1,31 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}Mes réservations{% endblock %}
+
+{% macro liste(reservations) %}
+    <table>
+        <thead><tr><th>Atelier</th><th>Date</th><th>Participants</th><th>Statut</th><th class="nombre">Total</th><th><span class="visuellement-cache">Actions</span></th></tr></thead>
+        <tbody>
+        {% for r in reservations %}
+            <tr>
+                <td>{{ r.creneau.activite.titre }}<br><span class="texte-doux">{{ r.numero }}</span></td>
+                <td>{{ r.creneau.debut|format_datetime(pattern: "EEE d MMM yyyy · H'h'mm", locale: 'fr')|capitalize }}</td>
+                <td>{{ r.participants|map(p => p.prenom)|join(', ') }}</td>
+                <td>{{ r.statutLibelle }}{% if r.positionAttente %}<br><span class="texte-doux">{{ r.positionAttente }}{{ r.positionAttente == 1 ? 're' : 'e' }} sur la liste</span>{% endif %}</td>
+                <td class="nombre">{{ r.montantTotal|prix }}</td>
+                <td><a href="{{ path('app_reservation_detail', {numero: r.numero}) }}">Détail</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">Aucune réservation.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endmacro %}
+
+{% block compte %}
+    <h1>Mes réservations</h1>
+    <h2>À venir</h2>
+    {{ _self.liste(a_venir) }}
+    <h2 style="margin-top:2rem">Passées</h2>
+    {{ _self.liste(passees) }}
+{% endblock %}

@@ -1,0 +1,9 @@
+{# Composant <twig:Places :creneau="creneau" /> : places restantes, en texte (pas seulement en couleur). #}
+{% props creneau %}
+{% if creneau.complet %}
+    <span class="places-complet">Complet{{ creneau.listeAttenteOuverte ? ' · liste d\'attente' }}</span>
+{% elseif creneau.placesRestantes <= 2 or creneau.presqueComplet %}
+    <span class="places-peu">Plus que {{ creneau.placesRestantes }} place{{ creneau.placesRestantes > 1 ? 's' }}</span>
+{% else %}
+    <span class="places-ok">{{ creneau.placesRestantes }} places</span>
+{% endif %}

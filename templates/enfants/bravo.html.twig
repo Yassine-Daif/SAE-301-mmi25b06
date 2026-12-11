@@ -1,0 +1,23 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Bravo !{% endblock %}
+
+{% block contenu %}
+    <div class="centre pile">
+        <h1>Bravo{{ profil_enfant ? ' ' ~ profil_enfant.prenom }} ! 🎉</h1>
+        <p>Tu as réussi : {{ recette.titre }}.</p>
+        {% if gagnes %}
+            <h2>Nouveau badge !</h2>
+            <ul class="badges">
+                {% for badge in gagnes %}<li class="carte"><span style="font-size:3rem" aria-hidden="true">{{ badge.icone }}</span><strong>{{ badge.nom }}</strong></li>{% endfor %}
+            </ul>
+        {% elseif not profil_enfant %}
+            <p class="texte-doux">Pour garder tes badges, un parent doit se connecter.</p>
+        {% endif %}
+        {% if recette.secretDuChef %}<p class="panneau"><strong>Le secret du chef :</strong> {{ recette.secretDuChef }}</p>{% endif %}
+        <p class="ligne" style="justify-content:center">
+            <a class="bouton" href="{{ path('app_enfants_badges') }}">Mes badges</a>
+            <a class="bouton bouton-secondaire" href="{{ path('app_enfants_recettes') }}">Une autre recette</a>
+        </p>
+    </div>
+{% endblock %}

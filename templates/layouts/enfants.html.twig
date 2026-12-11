@@ -1,0 +1,27 @@
+{#
+    Layout de la ZONE ENFANTS (parcours A), pensé pour la tablette en paysage.
+    Aucun prix, aucun lien vers la boutique ni vers l'extérieur.
+    Pour sortir, le bouton « Quitter » demande le code parent.
+#}
+{% extends 'base.html.twig' %}
+
+{% set route = app.request.attributes.get('_route') %}
+
+{% block body_class %}zone-enfants{% endblock %}
+
+{% block entete %}
+    <header class="enfants-entete">
+        <strong>{% if profil_enfant is defined and profil_enfant %}{{ profil_enfant.avatar }} Salut {{ profil_enfant.prenom }} !{% else %}Chou'zy{% endif %}</strong>
+        <nav aria-label="Zone enfants">
+            <ul>
+                <li><a href="{{ path('app_enfants') }}" {{ route == 'app_enfants' ? 'aria-current="page"' }}>Accueil</a></li>
+                <li><a href="{{ path('app_enfants_recettes') }}" {{ route starts with 'app_enfants_recette' ? 'aria-current="page"' }}>Recettes</a></li>
+                <li><a href="{{ path('app_enfants_badges') }}" {{ route == 'app_enfants_badges' ? 'aria-current="page"' }}>Mes badges</a></li>
+                <li><a href="{{ path('app_enfants_defi') }}" {{ route == 'app_enfants_defi' ? 'aria-current="page"' }}>Défi</a></li>
+                <li><a href="{{ path('app_enfants_labo') }}" {{ route == 'app_enfants_labo' ? 'aria-current="page"' }}>Labo</a></li>
+                <li><a href="{{ path('app_enfants_ateliers') }}" {{ route == 'app_enfants_ateliers' ? 'aria-current="page"' }}>Parents</a></li>
+            </ul>
+        </nav>
+        <a class="bouton bouton-secondaire" style="margin-left:auto" href="{{ path('app_enfants_quitter') }}">Quitter</a>
+    </header>
+{% endblock %}

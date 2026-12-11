@@ -1,0 +1,28 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}Mes informations{% endblock %}
+
+{% block compte %}
+    <h1>Mes informations</h1>
+    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+        <fieldset>
+            <legend>Coordonnées</legend>
+            {{ form_row(form.prenom) }}
+            {{ form_row(form.nom) }}
+            {{ form_row(form.email) }}
+            {{ form_row(form.telephone) }}
+        </fieldset>
+        <fieldset>
+            <legend>Zone enfants</legend>
+            <p>{{ app.user.codeParent ? 'Un code parent est enregistré.' : 'Aucun code parent pour l\'instant.' }}</p>
+            {{ form_row(form.codeParentNouveau) }}
+        </fieldset>
+        <fieldset>
+            <legend>Mot de passe</legend>
+            {{ form_row(form.nouveauMotDePasse.first) }}
+            {{ form_row(form.nouveauMotDePasse.second) }}
+        </fieldset>
+        {{ form_row(form.motDePasseActuel) }}
+        <button type="submit" class="bouton-large">Enregistrer</button>
+    {{ form_end(form) }}
+{% endblock %}

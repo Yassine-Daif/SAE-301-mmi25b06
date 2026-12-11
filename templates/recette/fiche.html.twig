@@ -1,0 +1,33 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}{{ recette.titre }}{% endblock %}
+{% block description %}{{ recette.resume }}{% endblock %}
+
+{% block contenu %}
+    <twig:FilAriane :liens="{'Recettes': path('app_recettes'), (recette.titre): null}" />
+    <div class="deux-colonnes">
+        <article class="pile">
+            <h1>{{ recette.titre }}</h1>
+            <p>{{ recette.resume }}</p>
+            <p class="ligne">
+                <span class="etiquette">{{ recette.dureeMinutes|duree }}</span>
+                <span class="etiquette">{{ recette.portions }} parts</span>
+                <span class="etiquette">Difficulté {{ recette.difficulte }}/3</span>
+                {% if recette.sucreEnMoins %}<span class="etiquette">−{{ recette.sucreEnMoins }} % de sucre</span>{% endif %}
+            </p>
+            <h2>Préparation</h2>
+            <ol class="pile">
+                {% for etape in recette.etapes %}
+                    <li>{{ etape.texte }}{% if etape.minuteurSecondes %} <span class="texte-doux">({{ (etape.minuteurSecondes / 60)|round(0, 'ceil') }} min)</span>{% endif %}
+                        {% if etape.astuce %}<br><em>Astuce : {{ etape.astuce }}</em>{% endif %}</li>
+                {% endfor %}
+            </ol>
+            {% if recette.secretDuChef %}<p class="panneau"><strong>Le secret du chef :</strong> {{ recette.secretDuChef }}</p>{% endif %}
+        </article>
+        <aside class="panneau colonne-collante">
+            <h2>Ingrédients</h2>
+            <ul>{% for ingredient in recette.listeIngredients %}<li>{{ ingredient }}</li>{% endfor %}</ul>
+            <p><a href="{{ path('app_ateliers') }}">La faire en atelier avec nous</a></p>
+        </aside>
+    </div>
+{% endblock %}

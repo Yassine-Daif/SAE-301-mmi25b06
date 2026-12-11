@@ -1,0 +1,16 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}Commande {{ commande.numero }}{% endblock %}
+
+{% block compte %}
+    <h1>Commande {{ commande.numero }}</h1>
+    <p>Passée le {{ commande.dateCommande|format_datetime(pattern: "d MMMM yyyy 'à' H'h'mm", locale: 'fr') }} · <strong>{{ commande.statutLibelle }}</strong></p>
+    <table>
+        {% for ligne in commande.lignes %}
+            <tr><td>{{ ligne.quantite }} × {{ ligne.libelle }}</td><td class="nombre">{{ ligne.sousTotal|prix }}</td></tr>
+        {% endfor %}
+        <tr><th>Total</th><th class="nombre">{{ commande.total|prix }}</th></tr>
+    </table>
+    <p class="texte-doux">Retrait à l'atelier, 12 rue de la Pâtisserie, Troyes.</p>
+    <a href="{{ path('app_compte_commandes') }}">Toutes mes commandes</a>
+{% endblock %}

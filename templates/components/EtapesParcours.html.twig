@@ -1,0 +1,8 @@
+{# Composant <twig:EtapesParcours :etapes="['Participants', 'Récapitulatif', 'Paiement']" :courante="2" /> #}
+{% props etapes, courante %}
+<p class="visuellement-cache">Étape {{ courante }} sur {{ etapes|length }}</p>
+<ol class="etapes">
+    {% for etape in etapes %}
+        <li {{ loop.index == courante ? 'aria-current="step"' }} class="{{ loop.index < courante ? 'faite' }}">{{ loop.index }}. {{ etape }}</li>
+    {% endfor %}
+</ol>

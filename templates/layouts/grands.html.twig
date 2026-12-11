@@ -1,0 +1,70 @@
+{#
+    Layout de la ZONE GRANDS (parcours B) : en-tête avec navigation, bouton Aa, panier et compte.
+    Les pages étendent ce layout et ne remplissent que le bloc « contenu ».
+#}
+{% extends 'base.html.twig' %}
+
+{% set route = app.request.attributes.get('_route') %}
+
+{% block entete %}
+    <header class="entete">
+        <div class="conteneur">
+            <a class="logo" href="{{ path('app_accueil') }}">Chou'zy</a>
+            <nav class="nav-principale" aria-label="Navigation principale">
+                <ul>
+                    {% for lien in [
+                        {route: 'app_ateliers', texte: 'Ateliers', prefixe: 'app_atelier'},
+                        {route: 'app_creneaux', texte: 'Créneaux', prefixe: 'app_creneaux'},
+                        {route: 'app_offres', texte: 'Offres et tarifs', prefixe: 'app_offres'},
+                        {route: 'app_recettes', texte: 'Recettes', prefixe: 'app_recette'},
+                        {route: 'app_boutique', texte: 'Boutique', prefixe: 'app_boutique'},
+                        {route: 'app_offrir', texte: 'Offrir', prefixe: 'app_offrir'},
+                    ] %}
+                        <li><a href="{{ path(lien.route) }}" {{ route starts with lien.prefixe ? 'aria-current="page"' }}>{{ lien.texte }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+            <ul class="nav-outils">
+                <li>
+                    <form method="post" action="{{ path('app_confort_basculer') }}" class="en-ligne">
+                        <input type="hidden" name="retour" value="{{ app.request.requestUri }}">
+                        <button type="submit" class="bouton-secondaire bouton" aria-pressed="{{ reglages_confort.actif ? 'true' : 'false' }}"
+                                title="Mode confort : textes et boutons plus grands">
+                            Aa <span class="visuellement-cache">mode confort</span>{{ reglages_confort.actif ? ' activé' }}
+                        </button>
+                    </form>
+                </li>
+                <li><a href="{{ path('app_panier') }}">Panier ({{ panier_nombre() }})</a></li>
+                {% if app.user %}
+                    <li><a href="{{ path('app_compte') }}">Mon compte</a></li>
+                    {% if is_granted('ROLE_ADMIN') %}<li><a href="{{ path('admin') }}">Gestion</a></li>{% endif %}
+                {% else %}
+                    <li><a href="{{ path('app_connexion') }}">Connexion</a></li>
+                {% endif %}
+                <li><a class="bouton" href="{{ path('app_enfants') }}">Zone enfants</a></li>
+            </ul>
+        </div>
+    </header>
+{% endblock %}
+
+{% block pied %}
+    <footer class="pied">
+        <div class="conteneur">
+            <div>
+                <p><strong>Chou'zy</strong><br>Atelier de pâtisserie healthy à Troyes.<br>Bake it healthy &amp; easy.</p>
+            </div>
+            <div>
+                <h2 class="h3">Infos pratiques</h2>
+                <p>12 rue de la Pâtisserie, 10000 Troyes<br>Accès PMR, parking à 100 m<br>Tél. <a href="tel:+33325000000">03 25 00 00 00</a></p>
+            </div>
+            <div>
+                <h2 class="h3">Aide</h2>
+                <ul class="liste-simple">
+                    <li><a href="{{ path('app_offres') }}#conditions">Annulation et report</a></li>
+                    <li><a href="{{ path('app_partenaires') }}">Événements et partenaires</a></li>
+                    <li><a href="{{ path('app_confort') }}">Réglages d'affichage</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+{% endblock %}

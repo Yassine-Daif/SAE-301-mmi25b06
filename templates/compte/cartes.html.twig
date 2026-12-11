@@ -1,0 +1,23 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}Cartes cadeaux{% endblock %}
+
+{% block compte %}
+    <div class="ligne-entre"><h1>Cartes cadeaux offertes</h1><a class="bouton" href="{{ path('app_offrir') }}">Offrir un atelier</a></div>
+    <table>
+        <thead><tr><th>Code</th><th>Pour</th><th>Offert</th><th class="nombre">Solde</th><th>Valable jusqu'au</th></tr></thead>
+        <tbody>
+        {% for carte in cartes %}
+            <tr>
+                <td><a href="{{ path('app_offrir_carte', {code: carte.code}) }}">{{ carte.code }}</a></td>
+                <td>{{ carte.destinataire }}</td>
+                <td>{{ carte.libelle }} · {{ carte.montantInitial|prix }}</td>
+                <td class="nombre">{{ carte.solde|prix }}</td>
+                <td>{{ carte.dateExpiration|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Aucune carte cadeau.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

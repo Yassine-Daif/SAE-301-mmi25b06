@@ -1,0 +1,47 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Le labo du sucre{% endblock %}
+
+{#
+    Jeu : on met des ingrédients dans le bol (glisser-déposer, ou clic pour ceux qui ne peuvent pas glisser).
+    La jauge montre le sucre total. Le but : un gâteau bon, avec peu de sucre ajouté.
+    Valeurs : grammes de sucre approximatifs pour une portion de recette.
+#}
+{% set ingredients = [
+    {nom: 'Banane écrasée', icone: '🍌', sucre: 12, ajoute: false},
+    {nom: 'Compote de pomme', icone: '🍎', sucre: 10, ajoute: false},
+    {nom: 'Dattes', icone: '🌴', sucre: 16, ajoute: false},
+    {nom: 'Flocons d\'avoine', icone: '🌾', sucre: 1, ajoute: false},
+    {nom: 'Farine', icone: '🥣', sucre: 0, ajoute: false},
+    {nom: 'Œuf', icone: '🥚', sucre: 0, ajoute: false},
+    {nom: 'Cacao', icone: '🍫', sucre: 1, ajoute: false},
+    {nom: 'Sucre blanc', icone: '🧂', sucre: 50, ajoute: true},
+    {nom: 'Pâte à tartiner', icone: '🫙', sucre: 35, ajoute: true},
+] %}
+
+{% block contenu %}
+    <h1>Le labo du sucre</h1>
+    <p>Mets des ingrédients dans le bol. Les fruits sucrent naturellement : essaie de garder la jauge dans le vert !</p>
+    <div class="labo" data-controller="labo" data-labo-max-value="60">
+        <div>
+            <h2>Ingrédients</h2>
+            <ul class="labo-ingredients liste-simple">
+                {% for i in ingredients %}
+                    <li><button type="button" class="labo-ingredient bouton-secondaire bouton" draggable="true"
+                        data-action="click->labo#ajouter dragstart->labo#prendre"
+                        data-nom="{{ i.nom }}" data-sucre="{{ i.sucre }}" data-ajoute="{{ i.ajoute ? 1 : 0 }}">
+                        <span aria-hidden="true">{{ i.icone }}</span> {{ i.nom }}</button></li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="pile">
+            <div class="labo-bol" data-labo-target="bol" data-action="dragover->labo#survol dragleave->labo#sortie drop->labo#deposer">
+                <div><strong>Le bol</strong><ul class="liste-simple" data-labo-target="contenu"></ul></div>
+            </div>
+            <p>Sucre : <strong data-labo-target="total">0</strong> g</p>
+            <div class="jauge" role="meter" aria-label="Sucre dans le bol" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" data-labo-target="jauge"><span style="width:0"></span></div>
+            <p aria-live="polite" data-labo-target="message">Le bol est vide.</p>
+            <button type="button" class="bouton-secondaire bouton" data-action="labo#vider">Vider le bol</button>
+        </div>
+    </div>
+{% endblock %}

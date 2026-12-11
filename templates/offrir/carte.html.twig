@@ -1,0 +1,20 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Carte cadeau {{ carte.code }}{% endblock %}
+
+{% block contenu %}
+    <div class="panneau pile formulaire" style="margin:0 auto">
+        <p class="etiquette">Carte cadeau Chou'zy</p>
+        <h1>Pour {{ carte.destinataire }}</h1>
+        <p>Un atelier de pâtisserie chez Chou'zy · {{ carte.libelle }}</p>
+        {% if carte.message %}<p><em>« {{ carte.message }} »</em></p>{% endif %}
+        <p class="prix">{{ carte.montantInitial|prix }}</p>
+        <p>Code : <strong style="font-size:1.5em; letter-spacing:.1em">{{ carte.code }}</strong></p>
+        <p class="texte-doux">À saisir au récapitulatif de la réservation sur chouzy.fr. Valable jusqu'au {{ carte.dateExpiration|format_date(pattern: 'd MMMM yyyy', locale: 'fr') }}.
+            Solde actuel : {{ carte.solde|prix }}.</p>
+    </div>
+    <p class="centre ligne" style="justify-content:center; margin-top:1rem">
+        <button type="button" onclick="window.print()">Imprimer</button>
+        <a href="{{ path('app_compte_cartes') }}">Mes cartes cadeaux</a>
+    </p>
+{% endblock %}

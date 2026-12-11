@@ -15,4 +15,16 @@ class DefiRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Defi::class);
     }
+
+    /** Le défi dont la période contient aujourd'hui. */
+    public function findEnCours(): ?Defi
+    {
+        $aujourdhui = new \DateTimeImmutable('today');
+
+        return $this->createQueryBuilder('d')
+            ->andWhere('d.dateDebut <= :jour AND d.dateFin >= :jour')->setParameter('jour', $aujourdhui)
+            ->orderBy('d.dateDebut', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()->getOneOrNullResult();
+    }
 }

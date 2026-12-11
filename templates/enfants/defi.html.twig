@@ -1,0 +1,27 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Le défi{% endblock %}
+
+{% block contenu %}
+    {% if defi %}
+        <h1>Le défi : {{ defi.titre }}</h1>
+        <div class="etape-enfant">
+            <div class="pile">
+                <p style="font-size:1.3em">{{ defi.consigne }}</p>
+                {% if defi.astuce %}<p><strong>Astuce :</strong> {{ defi.astuce }}</p>{% endif %}
+                {% if defi.recette %}<a class="bouton bouton-secondaire" href="{{ path('app_enfants_recette', {slug: defi.recette.slug}) }}">Voir la recette</a>{% endif %}
+                <p class="texte-doux">Jusqu'au {{ defi.dateFin|format_date(pattern: 'EEEE d MMMM', locale: 'fr') }}.</p>
+            </div>
+            <div class="panneau centre pile">
+                {% if defi.badge %}<p><span style="font-size:3rem" aria-hidden="true">{{ defi.badge.icone }}</span><br>À gagner : {{ defi.badge.nom }}</p>{% endif %}
+                <form method="post" action="{{ path('app_enfants_defi_reussi', {id: defi.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
+                    <button type="submit" class="bouton-large">J'ai réussi le défi !</button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <h1>Pas de défi cette semaine</h1>
+        <p>Reviens bientôt ! En attendant, essaie une <a href="{{ path('app_enfants_recettes') }}">recette</a>.</p>
+    {% endif %}
+{% endblock %}

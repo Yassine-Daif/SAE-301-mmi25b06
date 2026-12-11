@@ -1,8 +1,66 @@
-{% extends 'base.html.twig' %}
+{% extends 'layouts/grands.html.twig' %}
 
-{% block title %}Chou'zy · Bake it healthy & easy{% endblock %}
+{% block title %}Atelier de pâtisserie healthy à Troyes{% endblock %}
 
-{% block body %}
-    <h1>Chou'zy</h1>
-    <p>Atelier de pâtisserie healthy à Troyes.</p>
+{% block contenu %}
+    <section class="centre pile">
+        <h1>Bake it healthy &amp; easy</h1>
+        <p>Chou'zy, l'atelier de pâtisserie healthy à Troyes. Moins de sucre, des produits bio et locaux,<br>
+            pour les enfants, les familles, les adultes et les grands-parents.</p>
+        {% if app.user and app.user.profils|length > 1 %}
+            <p><a class="bouton" href="{{ path('app_profils') }}">Qui cuisine aujourd'hui ?</a></p>
+        {% endif %}
+    </section>
+
+    <section aria-labelledby="titre-intention">
+        <h2 id="titre-intention">Que voulez-vous faire ?</h2>
+        <div class="grille">
+            <article class="carte">
+                <h3>Cuisiner avec les enfants</h3>
+                <p>Recettes illustrées pas à pas, badges, défis et labo du poulpe. Sans prix ni paiement.</p>
+                <a class="bouton bas" href="{{ path('app_enfants') }}">Ouvrir la zone enfants</a>
+            </article>
+            <article class="carte">
+                <h3>Réserver un atelier</h3>
+                <p>Le mercredi, le samedi, en soirée et pendant les vacances. Enfants, familles et adultes.</p>
+                <a class="bouton bas" href="{{ path('app_ateliers') }}">Voir les ateliers</a>
+            </article>
+            <article class="carte">
+                <h3>Équiper sa cuisine</h3>
+                <p>Ustensiles, kits et carnets de recettes, à retirer à l'atelier.</p>
+                <a class="bouton bas" href="{{ path('app_boutique') }}">Aller à la boutique</a>
+            </article>
+            <article class="carte">
+                <h3>Offrir un atelier</h3>
+                <p>Une carte cadeau : la personne choisit elle-même son jour. Valable 1 an.</p>
+                <a class="bouton bas" href="{{ path('app_offrir') }}">Offrir</a>
+            </article>
+            <article class="carte">
+                <h3>Lire en plus grand</h3>
+                <p>Le mode confort agrandit les textes et les boutons sur tout le site.</p>
+                <a class="bouton bouton-secondaire bas" href="{{ path('app_confort') }}">Réglages d'affichage</a>
+            </article>
+        </div>
+    </section>
+
+    {% if prochains %}
+        <section aria-labelledby="titre-prochains" style="margin-top:3rem">
+            <div class="ligne-entre">
+                <h2 id="titre-prochains">Les prochains ateliers</h2>
+                <a href="{{ path('app_creneaux') }}">Tous les créneaux</a>
+            </div>
+            <ul class="liste-simple">
+                {% for creneau in prochains %}
+                    <li class="ligne-entre">
+                        <span>
+                            <strong>{{ creneau.activite.titre }}</strong> · {{ creneau.activite.publicLibelle }}<br>
+                            {{ creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr')|capitalize }}
+                        </span>
+                        <span class="ligne"><twig:Places :creneau="creneau" />
+                            <a class="bouton bouton-secondaire" href="{{ path('app_atelier', {slug: creneau.activite.slug}) }}">Voir</a></span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
 {% endblock %}

@@ -1,0 +1,6 @@
+{# Messages flash (success, warning, error, info) ajoutés par les contrôleurs avec addFlash(). #}
+{% for type, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="message message-{{ type }}" role="{{ type == 'error' ? 'alert' : 'status' }}">{{ message }}</div>
+    {% endfor %}
+{% endfor %}

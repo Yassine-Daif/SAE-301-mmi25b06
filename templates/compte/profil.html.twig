@@ -1,0 +1,15 @@
+{% extends 'layouts/compte.html.twig' %}
+
+{% block title %}{{ profil.id ? 'Modifier ' ~ profil.prenom : 'Ajouter un profil' }}{% endblock %}
+
+{% block compte %}
+    <h1>{{ profil.id ? 'Modifier le profil de ' ~ profil.prenom : 'Ajouter un membre de la famille' }}</h1>
+    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.prenom) }}
+        {{ form_row(form.type) }}
+        {{ form_row(form.dateNaissance) }}
+        {{ form_row(form.avatar, {attr: {class: 'ligne'}}) }}
+        <button type="submit" class="bouton-large">Enregistrer</button>
+    {{ form_end(form) }}
+{% endblock %}

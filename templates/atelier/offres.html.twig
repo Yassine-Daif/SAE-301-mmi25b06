@@ -1,0 +1,54 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Offres et tarifs{% endblock %}
+
+{% block contenu %}
+    <h1>Nos offres</h1>
+    <p>Des ateliers en plus de l'école et du travail : le mercredi, le samedi, en soirée et pendant les vacances.</p>
+
+    <h2>Les tarifs, et pour qui</h2>
+    <p>Chaque formule compte un nombre de places précis : c'est ce qui est retiré des places du créneau quand vous réservez.</p>
+    <div class="grille">
+        {% for tarif in tarifs %}
+            <article class="carte">
+                <h3>{{ tarif.libelle }}</h3>
+                <p class="prix">{{ tarif.prix|prix }}</p>
+                <p>{{ tarif.critere }}</p>
+                <p class="texte-doux bas">
+                    {{ tarif.nbPlaces }} place{{ tarif.nbPlaces > 1 ? 's' }}
+                    ({% if tarif.nbEnfants %}{{ tarif.nbEnfants }} enfant{{ tarif.nbEnfants > 1 ? 's' }}{% endif %}{% if tarif.nbEnfants and tarif.nbAdultes %} et {% endif %}{% if tarif.nbAdultes %}{{ tarif.nbAdultes }} adulte{{ tarif.nbAdultes > 1 ? 's' }}{% endif %})
+                </p>
+            </article>
+        {% endfor %}
+        <article class="carte carte-mise-en-avant">
+            <span class="etiquette etiquette-forte">Le plus avantageux</span>
+            <h3>Abonnement trimestre</h3>
+            <p class="prix">252 €</p>
+            <p>6 ateliers apprentis, un mercredi sur deux : 42 € la séance au lieu de 48 €. Séance rattrapable, badge abonné.</p>
+            <p class="texte-doux bas">Sur place ou par téléphone pour le moment.</p>
+        </article>
+    </div>
+
+    <h2 style="margin-top:2rem">Réductions</h2>
+    <ul>
+        {% if fratrie %}<li><strong>{{ fratrie.libelle }} : {{ fratrie.valeurLibelle }}</strong>, appliqué tout seul sur chaque enfant après le premier d'une même réservation.</li>{% endif %}
+        <li><strong>Codes partenaires</strong> (coach, diététicienne…) : à saisir au récapitulatif de la réservation.</li>
+        <li><strong>Cartes cadeaux</strong> : le code se saisit au même endroit.</li>
+    </ul>
+
+    <section class="panneau" style="margin-top:2rem">
+        <h2>Pourquoi nos prix sont un peu plus élevés ?</h2>
+        <p>Nous cuisinons avec des produits bio et locaux : un panier de fruits et légumes bio coûte environ 60 % de plus qu'un panier classique.
+            Nos groupes sont petits pour que chacun apprenne vraiment. Le 2e enfant d'une famille bénéficie d'une réduction.</p>
+    </section>
+
+    <section id="conditions" style="margin-top:2rem">
+        <h2>Annulation, report et liste d'attente</h2>
+        <ul>
+            <li><strong>Annulation gratuite</strong> jusqu'à 48 h avant l'atelier (le délai exact est affiché sur chaque créneau) : vous êtes remboursé.</li>
+            <li><strong>Après ce délai</strong>, pas de remboursement, mais vous pouvez <strong>reporter une fois</strong> sur un autre créneau du même atelier.</li>
+            <li><strong>Créneau complet</strong> : inscrivez-vous sur la liste d'attente, sans payer. Si une place se libère, vous recevez un e-mail et vous avez <strong>2 heures</strong> pour confirmer et payer.</li>
+            <li>Chaque créneau a une <strong>date limite de réservation</strong>, affichée avant le paiement.</li>
+        </ul>
+    </section>
+{% endblock %}

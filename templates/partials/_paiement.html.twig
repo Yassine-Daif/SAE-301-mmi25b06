@@ -1,0 +1,23 @@
+{#
+    Formulaire de paiement simulé (PaiementType), partagé par la commande, la réservation et la carte cadeau.
+    Variables : form, bouton (texte du bouton, avec le montant exact).
+#}
+<p class="message message-info">Paiement simulé pour la SAE : aucune somme n'est prélevée et aucun numéro de carte n'est enregistré.</p>
+{{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+    {{ form_errors(form) }}
+    {% if form.mode is defined %}{{ form_row(form.mode) }}{% endif %}
+    {% if form.numero is defined %}
+    <fieldset>
+        <legend>Carte bancaire</legend>
+        {{ form_row(form.titulaire) }}
+        {{ form_row(form.numero) }}
+        <div class="ligne">
+            <div style="flex:1">{{ form_row(form.expiration) }}</div>
+            <div style="flex:1">{{ form_row(form.cvc) }}</div>
+        </div>
+        <p class="champ-aide">Si vous payez sur place, laissez ces champs vides.</p>
+    </fieldset>
+    {% endif %}
+    {{ form_row(form.conditions) }}
+    <button type="submit" class="bouton-large">{{ bouton }}</button>
+{{ form_end(form) }}

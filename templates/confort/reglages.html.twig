@@ -1,0 +1,27 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Réglages d'affichage{% endblock %}
+
+{% block contenu %}
+    <h1>Réglages d'affichage</h1>
+    <p>Ces réglages restent enregistrés sur cet appareil. Vous pouvez aussi utiliser le bouton <strong>Aa</strong> en haut de chaque page.</p>
+    <p>Une question ? Appelez-nous : <a href="tel:+33325000000"><strong>03 25 00 00 00</strong></a>.</p>
+
+    <form method="post" class="formulaire pile">
+        <fieldset>
+            <legend>Mode confort</legend>
+            <label class="choix"><input type="checkbox" name="actif" value="1" {{ reglages_confort.actif ? 'checked' }}> Activer : textes et boutons plus grands</label>
+        </fieldset>
+        <fieldset>
+            <legend>Taille du texte</legend>
+            {% for taille in tailles %}
+                <label class="choix"><input type="radio" name="taille" value="{{ taille }}" {{ reglages_confort.taille == taille ? 'checked' }}> {{ taille }} %</label>
+            {% endfor %}
+        </fieldset>
+        <fieldset>
+            <legend>Contraste</legend>
+            <label class="choix"><input type="checkbox" name="contraste" value="1" {{ reglages_confort.contraste ? 'checked' }}> Contrastes renforcés (noir sur blanc)</label>
+        </fieldset>
+        <button type="submit" class="bouton-large">Enregistrer mes réglages</button>
+    </form>
+{% endblock %}

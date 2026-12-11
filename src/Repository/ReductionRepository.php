@@ -15,4 +15,15 @@ class ReductionRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Reduction::class);
     }
+
+    /** La règle automatique « 2e enfant » si elle est active. */
+    public function findFratrie(): ?Reduction
+    {
+        return $this->findOneBy(['regle' => Reduction::REGLE_FRATRIE, 'actif' => true]);
+    }
+
+    public function findParCode(string $code): ?Reduction
+    {
+        return $this->findOneBy(['regle' => Reduction::REGLE_CODE, 'code' => mb_strtoupper(trim($code))]);
+    }
 }

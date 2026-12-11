@@ -1,0 +1,18 @@
+{% extends 'layouts/enfants.html.twig' %}
+
+{% block title %}Quitter la zone enfants{% endblock %}
+
+{% block contenu %}
+    <div class="centre pile code-parent">
+        <h1>Code parent</h1>
+        <p>Pour quitter la zone enfants, un parent tape son code à 4 chiffres.</p>
+        {% if erreur %}<p class="message message-error" role="alert">{{ erreur }}</p>{% endif %}
+        <form method="post" class="pile" style="align-items:center">
+            <input type="hidden" name="_token" value="{{ csrf_token('quitter') }}">
+            <label for="code" class="visuellement-cache">Code parent</label>
+            <input type="password" id="code" name="code" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" required autofocus>
+            <button type="submit" class="bouton-large">Valider</button>
+        </form>
+        <a href="{{ path('app_enfants') }}">Retour à la cuisine</a>
+    </div>
+{% endblock %}
