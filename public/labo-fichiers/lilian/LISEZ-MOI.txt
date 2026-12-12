@@ -1,0 +1,13 @@
+Labos Huit mains et Chou'zy
+===========================
+
+Double-cliquez sur un fichier .html pour l'ouvrir dans le navigateur.
+
+  index.html          Labo vol. 1 · Huit mains (composants animés)
+  chocolaterie.html   Labo vol. 2 · La chocolaterie
+  chouzy.html         Labo vol. 3 · Chou'zy (DA validée)
+  grands.html         Maquettes · Zone grands, ateliers et créneaux (11 écrans)
+
+Les polices viennent de Google Fonts : une connexion internet est
+nécessaire pour les voir telles que prévues.
+Gardez les dossiers « assets » et « js » à côté des fichiers .html.

@@ -1,0 +1,908 @@
+[
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "Wireframe",
+  "nom": "Page d'accueil commune · V1",
+  "fichier": "01-entree-commune/wireframe/page-d-accueil-commune-v1.png"
+ },
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "Wireframe",
+  "nom": "Page d'accueil commune · V2",
+  "fichier": "01-entree-commune/wireframe/page-d-accueil-commune-v2.png"
+ },
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "Wireframe",
+  "nom": "Qui cuisine aujourd'hui ? · V3",
+  "fichier": "01-entree-commune/wireframe/qui-cuisine-aujourd-hui-v3.png"
+ },
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "Wireframe",
+  "nom": "Page d'accueil commune · V1 mobile",
+  "fichier": "01-entree-commune/wireframe/page-d-accueil-commune-v1-mobile.png"
+ },
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "Wireframe",
+  "nom": "Code parent · V1",
+  "fichier": "01-entree-commune/wireframe/code-parent-v1.png"
+ },
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "DA Chou'zy",
+  "nom": "Colonne 1",
+  "fichier": "01-entree-commune/da-chou-zy/colonne-1.png"
+ },
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "DA Chou'zy",
+  "nom": "Colonne 2",
+  "fichier": "01-entree-commune/da-chou-zy/colonne-2.png"
+ },
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "DA Chou'zy",
+  "nom": "Colonne 3",
+  "fichier": "01-entree-commune/da-chou-zy/colonne-3.png"
+ },
+ {
+  "parcours": "01 · Entrée commune",
+  "version": "Modifié par Jovany",
+  "nom": "Planche complète",
+  "fichier": "01-entree-commune/modifie-par-jovany/planche-complete.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Modifié par Jovany",
+  "nom": "Planche complète",
+  "fichier": "02-zone-enfants/modifie-par-jovany/planche-complete.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Modifié par Jovany",
+  "nom": "Planche complète",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/modifie-par-jovany/planche-complete.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Modifié par Jovany",
+  "nom": "Planche complète",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/modifie-par-jovany/planche-complete.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Accueil enfant · V1",
+  "fichier": "02-zone-enfants/wireframe/accueil-enfant-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Accueil enfant · V2",
+  "fichier": "02-zone-enfants/wireframe/accueil-enfant-v2.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Recette en mode duo · V1",
+  "fichier": "02-zone-enfants/wireframe/recette-en-mode-duo-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Recette en mode duo · V2",
+  "fichier": "02-zone-enfants/wireframe/recette-en-mode-duo-v2.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Recette en mode apprenti · V1",
+  "fichier": "02-zone-enfants/wireframe/recette-en-mode-apprenti-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Recette en mode apprenti · V2",
+  "fichier": "02-zone-enfants/wireframe/recette-en-mode-apprenti-v2.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Bravo ! · V1",
+  "fichier": "02-zone-enfants/wireframe/bravo-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Montre à tes parents · V1",
+  "fichier": "02-zone-enfants/wireframe/montre-a-tes-parents-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Mes badges · V1",
+  "fichier": "02-zone-enfants/wireframe/mes-badges-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Le labo du poulpe · V1",
+  "fichier": "02-zone-enfants/wireframe/le-labo-du-poulpe-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "Wireframe",
+  "nom": "Défi de la semaine · V1",
+  "fichier": "02-zone-enfants/wireframe/defi-de-la-semaine-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Accueil enfant · V1",
+  "fichier": "02-zone-enfants/da-chou-zy/accueil-enfant-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Accueil enfant · V2",
+  "fichier": "02-zone-enfants/da-chou-zy/accueil-enfant-v2.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Recette en mode duo · V1",
+  "fichier": "02-zone-enfants/da-chou-zy/recette-en-mode-duo-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Recette en mode duo · V2",
+  "fichier": "02-zone-enfants/da-chou-zy/recette-en-mode-duo-v2.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Recette en mode apprenti · V1",
+  "fichier": "02-zone-enfants/da-chou-zy/recette-en-mode-apprenti-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Recette en mode apprenti · V2",
+  "fichier": "02-zone-enfants/da-chou-zy/recette-en-mode-apprenti-v2.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Bravo ! · V1",
+  "fichier": "02-zone-enfants/da-chou-zy/bravo-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Montre à tes parents · V1",
+  "fichier": "02-zone-enfants/da-chou-zy/montre-a-tes-parents-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Mes badges · V1",
+  "fichier": "02-zone-enfants/da-chou-zy/mes-badges-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Le labo du poulpe · V1",
+  "fichier": "02-zone-enfants/da-chou-zy/le-labo-du-poulpe-v1.png"
+ },
+ {
+  "parcours": "02 · Zone enfants",
+  "version": "DA Chou'zy",
+  "nom": "Défi de la semaine · V1",
+  "fichier": "02-zone-enfants/da-chou-zy/defi-de-la-semaine-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Catalogue des ateliers · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/catalogue-des-ateliers-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Catalogue des ateliers · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/catalogue-des-ateliers-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Catalogue des ateliers · V2",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/catalogue-des-ateliers-v2.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Catalogue des ateliers · V2",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/catalogue-des-ateliers-v2.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Fiche d'un atelier · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/fiche-d-un-atelier-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Fiche d'un atelier · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/fiche-d-un-atelier-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Créneaux de la semaine · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/creneaux-de-la-semaine-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Créneaux de la semaine · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/creneaux-de-la-semaine-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Créneaux · V2",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/creneaux-v2.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Créneaux · V2",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/creneaux-v2.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Les créneaux qui vous arrangent · V3",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/les-creneaux-qui-vous-arrangent-v3.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Les créneaux qui vous arrangent · V3",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/les-creneaux-qui-vous-arrangent-v3.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Réservation · étape 1 sur 3",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/reservation-etape-1-sur-3.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Réservation · étape 1 sur 3",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/reservation-etape-1-sur-3.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Réservation · étape 2 sur 3",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/reservation-etape-2-sur-3.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Réservation · étape 2 sur 3",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/reservation-etape-2-sur-3.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Réservation · étape 3 sur 3",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/reservation-etape-3-sur-3.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Réservation · étape 3 sur 3",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/reservation-etape-3-sur-3.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Réservation confirmée · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/reservation-confirmee-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Réservation confirmée · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/reservation-confirmee-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "Wireframe",
+  "nom": "Liste d'attente et report · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/wireframe/liste-d-attente-et-report-v1.png"
+ },
+ {
+  "parcours": "03 · Zone grands · ateliers et créneaux",
+  "version": "DA Chou'zy",
+  "nom": "Liste d'attente et report · V1",
+  "fichier": "03-zone-grands-ateliers-et-creneaux/da-chou-zy/liste-d-attente-et-report-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Offres et tarifs · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/offres-et-tarifs-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Offres et tarifs · V2",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/offres-et-tarifs-v2.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Fiche recette · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/fiche-recette-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Recettes · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/recettes-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Boutique · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/boutique-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Panier · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/panier-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Commande · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/commande-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Offrir un atelier · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/offrir-un-atelier-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Espace parent · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/espace-parent-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Mon compte · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/mon-compte-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Événements et partenaires · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/evenements-et-partenaires-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Connexion et création de compte · V1",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/connexion-et-creation-de-compte-v1.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Fiche d'un atelier · V1 mobile",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/fiche-d-un-atelier-v1-mobile.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Panier · V1 mobile",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/panier-v1-mobile.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Wireframe",
+  "nom": "Accueil confort · V1",
+  "fichier": "05-mode-confort/wireframe/accueil-confort-v1.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Wireframe",
+  "nom": "Accueil confort · V2 mobile",
+  "fichier": "05-mode-confort/wireframe/accueil-confort-v2-mobile.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Wireframe",
+  "nom": "Réservation guidée · étape 1 sur 4",
+  "fichier": "05-mode-confort/wireframe/reservation-guidee-etape-1-sur-4.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Wireframe",
+  "nom": "Réservation guidée · étape 2 sur 4",
+  "fichier": "05-mode-confort/wireframe/reservation-guidee-etape-2-sur-4.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Wireframe",
+  "nom": "Réservation guidée · étape 4 sur 4",
+  "fichier": "05-mode-confort/wireframe/reservation-guidee-etape-4-sur-4.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Wireframe",
+  "nom": "Réglages d'affichage · V1",
+  "fichier": "05-mode-confort/wireframe/reglages-d-affichage-v1.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Wireframe",
+  "nom": "Offrir, version guidée · V1",
+  "fichier": "05-mode-confort/wireframe/offrir-version-guidee-v1.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Wireframe",
+  "nom": "Atelier grands-parents et petits-enfants · V2",
+  "fichier": "05-mode-confort/wireframe/atelier-grands-parents-et-petits-enfants-v2.png"
+ },
+ {
+  "parcours": "04 · Zone grands · offres, boutique et compte",
+  "version": "Wireframe",
+  "nom": "Créneaux · V2 mobile",
+  "fichier": "04-zone-grands-offres-boutique-et-compte/wireframe/creneaux-v2-mobile.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Modifié par Jovany",
+  "nom": "Accueil confort · V1",
+  "fichier": "05-mode-confort/modifie-par-jovany/accueil-confort-v1.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Modifié par Jovany",
+  "nom": "Accueil confort · V2 mobile",
+  "fichier": "05-mode-confort/modifie-par-jovany/accueil-confort-v2-mobile.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Modifié par Jovany",
+  "nom": "Réservation guidée · étape 1 sur 4",
+  "fichier": "05-mode-confort/modifie-par-jovany/reservation-guidee-etape-1-sur-4.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Modifié par Jovany",
+  "nom": "Réservation guidée · étape 2 sur 4",
+  "fichier": "05-mode-confort/modifie-par-jovany/reservation-guidee-etape-2-sur-4.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Modifié par Jovany",
+  "nom": "Réservation guidée · étape 4 sur 4",
+  "fichier": "05-mode-confort/modifie-par-jovany/reservation-guidee-etape-4-sur-4.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Modifié par Jovany",
+  "nom": "Réglages d'affichage · V1",
+  "fichier": "05-mode-confort/modifie-par-jovany/reglages-d-affichage-v1.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Modifié par Jovany",
+  "nom": "Offrir, version guidée · V1",
+  "fichier": "05-mode-confort/modifie-par-jovany/offrir-version-guidee-v1.png"
+ },
+ {
+  "parcours": "05 · Mode confort",
+  "version": "Modifié par Jovany",
+  "nom": "Atelier grands-parents et petits-enfants · V2",
+  "fichier": "05-mode-confort/modifie-par-jovany/atelier-grands-parents-et-petits-enfants-v2.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Tableau de bord · V1",
+  "fichier": "06-back-office/wireframe/tableau-de-bord-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Tableau de bord · V2",
+  "fichier": "06-back-office/wireframe/tableau-de-bord-v2.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Planning des créneaux · V1",
+  "fichier": "06-back-office/wireframe/planning-des-creneaux-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Créer un créneau · V1",
+  "fichier": "06-back-office/wireframe/creer-un-creneau-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Réservations · V1",
+  "fichier": "06-back-office/wireframe/reservations-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Activités · V1",
+  "fichier": "06-back-office/wireframe/activites-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Modifier une activité · V1",
+  "fichier": "06-back-office/wireframe/modifier-une-activite-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Recettes et contenus · V1",
+  "fichier": "06-back-office/wireframe/recettes-et-contenus-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Boutique et stock · V1",
+  "fichier": "06-back-office/wireframe/boutique-et-stock-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Commandes · V1",
+  "fichier": "06-back-office/wireframe/commandes-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Tarifs et codes · V1",
+  "fichier": "06-back-office/wireframe/tarifs-et-codes-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "Partenaires et événements · V1",
+  "fichier": "06-back-office/wireframe/partenaires-et-evenements-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Wireframe",
+  "nom": "L'appel du jour sur tablette · V1",
+  "fichier": "06-back-office/wireframe/l-appel-du-jour-sur-tablette-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Tableau de bord · V1",
+  "fichier": "06-back-office/modifie-par-jovany/tableau-de-bord-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Tableau de bord · V2",
+  "fichier": "06-back-office/modifie-par-jovany/tableau-de-bord-v2.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Planning des créneaux · V1",
+  "fichier": "06-back-office/modifie-par-jovany/planning-des-creneaux-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Créer un créneau · V1",
+  "fichier": "06-back-office/modifie-par-jovany/creer-un-creneau-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Réservations · V1",
+  "fichier": "06-back-office/modifie-par-jovany/reservations-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Activités · V1",
+  "fichier": "06-back-office/modifie-par-jovany/activites-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Modifier une activité · V1",
+  "fichier": "06-back-office/modifie-par-jovany/modifier-une-activite-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Recettes et contenus · V1",
+  "fichier": "06-back-office/modifie-par-jovany/recettes-et-contenus-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Boutique et stock · V1",
+  "fichier": "06-back-office/modifie-par-jovany/boutique-et-stock-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Commandes · V1",
+  "fichier": "06-back-office/modifie-par-jovany/commandes-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Tarifs et codes · V1",
+  "fichier": "06-back-office/modifie-par-jovany/tarifs-et-codes-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "Partenaires et événements · V1",
+  "fichier": "06-back-office/modifie-par-jovany/partenaires-et-evenements-v1.png"
+ },
+ {
+  "parcours": "06 · Back-office",
+  "version": "Modifié par Jovany",
+  "nom": "L'appel du jour sur tablette · V1",
+  "fichier": "06-back-office/modifie-par-jovany/l-appel-du-jour-sur-tablette-v1.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "00 · DA finale (couverture)",
+  "fichier": "00-da-finale-officielle/composition-finale-da/00-da-finale-couverture.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "01 · Le logo",
+  "fichier": "00-da-finale-officielle/composition-finale-da/01-le-logo.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "02 · Le favicon",
+  "fichier": "00-da-finale-officielle/composition-finale-da/02-le-favicon.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "03 · Les couleurs",
+  "fichier": "00-da-finale-officielle/composition-finale-da/03-les-couleurs.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "04 · La typographie",
+  "fichier": "00-da-finale-officielle/composition-finale-da/04-la-typographie.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "05 · Les éléments graphiques",
+  "fichier": "00-da-finale-officielle/composition-finale-da/05-les-elements-graphiques.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "06 · La page d'accueil commune",
+  "fichier": "00-da-finale-officielle/composition-finale-da/06-la-page-d-accueil-commune.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "07 · L'espace enfants",
+  "fichier": "00-da-finale-officielle/composition-finale-da/07-l-espace-enfants.png"
+ },
+ {
+  "parcours": "00 · DA finale (officielle)",
+  "version": "Composition finale DA",
+  "nom": "08 · L'espace adultes",
+  "fichier": "00-da-finale-officielle/composition-finale-da/08-l-espace-adultes.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Personas",
+  "nom": "00 · Vue d'ensemble",
+  "fichier": "90-recherche-et-personas/personas/00-vue-d-ensemble.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Personas",
+  "nom": "01 · Léna, 8 ans",
+  "fichier": "90-recherche-et-personas/personas/01-lena-8-ans.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Personas",
+  "nom": "02 · Sacha, 11 ans",
+  "fichier": "90-recherche-et-personas/personas/02-sacha-11-ans.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Personas",
+  "nom": "03 · Sophie, 37 ans",
+  "fichier": "90-recherche-et-personas/personas/03-sophie-37-ans.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Personas",
+  "nom": "04 · Thomas, 31 ans",
+  "fichier": "90-recherche-et-personas/personas/04-thomas-31-ans.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Personas",
+  "nom": "05 · Claire, 44 ans",
+  "fichier": "90-recherche-et-personas/personas/05-claire-44-ans.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Personas",
+  "nom": "06 · Théo, 5 ans",
+  "fichier": "90-recherche-et-personas/personas/06-theo-5-ans.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Personas",
+  "nom": "07 · Martine, 64 ans",
+  "fichier": "90-recherche-et-personas/personas/07-martine-64-ans.png"
+ },
+ {
+  "parcours": "90 · Recherche et personas",
+  "version": "Wireframes",
+  "nom": "00 · Sommaire des wireframes",
+  "fichier": "90-recherche-et-personas/wireframes/00-sommaire-des-wireframes.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Idées de mini-jeux",
+  "nom": "Idée 1",
+  "fichier": "91-idees-et-mockups/idees-de-mini-jeux/idee-1.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Idées de mini-jeux",
+  "nom": "Idée 2",
+  "fichier": "91-idees-et-mockups/idees-de-mini-jeux/idee-2.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Idées de mini-jeux",
+  "nom": "Idée 3",
+  "fichier": "91-idees-et-mockups/idees-de-mini-jeux/idee-3.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Idées de mini-jeux",
+  "nom": "Idée 4",
+  "fichier": "91-idees-et-mockups/idees-de-mini-jeux/idee-4.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Idées de mini-jeux",
+  "nom": "Idée 5",
+  "fichier": "91-idees-et-mockups/idees-de-mini-jeux/idee-5.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Idées de mini-jeux",
+  "nom": "Idée 6",
+  "fichier": "91-idees-et-mockups/idees-de-mini-jeux/idee-6.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Idées photos",
+  "nom": "Planche photos",
+  "fichier": "91-idees-et-mockups/idees-photos/planche-photos.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Mockups et flyers",
+  "nom": "09 · Designs pour les mockups",
+  "fichier": "91-idees-et-mockups/mockups-et-flyers/09-designs-pour-les-mockups.png"
+ },
+ {
+  "parcours": "91 · Idées et mockups",
+  "version": "Mockups et flyers",
+  "nom": "10 · Mockups finis",
+  "fichier": "91-idees-et-mockups/mockups-et-flyers/10-mockups-finis.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Jovany",
+  "nom": "DA Huit mains (planche)",
+  "fichier": "92-concepts-d-exploration/concept-jovany/da-huit-mains-planche.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Jovany",
+  "nom": "Maquette accueil",
+  "fichier": "92-concepts-d-exploration/concept-jovany/maquette-accueil.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Jovany",
+  "nom": "Mascotte",
+  "fichier": "92-concepts-d-exploration/concept-jovany/mascotte.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Jovany",
+  "nom": "Déclinaisons donut",
+  "fichier": "92-concepts-d-exploration/concept-jovany/declinaisons-donut.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Jovany",
+  "nom": "Logos retenus",
+  "fichier": "92-concepts-d-exploration/concept-jovany/logos-retenus.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Jovany",
+  "nom": "Maquettes mélangées",
+  "fichier": "92-concepts-d-exploration/concept-jovany/maquettes-melangees.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Rayan",
+  "nom": "Pitaya · Direction artistique",
+  "fichier": "92-concepts-d-exploration/concept-rayan/pitaya-direction-artistique.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Rayan",
+  "nom": "Pitaya · Composants",
+  "fichier": "92-concepts-d-exploration/concept-rayan/pitaya-composants.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Rayan",
+  "nom": "Pitaya · Page d'accueil",
+  "fichier": "92-concepts-d-exploration/concept-rayan/pitaya-page-d-accueil.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Lilian",
+  "nom": "DA Donut (planche)",
+  "fichier": "92-concepts-d-exploration/concept-lilian/da-donut-planche.png"
+ },
+ {
+  "parcours": "92 · Concepts d'exploration",
+  "version": "Concept Lilian",
+  "nom": "Éléments générés",
+  "fichier": "92-concepts-d-exploration/concept-lilian/elements-generes.png"
+ }
+]

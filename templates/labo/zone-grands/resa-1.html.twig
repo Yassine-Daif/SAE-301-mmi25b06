@@ -1,0 +1,32 @@
+{% extends 'labo/zone-grands/_layout.html.twig' %}
+{% block title %}Réservation · Étape 1 sur 3{% endblock %}
+{% block page %}grands-resa-1{% endblock %}
+
+{% block main %}
+<div class="wrap"><div class="steps" aria-label="Étape 1 sur 3"><div class="step on"><b>1. Participants</b><span class="tube"><i></i></span></div><div class="step"><b>2. Récapitulatif</b><span class="tube"><i></i></span></div><div class="step"><b>3. Paiement</b><span class="tube"><i></i></span></div></div>
+  <div class="tunnel">
+    <section>
+      <h1>Qui participe ?</h1>
+      <div class="who">
+        <label class="pers"><input class="sr" type="checkbox" name="kid" value="Léna" checked><span class="av" style="background:var(--citron)">L</span><span><b>Léna</b><small>8 ans</small></span><span class="check" style="margin-left:auto"><span class="bx" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></label>
+        <div class="pers off" aria-disabled="true"><span class="av" style="background:var(--rose)">T</span><span><b>Théo</b><small>5 ans · pas encore l'âge pour cet atelier</small></span></div>
+        <button class="pers add" type="button" id="addKid"><span class="av">+</span>Ajouter un enfant</button>
+      </div>
+      <div class="field" style="max-width:560px;margin-bottom:30px"><label for="allerg">Allergies ou remarques (facultatif)</label><input class="input" id="allerg" placeholder="Ex : allergie aux noix"></div>
+      <a class="btn choc " href="grands-resa-2.html"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span><span class="ar">→</span> Continuer</span></a>
+    </section>
+    <aside class="card summary" aria-label="Votre réservation">
+      <h2>Votre réservation</h2>
+      <div class="photo"><img src="assets/cz/ph-enfant-toque.jpg" alt=""></div>
+      <h3>Cookies géants</h3><p class="when">Mercredi 9 décembre · 14 h à 15 h 30</p>
+      <div id="lines"><div class="ln"><span>Léna</span><b>48 €</b></div></div>
+      <div class="tot"><b>Total</b><span class="price" id="total">48 €</span></div>
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="#5B2C19" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6Z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg><span>Annulation gratuite jusqu'au lundi 7 décembre, 14 h.</span></p>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block pager %}
+<nav class="mq" aria-label="Maquettes"><a href="grands-creneaux-v3.html" title="Maquette précédente">‹</a><span><a href="grands.html" style="display:inline;background:none;width:auto;height:auto">Maquettes</a> · 7/11</span><a href="grands-resa-2.html" title="Maquette suivante">›</a></nav>
+{% endblock %}

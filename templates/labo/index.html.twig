@@ -1,0 +1,105 @@
+{% extends 'labo/_base.html.twig' %}
+
+{% block title %}Labo des maquettes{% endblock %}
+
+{% block contenu %}
+    <h1>Le labo des maquettes</h1>
+    <p class="labo-aide">
+        Tout ce qui vient du Figma, rangé page par page, pour assembler les vraies pages petit à petit.
+        Ce labo n'existe qu'en local (environnement dev) : il répond 404 en production.
+    </p>
+
+    {# ---------------------------------------------------------------- DA #}
+    <h2 id="da">DA officielle (« Composition final DA »)</h2>
+    <p class="labo-aide">Source de vérité pour les couleurs, les polices et les éléments. Variables dans <code>assets/styles/da-chouzy.css</code>.</p>
+
+    <h3>Couleurs</h3>
+    {% set couleurs = [
+        ['Chocolat noir', '--cz-chocolat-noir', '#432617', 'Textes, contours'],
+        ['Chocolat lait', '--cz-chocolat-lait', '#5B2C19', "Boutons d'action"],
+        ['Moka', '--cz-moka', '#906F4E', ''],
+        ['Encre', '--cz-encre', '#282827', 'En réserve'],
+        ['Burlywood', '--cz-burlywood', '#DEB887', 'Blocs zone enfants'],
+        ['Pâte', '--cz-pate', '#E5C89C', ''],
+        ['Crème', '--cz-creme', '#EED7B1', ''],
+        ['Fond', '--cz-fond', '#F1DDBA', 'Fond de page'],
+        ['Crème claire', '--cz-creme-claire', '#F1E2C8', 'Cartes, champs'],
+        ['Blanc crème', '--cz-blanc-creme', '#FFFBF0', 'Texte sur chocolat'],
+        ['Texte doux', '--cz-texte-doux', '#736048', ''],
+        ['Pâte dorée', '--cz-pate-doree', '#EAA951', 'Boutons enfants, cadres photo'],
+        ['Citron', '--cz-citron', '#FFD84D', 'Étoiles'],
+    ] %}
+    <div class="labo-nuancier">
+        {% for c in couleurs %}
+            <div class="labo-nuance">
+                <div style="background: var({{ c[1] }})"></div>
+                <p><b>{{ c[0] }}</b> <code>{{ c[2] }}</code> <code>{{ c[1] }}</code>{{ c[3] }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <h3>Polices et éléments</h3>
+    <p><span class="cz-titre" style="font-size: 34px">Baloo 2 ExtraBold pour les titres</span><br>
+        DM Sans pour le texte courant · <span class="cz-badge" style="font-size: 22px">Sniglet pour les badges : Miam !</span></p>
+    <div class="labo-elements">
+        <a class="cz-bouton cz-bouton--principal" href="#">Réserver</a>
+        <a class="cz-bouton" href="#">Voir les ateliers</a>
+        <button class="cz-bouton cz-bouton--enfant" type="button">C'est parti !</button>
+        <input class="cz-champ" type="text" placeholder="Champ de saisie" aria-label="Exemple de champ">
+        <div class="cz-carte" style="max-width: 260px">Carte : crème claire, contour 3 px, rayon 24 px.</div>
+    </div>
+
+    <h3>Éléments graphiques (SVG prêts à l'emploi, <code>assets/images/chouzy/</code>)</h3>
+    <div class="labo-svg">
+        {% for f in ['logo', 'favicon', 'da/vague', 'da/tentacule-coin', 'da/tentacule-enroulee', 'da/tentacule-bordure', 'da/tentacule-crochet', 'da/tartelette-perle', 'da/tartelette-fond', 'da/etoiles-3-sur-4'] %}
+            <figure><img src="{{ asset('images/chouzy/' ~ f ~ '.svg') }}" alt=""><figcaption>{{ f }}.svg</figcaption></figure>
+        {% endfor %}
+    </div>
+
+    <h3>Planches de la DA</h3>
+    <div class="labo-grille">
+        {% for nom, versions in parcours['00-da-finale-officielle'].ecrans %}
+            {% for fichier in versions %}
+                <a class="labo-vignette" href="{{ asset(fichier) }}"><img src="{{ asset(fichier) }}" alt="" loading="lazy"><span>{{ nom }}</span></a>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+    {# ---------------------------------------------------------------- Lilian #}
+    <h2 id="composants">Composants animés de Lilian</h2>
+    <p class="labo-aide">
+        Le code des calques interactifs du Figma, copié sans modification dans <code>public/labo-fichiers/lilian/</code>.
+        Ouvrir un volume pour voir les animations en vrai ; les vignettes renvoient au volume.
+    </p>
+    {% for volume in volumes %}
+        <h3><a href="{{ asset('labo-fichiers/lilian/' ~ volume.page) }}">{{ volume.titre }} →</a></h3>
+        <div class="labo-grille">
+            {% for capture in volume.captures %}
+                <a class="labo-vignette" href="{{ asset('labo-fichiers/lilian/' ~ volume.page) }}"><img src="{{ asset('labo-fichiers/maquettes/lilian/' ~ capture.fichier) }}" alt="" loading="lazy"><span>{{ capture.nom }}</span></a>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    {# ---------------------------------------------------------------- Pages #}
+    <h2 id="pages">Pages préconstruites</h2>
+    <p class="labo-aide">
+        Les 11 écrans « zone grands » de Lilian, convertis en Twig pour être modifiés :
+        <code>templates/labo/zone-grands/</code>. L'en-tête et le pied (mer de chocolat) sont dans <code>_layout.html.twig</code>,
+        chaque écran ne contient que son bloc <code>main</code>.
+    </p>
+    <ul>
+        <li><a href="{{ path('app_labo_zone_grands') }}">Sommaire de la zone grands</a></li>
+        {% for ecran, titre in ecrans %}
+            <li><a href="{{ path('app_labo_zone_grands', {ecran: '-' ~ ecran}) }}">{{ titre }}</a> <small>(<code>{{ ecran }}.html.twig</code>)</small></li>
+        {% endfor %}
+    </ul>
+
+    {# ---------------------------------------------------------------- Maquettes #}
+    <h2 id="maquettes">Maquettes Figma, par parcours</h2>
+    <p class="labo-aide">Chaque parcours montre ses versions côte à côte (wireframe, DA, modifié par Jovany…). Captures dans <code>public/labo-fichiers/maquettes/</code>.</p>
+    <ul>
+        {% for slug, p in parcours %}
+            <li><a href="{{ path('app_labo_maquettes', {slug: slug}) }}">{{ p.titre }}</a> : {{ p.ecrans|length }} écrans, {{ p.versions|join(', ') }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

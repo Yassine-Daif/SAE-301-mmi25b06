@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créneaux de la semaine · V1 · Chou'zy</title>
+<link rel="icon" href="assets/cz/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="grands.css">
+<script>if(/[?&]cap/.test(location.search))document.documentElement.classList.add('cap')</script>
+</head>
+<body data-page="grands-creneaux">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="grands.html" aria-label="Chou'zy, accueil"><span class="czlogo calm" aria-hidden="true"></span><span><b>Chou'zy</b><small>Bake it healthy &amp; easy</small></span></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="grands-catalogue.html">Ateliers</a><a href="grands-creneaux.html" class="on" aria-current="page">Créneaux</a><a href="#">Offres et tarifs</a><a href="#">Recettes</a><a href="#">Boutique</a><a href="#">Offrir</a></nav>
+    <div class="tools">
+      <button class="ibtn aa" id="aa" aria-pressed="false" title="Agrandir le texte">Aa</button>
+      <a class="ibtn" href="#" title="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="#432617" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.4-4 4.2-6 7.5-6s6.1 2 7.5 6"/></svg><span class="sr">Mon compte</span></a>
+      <a class="ibtn" href="#" title="Mon panier"><svg viewBox="0 0 24 24" fill="none" stroke="#432617" stroke-width="2.4" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.5H6.2Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke-linecap="round"/></svg><span class="cnt" id="cartN" hidden>1</span><span class="sr">Mon panier</span></a>
+      <a class="btn choc sm" href="grands-creneaux.html"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>Réserver</span></a>
+    </div>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="ph"><div><span class="eyebrow">Créneaux · Troyes</span><h1>Les créneaux</h1></div>
+    <div class="weeknav"><button class="round" id="prev" aria-label="Semaine précédente"><svg viewBox="0 0 24 24" fill="none" stroke="#432617" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="wk" aria-live="polite">Du 7 au 13 décembre</b><button class="round" id="next" aria-label="Semaine suivante"><svg viewBox="0 0 24 24" fill="none" stroke="#432617" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="bar"><button class="fchip" data-k="all" aria-pressed="true">Tous</button><button class="fchip" data-k="e45" aria-pressed="false"><span class="dot d-e45"></span>Enfants 4 et 5 ans</button><button class="fchip" data-k="e611" aria-pressed="false"><span class="dot d-e611"></span>Enfants 6 à 11 ans</button><button class="fchip" data-k="fam" aria-pressed="false"><span class="dot d-fam"></span>Famille</button><button class="fchip" data-k="adu" aria-pressed="false"><span class="dot d-adu"></span>Adultes</button><button class="fchip" data-k="conf" aria-pressed="false"><span class="dot d-conf"></span>Mode confort</button>
+    <button class="btn xs" id="favs" aria-pressed="false"><span style="width:20px;height:20px;display:inline-grid"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z" fill="#432617" stroke="#432617" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Mes créneaux préférés</button></div>
+  <div class="week" id="week"></div>
+  <div class="legend"><span><span class="dot d-e45"></span>Enfants 4 et 5 ans en duo</span><span><span class="dot d-e611"></span>Enfants 6 à 11 ans</span><span><span class="dot d-fam"></span>Famille</span><span><span class="dot d-adu"></span>Adultes</span><span>Double-cliquez un créneau pour l'ajouter à vos préférés ★</span></div>
+</div>
+<script type="application/json" id="weekData">[{"d":"Lun","n":7,"closed":1,"b":[]},{"d":"Mar","n":8,"b":[["19 h","Tarte fine","Cours adulte","adu",4]]},{"d":"Mer","n":9,"hot":1,"b":[["10 h","Cookies","Duo 4 et 5 ans","e45",5],["14 h","Cookies géants","6 à 11 ans","e611",3],["16 h","Cookies géants","6 à 11 ans","e611",0]]},{"d":"Jeu","n":10,"b":[["19 h","Goûters sportifs","Soirée diététicienne","adu conf",8]]},{"d":"Ven","n":11,"b":[["18 h 30","Truffes","Express adulte","adu",6]]},{"d":"Sam","n":12,"hot":1,"b":[["10 h","Muffins","Duo 4 et 5 ans","e45",2],["14 h","Muffins arc-en-ciel","6 à 11 ans","e611",6],["16 h","Tarte","Famille","fam",2]]},{"d":"Dim","n":13,"b":[["10 h","Bûche","Cours adulte","adu",0]]}]</script>
+</main>
+<footer class="mer">
+  <div class="sea" id="sea">
+    <canvas class="back" aria-hidden="true"></canvas>
+    <img class="rise" id="rise" src="assets/cz/t-crochet.svg" alt="" aria-hidden="true">
+    <canvas class="front" aria-hidden="true"></canvas>
+  </div>
+  <div class="foot">
+    <div class="wrap fgrid">
+      <div>
+        <div class="frow"><span class="czlogo" aria-hidden="true"></span><b>Chou'zy</b></div>
+        <p>Atelier de pâtisserie healthy à Troyes.</p>
+      </div>
+      <div><h4>Infos pratiques</h4><p><a href="#">Horaires</a><br><a href="#">Accès</a><br><a href="#">Accessibilité PMR</a><br><a href="#">Parking</a></p></div>
+      <div><h4>Aide</h4><p><a href="#">Questions fréquentes</a><br><a href="#">Annulation</a><br><a href="#">Contact</a></p></div>
+      <div><h4>Suivez-nous</h4><p><a href="#">Instagram</a><br><a href="#">Facebook</a><br><a href="#">TikTok</a><br><a href="#">Newsletter</a></p></div>
+    </div>
+  </div>
+</footer>
+<nav class="mq" aria-label="Maquettes"><a href="grands-fiche.html" title="Maquette précédente">‹</a><span><a href="grands.html" style="display:inline;background:none;width:auto;height:auto">Maquettes</a> · 4/11</span><a href="grands-creneaux-v2.html" title="Maquette suivante">›</a></nav>
+<script src="js/h8-base.js"></script>
+<script src="js/zg.js"></script>
+</body>
+</html>

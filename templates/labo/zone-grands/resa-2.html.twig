@@ -1,0 +1,37 @@
+{% extends 'labo/zone-grands/_layout.html.twig' %}
+{% block title %}Réservation · Étape 2 sur 3{% endblock %}
+{% block page %}grands-resa-2{% endblock %}
+
+{% block main %}
+<div class="wrap"><div class="steps" aria-label="Étape 2 sur 3"><div class="step done"><b>1. Participants</b><span class="tube"><i></i></span></div><div class="step on"><b>2. Récapitulatif</b><span class="tube"><i></i></span></div><div class="step"><b>3. Paiement</b><span class="tube"><i></i></span></div></div>
+  <div class="tunnel">
+    <section>
+      <h1>Vérifiez votre réservation</h1>
+      <div class="card recap" style="box-shadow:none">
+        <div class="rl"><span>Atelier</span><b>Cookies géants · 1 h 30</b></div>
+        <div class="rl"><span>Date</span><b>Mercredi 9 décembre, de 14 h à 15 h 30</b></div>
+        <div class="rl"><span>Adresse</span><b>Chou'zy, Troyes · accès PMR</b></div>
+        <div class="rl"><span>Participant</span><b>Léna, 8 ans</b></div>
+        <div class="rl"><span>À apporter</span><b>Rien, le tablier est fourni</b></div>
+      </div>
+      <div class="field" style="max-width:600px"><label for="code">Code partenaire ou carte cadeau</label>
+        <div class="code"><input class="input" id="code" placeholder="Ex : COACHJULIE" autocomplete="off"><button class="btn sm" id="apply" type="button">Appliquer</button></div>
+        <p class="err" id="codeMsg" aria-live="polite"></p></div>
+      <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="#432617" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.3"/></svg><span>Annulation gratuite jusqu'à 48 h avant. Après, vous pouvez reporter une fois sur un autre créneau.</span></div>
+      <div class="actions"><a class="btn sm" href="grands-resa-1.html">Retour</a><a class="btn choc sm" href="grands-resa-3.html"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span><span class="ar">→</span> Aller au paiement</span></a></div>
+    </section>
+    <aside class="card summary" aria-label="Votre réservation">
+      <h2>Votre réservation</h2>
+      <div class="photo"><img src="assets/cz/ph-enfant-toque.jpg" alt=""></div>
+      <h3>Cookies géants</h3><p class="when">Mercredi 9 décembre · 14 h à 15 h 30</p>
+      <div id="lines"><div class="ln"><span>Léna</span><b>48 €</b></div></div>
+      <div class="tot"><b>Total</b><span class="price" id="total">48 €</span></div>
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="#5B2C19" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6Z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg><span>Annulation gratuite jusqu'au lundi 7 décembre, 14 h.</span></p>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block pager %}
+<nav class="mq" aria-label="Maquettes"><a href="grands-resa-1.html" title="Maquette précédente">‹</a><span><a href="grands.html" style="display:inline;background:none;width:auto;height:auto">Maquettes</a> · 8/11</span><a href="grands-resa-3.html" title="Maquette suivante">›</a></nav>
+{% endblock %}

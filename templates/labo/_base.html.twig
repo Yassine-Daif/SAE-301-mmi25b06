@@ -1,0 +1,31 @@
+{# Squelette des pages /labo : indépendant du site, pour tester la DA sans toucher aux pages réelles. #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{% block title %}Labo{% endblock %} · Chou'zy</title>
+    <link rel="icon" href="{{ asset('images/chouzy/favicon.svg') }}">
+    {# Google Fonts seulement dans le labo : à héberger en local avant la mise en ligne (voir RESTE-A-FAIRE.md). #}
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('styles/da-chouzy.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/labo.css') }}">
+</head>
+<body class="labo">
+    <header class="labo-entete">
+        <a href="{{ path('app_labo') }}"><img src="{{ asset('images/chouzy/logo.svg') }}" alt="Chou'zy, accueil du labo"></a>
+        <nav aria-label="Labo">
+            <a href="{{ path('app_labo') }}#da">DA officielle</a>
+            <a href="{{ path('app_labo') }}#composants">Composants de Lilian</a>
+            <a href="{{ path('app_labo') }}#pages">Pages préconstruites</a>
+            <a href="{{ path('app_labo') }}#maquettes">Maquettes Figma</a>
+            <a href="{{ path('app_accueil') }}">Retour au site</a>
+        </nav>
+    </header>
+    <main class="labo-contenu">
+        {% block contenu %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends 'labo/zone-grands/_layout.html.twig' %}
+{% set actif = 'grands-creneaux.html' %}
+{% block title %}Liste d'attente et report · V1{% endblock %}
+{% block page %}grands-attente{% endblock %}
+
+{% block main %}
+<div class="behind" aria-hidden="true" inert><div class="wrap">
+  <div class="ph"><div><span class="eyebrow">Créneaux · du 7 au 13 décembre</span><h1>Les créneaux</h1></div></div>
+  <div class="days" role="tablist"><span class="daypill" aria-hidden="true"></span><button class="dbtn" role="tab" data-n="7" aria-selected="false"><small>Lun</small><b>7</b><span class="pip"></span></button><button class="dbtn" role="tab" data-n="8" aria-selected="false"><small>Mar</small><b>8</b><span class="pip"><i></i></span></button><button class="dbtn" role="tab" data-n="9" aria-selected="true"><small>Mer</small><b>9</b><span class="pip"><i></i><i></i><i></i></span></button><button class="dbtn" role="tab" data-n="10" aria-selected="false"><small>Jeu</small><b>10</b><span class="pip"><i></i></span></button><button class="dbtn" role="tab" data-n="11" aria-selected="false"><small>Ven</small><b>11</b><span class="pip"><i></i></span></button><button class="dbtn" role="tab" data-n="12" aria-selected="false"><small>Sam</small><b>12</b><span class="pip"><i></i><i></i><i></i></span></button><button class="dbtn" role="tab" data-n="13" aria-selected="false"><small>Dim</small><b>13</b><span class="pip"><i></i></span></button></div>
+  <div><div class="dgroup"><h2>Mercredi 9 décembre</h2><article class="card lrow anim-in"><span class="t">10 h<small>1 h</small></span><div><h3>Petits chefs en duo</h3><p class="meta"><span class="dot d-e45"></span>4 et 5 ans + un parent · Bio</p></div><span class="places"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b class="v"></b><b class="v"></b><b class="v"></b></i>5 places</span><span class="price">52 €</span><a class="btn choc sm" href="grands-resa-1.html"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>Réserver</span></a></article><article class="card lrow anim-in"><span class="t">14 h<small>1 h 30</small></span><div><h3>Cookies géants</h3><p class="meta"><span class="dot d-e611"></span>6 à 11 ans · Bio</p></div><span class="places"><i aria-hidden="true"><b></b><b></b><b></b><b class="v"></b><b class="v"></b><b class="v"></b><b class="v"></b><b class="v"></b></i>3 places</span><span class="price">48 €</span><a class="btn choc sm" href="grands-resa-1.html"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>Réserver</span></a></article><article class="card lrow is-full anim-in"><span class="t">16 h<small>1 h 30</small></span><div><h3>Cookies géants</h3><p class="meta"><span class="dot d-e611"></span>6 à 11 ans · Bio</p></div><span class="full">Complet</span><span class="price">48 €</span><a class="btn sm" href="grands-attente.html">Liste d'attente</a></article></div><div class="dgroup"><h2>Jeudi 10 décembre</h2><article class="card lrow anim-in"><span class="t">19 h<small>2 h</small></span><div><h3>Soirée avec Julie, diététicienne</h3><p class="meta"><span class="dot d-adu"></span>Adulte · goûters de sportif</p></div><span class="places"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>8 places</span><span class="price">59 €</span><a class="btn choc sm" href="grands-resa-1.html"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>Réserver</span></a></article></div></div>
+</div>
+</div>
+<div class="veil" id="veil" role="presentation">
+  <section class="modal" id="mWait" role="dialog" aria-modal="true" aria-labelledby="mw-t">
+    <button class="x" data-close aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" stroke="#432617" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div class="form">
+      <h2 id="mw-t">Rejoindre la liste d'attente</h2>
+      <p class="sub">Cookies géants · mercredi 9 décembre à 16 h</p>
+      <p>Si une place se libère, vous recevez une notification et un e-mail. Vous avez alors 2 heures pour confirmer. Vous ne payez qu'à ce moment-là.</p>
+      <div class="rank">Vous seriez <b>2e</b> sur la liste</div>
+      <div class="acts2"><button class="btn" data-close>Annuler</button><button class="btn choc " id="okWait"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>Me prévenir</span></button></div>
+    </div>
+    <div class="okstate"><span class="czlogo" aria-hidden="true"></span><h2>C'est noté !</h2><p>Vous êtes 2e sur la liste. On vous prévient dès qu'une place se libère.</p></div>
+  </section>
+  <section class="modal" id="mMove" role="dialog" aria-modal="true" aria-labelledby="mm-t">
+    <button class="x" data-close aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" stroke="#432617" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div class="form">
+      <h2 id="mm-t">Reporter la séance de Léna</h2>
+      <p>Choisissez un autre créneau du même atelier. Le report est gratuit une fois.</p>
+      <div class="slots" role="radiogroup">
+        <label class="slot"><input type="radio" name="mv" checked><span class="rd"></span><span><b>Samedi 12 déc · 14 h</b></span><small style="margin-left:auto">6 places</small></label>
+        <label class="slot"><input type="radio" name="mv"><span class="rd"></span><span><b>Mercredi 16 déc · 14 h</b></span><small style="margin-left:auto">4 places</small></label>
+        <label class="slot"><input type="radio" name="mv"><span class="rd"></span><span><b>Samedi 19 déc · 14 h</b></span><small style="margin-left:auto">7 places</small></label>
+      </div>
+      <div class="acts2"><button class="btn" data-close>Annuler</button><button class="btn choc " id="okMove"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>Confirmer le report</span></button></div>
+    </div>
+    <div class="okstate"><span class="czlogo" aria-hidden="true"></span><h2>Séance reportée</h2><p id="movedTo">Léna vous attend samedi 12 décembre à 14 h.</p></div>
+  </section>
+</div>
+<button class="btn choc reopen" id="reopen" hidden><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>Rouvrir les deux fenêtres</span></button>
+{% endblock %}
+
+{% block pager %}
+<nav class="mq" aria-label="Maquettes"><a href="grands-confirme.html" title="Maquette précédente">‹</a><span><a href="grands.html" style="display:inline;background:none;width:auto;height:auto">Maquettes</a> · 11/11</span><a href="grands-catalogue.html" title="Maquette suivante">›</a></nav>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'labo/_base.html.twig' %}
+
+{% block title %}{{ courant.titre }} · Maquettes{% endblock %}
+
+{% block contenu %}
+    <nav class="labo-onglets" aria-label="Parcours">
+        {% for s, p in parcours %}
+            <a href="{{ path('app_labo_maquettes', {slug: s}) }}"{% if s == slug %} aria-current="page"{% endif %}>{{ p.titre }}</a>
+        {% endfor %}
+    </nav>
+
+    <h1>{{ courant.titre }}</h1>
+    <p class="labo-aide">Une ligne par écran, une colonne par version. Cliquer sur une capture pour l'ouvrir en grand.</p>
+
+    <table class="labo-comparaison">
+        <thead>
+            <tr>
+                <td></td>
+                {% for version in courant.versions %}<th scope="col">{{ version }}</th>{% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for nom, versions in courant.ecrans %}
+                <tr>
+                    <th scope="row">{{ nom }}</th>
+                    {% for version in courant.versions %}
+                        <td>
+                            {% if versions[version] is defined %}
+                                <a href="{{ asset(versions[version]) }}"><img src="{{ asset(versions[version]) }}" alt="{{ nom }}, {{ version }}" loading="lazy"></a>
+                            {% else %}
+                                <span class="labo-absent">pas de version</span>
+                            {% endif %}
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

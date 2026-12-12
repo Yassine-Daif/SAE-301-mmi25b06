@@ -1,0 +1,73 @@
+/*
+ * DA officielle Chou'zy : page Figma « Composition final DA ».
+ * Variables et éléments de base, à réutiliser dans les pages du site.
+ * Dosage zone enfants : Burlywood 30 %, Fond 20 %, Pâte 15 %, Dorée 15 %, Citron 12 %, Lait 8 %.
+ * Dosage zone adultes : Fond 55 %, Crème claire 25 %, Chocolat noir 12 %, Chocolat lait 8 %.
+ */
+:root {
+    --cz-chocolat-noir: #432617; /* textes, contours */
+    --cz-chocolat-lait: #5B2C19; /* boutons d'action */
+    --cz-moka: #906F4E;
+    --cz-encre: #282827; /* en réserve */
+    --cz-burlywood: #DEB887; /* blocs de la zone enfants */
+    --cz-pate: #E5C89C;
+    --cz-creme: #EED7B1;
+    --cz-fond: #F1DDBA; /* fond de page */
+    --cz-creme-claire: #F1E2C8; /* cartes, champs */
+    --cz-blanc-creme: #FFFBF0; /* texte sur chocolat */
+    --cz-texte-doux: #736048;
+    --cz-pate-doree: #EAA951; /* boutons enfants, cadres photo */
+    --cz-citron: #FFD84D; /* étoiles */
+
+    --cz-police-titre: "Baloo 2", system-ui, sans-serif; /* ExtraBold */
+    --cz-police-badge: "Sniglet", system-ui, sans-serif; /* badges seulement (« Miam ! ») */
+    --cz-police-texte: "DM Sans", system-ui, sans-serif;
+
+    --cz-contour: 3px solid var(--cz-chocolat-noir);
+    --cz-ombre: 4px 4px 0 var(--cz-chocolat-noir);
+}
+
+.cz-titre { font-family: var(--cz-police-titre); font-weight: 800; color: var(--cz-chocolat-noir); }
+.cz-badge { font-family: var(--cz-police-badge); }
+
+.cz-bouton {
+    display: inline-block;
+    padding: 14px 24px;
+    border: var(--cz-contour);
+    border-radius: 14px;
+    box-shadow: var(--cz-ombre);
+    background: var(--cz-creme-claire);
+    color: var(--cz-chocolat-noir);
+    font: 700 1rem var(--cz-police-texte);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .12s, box-shadow .12s;
+}
+.cz-bouton:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--cz-chocolat-noir); }
+.cz-bouton:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--cz-chocolat-noir); }
+.cz-bouton--principal { background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); }
+.cz-bouton--enfant {
+    min-height: 80px;
+    padding-inline: 32px;
+    border-radius: 22px;
+    background: var(--cz-pate-doree);
+    font: 700 24px var(--cz-police-titre);
+}
+
+.cz-champ {
+    padding: 12px 16px;
+    border: 2.5px solid var(--cz-chocolat-noir);
+    border-radius: 12px;
+    background: var(--cz-creme-claire);
+    color: var(--cz-chocolat-noir);
+    font: 1rem var(--cz-police-texte);
+}
+
+.cz-carte {
+    padding: 24px;
+    border: var(--cz-contour);
+    border-radius: 24px;
+    background: var(--cz-creme-claire);
+}
+
+.cz-photo { border: var(--cz-contour); border-radius: 18px; }

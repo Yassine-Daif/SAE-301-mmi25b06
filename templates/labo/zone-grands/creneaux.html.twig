@@ -1,0 +1,20 @@
+{% extends 'labo/zone-grands/_layout.html.twig' %}
+{% set actif = 'grands-creneaux.html' %}
+{% block title %}Créneaux de la semaine · V1{% endblock %}
+{% block page %}grands-creneaux{% endblock %}
+
+{% block main %}
+<div class="wrap">
+  <div class="ph"><div><span class="eyebrow">Créneaux · Troyes</span><h1>Les créneaux</h1></div>
+    <div class="weeknav"><button class="round" id="prev" aria-label="Semaine précédente"><svg viewBox="0 0 24 24" fill="none" stroke="#432617" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="wk" aria-live="polite">Du 7 au 13 décembre</b><button class="round" id="next" aria-label="Semaine suivante"><svg viewBox="0 0 24 24" fill="none" stroke="#432617" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="bar"><button class="fchip" data-k="all" aria-pressed="true">Tous</button><button class="fchip" data-k="e45" aria-pressed="false"><span class="dot d-e45"></span>Enfants 4 et 5 ans</button><button class="fchip" data-k="e611" aria-pressed="false"><span class="dot d-e611"></span>Enfants 6 à 11 ans</button><button class="fchip" data-k="fam" aria-pressed="false"><span class="dot d-fam"></span>Famille</button><button class="fchip" data-k="adu" aria-pressed="false"><span class="dot d-adu"></span>Adultes</button><button class="fchip" data-k="conf" aria-pressed="false"><span class="dot d-conf"></span>Mode confort</button>
+    <button class="btn xs" id="favs" aria-pressed="false"><span style="width:20px;height:20px;display:inline-grid"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z" fill="#432617" stroke="#432617" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Mes créneaux préférés</button></div>
+  <div class="week" id="week"></div>
+  <div class="legend"><span><span class="dot d-e45"></span>Enfants 4 et 5 ans en duo</span><span><span class="dot d-e611"></span>Enfants 6 à 11 ans</span><span><span class="dot d-fam"></span>Famille</span><span><span class="dot d-adu"></span>Adultes</span><span>Double-cliquez un créneau pour l'ajouter à vos préférés ★</span></div>
+</div>
+<script type="application/json" id="weekData">[{"d":"Lun","n":7,"closed":1,"b":[]},{"d":"Mar","n":8,"b":[["19 h","Tarte fine","Cours adulte","adu",4]]},{"d":"Mer","n":9,"hot":1,"b":[["10 h","Cookies","Duo 4 et 5 ans","e45",5],["14 h","Cookies géants","6 à 11 ans","e611",3],["16 h","Cookies géants","6 à 11 ans","e611",0]]},{"d":"Jeu","n":10,"b":[["19 h","Goûters sportifs","Soirée diététicienne","adu conf",8]]},{"d":"Ven","n":11,"b":[["18 h 30","Truffes","Express adulte","adu",6]]},{"d":"Sam","n":12,"hot":1,"b":[["10 h","Muffins","Duo 4 et 5 ans","e45",2],["14 h","Muffins arc-en-ciel","6 à 11 ans","e611",6],["16 h","Tarte","Famille","fam",2]]},{"d":"Dim","n":13,"b":[["10 h","Bûche","Cours adulte","adu",0]]}]</script>
+{% endblock %}
+
+{% block pager %}
+<nav class="mq" aria-label="Maquettes"><a href="grands-fiche.html" title="Maquette précédente">‹</a><span><a href="grands.html" style="display:inline;background:none;width:auto;height:auto">Maquettes</a> · 4/11</span><a href="grands-creneaux-v2.html" title="Maquette suivante">›</a></nav>
+{% endblock %}

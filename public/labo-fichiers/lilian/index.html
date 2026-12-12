@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labo Huit mains</title>
+<meta name="claude:search" content="Un labo de composants animés pour le site de recettes Huit mains : boutons glacés qui coulent, autocollants qui se décollent, carte recette en 3D, minuteur donut, pas-à-pas en tentacule, liste de courses, machine à sous de poulpes, navigation, curseurs et chargements. On survole, on clique, on joue ; un mode ralenti permet d'observer chaque animation. Palette lilas, rose et framboise, mascotte poulpe chef qui jongle avec des donuts. Sorte de bibliothèque de composants ou de storybook ludique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,1;1,9..144,300..700,0..100,1&family=Fredoka:wght@400..700&display=swap">
+<link rel="stylesheet" href="labo.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#haut"><img src="assets/logo-pastille.svg" alt=""><b>Huit mains</b><span>le labo</span></a>
+  <nav aria-label="Fiches">
+    <a href="#boutons">Boutons</a><a href="#cartes">Cartes</a><a href="#enfants">Mode enfant</a><a href="#jeux">Jeux</a><a href="#outils">Outils</a>
+  </nav>
+  <a class="vol2" href="chocolaterie.html">Vol. 2 <span>· La chocolaterie</span> →</a>
+  <a class="vol2 v3" href="chouzy.html">Vol. 3 <span>· Chou'zy</span> →</a>
+  <a class="vol2 v3" href="grands.html">Maquettes <span>· Zone grands</span> →</a>
+  <button class="slowbtn" id="slow" aria-pressed="false" title="Toutes les animations 4 fois plus lentes"><i></i>Ralenti</button>
+</header>
+
+<section class="hero" id="haut">
+  <div class="inner">
+    <div>
+      <h1>Le labo des <em>huit mains</em></h1>
+      <p>Quinze composants qui bougent, cuisinés avec la direction artistique de Jovany&nbsp;: le poulpe chef, les donuts, les nappages et les tentacules.</p>
+      <div class="hint">
+        <span class="chip">Clique sur le chef</span>
+        <span class="chip">Attrape un donut</span>
+        <span class="chip">Ralenti en haut à droite</span>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-label="Le poulpe chef jongle avec des donuts">
+      <div class="floor" id="floor"></div>
+      <div class="chef" id="chef" role="button" tabindex="0" aria-label="Changer l'humeur du chef"><img src="assets/m-chef.svg" alt="Poulpe chef"></div>
+      <div class="bubble" id="bubble">Miam !</div>
+    </div>
+  </div>
+  <div class="drips" id="heroDrips" aria-hidden="true"></div>
+</section>
+
+<!-- =============== BOUTONS =============== -->
+<section class="band" id="boutons">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ce qu'on touche, <em>ça se glace</em></h2>
+      <p>Boutons, autocollants et pastilles. Au survol le nappage coule, à l'appui tout s'écrase comme une pâte, au clic ça part en vermicelles.</p>
+    </div>
+    <div class="grid three">
+      <article class="fiche">
+        <header><div><h3>Boutons glacés</h3><p>Le nappage tombe du haut, les coulures s'étirent une à une, les vermicelles se posent.</p></div></header>
+        <div class="demo"><div class="btns">
+          <button class="gbtn" data-burst><span class="lb">Voir la recette</span><span class="lb lb2">C'est parti !</span></button>
+          <button class="gbtn encre" data-burst><span class="lb">J'ai fini l'étape</span><span class="lb lb2">Bravo !</span></button>
+          <button class="gbtn ligne" data-burst><span class="lb">Ajouter au panier</span><span class="lb lb2">Ajouté</span></button>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 0,45 s</span><span><b>Ressort</b> appui écrasé</span><span><b>Ingrédients</b> nappage chocolat, framboise, lilas</span></div>
+      </article>
+
+      <article class="fiche">
+        <header><div><h3>Autocollants</h3><p>Ils se décollent au survol. Clique : ils sautent et se recollent ailleurs, de travers.</p></div></header>
+        <div class="demo"><div class="stickers" id="stickers">
+          <button class="stk">Miam !</button>
+          <button class="stk b">Dès 4 ans</button>
+          <button class="stk c">25 min</button>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 0,5 s</span><span><b>Ingrédients</b> autocollant de la DA, coin corné</span></div>
+      </article>
+
+      <article class="fiche">
+        <header><div><h3>Pastilles filtres</h3><p>La framboise se répand depuis le point de clic, la coche se dessine.</p></div></header>
+        <div class="demo"><div style="display:grid;gap:16px">
+          <div class="chips" id="chips">
+            <button class="pill" aria-pressed="true"><span class="fill"></span><svg viewBox="0 0 18 18" fill="none"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Facile</button>
+            <button class="pill" aria-pressed="false"><span class="fill"></span><svg viewBox="0 0 18 18" fill="none"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Dès 6 ans</button>
+            <button class="pill" aria-pressed="true"><span class="fill"></span><svg viewBox="0 0 18 18" fill="none"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>25 min</button>
+            <button class="pill" aria-pressed="false"><span class="fill"></span><svg viewBox="0 0 18 18" fill="none"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans four</button>
+            <button class="pill" aria-pressed="false"><span class="fill"></span><svg viewBox="0 0 18 18" fill="none"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Végé</button>
+          </div>
+          <div class="count" id="chipCount"><b>2</b> filtres · <span>14</span> recettes</div>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 0,5 s</span><span><b>Ingrédients</b> pastilles « Facile », « Dès 6 ans », « 25 min »</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon-wrap" aria-hidden="true"><div class="ribbon"><div class="track" id="ribbon"></div></div></div>
+
+<!-- =============== CARTES =============== -->
+<section class="band" id="cartes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Une recette, <em>deux lectures</em></h2>
+      <p>La carte penche sous le doigt, le cadre donut tourne, une tentacule vient l'agripper. Et le même pas-à-pas se raconte aux petites et aux grandes mains.</p>
+    </div>
+    <div class="grid">
+      <article class="fiche wide">
+        <header><div><h3>Carte recette</h3><p>Inclinaison 3D au pointeur, cadre donut qui pivote, tentacule « Coin » qui sort de derrière. Le cœur devient donut.</p></div></header>
+        <div class="demo plain"><div class="cards">
+          <div class="rcard" data-tilt>
+            <img class="tent" src="assets/t-coin.svg" alt="">
+            <button class="fav" aria-pressed="false" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.6C1.6 7.3 4 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4 20 4 22.4 7.3 21.2 10.9 19.5 15.9 12 20.5 12 20.5z" fill="none" stroke="#F35496" stroke-width="2.4" stroke-linejoin="round"/></svg><img src="assets/d-09.svg" alt=""><span class="n">128</span></button>
+            <div class="ph"><span class="blob"></span><img class="ring" src="assets/r-rose.svg" alt=""><img class="dish" src="assets/s-gnocchis.svg" alt="Assiette de gnocchis"></div>
+            <h4>Gnocchis au beurre de sauge</h4>
+            <div class="meta"><span>25 min</span><span>Facile</span><span>Dès 6 ans</span></div>
+            <p class="who">À faire ensemble · 4 personnes</p>
+            <a class="go" href="#enfants">Voir la recette <i>→</i></a>
+          </div>
+          <div class="rcard" data-tilt>
+            <img class="tent" src="assets/t-coin.svg" alt="">
+            <button class="fav" aria-pressed="true" aria-label="Retirer des favoris"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.6C1.6 7.3 4 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4 20 4 22.4 7.3 21.2 10.9 19.5 15.9 12 20.5 12 20.5z" fill="none" stroke="#F35496" stroke-width="2.4" stroke-linejoin="round"/></svg><img src="assets/d-02.svg" alt=""><span class="n">342</span></button>
+            <div class="ph"><span class="blob" style="background:#E8B571"></span><img class="ring" src="assets/r-chocolat.svg" alt=""><img class="dish" src="assets/g-churro.svg" alt="Churros"></div>
+            <h4>Churros au caramel</h4>
+            <div class="meta"><span>40 min</span><span>Moyen</span><span>Dès 8 ans</span></div>
+            <p class="who">Pour le goûter · 6 personnes</p>
+            <a class="go" href="#enfants">Voir la recette <i>→</i></a>
+          </div>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 0,6 à 1,2 s</span><span><b>Ingrédients</b> cadre donut rose et chocolat, tentacule Coin, donuts 02 et 09, plats salés</span></div>
+      </article>
+
+      <article class="fiche wide">
+        <header><div><h3>Petites mains, grandes mains</h3><p>La tête du chef glisse sur l'interrupteur, l'autre lecture se déverse depuis le coin.</p></div></header>
+        <div class="demo"><div class="mode">
+          <div class="switch" id="switch">
+            <img class="head" src="assets/m-tete.svg" alt="">
+            <span class="th"></span>
+            <button aria-pressed="true" data-m="kid">Petites mains</button>
+            <button aria-pressed="false" data-m="adult">Grandes mains</button>
+          </div>
+          <div class="screen" id="screen">
+            <div class="v kidv"><img src="assets/m-grandes-mains.svg" alt=""><div><span class="st">Étape 2</span><p>On écrase tout&nbsp;! Plus c'est écrasé, plus c'est rigolo.</p></div></div>
+            <div class="v adv"><span class="no">2</span><div><h5>Écraser les pommes de terre</h5><p>Encore chaudes, au presse-purée, puis incorporer la farine en deux fois sans trop travailler la pâte.</p></div></div>
+          </div>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 0,8 s</span><span><b>Voix</b> Fredoka puis Fraunces</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============== MODE ENFANT =============== -->
+<section class="band" id="enfants" style="background:var(--sky)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>En cuisine <em>avec les petits</em></h2>
+      <p>Le mode pas-à-pas emprunte à Chou'ette son contour épais et son ombre décalée. Tout est gros, tout répond, rien ne se perd.</p>
+    </div>
+    <div class="grid two">
+      <article class="fiche choux">
+        <header><div><h3>Minuteur donut</h3><p>Le glaçage fait le tour du donut, les vermicelles apparaissent sur son passage. Le chef s'agite sur les 5 dernières secondes.</p></div></header>
+        <div class="demo" style="background:var(--creme)"><div class="timer">
+          <div class="dial" id="dial"></div>
+          <img class="mas" id="tmas" src="assets/m-minuteur.svg" alt="Le chef et son minuteur">
+          <div class="ctrl">
+            <button class="kbtn main" id="tgo">Démarrer</button>
+            <button class="kbtn" id="tadd">+ 30 s</button>
+            <button class="kbtn" id="treset">Remettre</button>
+          </div>
+          <div class="ctrl" id="tpre">
+            <button class="kbtn sm" data-s="10">0:10</button>
+            <button class="kbtn sm" data-s="60">1:00</button>
+            <button class="kbtn sm" data-s="120" aria-pressed="true">2:00</button>
+          </div>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> en direct</span><span><b>Ingrédients</b> chef Minuteur, chef Miam, glaçage framboise</span></div>
+      </article>
+
+      <article class="fiche choux">
+        <header><div><h3>Pas à pas</h3><p>La barre est une tentacule : chaque étape allume une ventouse. Les fiches glissent comme des cartes qu'on passe.</p></div></header>
+        <div class="demo" style="background:var(--creme)"><div class="steps">
+          <div class="lbl"><span id="slbl">Étape 2 sur 4</span><span id="sname">Écraser</span></div>
+          <svg class="tentbar" id="tentbar" viewBox="0 0 600 84"></svg>
+          <div class="cardstack" id="cardstack"></div>
+          <div class="ctrl"><button class="kbtn" id="sprev">← Avant</button><button class="kbtn main" id="snext">Étape suivante →</button></div>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 0,55 s</span><span><b>Ingrédients</b> tentacule, 5 humeurs du chef</span></div>
+      </article>
+
+      <article class="fiche choux">
+        <header><div><h3>Liste de courses</h3><p>Coche qui se dessine, rature en vague, barre rayée comme un sucre d'orge. Tout coché : le chef arrive.</p></div></header>
+        <div class="demo" style="background:var(--creme);align-content:start;gap:12px;color:var(--encre)">
+          <div class="prog"><span id="lcount">2 sur 6</span><span class="bar"><i id="lbar"></i></span></div>
+          <ul class="list" id="list"></ul>
+          <div class="ready" id="ready"><span class="stk">Tout est prêt !</span><img src="assets/m-coucou.svg" alt=""></div>
+        </div>
+        <div class="recipe"><span><b>Temps</b> 0,45 s</span><span><b>Ingrédients</b> chef Coucou, autocollant</span></div>
+      </article>
+
+      <article class="fiche choux">
+        <header><div><h3>Pour combien ?</h3><p>Une tête de poulpe par personne. Les chiffres roulent, les quantités suivent.</p></div></header>
+        <div class="demo" style="background:var(--creme);color:var(--encre)"><div class="serve">
+          <div class="stepper"><button class="rbtn" id="pminus" aria-label="Une personne de moins">−</button><div class="odo" aria-live="polite"><span class="win"><span class="strip" id="odo"></span></span><small id="pers">personnes</small></div><button class="rbtn" id="pplus" aria-label="Une personne de plus">+</button></div>
+          <div class="heads" id="heads"></div>
+          <div class="qty" id="qty"></div>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 0,6 s</span><span><b>Ingrédients</b> tête du chef, roulette de chiffres</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============== JEUX =============== -->
+<section class="band" id="jeux">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Trente-neuf poulpes, <em>une manette</em></h2>
+      <p>Les versions de la mascotte dessinées par Jovany tournent dans une machine à sous. Et la barre de navigation reprend les icônes recolorées.</p>
+    </div>
+    <div class="grid">
+      <article class="fiche span2">
+        <header><div><h3>La machine à poulpes</h3><p>Tire le levier (ou appuie sur Espace) : trois rouleaux, arrêts décalés, léger rebond. Trois pareils, c'est la fête.</p></div></header>
+        <div class="demo"><div class="slot">
+          <div class="machine">
+            <div class="reels" id="reels"><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
+            <button class="lever" id="lever" aria-label="Tirer le levier"><span class="rod"><img src="assets/d-05.svg" alt=""></span><span class="base"></span></button>
+          </div>
+          <div class="result" id="result" aria-live="polite">Quel poulpe es-tu&nbsp;? <b>Tire le levier.</b></div>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 1,1 à 2,1 s</span><span><b>Ingrédients</b> 12 versions de la mascotte, donut 05</span></div>
+      </article>
+
+      <article class="fiche">
+        <header><div><h3>Navigation gourmande</h3><p>Le glaçage lilas s'étire pour rejoindre l'onglet choisi, puis se pose. Flèches du clavier acceptées.</p></div></header>
+        <div class="demo"><div style="display:grid;justify-items:center;width:100%">
+          <div class="gnav" id="gnav" role="tablist"><span class="glz" id="glz"></span></div>
+          <p class="navout" id="navout"></p>
+        </div></div>
+        <div class="recipe"><span><b>Temps</b> 0,55 s</span><span><b>Ingrédients</b> icônes de Lilian recolorées par Jovany</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============== OUTILS =============== -->
+<section class="band" id="outils" style="background:var(--tint)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Les petits <em>détails qui font tout</em></h2>
+      <p>Curseurs, chargements, notifications et nappages : ce qu'on voit sans y penser, soigné quand même.</p>
+    </div>
+    <div class="grid two">
+      <article class="fiche">
+        <header><div><h3>Curseurs</h3><p>Choisis un curseur puis promène-le : il sème des vermicelles.</p></div></header>
+        <div class="demo plain" style="display:grid;gap:12px">
+          <div class="seg" id="curseg">
+            <button aria-pressed="true" data-c="fleche"><img src="assets/c-fleche.svg" alt="">Flèche nappée</button>
+            <button aria-pressed="false" data-c="main"><img src="assets/c-main.svg" alt="">Main</button>
+            <button aria-pressed="false" data-c="tentacule"><img src="assets/c-tentacule.svg" alt="">Tentacule</button>
+          </div>
+          <div class="curz" id="curz" data-c="fleche"><canvas></canvas><span class="say">Zone d'essai</span><a href="#outils">Un lien</a><a href="#outils">Un autre</a><a href="#outils">Et un bouton</a></div>
+        </div>
+        <div class="recipe"><span><b>Taille</b> 32 et 48 px</span><span><b>Ingrédients</b> les 3 curseurs de la DA</span></div>
+      </article>
+
+      <article class="fiche">
+        <header><div><h3>Chargements</h3><p>Trois façons d'attendre : le donut qui tourne, les huit ventouses, le poulpe pixel qui sautille.</p></div></header>
+        <div class="demo plain"><div class="loaders">
+          <div class="ld"><img class="spin" src="assets/d-08.svg" alt="">Ça glace…</div>
+          <div class="ld"><div class="suckers"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>Huit mains au travail</div>
+          <div class="ld"><img class="hop" src="assets/v-pixel.svg" alt=""><span class="lbar"><i id="lpix"></i></span><span id="lpct">0 %</span></div>
+        </div></div>
+        <div class="recipe"><span><b>Boucle</b> 0,9 à 1,6 s</span><span><b>Ingrédients</b> donut 08, poulpe Pixel</span></div>
+      </article>
+
+      <article class="fiche">
+        <header><div><h3>Notifications</h3><p>L'autocollant arrive de biais, le bébé poulpe passe une tête. Survol : le temps s'arrête.</p></div></header>
+        <div class="demo"><div class="toastdemo">
+          <div class="btns" style="gap:12px">
+            <button class="gbtn" id="toastA"><span class="lb">Ajouter aux favoris</span></button>
+            <button class="gbtn encre" id="toastB"><span class="lb">Mettre à jour la liste</span></button>
+          </div>
+          <p>Elles s'empilent en bas à droite et partent toutes seules au bout de 4 secondes.</p>
+        </div></div>
+        <div class="recipe"><span><b>Vie</b> 4 s</span><span><b>Ingrédients</b> poulpe Bébé, gourmandises</span></div>
+      </article>
+
+      <article class="fiche">
+        <header><div><h3>Nappages qui coulent</h3><p>Les séparateurs de section de la DA, avec des gouttes vivantes : elles s'étirent, se détachent et tombent. Clique sur un nappage pour le faire couler.</p></div><button class="replay" id="napgo" aria-label="Faire couler"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
+        <div class="nap" id="nap">
+          <div class="lay" style="background:#FFF6EC" data-c="#E9C0FA" data-under="#F58BB8"><img src="assets/n-lilas.svg" alt=""></div>
+          <div class="lay" style="background:#E9C0FA" data-c="#F58BB8" data-under="#5B2C19"><img src="assets/n-rose.svg" alt=""></div>
+          <div class="lay" style="background:#F58BB8" data-c="#5B2C19" data-under="#1C1A5E"><img src="assets/n-chocolat.svg" alt=""></div>
+        </div>
+        <div class="recipe"><span><b>Gouttes</b> 2,5 à 6 s</span><span><b>Ingrédients</b> nappages lilas, rose et chocolat</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="foot band">
+  <div class="wrap">
+    <img src="assets/logo-plume.svg" alt="Logo Huit mains">
+    <div>
+      <h2>Huit mains, <em>la cuisine qui se partage.</em></h2>
+      <p>Labo de composants pour la SAE 301. Mascotte, donuts, nappages, tentacules, cadres et logos : direction artistique de Jovany. Icônes, gourmandises et curseurs : site SAE 105, recolorés. Recettes et chiffres d'exemple.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="labo.js"></script>
+</body>
+</html>

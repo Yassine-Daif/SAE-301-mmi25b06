@@ -22,6 +22,12 @@ automatiques passent. Rien n'est en ligne.
   Ses scores sont gardés dans le navigateur (localStorage), pas encore dans le profil de l'enfant.
   Il charge ses polices depuis Google Fonts : à héberger en local avant la mise en ligne (RGPD).
 
+- **Labo des maquettes (`/labo`)** : assembler les vraies pages à partir des écrans Figma et des
+  composants de Lilian. Les routes n'existent qu'en dev, mais les fichiers bruts de
+  `public/labo-fichiers/` (73 Mo de captures, code de Lilian) restent publics : les retirer ou les
+  bloquer avant la mise en ligne. Les pages du labo chargent aussi Google Fonts (même remarque RGPD).
+  Pas encore construites : l'accueil commun, l'espace enfants et l'espace adultes de la DA finale.
+
 ## Limites connues (choix assumés pour la SAE)
 
 - **Paiement simulé.** Aucune banque n'est appelée ; les remboursements sont seulement notés.

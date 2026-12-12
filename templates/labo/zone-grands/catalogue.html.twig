@@ -1,0 +1,69 @@
+{% extends 'labo/zone-grands/_layout.html.twig' %}
+{% set actif = 'grands-catalogue.html' %}
+{% block title %}Catalogue des ateliers · V1{% endblock %}
+{% block page %}grands-catalogue{% endblock %}
+
+{% block main %}
+<div class="wrap cat">
+  <aside class="filters card" aria-label="Filtres">
+    <h2>Filtrer</h2>
+    <fieldset><legend>Pour qui</legend>
+      <label class="check"><input type="checkbox" name="pour" value="e45"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Enfant 4 et 5 ans en duo<span class="n">1</span></label><label class="check"><input type="checkbox" name="pour" value="e611"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Enfant 6 à 11 ans<span class="n">2</span></label><label class="check"><input type="checkbox" name="pour" value="fam"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>En famille<span class="n">1</span></label><label class="check"><input type="checkbox" name="pour" value="adu"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Adulte<span class="n">2</span></label><label class="check"><input type="checkbox" name="pour" value="conf"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mode confort<span class="n">1</span></label>
+    </fieldset><div class="sep"></div>
+    <fieldset><legend>Quand</legend>
+      <label class="check"><input type="checkbox" name="quand" value="mercredi"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mercredi<span class="n">1</span></label><label class="check"><input type="checkbox" name="quand" value="samedi"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Samedi<span class="n">2</span></label><label class="check"><input type="checkbox" name="quand" value="soir"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Soir en semaine<span class="n">2</span></label><label class="check"><input type="checkbox" name="quand" value="vacances"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Vacances scolaires<span class="n">1</span></label>
+    </fieldset><div class="sep"></div>
+    <fieldset><legend>Niveau</legend>
+      <label class="check"><input type="checkbox" name="niv" value="decouverte"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Découverte<span class="n">4</span></label><label class="check"><input type="checkbox" name="niv" value="confirme"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Confirmé<span class="n">2</span></label><label class="check"><input type="checkbox" name="niv" value="expert"><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Expert<span class="n">1</span></label>
+    </fieldset>
+    <button class="link" id="clear" type="button">Effacer les filtres</button>
+  </aside>
+  <section>
+    <div class="ph"><div><span class="eyebrow">Ateliers · Troyes</span><h1>Nos ateliers</h1></div>
+      <div style="display:flex;align-items:center;gap:18px"><span class="count" id="count" aria-live="polite">6 ateliers</span><label class="select">Trier : <select id="sort" aria-label="Trier"><option value="date">prochaines dates</option><option value="prix">prix croissant</option><option value="places">places restantes</option></select></label></div></div>
+    <div class="grid3" id="cards">
+      <article class="card wcard" data-pour="e611" data-quand="mercredi" data-niv="decouverte" data-ord="1" data-prix="48" data-pl="3">
+        <a href="grands-fiche.html" class="photo" tabindex="-1" aria-hidden="true"><img src="assets/cz/ph-enfant-toque.jpg" alt=""></a>
+        <div class="bd"><div class="tags"><span class="chip">Enfant 6 à 11 ans</span><span class="chip bio">Bio</span></div>
+          <h3><a href="grands-fiche.html" style="text-decoration:none">Cookies géants</a></h3><p class="meta">1 h 30 · mercredi 14 h</p>
+          <div class="ft"><span class="price">48 €</span><span class="places"><i aria-hidden="true"><b></b><b></b><b></b><b class="v"></b><b class="v"></b><b class="v"></b></i>3 places</span></div></div>
+      </article>
+      <article class="card wcard" data-pour="e45" data-quand="samedi" data-niv="decouverte" data-ord="2" data-prix="52" data-pl="5">
+        <a href="grands-fiche.html" class="photo" tabindex="-1" aria-hidden="true"><img src="assets/cz/ph-duo-maman.jpg" alt=""></a>
+        <div class="bd"><div class="tags"><span class="chip">4 et 5 ans + parent</span><span class="chip bio">Bio</span></div>
+          <h3><a href="grands-fiche.html" style="text-decoration:none">Petits chefs en duo</a></h3><p class="meta">1 h · samedi 10 h</p>
+          <div class="ft"><span class="price">52 € <small>le duo</small></span><span class="places"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b class="v"></b></i>5 places</span></div></div>
+      </article>
+      <article class="card wcard is-full" data-pour="adu" data-quand="soir" data-niv="confirme" data-ord="3" data-prix="75" data-pl="0">
+        <a href="grands-fiche.html" class="photo" tabindex="-1" aria-hidden="true"><img src="assets/cz/ph-dome-chocolat.jpg" alt=""></a>
+        <div class="bd"><div class="tags"><span class="chip">Adulte</span><span class="chip bio">Bio</span></div>
+          <h3><a href="grands-fiche.html" style="text-decoration:none">Bûche moins sucrée</a></h3><p class="meta">2 h 30 · jeudi 19 h</p>
+          <div class="ft"><span class="price">75 €</span><span class="full">Complet</span></div></div>
+      </article>
+      <article class="card wcard" data-pour="fam" data-quand="samedi" data-niv="decouverte" data-ord="4" data-prix="85" data-pl="2">
+        <a href="grands-fiche.html" class="photo" tabindex="-1" aria-hidden="true"><img src="assets/cz/ph-tarte-pommes.jpg" alt=""></a>
+        <div class="bd"><div class="tags"><span class="chip">Parent + enfant</span><span class="chip bio">Bio</span></div>
+          <h3><a href="grands-fiche.html" style="text-decoration:none">Tarte en famille</a></h3><p class="meta">1 h 30 · samedi 16 h</p>
+          <div class="ft"><span class="price">85 € <small>les deux</small></span><span class="places"><i aria-hidden="true"><b></b><b></b><b class="v"></b><b class="v"></b><b class="v"></b><b class="v"></b></i>2 places</span></div></div>
+      </article>
+      <article class="card wcard" data-pour="adu conf" data-quand="soir" data-niv="decouverte" data-ord="5" data-prix="59" data-pl="8">
+        <a href="grands-fiche.html" class="photo" tabindex="-1" aria-hidden="true"><img src="assets/cz/ph-verrines-fraise.jpg" alt=""></a>
+        <div class="bd"><div class="tags"><span class="chip">Adulte</span><span class="chip bio">Bio</span></div>
+          <h3><a href="grands-fiche.html" style="text-decoration:none">Soirée avec une diététicienne</a></h3><p class="meta">2 h · jeudi 19 h</p>
+          <div class="ft"><span class="price">59 €</span><span class="places"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i>8 places</span></div></div>
+      </article>
+      <article class="card wcard" data-pour="e611" data-quand="vacances" data-niv="confirme expert" data-ord="6" data-prix="135" data-pl="6">
+        <a href="grands-fiche.html" class="photo" tabindex="-1" aria-hidden="true"><img src="assets/cz/ph-enfant-cheffe.jpg" alt=""></a>
+        <div class="bd"><div class="tags"><span class="chip">Enfant 6 à 11 ans</span><span class="chip bio">Bio</span></div>
+          <h3><a href="grands-fiche.html" style="text-decoration:none">Stage de Noël</a></h3><p class="meta">3 matins · vacances</p>
+          <div class="ft"><span class="price">135 €</span><span class="places"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i>6 places</span></div></div>
+      </article>
+      <div class="empty card" id="empty" hidden><span class="czlogo" aria-hidden="true"></span><h3>Aucun atelier avec ces filtres</h3><p class="muted">Retirez un filtre pour voir plus d'ateliers.</p></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block pager %}
+<nav class="mq" aria-label="Maquettes"><a href="grands-attente.html" title="Maquette précédente">‹</a><span><a href="grands.html" style="display:inline;background:none;width:auto;height:auto">Maquettes</a> · 1/11</span><a href="grands-catalogue-v2.html" title="Maquette suivante">›</a></nav>
+{% endblock %}

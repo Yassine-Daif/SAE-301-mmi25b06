@@ -1,0 +1,52 @@
+/* Mise en page des pages /labo (environnement dev seulement). */
+body.labo {
+    margin: 0;
+    background: var(--cz-fond);
+    color: var(--cz-chocolat-noir);
+    font: 16px/1.5 var(--cz-police-texte);
+}
+.labo a { color: var(--cz-chocolat-lait); }
+.labo-entete {
+    display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
+    padding: 12px 32px;
+    background: var(--cz-chocolat-noir);
+    color: var(--cz-blanc-creme);
+}
+.labo-entete a { color: var(--cz-blanc-creme); text-decoration: none; font-weight: 700; }
+.labo-entete img { height: 40px; }
+.labo-entete nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.labo-contenu { max-width: 1400px; margin: 0 auto; padding: 32px; }
+.labo h1, .labo h2, .labo h3 { font-family: var(--cz-police-titre); font-weight: 800; line-height: 1.1; }
+.labo h2 { margin-top: 56px; padding-top: 16px; border-top: var(--cz-contour); }
+.labo-aide { max-width: 75ch; color: var(--cz-texte-doux); }
+
+.labo-grille { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.labo-grille--large { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.labo-vignette { display: block; text-decoration: none; }
+.labo-vignette img {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top;
+    border: var(--cz-contour); border-radius: 14px; background: var(--cz-blanc-creme);
+}
+.labo-vignette span { display: block; margin-top: 6px; font-size: .9rem; font-weight: 700; color: var(--cz-chocolat-noir); }
+
+.labo-nuancier { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.labo-nuance { border: var(--cz-contour); border-radius: 14px; overflow: hidden; background: var(--cz-blanc-creme); }
+.labo-nuance div { height: 72px; border-bottom: var(--cz-contour); }
+.labo-nuance p { margin: 0; padding: 8px 10px; font-size: .85rem; }
+.labo-nuance code { display: block; }
+
+.labo-elements { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.labo-svg { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.labo-svg figure { margin: 0; text-align: center; font-size: .8rem; }
+.labo-svg img { height: 110px; max-width: 220px; object-fit: contain; }
+
+/* Comparaison des versions : une ligne par écran, une colonne par version. */
+.labo-comparaison { width: 100%; border-collapse: separate; border-spacing: 16px; table-layout: fixed; }
+.labo-comparaison th { text-align: left; font-family: var(--cz-police-titre); vertical-align: bottom; }
+.labo-comparaison th[scope="row"] { width: 180px; vertical-align: top; font-size: .95rem; }
+.labo-comparaison td { vertical-align: top; }
+.labo-comparaison img { display: block; width: 100%; border: 2px solid var(--cz-chocolat-noir); border-radius: 8px; background: #fff; }
+.labo-absent { color: var(--cz-texte-doux); font-style: italic; }
+.labo-onglets { display: flex; flex-wrap: wrap; gap: 8px; }
+.labo-onglets a { padding: 6px 12px; border: 2px solid var(--cz-chocolat-noir); border-radius: 999px; text-decoration: none; font-weight: 700; }
+.labo-onglets a[aria-current] { background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); }

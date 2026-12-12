@@ -109,6 +109,22 @@ Repartir d'une base vide (supprime toutes les données locales) :
 docker compose down -v
 ```
 
+## Labo des maquettes
+
+En dev seulement, http://localhost:8301/labo regroupe ce qui vient du Figma :
+
+- la DA officielle (page « Composition final DA ») : couleurs, polices, éléments et SVG.
+  Les variables CSS sont dans `assets/styles/da-chouzy.css` ;
+- les composants animés de Lilian (calques de code du Figma), copiés sans modification dans
+  `public/labo-fichiers/lilian/` ;
+- les 11 écrans « zone grands » de Lilian convertis en Twig, à modifier dans
+  `templates/labo/zone-grands/` (l'alias Apache de `docker/apache/vhost.conf` sert leurs
+  dossiers `assets/` et `js/`) ;
+- 151 captures des écrans Figma, par parcours et par version, dans `public/labo-fichiers/maquettes/`
+  (liste dans `manifeste.json`).
+
+En test et en prod, `/labo` répond 404 (`#[Route('/labo', env: 'dev')]`).
+
 ## Organisation
 
 - `docker/` : image PHP + Apache, vhost, script de démarrage (local uniquement).

@@ -1,0 +1,22 @@
+{% extends 'labo/zone-grands/_layout.html.twig' %}
+{% block title %}Réservation confirmée · V1{% endblock %}
+{% block page %}grands-confirme{% endblock %}
+
+{% block main %}
+<div class="wrap fin">
+  <div class="okc" aria-hidden="true"><svg viewBox="0 0 150 150"><circle class="shd" cx="75" cy="75" r="68"/><circle class="ring" cx="75" cy="75" r="68"/><path class="tick" d="M44 78l21 21 42-46"/></svg><span class="czlogo" aria-hidden="true"></span></div>
+  <h1>C'est réservé !</h1>
+  <p class="lead">Léna est inscrite à <b>Cookies géants</b>, mercredi 9 décembre à 14 h.</p>
+  <div class="acts">
+    <button class="pill" data-t="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Ajouter à mon agenda</span></button>
+    <button class="pill on" data-t="rappel" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Rappel la veille : activé</span></button>
+    <button class="pill" data-t="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.8l6.6-4M8.7 13.2l6.6 4"/></svg><span>Partager avec le 2e parent</span></button>
+  </div>
+  <div class="card" style="box-shadow:none"><h2>Infos pratiques</h2><p>Chou'zy, Troyes. Arrivez 10 minutes avant. Tablier fourni. Le parent peut partir et revenir à 15 h 30.</p></div>
+  <div class="card abo"><img class="tent" src="assets/cz/t-enroulee.svg" alt="" aria-hidden="true"><div><h2>Léna veut revenir ?</h2><p>L'abonnement au trimestre : 6 mercredis, 42 € la séance au lieu de 48 €.</p></div><a class="btn sm" href="grands-catalogue-v2.html">Voir l'abonnement</a></div>
+</div>
+{% endblock %}
+
+{% block pager %}
+<nav class="mq" aria-label="Maquettes"><a href="grands-resa-3.html" title="Maquette précédente">‹</a><span><a href="grands.html" style="display:inline;background:none;width:auto;height:auto">Maquettes</a> · 10/11</span><a href="grands-attente.html" title="Maquette suivante">›</a></nav>
+{% endblock %}

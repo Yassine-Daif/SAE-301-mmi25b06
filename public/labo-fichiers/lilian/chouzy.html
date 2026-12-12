@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chou'zy · Labo Huit mains vol. 3</title>
+<meta name="claude:search" content="Volume 3 du labo de composants animés, dans la DA finale Chou'zy : toque vivante animée, humeurs de la mascotte, chargement au favicon, lettres en pâte, boutons nappage, champ à tentacule, étoiles de progression, cadre tartelette, photo à tentacule, carrousel de pâtisseries, tablette à gratter, explosion de chocolat, verrine des places, ruban de nappage, poulpe à six bras, tour de pâtisseries, note en choux, créneaux, FAQ à tentacule et mer de chocolat animée.">
+<link rel="icon" href="assets/cz/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Sniglet:wght@400;800&display=swap">
+<link rel="stylesheet" href="chouzy.css">
+</head>
+<body class="cz">
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="gooGloss" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+      <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/>
+      <feGaussianBlur in="g" stdDeviation="2.4" result="gb"/>
+      <feSpecularLighting in="gb" surfaceScale="3.5" specularConstant=".9" specularExponent="26" lighting-color="#FFF6E6" result="sp">
+        <feDistantLight azimuth="235" elevation="48"/>
+      </feSpecularLighting>
+      <feComposite in="sp" in2="g" operator="in" result="spi"/>
+      <feComposite in="spi" in2="g" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#haut"><span class="czlogo mini" aria-hidden="true"></span><b>Chou'zy</b><span>labo · vol. 3</span></a>
+  <nav aria-label="Sections">
+    <a href="#toque">La toque</a><a href="#boutons">Boutons</a><a href="#vitrine">Vitrine</a><a href="#coule">Ça coule</a><a href="#jeux">Jeux</a>
+  </nav>
+  <a class="volbtn" href="chocolaterie.html">← Vol. 2</a>
+  <button class="slowbtn" id="slow" aria-pressed="false" title="Toutes les animations 4 fois plus lentes"><i></i>Ralenti</button>
+</header>
+
+<!-- =============== HÉROS =============== -->
+<section class="hero" id="haut">
+  <div class="nappe crown" data-a="#432617" data-b="#F1DDBA" data-drips="1" aria-hidden="true"></div>
+  <img class="tcoin hero-t" src="assets/cz/t-enroulee.svg" alt="" aria-hidden="true">
+  <div class="wrap herogrid">
+    <div class="herotxt">
+      <p class="badge">Labo Huit mains · vol. 3 · DA finale</p>
+      <h1 id="h1">Qui cuisine<br>aujourd'hui&nbsp;?</h1>
+      <p class="lead">La DA <b>Chou'zy</b> en mouvement. La toque vivante, ses tentacules, la vague de nappage et une vraie vitrine de pâtisseries. Palettes <b>Chocolats</b> et <b>Pâtes &amp; crèmes</b>, sans aucun vermicelle.</p>
+      <div class="cta">
+        <a class="btn choc" href="#jeux">Jouer avec la toque</a>
+        <a class="btn line" href="#vitrine">Voir la vitrine</a>
+      </div>
+      <p class="mini-stars"><span class="st"></span><span class="st"></span><span class="st"></span> 20 composants · Bake it healthy &amp; easy</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="halo" aria-hidden="true"></div>
+      <button class="czlogo big" id="heroLogo" aria-label="La toque vivante : clique pour la faire sauter"></button>
+      <div class="bub" id="heroBub" aria-live="polite"></div>
+      <p class="cap"><span class="no">01</span> Toque vivante · survole, clique</p>
+    </div>
+  </div>
+  <div class="orbit" id="orbit" aria-hidden="true"></div>
+</section>
+
+<div class="nappe" data-a="#F1DDBA" data-b="#F1E2C8" aria-hidden="true"></div>
+
+<!-- =============== LA TOQUE =============== -->
+<section class="band clair" id="toque">
+  <div class="wrap">
+    <div class="sec-head"><p class="badge">Mascotte</p><h2>La toque vivante</h2><p>Le logo Chou'zy découpé en calques : tentacules, étoiles, visage. Chaque morceau bouge tout seul.</p></div>
+    <div class="grid">
+      <article class="fiche" id="f-moods">
+        <header><span class="no">02</span><h3>Les humeurs de la toque</h3><p>Le même logo, quatre visages. Les yeux et la bouche se redessinent, les étoiles et les joues suivent.</p></header>
+        <div class="demo moods">
+          <div class="czlogo md" id="moodLogo" aria-hidden="true"></div>
+          <div class="zz" id="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>
+          <div class="chips" role="radiogroup" aria-label="Humeur">
+            <button class="chip" role="radio" aria-checked="true" data-m="ravi">Ravie</button>
+            <button class="chip" role="radio" aria-checked="false" data-m="curieux">Curieuse</button>
+            <button class="chip" role="radio" aria-checked="false" data-m="gourmand">Gourmande</button>
+            <button class="chip" role="radio" aria-checked="false" data-m="dodo">Au dodo</button>
+          </div>
+        </div>
+        <div class="recipe"><span><b>Calques</b> yeux, bouche, langue, joues</span><span><b>Bascule</b> clignement puis ressort</span></div>
+      </article>
+
+      <article class="fiche" id="f-load">
+        <header><span class="no">03</span><h3>Chargement au favicon</h3><p>La silhouette du favicon se remplit de chocolat qui clapote. À 100&nbsp;%, la toque fait un petit bond.</p></header>
+        <div class="demo load">
+          <div class="favload" id="favload">
+            <canvas aria-hidden="true"></canvas>
+            <span class="pct" id="favPct" aria-live="polite">0 %</span>
+          </div>
+          <button class="btn small choc" id="favGo">Relancer</button>
+        </div>
+        <div class="recipe"><span><b>Masque</b> silhouette Toque vivante</span><span><b>Surface</b> 2 ondes + bulles</span></div>
+      </article>
+
+      <article class="fiche wide" id="f-dough">
+        <header><span class="no">04</span><h3>Lettres en pâte</h3><p>Attrape une lettre et tire&nbsp;: elle s'étire comme une pâte à choux, entraîne ses voisines, puis revient en rebondissant.</p></header>
+        <div class="demo dough"><p class="dtxt" id="dough" aria-label="Chou'zy">Chou'zy</p></div>
+        <div class="recipe"><span><b>Police</b> Baloo 2 ExtraBold</span><span><b>Ressort</b> raideur 260, amorti 8</span><span><b>Voisines</b> 34 % puis 13 %</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="nappe" data-a="#F1E2C8" data-b="#DEB887" aria-hidden="true"></div>
+
+<!-- =============== BOUTONS & CHAMPS =============== -->
+<section class="band burly" id="boutons">
+  <img class="tcoin side-r" src="assets/cz/t-crochet.svg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="sec-head"><p class="badge">Zone enfants</p><h2>Boutons, champs et étoiles</h2><p>Contour chocolat 3&nbsp;px, ombre décalée, et ça coule dès qu'on y touche.</p></div>
+    <div class="grid">
+      <article class="fiche" id="f-btns">
+        <header><span class="no">05</span><h3>Boutons nappage</h3><p>Au survol, le nappage coule du haut du bouton. Au clic, le bouton s'enfonce dans son ombre et éclabousse.</p></header>
+        <div class="demo btns" id="btns">
+          <button class="nb choc" data-c="#432617"><span>Réserver un atelier</span></button>
+          <button class="nb citron" data-c="#EAA951"><span>C'est parti&nbsp;!</span></button>
+          <button class="nb creme" data-c="#5B2C19"><span>Voir les créneaux</span></button>
+        </div>
+        <div class="recipe"><span><b>Nappage</b> 7 coulures SVG</span><span><b>Éclaboussure</b> gouttes soudées</span></div>
+      </article>
+
+      <article class="fiche" id="f-mail">
+        <header><span class="no">06</span><h3>Champ à tentacule</h3><p>La tentacule Crochet sort de derrière la carte quand on écrit, s'agite quand l'adresse est bonne, et emporte l'enveloppe.</p></header>
+        <div class="demo mail" id="mail">
+          <div class="mailwrap"><span class="croclip" aria-hidden="true"><img class="crochet" id="crochet" src="assets/cz/t-crochet.svg" alt=""></span>
+          <form class="mailcard" id="mailForm" novalidate>
+            <h4>Une recette par mois</h4>
+            <p>Un goûter moins sucré à refaire à la maison. Pas plus.</p>
+            <div class="row">
+              <label class="sr" for="mailIn">Ton adresse e-mail</label>
+              <input id="mailIn" type="email" placeholder="Ton adresse e-mail" autocomplete="off">
+              <button class="btn small choc" id="mailGo">Je m'inscris</button>
+            </div>
+            <p class="msg" id="mailMsg" aria-live="polite"></p>
+          </form></div>
+        </div>
+        <div class="recipe"><span><b>États</b> repos, écrit, valide, envoyé</span><span><b>Tentacule</b> Crochet</span></div>
+      </article>
+
+      <article class="fiche wide" id="f-stars">
+        <header><span class="no">07</span><h3>Étoiles de progression</h3><p>Une étoile citron par atelier. À la quatrième, la carte devient un diplôme de petit chef.</p></header>
+        <div class="demo stars">
+          <div class="scard" id="scard">
+            <h4>Carte de Léon, 8 ans</h4>
+            <div class="srow" id="srow"></div>
+            <p class="smsg" id="smsg">Aucun atelier pour l'instant</p>
+            <div class="diplome" id="diplome" aria-hidden="true"><span class="czlogo xs"></span><b>Diplôme de petit chef</b></div>
+          </div>
+          <div class="sbtns"><button class="btn choc" id="sAdd">Atelier terminé&nbsp;!</button><button class="btn line small" id="sReset">Effacer</button></div>
+        </div>
+        <div class="recipe"><span><b>Étoile</b> remplissage citron + ombre dorée</span><span><b>Diplôme</b> tampon à ressort</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="nappe" data-a="#DEB887" data-b="#F1DDBA" aria-hidden="true"></div>
+
+<!-- =============== VITRINE =============== -->
+<section class="band fond" id="vitrine">
+  <div class="wrap">
+    <div class="sec-head"><p class="badge">Vitrine</p><h2>Cadres, photos et pâtisseries</h2><p>Les vrais desserts de la DA dans le cadre tartelette, plus une vitrine dessinée de 17&nbsp;pâtisseries.</p></div>
+    <div class="grid">
+      <article class="fiche" id="f-tart">
+        <header><span class="no">08</span><h3>Cadre tartelette</h3><p>Le bord festonné tourne doucement, les perles roulent. Clique&nbsp;: une vague de crème change le dessert.</p></header>
+        <div class="demo tart">
+          <button class="tframe" id="tframe" aria-label="Dessert suivant">
+            <img class="enroulee" src="assets/cz/t-enroulee.svg" alt="" aria-hidden="true">
+            <svg class="feston" viewBox="0 0 300 300" aria-hidden="true"><g id="feston"></g></svg>
+            <span class="tph"><img id="tImg" src="assets/cz/ph-entremets-caramel.jpg" alt="Entremets caramel"><i class="wipe" id="tWipe"></i></span>
+          </button>
+          <p class="tname" id="tName">Entremets caramel</p>
+        </div>
+        <div class="recipe"><span><b>Feston</b> 16 arrondis + 16 perles</span><span><b>Fondu</b> vague de crème</span></div>
+      </article>
+
+      <article class="fiche" id="f-photo">
+        <header><span class="no">09</span><h3>Photo à tentacule</h3><p>La tentacule Coin guette au coin de la photo. Survole&nbsp;: elle se glisse dessus, et le badge «&nbsp;Moins sucré&nbsp;» tourne.</p></header>
+        <div class="demo photo">
+          <div class="pcard" id="pcard">
+            <img class="coin" src="assets/cz/t-coin.svg" alt="" aria-hidden="true">
+            <div class="pimg"><img src="assets/cz/ph-gateau-fruits.jpg" alt="Gâteau aux fruits rouges"></div>
+            <span class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><path id="stk"/></svg><b>Moins<br>sucré&nbsp;!</b></span>
+          </div>
+        </div>
+        <div class="recipe"><span><b>Rayon</b> 18 px, ombre décalée</span><span><b>Badge</b> étoile citron 14 branches</span></div>
+      </article>
+
+      <article class="fiche wide" id="f-carou">
+        <header><span class="no">10</span><h3>Carrousel présentoir</h3><p>Fais tourner le présentoir (glisse ou flèches). La pâtisserie de devant sautille et donne sa fiche.</p></header>
+        <div class="demo carou" id="carou" tabindex="0" aria-label="Présentoir de pâtisseries : flèches gauche et droite pour tourner">
+          <div class="ring" id="ring"></div>
+          <svg class="plate" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="400" cy="58" rx="390" ry="44" fill="#FFFBF0" stroke="#432617" stroke-width="3"/><ellipse cx="400" cy="52" rx="330" ry="30" fill="none" stroke="#EED7B1" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
+          <div class="cinfo"><b id="cName">—</b><span id="cDesc"></span></div>
+          <button class="carr l" id="cPrev" aria-label="Pâtisserie précédente">‹</button>
+          <button class="carr r" id="cNext" aria-label="Pâtisserie suivante">›</button>
+        </div>
+        <div class="recipe"><span><b>Présentoir</b> 12 pâtisseries en anneau</span><span><b>Inertie</b> lancer puis aimant</span></div>
+      </article>
+
+      <article class="fiche wide" id="f-scratch">
+        <header><span class="no">11</span><h3>Tablette à gratter</h3><p>Gratte la tablette de chocolat. Au-delà de la moitié, elle fond et dévoile la recette du mois.</p></header>
+        <div class="demo scratch">
+          <div class="ticket" id="ticket">
+            <div class="prize">
+              <img src="assets/cz/ph-fondant-framboise.jpg" alt="">
+              <div><span class="badge">Recette du mois</span><h4>Fondant framboise</h4><p>30&nbsp;% de sucre en moins, un cœur coulant. Dès 6&nbsp;ans, 45&nbsp;minutes.</p></div>
+            </div>
+            <canvas aria-label="Tablette de chocolat à gratter"></canvas>
+          </div>
+          <button class="btn small line" id="newBar">Nouvelle tablette</button>
+        </div>
+        <div class="recipe"><span><b>Gomme</b> 44 px</span><span><b>Fonte</b> au-delà de 50&nbsp;%</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="nappe" data-a="#F1DDBA" data-b="#5B2C19" aria-hidden="true"></div>
+
+<!-- =============== ÇA COULE =============== -->
+<section class="band choco" id="coule">
+  <div class="wrap">
+    <div class="sec-head"><p class="badge">Chocolat</p><h2>Ça coule</h2><p>Chocolat noir, au lait, moka&nbsp;: la palette Chocolats en version liquide.</p></div>
+    <div class="grid">
+      <article class="fiche" id="f-boom">
+        <header><span class="no">12</span><h3>Explosion de chou</h3><p>Le chou gonfle, tremble et éclate en chocolat. Les gouttes collent aux bords, coulent et font une flaque.</p></header>
+        <div class="demo boom" id="boom"><button class="bomb" id="bomb" aria-label="Faire éclater le chou"><img src="assets/cz/p-religieuse.svg" alt=""></button></div>
+        <div class="recipe"><span><b>Gouttes</b> 72, soudées en nappe</span><span><b>Miettes</b> pâte et chocolat</span></div>
+      </article>
+
+      <article class="fiche" id="f-verrine">
+        <header><span class="no">13</span><h3>Verrine des places</h3><p>Chaque place réservée ajoute une couche&nbsp;: biscuit, crème, coulis. Remue la verrine pour faire clapoter.</p></header>
+        <div class="demo verrine">
+          <div class="vglass" id="vglass"><canvas aria-hidden="true"></canvas></div>
+          <div class="vside">
+            <p class="vout" id="vOut"><b>0</b>/8 places</p>
+            <div class="vbtns"><button class="btn small citron" id="vAdd">+ 1 place</button><button class="btn small line" id="vSub">− 1</button></div>
+          </div>
+        </div>
+        <div class="recipe"><span><b>Couches</b> 3 textures</span><span><b>Surface</b> ressorts couplés</span></div>
+      </article>
+
+      <article class="fiche wide" id="f-ribbon">
+        <header><span class="no">14</span><h3>Ruban de nappage</h3><p>Le texte glisse sur deux rubans qui ondulent, avec des coulures qui pendent. Survole pour faire clapoter.</p></header>
+        <div class="demo ribbon" id="ribt">
+          <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-label="moins sucré, aussi bon">
+            <path id="ribA" fill="none" stroke="#EAA951" stroke-width="62" stroke-linecap="round"/>
+            <path id="ribB" fill="none" stroke="#FFFBF0" stroke-width="58" stroke-linecap="round"/>
+            <g id="ribDrips" fill="#FFFBF0"></g>
+            <text class="tA"><textPath href="#ribA" id="tpA"></textPath></text>
+            <text class="tB"><textPath href="#ribB" id="tpB"></textPath></text>
+          </svg>
+        </div>
+        <div class="recipe"><span><b>Texte</b> textPath sur courbes vivantes</span><span><b>Coulures</b> 7, en crème</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="nappe" data-a="#5B2C19" data-b="#F1E2C8" aria-hidden="true"></div>
+
+<!-- =============== JEUX =============== -->
+<section class="band clair" id="jeux">
+  <div class="wrap">
+    <div class="sec-head"><p class="badge">Jeux</p><h2>La toque s'amuse</h2><p>Six bras calculés en direct, un jeu d'équilibre, des notes en choux et un agenda qui se remplit.</p></div>
+    <div class="grid">
+      <article class="fiche wide" id="f-octo">
+        <header><span class="no">15</span><h3>La toque aux six bras</h3><p>Ses tentacules suivent ton doigt. Clique une pâtisserie&nbsp;: un bras va la chercher et la toque la croque.</p></header>
+        <div class="demo octo" id="octo">
+          <canvas aria-hidden="true"></canvas>
+          <div class="czlogo head notent" id="octoHead" aria-hidden="true"></div>
+          <div class="bub" id="octoBub">Miam&nbsp;!</div>
+        </div>
+        <div class="recipe"><span><b>Bras</b> 6 × 16 articulations</span><span><b>Style</b> trait chocolat + aplat doré, comme le logo</span></div>
+      </article>
+
+      <article class="fiche" id="f-tower">
+        <header><span class="no">16</span><h3>Tour de pâtisseries</h3><p>La tentacule balance une pâtisserie&nbsp;: clique pour la lâcher. Chaque gâteau a sa propre hauteur.</p></header>
+        <div class="demo tower" id="tower" tabindex="0" aria-label="Jeu : espace ou clic pour lâcher la pâtisserie">
+          <canvas aria-hidden="true"></canvas>
+          <div class="score"><b id="tScore">0</b><span id="tBest">record 0</span></div>
+          <div class="over" id="tOver" hidden><p id="tMsg"></p><button class="btn small citron" id="tAgain">Rejouer</button></div>
+        </div>
+        <div class="recipe"><span><b>Pile</b> 14 pâtisseries</span><span><b>Record</b> gardé sur l'appareil</span></div>
+      </article>
+
+      <article class="fiche" id="f-rate">
+        <header><span class="no">17</span><h3>Note en choux</h3><p>Note l'atelier avec des choux à la crème. La toque change de tête selon ta note.</p></header>
+        <div class="demo rate">
+          <div class="rface"><div class="czlogo sm" id="rLogo" aria-hidden="true"></div><p class="rbub" id="rBub">Et toi, t'as aimé&nbsp;?</p></div>
+          <div class="rrow" id="rate" role="radiogroup" aria-label="Note de l'atelier"></div>
+          <p class="ravg"><b id="rAvg">4,6</b>/5 · <span id="rN">312</span> avis</p>
+        </div>
+        <div class="recipe"><span><b>Choux</b> 5, saut en cascade</span><span><b>Visage</b> 4 humeurs</span></div>
+      </article>
+
+      <article class="fiche" id="f-slots">
+        <header><span class="no">18</span><h3>Créneaux qui se réservent</h3><p>Réserve&nbsp;: le compteur de places défile, un tampon «&nbsp;Réservé&nbsp;» tombe. À zéro, c'est complet.</p></header>
+        <div class="demo slots" id="slots">
+          <div class="slot" data-n="3"><span class="date"><small>SAM</small><b>12</b><small>DÉC</small></span><img src="assets/cz/ph-dome-chocolat.jpg" alt=""><div><h4>Dôme chocolat framboise</h4><p>Apprentis · 14 h à 16 h</p></div><span class="places"><b>3</b> places</span><button class="btn small choc">Réserver</button><i class="stamp">Réservé</i></div>
+          <div class="slot" data-n="1"><span class="date"><small>MER</small><b>16</b><small>DÉC</small></span><img src="assets/cz/ph-verrines-fraise.jpg" alt=""><div><h4>Verrines fraise et yaourt</h4><p>Duo parent enfant · 15 h</p></div><span class="places"><b>1</b> place</span><button class="btn small choc">Réserver</button><i class="stamp">Réservé</i></div>
+          <div class="slot" data-n="2"><span class="date"><small>SAM</small><b>19</b><small>DÉC</small></span><img src="assets/cz/ph-entremets-pecan.jpg" alt=""><div><h4>Entremets noix de pécan</h4><p>Cours adulte · 10 h à 13 h</p></div><span class="places"><b>2</b> places</span><button class="btn small choc">Réserver</button><i class="stamp">Réservé</i></div>
+        </div>
+        <div class="recipe"><span><b>Compteur</b> chiffres qui défilent</span><span><b>Tampon</b> chute + rebond</span></div>
+      </article>
+
+      <article class="fiche" id="f-faq">
+        <header><span class="no">19</span><h3>FAQ à tentacule</h3><p>Une tentacule se déroule le long de la réponse ouverte, ventouses blanches comme sur les tentacules de la DA.</p></header>
+        <div class="demo faqd"><div class="faq" id="faq">
+          <div class="qa"><button class="q" aria-expanded="false"><img src="assets/cz/p-chou.svg" alt="">Dès quel âge on vient&nbsp;?</button><div class="aw"><div class="ain"><svg class="tent" aria-hidden="true"><path/></svg><div class="ans">Dès 4 ans en duo avec un parent, dès 6 ans en apprenti. Les cours adultes sont ouverts à tous.</div></div></div></div>
+          <div class="qa"><button class="q" aria-expanded="false"><img src="assets/cz/p-macaron-citron.svg" alt="">Moins sucré, c'est moins bon&nbsp;?</button><div class="aw"><div class="ain"><svg class="tent" aria-hidden="true"><path/></svg><div class="ans">Non&nbsp;: les fruits de saison et les épices font le travail. On enlève environ un tiers du sucre ajouté.</div></div></div></div>
+          <div class="qa"><button class="q" aria-expanded="false"><img src="assets/cz/p-eclair.svg" alt="">On repart avec quoi&nbsp;?</button><div class="aw"><div class="ain"><svg class="tent" aria-hidden="true"><path/></svg><div class="ans">Avec son dessert, la fiche recette pour le refaire à la maison et une étoile sur sa carte.</div></div></div></div>
+          <div class="qa"><button class="q" aria-expanded="false"><img src="assets/cz/p-cupcake.svg" alt="">Où ont lieu les ateliers&nbsp;?</button><div class="aw"><div class="ain"><svg class="tent" aria-hidden="true"><path/></svg><div class="ans">À Troyes, dans une cuisine équipée pour huit personnes. Le tablier est prêté.</div></div></div></div>
+        </div></div>
+        <div class="recipe"><span><b>Courbure</b> 3,6 π → 1,7 π</span><span><b>Couleurs</b> pâte + ventouses blanc crème</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 20 · MER DE CHOCOLAT =============== -->
+<footer class="mer" id="mer">
+  <div class="sea" id="sea">
+    <canvas class="back" aria-hidden="true"></canvas>
+    <img class="rise" id="rise" src="assets/cz/t-crochet.svg" alt="" aria-hidden="true">
+    <canvas class="front" aria-hidden="true"></canvas>
+    <p class="seacap"><span class="no">20</span> Mer de chocolat · remue, clique, plonge les gâteaux</p>
+  </div>
+  <div class="foot">
+    <div class="wrap fgrid">
+      <div class="fbrand">
+        <div class="frow"><span class="czlogo xs" aria-hidden="true"></span><b>Chou'zy</b></div>
+        <p>Des goûters et des desserts moins sucrés, aussi bons, qu'on refait à la maison.</p>
+      </div>
+      <div><h5>Ce labo</h5><p>Volume 3 du labo de composants animés pour la SAE 301. DA finale «&nbsp;Chou'zy&nbsp;»&nbsp;: logo Toque vivante, favicon, vague, tentacules Coin, Enroulée, Bordure et Crochet. Palettes Chocolats et Pâtes &amp; crèmes du concept Lilian.</p></div>
+      <div><h5>Les autres volumes</h5><p><a href="index.html">Vol. 1 · Huit mains</a><br><a href="chocolaterie.html">Vol. 2 · La chocolaterie</a></p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/h8-base.js"></script>
+<script src="js/cz-base.js"></script>
+<script src="js/cz-ui.js"></script>
+<script src="js/cz-jeux.js"></script>
+</body>
+</html>

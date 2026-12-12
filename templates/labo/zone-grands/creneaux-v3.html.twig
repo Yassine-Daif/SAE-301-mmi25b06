@@ -1,0 +1,34 @@
+{% extends 'labo/zone-grands/_layout.html.twig' %}
+{% set actif = 'grands-creneaux.html' %}
+{% block title %}Les créneaux qui vous arrangent · V3{% endblock %}
+{% block page %}grands-creneaux-v3{% endblock %}
+
+{% block main %}
+<div class="wrap v3">
+  <aside class="card dispo">
+    <h2>Quand êtes-vous libre ?</h2>
+    <p>Cochez une fois, on vous montre ce qui vous arrange.</p>
+    <div class="dgrid" id="dgrid"><span></span><span class="hd">Matin</span><span class="hd">Après-midi</span><span class="hd">Soir</span>
+      <span class="dn">Lundi</span><button class="cell" data-k="0-0" aria-pressed="false" aria-label="Lundi matin"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="0-1" aria-pressed="false" aria-label="Lundi après-midi"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="0-2" aria-pressed="false" aria-label="Lundi soir"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="dn">Mardi</span><button class="cell" data-k="1-0" aria-pressed="false" aria-label="Mardi matin"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="1-1" aria-pressed="false" aria-label="Mardi après-midi"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="1-2" aria-pressed="true" aria-label="Mardi soir"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="dn">Mercredi</span><button class="cell" data-k="2-0" aria-pressed="false" aria-label="Mercredi matin"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="2-1" aria-pressed="true" aria-label="Mercredi après-midi"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="2-2" aria-pressed="false" aria-label="Mercredi soir"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="dn">Jeudi</span><button class="cell" data-k="3-0" aria-pressed="false" aria-label="Jeudi matin"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="3-1" aria-pressed="false" aria-label="Jeudi après-midi"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="3-2" aria-pressed="false" aria-label="Jeudi soir"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="dn">Vendredi</span><button class="cell" data-k="4-0" aria-pressed="false" aria-label="Vendredi matin"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="4-1" aria-pressed="false" aria-label="Vendredi après-midi"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="4-2" aria-pressed="false" aria-label="Vendredi soir"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="dn">Samedi</span><button class="cell" data-k="5-0" aria-pressed="true" aria-label="Samedi matin"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="5-1" aria-pressed="true" aria-label="Samedi après-midi"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="5-2" aria-pressed="false" aria-label="Samedi soir"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="dn">Dimanche</span><button class="cell" data-k="6-0" aria-pressed="false" aria-label="Dimanche matin"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="6-1" aria-pressed="false" aria-label="Dimanche après-midi"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cell" data-k="6-2" aria-pressed="false" aria-label="Dimanche soir"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <label class="switch"><input type="checkbox" checked><span class="tr"></span>Prévenez-moi quand un créneau s'ouvre</label>
+    <button class="btn choc " id="save"><svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>Enregistrer mes préférences</span></button>
+    <p class="saved" id="saved" aria-live="polite">C'est enregistré, la toque garde l'œil ouvert.</p>
+  </aside>
+  <section>
+    <h1 class="mh"><span class="num" id="num">5</span> <span id="numTxt">créneaux vous arrangent</span> cette semaine</h1>
+    <div id="matches"></div>
+  </section>
+</div>
+<script type="application/json" id="matchData">[{"k":"1-2","d":"Mardi 8 · 19 h","t":"Tarte fine aux pommes","w":"Adulte · 75 €"},{"k":"2-1","d":"Mercredi 9 · 14 h","t":"Cookies géants","w":"Léna · 48 €"},{"k":"5-0","d":"Samedi 12 · 10 h","t":"Petits chefs en duo","w":"Théo et vous · 52 €"},{"k":"5-1","d":"Samedi 12 · 14 h","t":"Muffins arc-en-ciel","w":"Léna · 48 €"},{"k":"5-1","d":"Samedi 12 · 16 h","t":"Tarte en famille","w":"Toute la famille · 85 €"},{"k":"3-2","d":"Jeudi 10 · 19 h","t":"Soirée avec Julie, diététicienne","w":"Adulte · 59 €"},{"k":"4-2","d":"Vendredi 11 · 18 h 30","t":"Truffes express","w":"Adulte · 39 €"},{"k":"2-0","d":"Mercredi 9 · 10 h","t":"Petits chefs en duo","w":"Théo et vous · 52 €"}]</script>
+{% endblock %}
+
+{% block pager %}
+<nav class="mq" aria-label="Maquettes"><a href="grands-creneaux-v2.html" title="Maquette précédente">‹</a><span><a href="grands.html" style="display:inline;background:none;width:auto;height:auto">Maquettes</a> · 6/11</span><a href="grands-resa-1.html" title="Maquette suivante">›</a></nav>
+{% endblock %}
