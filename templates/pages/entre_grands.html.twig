@@ -1,0 +1,131 @@
+{#
+    Espace adultes (maquette « 08 · L'espace adultes ») : les cours de pâtisserie classique avec moins de sucre.
+    La lettre d'information de la maquette est remplacée par la liste des cours (pas d'envoi de newsletter).
+#}
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Cours de pâtisserie pour adultes{% endblock %}
+{% block description %}Cours de pâtisserie pour adultes à Troyes : éclairs, tartes, entremets avec moins de sucre. 3 heures, 8 personnes au plus, la fiche recette à emporter.{% endblock %}
+{% block image_partage %}images/cz/ph-eclairs.jpg{% endblock %}
+
+{% macro nappe(haut, bas, gouttes = false) %}
+    <div class="nappe" aria-hidden="true" data-controller="nappe" data-nappe-haut-value="var(--cz-{{ haut }})"
+         data-nappe-bas-value="var(--cz-{{ bas }})"{% if gouttes %} data-nappe-gouttes-value="true"{% endif %}></div>
+{% endmacro %}
+
+{% block principal %}
+    <section class="section section-fond" aria-labelledby="titre-grands">
+        <div class="conteneur">
+            {{ include('partials/_messages.html.twig') }}
+            <div class="heros">
+                <div>
+                    <span class="surtitre">Cours adultes · Troyes</span>
+                    <h1 id="titre-grands" data-controller="titre">Les classiques de la pâtisserie, avec moins de sucre.</h1>
+                    <p>Éclairs, tartes, entremets. En trois heures, vous apprenez le bon geste et vous repartez avec la recette pour la refaire chez vous.</p>
+                    <div class="actions">
+                        <a class="bouton" href="#titre-prochains">Voir les prochains cours</a>
+                        <a class="bouton bouton-secondaire" href="{{ path('app_offrir') }}">Offrir un cours</a>
+                    </div>
+                    <dl class="chiffres">
+                        <div><dt>3 h</dt><dd>par cours</dd></div>
+                        <div><dt>8</dt><dd>personnes au plus</dd></div>
+                        <div><dt>Fiche</dt><dd>recette à emporter</dd></div>
+                    </dl>
+                </div>
+                <div class="heros-photo">
+                    <img src="{{ asset('images/cz/ph-eclairs.jpg') }}" alt="Trois éclairs glacés : fruits rouges, pistache et chocolat" width="1200" height="900">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{ _self.nappe('fond', 'creme') }}
+    <section class="section section-creme" aria-labelledby="titre-prochains">
+        <div class="conteneur">
+            <div class="entete-section">
+                <div><span class="surtitre">Ce mois-ci</span><h2 id="titre-prochains">Les prochains cours</h2></div>
+                <a class="lien-fleche" href="{{ path('app_creneaux', {public: 'adulte'}) }}">Tout le calendrier</a>
+            </div>
+            {% if prochains %}
+                <div class="grille-3">
+                    {% for creneau in prochains %}
+                        {% set activite = creneau.activite %}
+                        <article class="carte carte-photo">
+                            <img class="photo-carte" src="{{ photo(activite) }}" alt="" width="800" height="600" loading="lazy" decoding="async">
+                            <div class="corps">
+                                <span class="etiquette" style="align-self: start">{{ activite.niveauLibelle }}</span>
+                                <h3><a href="{{ path('app_atelier', {slug: activite.slug}) }}">{{ activite.titre }}</a></h3>
+                                <p class="texte-doux">{{ activite.accroche }}</p>
+                                <p><strong>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM · H'h'mm", locale: 'fr')|capitalize }} à {{ creneau.fin|format_datetime(pattern: "H'h'mm", locale: 'fr') }}</strong></p>
+                                <div class="bas ligne-entre">
+                                    <twig:Places :creneau="creneau" />
+                                    <a class="bouton bouton-petit" href="{{ path('app_reservation_participants', {id: creneau.id}) }}">Réserver<span class="visuellement-cache"> : {{ activite.titre }}</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Les prochaines dates arrivent bientôt. Appelez-nous au 03 25 00 00 00 pour être prévenu.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    {{ _self.nappe('creme', 'fond') }}
+    <section class="section section-fond" aria-labelledby="titre-facon">
+        <div class="conteneur">
+            <span class="surtitre">Notre façon de faire</span>
+            <h2 id="titre-facon">Moins de sucre, sans perdre le goût</h2>
+            <ol class="grille-3 liste-simple" style="margin-top: 1.5rem">
+                {% for etape in [
+                    ['Le sucre juste', 'On retire le sucre qui ne sert à rien et on garde celui qui tient la texture.'],
+                    ['Les fruits de saison', 'Leur goût sucré naturel remplace une partie du sucre ajouté.'],
+                    ['Une recette à refaire', 'Chaque cours finit avec une fiche simple, pensée pour votre cuisine.'],
+                ] %}
+                    <li class="carte etape-carte"><span class="numero">{{ loop.index }}</span><h3>{{ etape[0] }}</h3><p class="texte-doux">{{ etape[1] }}</p></li>
+                {% endfor %}
+            </ol>
+
+            <a class="carte carte-photo bandeau-enfants" href="{{ path('app_enfants') }}">
+                <img class="photo-carte" src="{{ asset('images/cz/ph-fondant-framboise.jpg') }}" alt="" width="800" height="600" loading="lazy">
+                <div class="corps">
+                    <span class="surtitre">Pour vos enfants</span>
+                    <h2>Ils cuisinent aussi</h2>
+                    <p class="texte-doux">Les apprentis de 6 à 11 ans cuisinent seuls avec un pâtissier. En duo, dès 4 ans, vous cuisinez ensemble.</p>
+                    <span class="bouton bouton-secondaire" style="align-self: start">Voir l'espace enfants</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    {{ _self.nappe('fond', 'chocolat-lait', true) }}
+    <section class="section section-choc" aria-labelledby="titre-offrir">
+        <div class="conteneur deux-colonnes" style="align-items: center">
+            <div>
+                <span class="surtitre">Offrir</span>
+                <h2 id="titre-offrir">Offrez un cours de pâtisserie</h2>
+                <p>La carte cadeau est valable un an, sur tous les cours adultes et les ateliers enfants. Elle arrive par e-mail, prête à imprimer.</p>
+                <a class="bouton bouton-secondaire" href="{{ path('app_offrir') }}">Offrir une carte cadeau</a>
+            </div>
+            <div class="carte-cadeau-visuel" aria-hidden="true">
+                {{ include('partials/_logo.html.twig') }}
+                <div><strong>Carte cadeau</strong><span>Un cours au choix chez Chou'zy</span></div>
+            </div>
+        </div>
+    </section>
+
+    {{ _self.nappe('chocolat-lait', 'fond') }}
+    <section class="section section-fond" aria-labelledby="titre-tous">
+        <div class="conteneur">
+            <div class="entete-section">
+                <div><span class="surtitre">Au programme</span><h2 id="titre-tous">Tous les cours adultes</h2></div>
+                <a class="lien-fleche" href="{{ path('app_ateliers', {public: 'adulte'}) }}">Filtrer les ateliers</a>
+            </div>
+            <div class="grille-3">
+                {% for activite in cours %}
+                    <twig:CarteAtelier :activite="activite" titreNiveau="h3" />
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

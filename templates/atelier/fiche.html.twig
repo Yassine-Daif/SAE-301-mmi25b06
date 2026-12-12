@@ -56,6 +56,7 @@
             {% else %}
                 <ul class="liste-simple">
                     {% for creneau in creneaux %}
+                        {% if loop.index == 5 %}</ul><details class="plus-de-dates"><summary class="pastille">Voir {{ creneaux|length - 4 }} autre{{ creneaux|length > 5 ? 's' }} date{{ creneaux|length > 5 ? 's' }}</summary><ul class="liste-simple">{% endif %}
                         <li class="pile">
                             <div class="ligne-entre">
                                 <strong>{{ creneau.debut|format_datetime(pattern: "EEE d MMM · H'h'mm", locale: 'fr')|capitalize }} à {{ creneau.fin|format_datetime(pattern: "H'h'mm", locale: 'fr') }}</strong>
@@ -75,6 +76,7 @@
                         </li>
                     {% endfor %}
                 </ul>
+                {% if creneaux|length > 4 %}</details>{% endif %}
             {% endif %}
         </aside>
     </div>

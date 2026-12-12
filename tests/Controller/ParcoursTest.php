@@ -26,7 +26,7 @@ final class ParcoursTest extends WebTestCase
 
     public static function pagesPubliques(): iterable
     {
-        foreach (['/', '/ateliers', '/creneaux', '/offres', '/recettes', '/partenaires', '/boutique', '/panier', '/connexion', '/inscription', '/confort', '/offrir', '/enfants', '/enfants/labo', '/enfants/jeux'] as $url) {
+        foreach (['/', '/ateliers', '/creneaux', '/offres', '/recettes', '/partenaires', '/boutique', '/panier', '/connexion', '/inscription', '/confort', '/offrir', '/enfants', '/enfants/labo', '/enfants/jeux', '/entre-grands', '/qui-sommes-nous', '/contact', '/accessibilite', '/mentions-legales', '/confidentialite'] as $url) {
             yield $url => [$url];
         }
     }
@@ -166,6 +166,34 @@ final class ParcoursTest extends WebTestCase
 
         self::em()->clear();
         self::assertSame($stock - 2, self::em()->getRepository(Produit::class)->findOneBy(['slug' => 'carnet-recettes'])->getStock());
+    }
+
+    public function testEntreeEnfantsSansDemanderLAge(): void
+    {
+        $crawler = $this->client->request('GET', '/enfants');
+        self::assertSelectorTextContains('.portes-fouet', 'On cuisine à deux');
+        self::assertStringNotContainsString(' ans', $crawler->filter('.portes-fouet')->text());
+
+        $this->client->submit($crawler->selectButton('On cuisine à deux')->form());
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('.interrupteur-mode [aria-pressed="true"]', 'À deux');
+
+        // L'enfant passe en « tout seul » sans quitter la page où il est.
+        $crawler = $this->client->request('GET', '/enfants/recettes');
+        $this->client->submit($crawler->selectButton('Tout seul')->form());
+        self::assertResponseRedirects('/enfants/recettes');
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('.interrupteur-mode [aria-pressed="true"]', 'Tout seul');
+
+        // L'accueil se souvient de la porte choisie.
+        $this->client->request('GET', '/');
+        self::assertSelectorTextContains('.retour-porte', 'Retourner en cuisine');
+    }
+
+    public function testPageIntrouvableALaDa(): void
+    {
+        $this->client->request('GET', '/cette-page-n-existe-pas');
+        self::assertResponseStatusCodeSame(404);
     }
 
     private function entrerDansLaZone(int $profil): void

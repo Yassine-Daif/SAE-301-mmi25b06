@@ -8,7 +8,7 @@
         {% for recette in recettes %}
             {% set faite = profil_enfant and recette.id in profil_enfant.recettesTerminees|map(r => r.recette.id) %}
             <a class="carte pile" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}">
-                <span class="cadre-tartelette"><img src="{{ photo(recette) }}" alt=""></span>
+                <span class="cadre-tartelette"><img src="{{ photo(recette) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                 <strong>{{ recette.titre }}</strong>
                 <span>{{ recette.dureeMinutes|duree }} · <span aria-hidden="true">{% for i in 1..recette.difficulte %}⭐{% endfor %}</span><span class="visuellement-cache"> difficulté {{ recette.difficulte }} sur 3</span></span>
                 {% if faite %}<span class="etiquette">Déjà faite ✓</span>{% endif %}

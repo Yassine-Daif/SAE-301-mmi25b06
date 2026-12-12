@@ -7,6 +7,7 @@
     <twig:FilAriane :liens="{'Recettes': path('app_recettes'), (recette.titre): null}" />
     <div class="deux-colonnes">
         <article class="pile">
+            <img class="vignette vignette-large" src="{{ photo(recette) }}" alt="" width="1200" height="900" decoding="async">
             <h1>{{ recette.titre }}</h1>
             <p>{{ recette.resume }}</p>
             <p class="ligne">

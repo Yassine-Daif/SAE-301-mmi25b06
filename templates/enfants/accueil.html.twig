@@ -49,7 +49,7 @@
                 <div class="grille-3">
                     {% for recette in recettes %}
                         <a class="carte centre" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}">
-                            <span class="cadre-tartelette"><img src="{{ photo(recette) }}" alt=""></span>
+                            <span class="cadre-tartelette"><img src="{{ photo(recette) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
                             <h3>{{ recette.titre }}</h3>
                             <span class="etoiles-ligne" style="justify-content: center">
                                 {% for i in 1..3 %}<span class="etoile{{ i > recette.difficulte ? ' etoile-vide' }}" aria-hidden="true"></span>{% endfor %}
@@ -69,9 +69,9 @@
         <div class="conteneur">
             <h2 id="titre-coins" class="centre">Et aussi…</h2>
             <div class="grille-3">
-                <a class="carte grosse-tuile" href="{{ path('app_enfants_defi') }}"><span aria-hidden="true">⭐</span> Le défi{{ defi ? ' : ' ~ defi.titre }}</a>
-                <a class="carte grosse-tuile" href="{{ path('app_enfants_jeux') }}"><span aria-hidden="true">🎮</span> Les jeux de Chou'zy</a>
-                <a class="carte grosse-tuile" href="{{ path('app_enfants_labo') }}"><span aria-hidden="true">🧪</span> Le labo du poulpe</a>
+                <a class="carte grosse-tuile" href="{{ path('app_enfants_defi') }}"><img src="{{ asset('images/cz/p-cupcake.svg') }}" alt="" width="64" height="64"> Le défi{{ defi ? ' : ' ~ defi.titre }}</a>
+                <a class="carte grosse-tuile" href="{{ path('app_enfants_jeux') }}"><img src="{{ asset('images/cz/p-donut.svg') }}" alt="" width="64" height="64"> Les jeux de Chou'zy</a>
+                <a class="carte grosse-tuile" href="{{ path('app_enfants_labo') }}"><img src="{{ asset('images/cz/p-macaron-rose.svg') }}" alt="" width="64" height="64"> Le labo du poulpe</a>
             </div>
         </div>
     </section>

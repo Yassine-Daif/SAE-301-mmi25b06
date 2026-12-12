@@ -1,17 +1,14 @@
 # Ce qui reste à faire
 
 État au 12 décembre 2026. Le socle demandé fonctionne en local (Docker) avec la V1 de la DA,
-et 52 tests automatiques passent. Rien n'est en ligne.
+et 60 tests automatiques passent. Rien n'est en ligne.
 
 ## À faire pour la version finale
 
-- **Ajuster la V1 de l'intégration.** La DA officielle est appliquée à tout le site
-  (`assets/styles/da-chouzy.css` pour les couleurs, `assets/styles/app.css` pour le reste).
-  L'accueil commun et l'accueil de la zone enfants suivent les maquettes « Composition final DA ».
-  À reprendre avec l'équipe : une page dédiée « espace adultes » (maquette 08, pour l'instant le
-  catalogue filtré sur les adultes), les pages intérieures de la zone enfants (badges, défi, labo),
-  le menu sur mobile, et les autres composants de Lilian (carrousel présentoir, champ à
-  tentacule, tablette à gratter, FAQ à tentacule).
+- **Suivre l'audit (`AUDIT.md`).** Les bugs visuels, le SEO de base et les pages manquantes sont
+  corrigés. Restent : convertir les photos en WebP ou AVIF, faire un audit RGAA complet,
+  compléter les mentions légales (SIRET, hébergeur), et les composants de Lilian pas encore
+  utilisés (carrousel présentoir, champ à tentacule, tablette à gratter, FAQ à tentacule).
 - **Images.** Sans image envoyée depuis le back-office, les pages prennent une photo de la DA
   choisie d'après le titre (fonction Twig `photo()`), ou une pâtisserie dessinée pour les
   produits (`illustration()`). Les vraies photos s'ajoutent depuis le back-office et sont

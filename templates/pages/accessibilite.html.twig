@@ -1,0 +1,25 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Accessibilité{% endblock %}
+{% block description %}Ce que fait le site Chou'zy pour être utilisable par tous : mode confort, contraste renforcé, navigation au clavier, animations réduites.{% endblock %}
+
+{% block contenu %}
+    <div class="page-texte">
+        <h1>Accessibilité</h1>
+        <p>Chou'zy accueille les enfants dès 4 ans et les grands-parents. Le site doit donc être facile à lire et à utiliser pour tout le monde.</p>
+
+        <h2>Ce que le site propose</h2>
+        <ul>
+            <li><strong>Mode confort</strong> : le bouton <b>Aa</b> en haut de chaque page agrandit les textes et les boutons. Les <a href="{{ path('app_confort') }}">réglages d'affichage</a> permettent de choisir la taille (jusqu'à 200 %) et un contraste renforcé.</li>
+            <li><strong>Clavier</strong> : toutes les pages se parcourent avec la touche Tab. Un lien « Aller au contenu » permet de sauter le menu.</li>
+            <li><strong>Animations</strong> : si votre appareil demande moins d'animations, le site les arrête.</li>
+            <li><strong>Zone enfants</strong> : les étapes des recettes peuvent être lues à voix haute (bouton « Écouter »).</li>
+        </ul>
+
+        <h2>État de conformité</h2>
+        <p>Le site n'a pas encore été audité selon le RGAA. Cet audit est prévu avant la mise en ligne.</p>
+
+        <h2>Signaler un problème</h2>
+        <p>Si une page vous pose problème, appelez-nous au <a href="tel:+33325000000">03 25 00 00 00</a> : nous vous aiderons à réserver et nous corrigerons la page.</p>
+    </div>
+{% endblock %}

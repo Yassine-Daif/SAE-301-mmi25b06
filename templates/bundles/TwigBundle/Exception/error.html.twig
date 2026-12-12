@@ -1,0 +1,25 @@
+{#
+    Page d'erreur générique (500…). Elle n'hérite pas du layout : le layout appelle la base de données
+    (panier, compte), qui est peut-être la cause de l'erreur.
+#}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oups · Chou'zy</title>
+    <style>
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #F1DDBA; color: #432617; font: 1.1rem/1.6 system-ui, sans-serif; text-align: center; padding: 1rem; }
+        h1 { font-size: 2rem; margin: .5rem 0; }
+        a { display: inline-block; margin-top: 1rem; padding: .8rem 1.4rem; border-radius: 14px; background: #5B2C19; color: #FFFBF0; font-weight: 700; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <main>
+        <p style="font-size: 4rem; margin: 0" aria-hidden="true">🧁</p>
+        <h1>Oups, le gâteau est retombé.</h1>
+        <p>Une erreur est survenue de notre côté (code {{ status_code }}). Réessayez dans un instant.</p>
+        <a href="/">Retour à l'accueil</a>
+    </main>
+</body>
+</html>

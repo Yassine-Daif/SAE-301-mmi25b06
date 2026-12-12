@@ -12,7 +12,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Atelier de pâtisserie healthy à Troyes{% endblock %} · Chou'zy</title>
         <meta name="description" content="{% block description %}Chou'zy, atelier de pâtisserie healthy à Troyes : ateliers enfants, en famille et adultes, recettes moins sucrées, produits bio et locaux.{% endblock %}">
+        <link rel="canonical" href="{{ url(app.request.attributes.get('_route') ?? 'app_accueil', app.request.attributes.get('_route_params') ?? {}) }}">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="fr_FR">
+        <meta property="og:site_name" content="Chou'zy">
+        <meta property="og:title" content="{{ block('title')|striptags|trim }} · Chou'zy">
+        <meta property="og:description" content="{{ block('description')|striptags|trim }}">
+        <meta property="og:image" content="{{ absolute_url(asset(block('image_partage') is defined ? block('image_partage') : 'images/cz/ph-gateau-fruits.jpg')) }}">
         <link rel="icon" href="{{ asset('images/chouzy/favicon.svg') }}">
+        {% block donnees_structurees %}{% endblock %}
         <link rel="preload" href="{{ asset('fonts/baloo-2-latin-800.woff2') }}" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="{{ asset('fonts/dm-sans-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
         {% block javascripts %}

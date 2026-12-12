@@ -15,7 +15,7 @@
             {% if etape.astuce %}<p><strong>Astuce :</strong> {{ etape.astuce }}</p>{% endif %}
         </div>
         <div class="pile">
-            <img class="vignette vignette-illustration" src="{{ illustration(recette.titre ~ n) }}" alt="">
+            <img class="vignette vignette-illustration vignette-etape" src="{{ illustration(recette.titre) }}" alt="" width="600" height="450">
             {% if etape.listeIngredients %}<ul>{% for i in etape.listeIngredients %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
             {% if etape.minuteurSecondes %}
                 <div class="panneau centre" data-controller="minuteur" data-minuteur-secondes-value="{{ etape.minuteurSecondes }}">

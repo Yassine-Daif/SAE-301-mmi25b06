@@ -1,0 +1,29 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Contact et accès{% endblock %}
+{% block description %}Contacter Chou'zy à Troyes : téléphone, adresse, horaires de l'atelier et accès pour les personnes à mobilité réduite.{% endblock %}
+
+{% block contenu %}
+    <div class="page-texte">
+        <h1>Contact et accès</h1>
+        <p>Une question sur un atelier, une réservation ou un anniversaire ? Appelez-nous ou passez à l'atelier.</p>
+    </div>
+    <div class="fiche-contact">
+        <div class="carte">
+            <h2 class="h3">Téléphone</h2>
+            <p><a href="tel:+33325000000">03 25 00 00 00</a></p>
+            <p class="texte-doux">Du mardi au samedi, de 10 h à 18 h.</p>
+        </div>
+        <div class="carte">
+            <h2 class="h3">Adresse</h2>
+            <p>12 rue de la Pâtisserie<br>10000 Troyes</p>
+            <p class="texte-doux">Parking à 100 m. Bus : arrêt Hôtel de ville.</p>
+        </div>
+        <div class="carte">
+            <h2 class="h3">Accès</h2>
+            <p>L'atelier est de plain-pied. Les plans de travail se règlent en hauteur.</p>
+            <p class="texte-doux">Le <a href="{{ path('app_confort') }}">mode confort</a> agrandit le site.</p>
+        </div>
+    </div>
+    <p class="texte-doux">Pour annuler ou reporter une réservation, passez par <a href="{{ path('app_compte_reservations') }}">vos réservations</a> : c'est immédiat.</p>
+{% endblock %}

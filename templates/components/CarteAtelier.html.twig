@@ -5,7 +5,7 @@
 {% props activite, titreNiveau = 'h2' %}
 {% set prochain = activite.creneauxAVenir|filter(c => c.reservable)|first %}
 <article class="carte carte-photo">
-    <img class="photo-carte" src="{{ photo(activite) }}" alt="" loading="lazy">
+    <img class="photo-carte" src="{{ photo(activite) }}" alt="" width="800" height="600" loading="lazy" decoding="async">
     <div class="corps">
     <div class="ligne">
         <span class="etiquette">{{ activite.publicLibelle }}</span>

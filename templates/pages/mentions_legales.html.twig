@@ -1,0 +1,33 @@
+{#
+    Modèle de mentions légales (loi pour la confiance dans l'économie numérique, article 6).
+    Les passages surlignés sont à compléter avant la mise en ligne.
+#}
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Mentions légales{% endblock %}
+{% block description %}Mentions légales du site Chou'zy : éditeur, hébergeur, propriété intellectuelle.{% endblock %}
+
+{% block contenu %}
+    <div class="page-texte">
+        <h1>Mentions légales</h1>
+
+        <h2>Éditeur du site</h2>
+        <p>Chou'zy, atelier de pâtisserie<br>
+            12 rue de la Pâtisserie, 10000 Troyes<br>
+            Téléphone : 03 25 00 00 00<br>
+            Forme juridique et SIRET : <span class="a-completer">à compléter</span><br>
+            Directeur de la publication : <span class="a-completer">à compléter</span></p>
+
+        <h2>Hébergeur</h2>
+        <p><span class="a-completer">Nom, adresse et téléphone de l'hébergeur, à compléter avant la mise en ligne.</span></p>
+
+        <h2>Projet universitaire</h2>
+        <p>Ce site a été réalisé dans le cadre de la SAE 301 du BUT MMI de l'IUT de Troyes.</p>
+
+        <h2>Propriété intellectuelle</h2>
+        <p>Les textes, le logo, la mascotte et les illustrations appartiennent à Chou'zy. Les polices Baloo 2, DM Sans et Sniglet sont sous licence SIL Open Font License.</p>
+
+        <h2>Données personnelles</h2>
+        <p>Voir la page <a href="{{ path('app_confidentialite') }}">Confidentialité</a>.</p>
+    </div>
+{% endblock %}

@@ -47,6 +47,7 @@ final class EnfantsController extends AbstractController
         if (!$this->zone->isActive()) {
             return $this->render('enfants/choisir.html.twig', ['enfants' => $this->profilsEnfants()]);
         }
+        $request->getSession()->set(AccueilController::SESSION_PORTE, 'enfants');
 
         return $this->afficher('enfants/accueil.html.twig', [
             'defi' => $defis->findEnCours(),
@@ -67,6 +68,18 @@ final class EnfantsController extends AbstractController
         }
 
         return $this->redirectToRoute('app_enfants');
+    }
+
+    /** Interrupteur « À deux / Tout seul » de l'en-tête : le mode suit l'autonomie, pas l'âge. */
+    #[Route('/mode', name: 'app_enfants_mode', methods: ['POST'])]
+    public function mode(Request $request): Response
+    {
+        if ($this->isCsrfTokenValid('enfants', $request->getPayload()->getString('_token'))) {
+            $this->zone->changerMode($request->getPayload()->getString('mode'));
+        }
+        $retour = $request->getPayload()->getString('retour');
+
+        return str_starts_with($retour, '/enfants') ? $this->redirect($retour) : $this->redirectToRoute('app_enfants');
     }
 
     #[Route('/recettes', name: 'app_enfants_recettes')]

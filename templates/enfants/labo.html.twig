@@ -20,17 +20,17 @@
 ] %}
 
 {% block contenu %}
-    <h1><span aria-hidden="true">🐙</span> Le labo du poulpe</h1>
+    <h1>Le labo du poulpe</h1>
     <p>Mets des ingrédients dans le bol. Les fruits sucrent naturellement : essaie de garder la jauge dans le vert !</p>
     <div class="labo" data-controller="labo" data-labo-max-value="60">
         <div>
             <h2>Ingrédients</h2>
             <ul class="labo-ingredients liste-simple">
                 {% for i in ingredients %}
-                    <li><button type="button" class="labo-ingredient bouton-secondaire bouton" draggable="true"
+                    <li><button type="button" class="labo-ingredient" draggable="true"
                         data-action="click->labo#ajouter dragstart->labo#prendre"
                         data-nom="{{ i.nom }}" data-sucre="{{ i.sucre }}" data-ajoute="{{ i.ajoute ? 1 : 0 }}">
-                        <span aria-hidden="true">{{ i.icone }}</span> {{ i.nom }}</button></li>
+                        <span class="labo-icone" aria-hidden="true">{{ i.icone }}</span> {{ i.nom }}</button></li>
                 {% endfor %}
             </ul>
         </div>

@@ -1,0 +1,12 @@
+# Pages privées ou sans intérêt pour les moteurs de recherche.
+User-agent: *
+Disallow: /admin
+Disallow: /compte
+Disallow: /panier
+Disallow: /commande
+Disallow: /reservation
+Disallow: /profils
+Disallow: /espace
+Disallow: /enfants/quitter
+Disallow: /labo
+Disallow: /labo-fichiers/

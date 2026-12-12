@@ -1,17 +1,34 @@
 {% extends 'layouts/grands.html.twig' %}
 
+{% block description %}Offrez un atelier de pâtisserie healthy à Troyes : une carte cadeau valable un an, envoyée par e-mail ou à imprimer.{% endblock %}
+
 {% block title %}Offrir un atelier{% endblock %}
+
+{% macro tuiles(champ) %}
+    <fieldset class="tuiles-choix">
+        <legend>{{ champ.vars.label }}</legend>
+        {{ form_errors(champ) }}
+        {% for choix in champ %}
+            {% set morceaux = choix.vars.label|split(' · ') %}
+            <label class="tuile-choix">
+                {{ form_widget(choix) }}
+                <strong>{{ morceaux|first }}</strong>
+                {% if morceaux|length > 1 %}<span>{{ morceaux|last }}</span>{% endif %}
+            </label>
+        {% endfor %}
+    </fieldset>
+{% endmacro %}
 
 {% block contenu %}
     <h1>Offrir un atelier</h1>
     <p>La personne choisira elle-même son jour. Valable 1 an.</p>
     {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
         {{ form_errors(form) }}
-        {{ form_row(form.tarif) }}
+        {{ _self.tuiles(form.tarif) }}
         {{ form_row(form.montantLibre) }}
         {{ form_row(form.destinataire) }}
         {{ form_row(form.message, {attr: {placeholder: 'Pour mon petit chef préféré. Bisous, Mamie.'}}) }}
-        {{ form_row(form.envoi) }}
+        {{ _self.tuiles(form.envoi) }}
         {{ form_row(form.emailDestinataire) }}
         <button type="submit" class="bouton-large">Continuer vers le paiement</button>
     {{ form_end(form) }}

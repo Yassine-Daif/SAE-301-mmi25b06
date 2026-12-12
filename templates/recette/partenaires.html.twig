@@ -2,13 +2,15 @@
 
 {% block title %}Événements et partenaires{% endblock %}
 
+{% block description %}Soirées et ateliers animés par des diététiciennes et des coachs, avec leurs codes de réduction chez Chou'zy à Troyes.{% endblock %}
+
 {% block contenu %}
     <h1>Événements et partenaires</h1>
     <p>Des professionnels de la santé et du sport animent des soirées chez Chou'zy et partagent leur code de réduction.</p>
     <div class="grille">
         {% for partenaire in partenaires %}
             <article class="carte">
-                <div class="vignette" aria-hidden="true">Portrait : {{ partenaire.nom }}</div>
+                <span class="medaillon" aria-hidden="true">{{ partenaire.nom|split(' ')|map(m => m|first)|join|upper|slice(0, 2) }}</span>
                 <h2 class="h3">{{ partenaire.nom }}</h2>
                 <p class="texte-doux">{{ partenaire.metier }}</p>
                 <p>{{ partenaire.description }}</p>

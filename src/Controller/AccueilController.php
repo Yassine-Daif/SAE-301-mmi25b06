@@ -21,12 +21,15 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class AccueilController extends AbstractController
 {
     public const SESSION_PROFIL = 'profil_actif';
+    /** Dernière porte choisie (« enfants » ou « grands ») : l'accueil propose d'y retourner. */
+    public const SESSION_PORTE = 'porte';
 
     #[Route('/', name: 'app_accueil')]
-    public function index(CreneauRepository $creneaux): Response
+    public function index(CreneauRepository $creneaux, Request $request): Response
     {
         return $this->render('accueil/index.html.twig', [
             'prochains' => $creneaux->findProchains(4),
+            'porte' => $request->hasPreviousSession() ? $request->getSession()->get(self::SESSION_PORTE) : null,
         ]);
     }
 

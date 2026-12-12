@@ -124,6 +124,8 @@ docker compose down -v
   `contenu` (exemples : `templates/accueil/index.html.twig`, `templates/enfants/accueil.html.twig`).
 - Toutes les animations s'arrêtent quand le système demande moins d'animations
   (`prefers-reduced-motion`).
+- L'audit du site et ce qui a été corrigé : `AUDIT.md`. Le parcours enfant ou adulte sans demander
+  l'âge y est expliqué (section 6).
 
 ## Labo des maquettes
 

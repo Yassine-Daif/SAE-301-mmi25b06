@@ -35,6 +35,16 @@ final class ZoneEnfants
         ]);
     }
 
+    /** L'enfant passe de « à deux » à « tout seul » (ou l'inverse) sans quitter la zone. */
+    public function changerMode(string $mode): void
+    {
+        $zone = $this->requestStack->getSession()->get(self::SESSION);
+        if (null !== $zone) {
+            $zone['mode'] = self::MODE_DUO === $mode ? self::MODE_DUO : self::MODE_APPRENTI;
+            $this->requestStack->getSession()->set(self::SESSION, $zone);
+        }
+    }
+
     public function quitter(): void
     {
         $this->requestStack->getSession()->remove(self::SESSION);

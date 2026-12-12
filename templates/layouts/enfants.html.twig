@@ -27,6 +27,14 @@
                 </ul>
             </nav>
             <div class="actions">
+                {% if mode is defined %}
+                    <form method="post" action="{{ path('app_enfants_mode') }}" class="interrupteur-mode">
+                        <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
+                        <input type="hidden" name="retour" value="{{ app.request.requestUri }}">
+                        <button type="submit" name="mode" value="duo" aria-pressed="{{ mode == 'duo' ? 'true' : 'false' }}">À deux</button>
+                        <button type="submit" name="mode" value="apprenti" aria-pressed="{{ mode == 'apprenti' ? 'true' : 'false' }}">Tout seul</button>
+                    </form>
+                {% endif %}
                 {% if profil_enfant is defined and profil_enfant %}
                     <span class="salut">{{ profil_enfant.avatar }} Salut {{ profil_enfant.prenom }} !</span>
                     <a class="pastille pastille-citron" href="{{ path('app_enfants_badges') }}"><span class="etoile" aria-hidden="true"></span>{{ profil_enfant.badgesObtenus|length }} étoile{{ profil_enfant.badgesObtenus|length > 1 ? 's' }}</a>

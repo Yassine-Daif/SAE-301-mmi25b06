@@ -1,11 +1,14 @@
 {% extends 'layouts/grands.html.twig' %}
 
 {% block title %}Nos ateliers{% endblock %}
+{% block description %}Tous les ateliers de pâtisserie healthy de Chou'zy à Troyes : enfants dès 4 ans en duo, en famille, adultes et mode confort.{% endblock %}
 
 {% block contenu %}
     <h1>Nos ateliers</h1>
     <div class="avec-filtres">
         {# Filtres en GET : l'adresse se partage et le bouton Retour fonctionne. #}
+        <details class="filtres" open data-controller="replie">
+        <summary class="pastille">Filtrer les ateliers</summary>
         <form method="get" class="panneau pile" aria-label="Filtrer les ateliers">
             <fieldset>
                 <legend>Pour qui</legend>
@@ -31,6 +34,7 @@
             <button type="submit" class="bouton-large">Filtrer</button>
             <a href="{{ path('app_ateliers') }}">Effacer les filtres</a>
         </form>
+        </details>
 
         <section aria-live="polite">
             <p class="texte-doux">{{ activites|length }} atelier{{ activites|length > 1 ? 's' }} · trié{{ activites|length > 1 ? 's' }} par prochaine date</p>

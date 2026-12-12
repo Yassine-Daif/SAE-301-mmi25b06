@@ -1,7 +1,7 @@
 {# Composant <twig:CarteProduit :produit="produit" /> #}
 {% props produit %}
 <article class="carte">
-    {% if produit.image %}<img class="vignette" src="{{ photo(produit) }}" alt="" loading="lazy">{% else %}<img class="vignette vignette-illustration" src="{{ illustration(produit.nom) }}" alt="" loading="lazy">{% endif %}
+    {% if produit.image %}<img class="vignette" src="{{ photo(produit) }}" alt="" width="800" height="600" loading="lazy" decoding="async">{% else %}<img class="vignette vignette-illustration" src="{{ illustration(produit.nom) }}" alt="" width="800" height="600" loading="lazy" decoding="async">{% endif %}
     <h2 class="h3"><a href="{{ path('app_boutique_produit', {slug: produit.slug}) }}">{{ produit.nom }}</a></h2>
     <p class="texte-doux">{{ produit.categorie }}</p>
     <div class="bas ligne-entre">

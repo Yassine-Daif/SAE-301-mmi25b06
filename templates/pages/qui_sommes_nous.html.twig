@@ -1,0 +1,34 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Qui sommes-nous ?{% endblock %}
+{% block description %}Chou'zy, atelier de pâtisserie healthy à Troyes : des desserts moins sucrés, aussi bons, qu'on apprend à refaire à la maison, avec les enfants ou entre grands.{% endblock %}
+
+{% block contenu %}
+    <div class="deux-colonnes" style="align-items: center">
+        <div class="pile">
+            <span class="surtitre">Qui sommes-nous ?</span>
+            <h1>Bake it healthy &amp; easy</h1>
+            <p>Chou'zy est un atelier de pâtisserie à Troyes. On y apprend à faire des goûters et des desserts moins sucrés, aussi bons, qu'on refait ensuite à la maison.</p>
+            <p>Notre mascotte, un petit poulpe pâtissier, a huit bras : assez pour tenir le fouet, la cuillère et la main des plus petits.</p>
+        </div>
+        <span class="cadre-tartelette"><img src="{{ asset('images/cz/ph-famille.jpg') }}" alt="Une famille cuisine ensemble autour d'un plan de travail" width="800" height="800"></span>
+    </div>
+
+    <h2 style="margin-top: 3rem">Ce qui nous tient à cœur</h2>
+    <div class="grille-3">
+        <div class="carte etape-carte"><span class="numero">1</span><h3>Moins de sucre</h3><p class="texte-doux">On garde le sucre qui sert la texture, on remplace le reste par des fruits de saison.</p></div>
+        <div class="carte etape-carte"><span class="numero">2</span><h3>Tout le monde cuisine</h3><p class="texte-doux">Enfants dès 4 ans en duo, apprentis de 6 à 11 ans, familles, adultes et grands-parents en mode confort.</p></div>
+        <div class="carte etape-carte"><span class="numero">3</span><h3>Bio et local</h3><p class="texte-doux">Farines, œufs et fruits viennent de producteurs de l'Aube quand c'est possible.</p></div>
+    </div>
+
+    <div class="carte lettre-info" style="margin-top: 3rem">
+        <div>
+            <h2 class="h3">Venez cuisiner avec nous</h2>
+            <p class="texte-doux">12 rue de la Pâtisserie, 10000 Troyes.</p>
+        </div>
+        <div class="ligne">
+            <a class="bouton" href="{{ path('app_ateliers') }}">Voir les ateliers</a>
+            <a class="bouton bouton-secondaire" href="{{ path('app_contact') }}">Nous contacter</a>
+        </div>
+    </div>
+{% endblock %}

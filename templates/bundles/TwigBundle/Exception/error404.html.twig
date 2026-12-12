@@ -1,0 +1,16 @@
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block contenu %}
+    <div class="page-erreur">
+        {{ include('partials/_logo.html.twig') }}
+        <p class="code" aria-hidden="true">404</p>
+        <h1>Cette page est partie au four…</h1>
+        <p>Elle n'existe pas, ou plus. Le lien est peut-être ancien.</p>
+        <p class="ligne" style="justify-content: center">
+            <a class="bouton" href="{{ path('app_accueil') }}">Retour à l'accueil</a>
+            <a class="bouton bouton-secondaire" href="{{ path('app_ateliers') }}">Voir les ateliers</a>
+        </p>
+    </div>
+{% endblock %}

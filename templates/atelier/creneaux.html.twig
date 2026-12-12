@@ -1,6 +1,7 @@
 {% extends 'layouts/grands.html.twig' %}
 
 {% block title %}Les créneaux{% endblock %}
+{% block description %}Les créneaux de la semaine chez Chou'zy à Troyes : places restantes, mercredis, samedis et soirées.{% endblock %}
 
 {% block contenu %}
     {% set dimanche = lundi|date_modify('+6 days') %}

@@ -1,0 +1,32 @@
+{#
+    Politique de confidentialité (RGPD). Elle décrit ce que le site enregistre vraiment :
+    compte famille, profils des enfants (prénom, date de naissance, badges), réservations et commandes.
+#}
+{% extends 'layouts/grands.html.twig' %}
+
+{% block title %}Confidentialité{% endblock %}
+{% block description %}Quelles données Chou'zy enregistre, pourquoi, combien de temps, et comment exercer vos droits.{% endblock %}
+
+{% block contenu %}
+    <div class="page-texte">
+        <h1>Confidentialité</h1>
+        <p>Nous enregistrons seulement ce qui sert à réserver un atelier, à retirer une commande et à garder les étoiles des enfants.</p>
+
+        <h2>Ce que nous enregistrons</h2>
+        <ul>
+            <li><strong>Le compte famille</strong> : nom, e-mail, téléphone, mot de passe (chiffré) et code parent (chiffré).</li>
+            <li><strong>Les profils des enfants</strong> : prénom, date de naissance et badges gagnés. La date de naissance sert à proposer les bons ateliers ; le site ne la demande jamais à l'enfant.</li>
+            <li><strong>Les réservations, commandes et cartes cadeaux</strong>.</li>
+        </ul>
+        <p>Sans compte, la zone enfants ne garde rien : le choix « à deux » ou « tout seul » reste dans la session du navigateur et disparaît à sa fermeture.</p>
+
+        <h2>Cookies</h2>
+        <p>Le site utilise seulement des cookies nécessaires : la session (connexion, panier, zone enfants) et vos réglages d'affichage. Il n'y a ni publicité ni mesure d'audience, donc pas de bandeau de consentement.</p>
+
+        <h2>Durée de conservation</h2>
+        <p>Les données du compte sont gardées tant que le compte est actif, puis supprimées <span class="a-completer">3 ans</span> après la dernière activité. Les factures sont gardées 10 ans (obligation comptable).</p>
+
+        <h2>Vos droits</h2>
+        <p>Vous pouvez consulter et modifier vos informations dans <a href="{{ path('app_compte_informations') }}">votre espace</a>, et supprimer le profil d'un enfant à tout moment. Pour toute autre demande (accès, effacement, portabilité), appelez le 03 25 00 00 00. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    </div>
+{% endblock %}

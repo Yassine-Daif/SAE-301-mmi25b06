@@ -40,10 +40,25 @@ final class AppExtension
 
     private const ILLUSTRATIONS = ['eclair', 'chou', 'cookie', 'cupcake', 'donut', 'macaron-rose', 'macaron-citron', 'madeleine', 'tartelette', 'croissant', 'brownie', 'cannele', 'religieuse', 'millefeuille'];
 
-    /** {{ illustration('Fouet inox') }} : une pâtisserie dessinée de la DA, toujours la même pour un même texte. */
+    /** Pâtisserie dessinée choisie par mot-clé, avant le choix au hasard (même ordre que PHOTOS). */
+    private const ILLUSTRATIONS_MOTS = [
+        'cookie' => 'cookie', 'muffin' => 'cupcake', 'cupcake' => 'cupcake', 'chocolat' => 'macaron-choco', 'truffe' => 'macaron-choco',
+        'citron' => 'tarte-citron', 'tarte' => 'tartelette', 'pomme' => 'tartelette', 'éclair' => 'eclair', 'chou' => 'chou',
+        'madeleine' => 'madeleine', 'banane' => 'cupcake', 'gâteau' => 'gateau', 'bûche' => 'gateau', 'moule' => 'madeleine',
+        'tablier' => 'chou', 'carnet' => 'macaron-rose', 'livre' => 'macaron-rose', 'fouet' => 'religieuse',
+    ];
+
+    /** {{ illustration('Moule à muffins') }} : une pâtisserie dessinée de la DA, toujours la même pour un même texte. */
     #[AsTwigFunction('illustration')]
     public function illustration(string $texte): string
     {
+        $minuscules = mb_strtolower($texte);
+        foreach (self::ILLUSTRATIONS_MOTS as $mot => $dessin) {
+            if (str_contains($minuscules, $mot)) {
+                return $this->packages->getUrl(\sprintf('images/cz/p-%s.svg', $dessin));
+            }
+        }
+
         return $this->packages->getUrl(\sprintf('images/cz/p-%s.svg', self::ILLUSTRATIONS[crc32($texte) % \count(self::ILLUSTRATIONS)]));
     }
 

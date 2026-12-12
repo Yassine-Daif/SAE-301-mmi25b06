@@ -1,6 +1,7 @@
 {% extends 'layouts/grands.html.twig' %}
 
 {% block title %}Recettes{% endblock %}
+{% block description %}Les recettes moins sucrées des ateliers Chou'zy, à refaire à la maison : cookies, muffins, truffes.{% endblock %}
 
 {% block contenu %}
     <h1>Recettes</h1>
@@ -8,7 +9,7 @@
     <div class="grille">
         {% for recette in recettes %}
             <article class="carte">
-                <img class="vignette" src="{{ photo(recette) }}" alt="" loading="lazy">
+                <img class="vignette" src="{{ photo(recette) }}" alt="" width="800" height="600" loading="lazy" decoding="async">
                 <h2 class="h3"><a href="{{ path('app_recette', {slug: recette.slug}) }}">{{ recette.titre }}</a></h2>
                 <p>{{ recette.resume }}</p>
                 <p class="texte-doux bas">{{ recette.dureeMinutes|duree }} · {{ recette.portions }} parts{{ recette.sucreEnMoins ? ' · −' ~ recette.sucreEnMoins ~ ' % de sucre' }}</p>

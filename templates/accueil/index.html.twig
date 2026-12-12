@@ -1,11 +1,27 @@
 {#
     Entrée commune (maquette « Composition final DA », page d'accueil commune).
-    On n'y demande pas l'âge : chacun choisit sa porte (apprenti pâtissier ou entre grands).
+    On n'y demande pas l'âge : chacun choisit sa porte selon son envie (cuisiner et gagner des étoiles,
+    ou réserver et cuisiner entre grands). Le site se souvient de la dernière porte (session).
     Les sections pleine largeur sont reliées par des nappages qui ondulent (couleur du bloc du dessus).
 #}
 {% extends 'layouts/grands.html.twig' %}
 
 {% block title %}Atelier de pâtisserie healthy à Troyes{% endblock %}
+
+{% block donnees_structurees %}
+    <script type="application/ld+json">
+        {{ {
+            '@context': 'https://schema.org',
+            '@type': 'LocalBusiness',
+            'name': "Chou'zy",
+            'description': 'Atelier de pâtisserie healthy à Troyes : ateliers enfants, en famille et adultes, desserts moins sucrés.',
+            'url': url('app_accueil'),
+            'image': absolute_url(asset('images/cz/ph-gateau-fruits.jpg')),
+            'telephone': '+33325000000',
+            'address': {'@type': 'PostalAddress', 'streetAddress': '12 rue de la Pâtisserie', 'postalCode': '10000', 'addressLocality': 'Troyes', 'addressCountry': 'FR'},
+        }|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }}
+    </script>
+{% endblock %}
 
 {% macro nappe(haut, bas, gouttes = false) %}
     <div class="nappe" aria-hidden="true" data-controller="nappe" data-nappe-haut-value="var(--cz-{{ haut }})"
@@ -16,6 +32,13 @@
     <section class="section section-fond" aria-labelledby="titre-accueil">
         <div class="conteneur">
             {{ include('partials/_messages.html.twig') }}
+            {% if porte == 'enfants' %}
+                <a class="carte carte-mise-en-avant retour-porte" href="{{ path('app_enfants') }}">
+                    {{ include('partials/_logo.html.twig') }}
+                    <span><strong>Re-bonjour, petit chef !</strong> Ta cuisine t'attend.</span>
+                    <span class="bouton bouton-enfant">Retourner en cuisine</span>
+                </a>
+            {% endif %}
             <div class="heros">
                 <div>
                     <span class="surtitre">Atelier de pâtisserie healthy · Troyes</span>
@@ -43,17 +66,17 @@
     {{ _self.nappe('fond', 'burlywood') }}
     <section class="section section-burly" aria-labelledby="titre-portes">
         <div class="conteneur">
-            <div class="centre"><span class="surtitre">Pour qui ?</span><h2 id="titre-portes">Choisis ta porte</h2></div>
+            <div class="centre"><span class="surtitre">Aujourd'hui, tu as envie de…</span><h2 id="titre-portes">Choisis ta porte</h2></div>
             <div class="portes">
                 <a class="carte carte-mise-en-avant porte" href="{{ path('app_enfants') }}">
                     {{ include('partials/_logo.html.twig') }}
-                    <h3>Je suis un apprenti pâtissier</h3>
-                    <p>Je cuisine, je goûte et je gagne des étoiles !</p>
+                    <h3>Cuisiner et gagner des étoiles</h3>
+                    <p>Des recettes en images, des défis, des jeux. Seul ou avec un grand.</p>
                     <span class="bouton bouton-enfant">C'est parti !</span>
                 </a>
-                <a class="carte porte porte-grands" href="{{ path('app_ateliers', {public: 'adulte'}) }}">
+                <a class="carte porte porte-grands" href="{{ path('app_entre_grands') }}">
                     <img src="{{ asset('images/cz/ph-eclairs.jpg') }}" alt="" loading="lazy">
-                    <h3>Je cuisine entre grands</h3>
+                    <h3>Réserver, offrir, cuisiner entre grands</h3>
                     <p class="texte-doux">Des cours de 3 heures pour maîtriser les classiques avec moins de sucre : éclairs, tartes, entremets.</p>
                     <span class="bouton bas" style="align-self: start">Voir les cours adultes</span>
                 </a>
