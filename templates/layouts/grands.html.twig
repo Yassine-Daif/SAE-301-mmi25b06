@@ -1,15 +1,19 @@
 {#
-    Layout de la ZONE GRANDS (parcours B) : en-tête avec navigation, bouton Aa, panier et compte.
-    Les pages étendent ce layout et ne remplissent que le bloc « contenu ».
+    Layout de la ZONE GRANDS (parcours B) : en-tête collant avec logo vivant, navigation,
+    bouton Aa (mode confort), panier et compte ; pied de page avec la mer de chocolat.
+    Les pages étendent ce layout et remplissent le bloc « contenu » (ou « principal » pour des sections pleine largeur).
 #}
 {% extends 'base.html.twig' %}
 
 {% set route = app.request.attributes.get('_route') %}
 
 {% block entete %}
-    <header class="entete">
+    <header class="entete" data-controller="entete">
         <div class="conteneur">
-            <a class="logo" href="{{ path('app_accueil') }}">Chou'zy</a>
+            <a class="marque" href="{{ path('app_accueil') }}" aria-label="Chou'zy, accueil">
+                {{ include('partials/_logo.html.twig', {classe: 'calme'}) }}
+                <span><b>Chou'zy</b><small>Bake it healthy &amp; easy</small></span>
+            </a>
             <nav class="nav-principale" aria-label="Navigation principale">
                 <ul>
                     {% for lien in [
@@ -28,20 +32,19 @@
                 <li>
                     <form method="post" action="{{ path('app_confort_basculer') }}" class="en-ligne">
                         <input type="hidden" name="retour" value="{{ app.request.requestUri }}">
-                        <button type="submit" class="bouton-secondaire bouton" aria-pressed="{{ reglages_confort.actif ? 'true' : 'false' }}"
+                        <button type="submit" class="pastille" aria-pressed="{{ reglages_confort.actif ? 'true' : 'false' }}"
                                 title="Mode confort : textes et boutons plus grands">
-                            Aa <span class="visuellement-cache">mode confort</span>{{ reglages_confort.actif ? ' activé' }}
+                            <b>Aa</b> <span class="libelle">Mode confort</span>
                         </button>
                     </form>
                 </li>
-                <li><a href="{{ path('app_panier') }}">Panier ({{ panier_nombre() }})</a></li>
+                <li><a class="pastille" href="{{ path('app_panier') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke-linecap="round"/></svg><span class="libelle">Panier</span> <span class="compteur">{{ panier_nombre() }}</span></a></li>
                 {% if app.user %}
-                    <li><a href="{{ path('app_compte') }}">Mon compte</a></li>
-                    {% if is_granted('ROLE_ADMIN') %}<li><a href="{{ path('admin') }}">Gestion</a></li>{% endif %}
+                    {% if is_granted('ROLE_ADMIN') %}<li><a class="pastille" href="{{ path('admin') }}">Gestion</a></li>{% endif %}
+                    <li><a class="bouton bouton-petit" href="{{ path('app_compte') }}">Mon compte</a></li>
                 {% else %}
-                    <li><a href="{{ path('app_connexion') }}">Connexion</a></li>
+                    <li><a class="bouton bouton-petit" href="{{ path('app_connexion') }}">Se connecter</a></li>
                 {% endif %}
-                <li><a class="bouton" href="{{ path('app_enfants') }}">Zone enfants</a></li>
             </ul>
         </div>
     </header>
@@ -49,21 +52,39 @@
 
 {% block pied %}
     <footer class="pied">
-        <div class="conteneur">
-            <div>
-                <p><strong>Chou'zy</strong><br>Atelier de pâtisserie healthy à Troyes.<br>Bake it healthy &amp; easy.</p>
-            </div>
-            <div>
-                <h2 class="h3">Infos pratiques</h2>
-                <p>12 rue de la Pâtisserie, 10000 Troyes<br>Accès PMR, parking à 100 m<br>Tél. <a href="tel:+33325000000">03 25 00 00 00</a></p>
-            </div>
-            <div>
-                <h2 class="h3">Aide</h2>
-                <ul class="liste-simple">
-                    <li><a href="{{ path('app_offres') }}#conditions">Annulation et report</a></li>
-                    <li><a href="{{ path('app_partenaires') }}">Événements et partenaires</a></li>
-                    <li><a href="{{ path('app_confort') }}">Réglages d'affichage</a></li>
-                </ul>
+        {{ include('partials/_mer.html.twig') }}
+        <div class="pied-fond">
+            <div class="conteneur pied-grille">
+                <div>
+                    <a class="marque" href="{{ path('app_accueil') }}">{{ include('partials/_logo.html.twig', {classe: 'calme'}) }}<b>Chou'zy</b></a>
+                    <p>Des desserts moins sucrés, aussi bons, qu'on refait à la maison.<br>12 rue de la Pâtisserie, 10000 Troyes.</p>
+                </div>
+                <div>
+                    <h2>Ateliers</h2>
+                    <ul>
+                        <li><a href="{{ path('app_ateliers') }}">Tous les ateliers</a></li>
+                        <li><a href="{{ path('app_creneaux') }}">Créneaux</a></li>
+                        <li><a href="{{ path('app_enfants') }}">Zone enfants</a></li>
+                        <li><a href="{{ path('app_offrir') }}">Cartes cadeaux</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Chou'zy</h2>
+                    <ul>
+                        <li><a href="{{ path('app_recettes') }}">Recettes</a></li>
+                        <li><a href="{{ path('app_boutique') }}">Boutique</a></li>
+                        <li><a href="{{ path('app_partenaires') }}">Événements et partenaires</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Infos</h2>
+                    <ul>
+                        <li>Accès PMR, parking à 100 m</li>
+                        <li><a href="tel:+33325000000">03 25 00 00 00</a></li>
+                        <li><a href="{{ path('app_offres') }}#conditions">Annulation et report</a></li>
+                        <li><a href="{{ path('app_confort') }}">Mode confort</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </footer>

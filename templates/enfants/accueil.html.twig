@@ -1,16 +1,92 @@
+{#
+    Accueil de la zone enfants (maquette « Composition final DA », espace enfants) :
+    la mascotte salue, la carte d'étoiles, trois recettes et les autres coins de la zone.
+#}
 {% extends 'layouts/enfants.html.twig' %}
 
 {% block title %}Zone enfants{% endblock %}
 
-{% block contenu %}
-    <h1>On cuisine quoi aujourd'hui ?</h1>
-    <p>Tu es en mode <strong>{{ mode }}</strong>{{ mode == 'duo' ? ' : on cuisine avec un grand' }}.</p>
-    <div class="grille">
-        <a class="carte grosse-tuile" href="{{ path('app_enfants_recettes') }}"><span aria-hidden="true">🧁</span> Les recettes</a>
-        <a class="carte grosse-tuile" href="{{ path('app_enfants_badges') }}"><span aria-hidden="true">🏅</span> Mes badges{{ profil_enfant ? ' (' ~ profil_enfant.badgesObtenus|length ~ ')' }}</a>
-        <a class="carte grosse-tuile" href="{{ path('app_enfants_defi') }}"><span aria-hidden="true">⭐</span> Le défi{{ defi ? ' : ' ~ defi.titre }}</a>
-        <a class="carte grosse-tuile" href="{{ path('app_enfants_jeux') }}"><span aria-hidden="true">🎮</span> Les jeux de Chou'zy</a>
-        <a class="carte grosse-tuile" href="{{ path('app_enfants_labo') }}"><span aria-hidden="true">🧪</span> Le labo du poulpe</a>
-        <a class="carte grosse-tuile" href="{{ path('app_enfants_ateliers') }}"><span aria-hidden="true">👨‍🍳</span> Les ateliers</a>
-    </div>
+{% macro nappe(haut, bas) %}
+    <div class="nappe" aria-hidden="true" data-controller="nappe" data-nappe-haut-value="var(--cz-{{ haut }})" data-nappe-bas-value="var(--cz-{{ bas }})"></div>
+{% endmacro %}
+
+{% block principal %}
+    {% set etoiles = profil_enfant ? profil_enfant.badgesObtenus|length : 0 %}
+    <section class="section section-burly" aria-labelledby="titre-enfants">
+        <div class="conteneur">
+            {{ include('partials/_messages.html.twig') }}
+            <div class="enfants-heros">
+                <div class="centre">
+                    <span class="bulle">Coucou ! On cuisine ?</span>
+                    {{ include('partials/_logo.html.twig') }}
+                </div>
+                <div>
+                    <h1 id="titre-enfants" data-controller="titre">Salut, {{ profil_enfant ? profil_enfant.prenom : 'petit chef' }} !</h1>
+                    <p>Ici, on fait des desserts moins sucrés et c'est toi qui cuisines. Choisis ta recette, gagne des étoiles et refais-la à la maison.</p>
+                    <p>Tu es en mode <strong>{{ mode }}</strong>{{ mode == 'duo' ? ' : on cuisine avec un grand' }}.</p>
+                    <a class="bouton bouton-enfant" href="{{ path('app_enfants_recettes') }}">Je choisis ma recette</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{ _self.nappe('burlywood', 'fond') }}
+    <section class="section section-fond" aria-labelledby="titre-carte">
+        <div class="conteneur">
+            <a class="carte carte-etoiles-enfant" href="{{ path('app_enfants_badges') }}">
+                <div>
+                    <h2 id="titre-carte">Ma carte d'étoiles</h2>
+                    <p class="ligne" aria-label="{{ min(etoiles, 4) }} étoiles sur 4">
+                        {% for i in 1..4 %}<span class="etoile{{ i > etoiles ? ' etoile-vide' }}"></span>{% endfor %}
+                    </p>
+                    <p>{% if not profil_enfant %}Sans compte, tes étoiles ne sont pas gardées.{% elseif etoiles >= 4 %}Bravo, tu as ton diplôme de petit chef !{% else %}Encore {{ 4 - etoiles }} étoile{{ 4 - etoiles > 1 ? 's' }} avant ton diplôme de petit chef !{% endif %}</p>
+                </div>
+                <span class="badge-festonne badge-festonne-statique" aria-hidden="true">Bravo !</span>
+            </a>
+
+            {% if recettes %}
+                <h2 style="margin-top: 3.5rem">Choisis ton dessert !</h2>
+                <div class="grille-3">
+                    {% for recette in recettes %}
+                        <a class="carte centre" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}">
+                            <span class="cadre-tartelette"><img src="{{ photo(recette) }}" alt=""></span>
+                            <h3>{{ recette.titre }}</h3>
+                            <span class="etoiles-ligne" style="justify-content: center">
+                                {% for i in 1..3 %}<span class="etoile{{ i > recette.difficulte ? ' etoile-vide' }}" aria-hidden="true"></span>{% endfor %}
+                                <span>{{ ['Facile', 'Moyen', 'Défi'][recette.difficulte - 1] ?? '' }}</span>
+                            </span>
+                            <span class="texte-doux">{{ recette.dureeMinutes|duree }}</span>
+                            <span class="bouton bouton-enfant bas">Je veux le faire !</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    {{ _self.nappe('fond', 'pate-doree') }}
+    <section class="section section-doree" aria-labelledby="titre-coins">
+        <div class="conteneur">
+            <h2 id="titre-coins" class="centre">Et aussi…</h2>
+            <div class="grille-3">
+                <a class="carte grosse-tuile" href="{{ path('app_enfants_defi') }}"><span aria-hidden="true">⭐</span> Le défi{{ defi ? ' : ' ~ defi.titre }}</a>
+                <a class="carte grosse-tuile" href="{{ path('app_enfants_jeux') }}"><span aria-hidden="true">🎮</span> Les jeux de Chou'zy</a>
+                <a class="carte grosse-tuile" href="{{ path('app_enfants_labo') }}"><span aria-hidden="true">🧪</span> Le labo du poulpe</a>
+            </div>
+        </div>
+    </section>
+
+    {{ _self.nappe('pate-doree', 'fond') }}
+    <section class="section section-fond">
+        <div class="conteneur">
+            <a class="carte carte-mise-en-avant cta-parents" href="{{ path('app_enfants_ateliers') }}">
+                {{ include('partials/_logo.html.twig') }}
+                <div>
+                    <h2>Tu as trouvé ton atelier ?</h2>
+                    <p>Ce sont tes parents qui réservent. Montre-leur ton choix, ils reçoivent tout par e-mail.</p>
+                </div>
+                <span class="bouton bouton-enfant">Montre à tes parents !</span>
+            </a>
+        </div>
+    </section>
 {% endblock %}

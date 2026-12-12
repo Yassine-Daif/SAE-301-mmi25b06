@@ -1,7 +1,8 @@
 {#
     Squelette HTML commun à TOUTES les pages (zone grands, zone enfants, compte).
     Chaque zone a son layout dans templates/layouts/ qui remplit les blocs entete, contenu et pied.
-    Blocs disponibles : title, description, body_class, entete, contenu, pied, javascripts.
+    Blocs disponibles : title, description, body_class, entete, principal, contenu, pied, javascripts.
+    « principal » remplace tout le contenu de <main> : il sert aux pages faites de sections pleine largeur (accueil).
 #}
 {% set reglages_confort = confort() %}
 <!DOCTYPE html>
@@ -11,20 +12,24 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Atelier de pâtisserie healthy à Troyes{% endblock %} · Chou'zy</title>
         <meta name="description" content="{% block description %}Chou'zy, atelier de pâtisserie healthy à Troyes : ateliers enfants, en famille et adultes, recettes moins sucrées, produits bio et locaux.{% endblock %}">
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧁</text></svg>">
+        <link rel="icon" href="{{ asset('images/chouzy/favicon.svg') }}">
+        <link rel="preload" href="{{ asset('fonts/baloo-2-latin-800.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="{{ asset('fonts/dm-sans-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
-    <body class="{% block body_class %}{% endblock %}{{ reglages_confort.actif ? ' confort' }}{{ reglages_confort.contraste ? ' contraste' }}"
+    <body data-controller="miettes" class="{% block body_class %}{% endblock %}{{ reglages_confort.actif ? ' confort' }}{{ reglages_confort.contraste ? ' contraste' }}"
           {% if reglages_confort.actif %}style="--echelle-confort: {{ reglages_confort.taille / 100 }}"{% endif %}>
         <a class="lien-evitement" href="#contenu">Aller au contenu</a>
         {% block entete %}{% endblock %}
         <main id="contenu">
-            <div class="conteneur">
-                {{ include('partials/_messages.html.twig') }}
-                {% block contenu %}{% endblock %}
-            </div>
+            {% block principal %}
+                <div class="conteneur">
+                    {{ include('partials/_messages.html.twig') }}
+                    {% block contenu %}{% endblock %}
+                </div>
+            {% endblock %}
         </main>
         {% block pied %}{% endblock %}
     </body>

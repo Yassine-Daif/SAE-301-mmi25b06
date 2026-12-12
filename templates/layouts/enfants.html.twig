@@ -1,7 +1,7 @@
 {#
     Layout de la ZONE ENFANTS (parcours A), pensé pour la tablette en paysage.
     Aucun prix, aucun lien vers la boutique ni vers l'extérieur.
-    Pour sortir, le bouton « Quitter » demande le code parent.
+    Pour sortir, « Espace parents » demande le code parent.
 #}
 {% extends 'base.html.twig' %}
 
@@ -10,19 +10,41 @@
 {% block body_class %}zone-enfants{% endblock %}
 
 {% block entete %}
-    <header class="enfants-entete">
-        <strong>{% if profil_enfant is defined and profil_enfant %}{{ profil_enfant.avatar }} Salut {{ profil_enfant.prenom }} !{% else %}Chou'zy{% endif %}</strong>
-        <nav aria-label="Zone enfants">
-            <ul>
-                <li><a href="{{ path('app_enfants') }}" {{ route == 'app_enfants' ? 'aria-current="page"' }}>Accueil</a></li>
-                <li><a href="{{ path('app_enfants_recettes') }}" {{ route starts with 'app_enfants_recette' ? 'aria-current="page"' }}>Recettes</a></li>
-                <li><a href="{{ path('app_enfants_badges') }}" {{ route == 'app_enfants_badges' ? 'aria-current="page"' }}>Mes badges</a></li>
-                <li><a href="{{ path('app_enfants_defi') }}" {{ route == 'app_enfants_defi' ? 'aria-current="page"' }}>Défi</a></li>
-                <li><a href="{{ path('app_enfants_jeux') }}" {{ route == 'app_enfants_jeux' ? 'aria-current="page"' }}>Jeux</a></li>
-                <li><a href="{{ path('app_enfants_labo') }}" {{ route == 'app_enfants_labo' ? 'aria-current="page"' }}>Labo</a></li>
-                <li><a href="{{ path('app_enfants_ateliers') }}" {{ route == 'app_enfants_ateliers' ? 'aria-current="page"' }}>Parents</a></li>
-            </ul>
-        </nav>
-        <a class="bouton bouton-secondaire" style="margin-left:auto" href="{{ path('app_enfants_quitter') }}">Quitter</a>
+    <header class="enfants-entete" data-controller="entete">
+        <div class="conteneur">
+            <a class="marque" href="{{ path('app_enfants') }}" aria-label="Accueil de la zone enfants">
+                {{ include('partials/_logo.html.twig') }}
+                <span><b>Chou'zy</b></span>
+            </a>
+            <nav aria-label="Zone enfants">
+                <ul>
+                    <li><a href="{{ path('app_enfants_recettes') }}" {{ route starts with 'app_enfants_recette' ? 'aria-current="page"' }}>Mes recettes</a></li>
+                    <li><a href="{{ path('app_enfants_badges') }}" {{ route == 'app_enfants_badges' ? 'aria-current="page"' }}>Mes étoiles</a></li>
+                    <li><a href="{{ path('app_enfants_defi') }}" {{ route == 'app_enfants_defi' ? 'aria-current="page"' }}>Défi</a></li>
+                    <li><a href="{{ path('app_enfants_jeux') }}" {{ route == 'app_enfants_jeux' ? 'aria-current="page"' }}>Jeux</a></li>
+                    <li><a href="{{ path('app_enfants_labo') }}" {{ route == 'app_enfants_labo' ? 'aria-current="page"' }}>Labo</a></li>
+                    <li><a href="{{ path('app_enfants_ateliers') }}" {{ route == 'app_enfants_ateliers' ? 'aria-current="page"' }}>Mes ateliers</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                {% if profil_enfant is defined and profil_enfant %}
+                    <span class="salut">{{ profil_enfant.avatar }} Salut {{ profil_enfant.prenom }} !</span>
+                    <a class="pastille pastille-citron" href="{{ path('app_enfants_badges') }}"><span class="etoile" aria-hidden="true"></span>{{ profil_enfant.badgesObtenus|length }} étoile{{ profil_enfant.badgesObtenus|length > 1 ? 's' }}</a>
+                {% endif %}
+                <a class="pastille" href="{{ path('app_enfants_quitter') }}">Espace parents</a>
+            </div>
+        </div>
     </header>
+{% endblock %}
+
+{% block pied %}
+    <footer class="pied">
+        {{ include('partials/_mer.html.twig') }}
+        <div class="pied-fond">
+            <div class="conteneur ligne-entre">
+                <span class="marque">{{ include('partials/_logo.html.twig', {classe: 'calme'}) }}<b>Chou'zy</b></span>
+                <a href="{{ path('app_enfants_quitter') }}">Espace parents</a>
+            </div>
+        </div>
+    </footer>
 {% endblock %}

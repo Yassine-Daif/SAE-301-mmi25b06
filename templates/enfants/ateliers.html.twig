@@ -8,7 +8,7 @@
     <div class="grille">
         {% for activite in activites %}
             <div class="carte pile">
-                <div class="vignette" aria-hidden="true">{{ activite.titre }}</div>
+                <span class="cadre-tartelette"><img src="{{ photo(activite) }}" alt=""></span>
                 <strong>{{ activite.titre }}</strong>
                 <span>{{ activite.accroche }}</span>
                 {% if activite.ageMin %}<span class="texte-doux">À partir de {{ activite.ageMin }} ans</span>{% endif %}

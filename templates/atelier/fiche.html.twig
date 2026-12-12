@@ -9,7 +9,7 @@
     <div class="deux-colonnes">
         {# À gauche : tout ce qui rassure. #}
         <article class="pile">
-            <div class="vignette" aria-hidden="true">Grande photo : {{ activite.titre }}</div>
+            <img class="vignette" src="{{ photo(activite) }}" alt="" width="1200" height="900">
             <h1>{{ activite.titre }}</h1>
             <ul class="ligne liste-simple" aria-label="En bref">
                 <li class="etiquette">{{ activite.publicLibelle }}</li>

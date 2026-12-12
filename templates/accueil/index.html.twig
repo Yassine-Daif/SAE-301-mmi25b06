@@ -1,66 +1,169 @@
+{#
+    Entrée commune (maquette « Composition final DA », page d'accueil commune).
+    On n'y demande pas l'âge : chacun choisit sa porte (apprenti pâtissier ou entre grands).
+    Les sections pleine largeur sont reliées par des nappages qui ondulent (couleur du bloc du dessus).
+#}
 {% extends 'layouts/grands.html.twig' %}
 
 {% block title %}Atelier de pâtisserie healthy à Troyes{% endblock %}
 
-{% block contenu %}
-    <section class="centre pile">
-        <h1>Bake it healthy &amp; easy</h1>
-        <p>Chou'zy, l'atelier de pâtisserie healthy à Troyes. Moins de sucre, des produits bio et locaux,<br>
-            pour les enfants, les familles, les adultes et les grands-parents.</p>
-        {% if app.user and app.user.profils|length > 1 %}
-            <p><a class="bouton" href="{{ path('app_profils') }}">Qui cuisine aujourd'hui ?</a></p>
-        {% endif %}
-    </section>
+{% macro nappe(haut, bas, gouttes = false) %}
+    <div class="nappe" aria-hidden="true" data-controller="nappe" data-nappe-haut-value="var(--cz-{{ haut }})"
+         data-nappe-bas-value="var(--cz-{{ bas }})"{% if gouttes %} data-nappe-gouttes-value="true"{% endif %}></div>
+{% endmacro %}
 
-    <section aria-labelledby="titre-intention">
-        <h2 id="titre-intention">Que voulez-vous faire ?</h2>
-        <div class="grille">
-            <article class="carte">
-                <h3>Cuisiner avec les enfants</h3>
-                <p>Recettes illustrées pas à pas, badges, défis et labo du poulpe. Sans prix ni paiement.</p>
-                <a class="bouton bas" href="{{ path('app_enfants') }}">Ouvrir la zone enfants</a>
-            </article>
-            <article class="carte">
-                <h3>Réserver un atelier</h3>
-                <p>Le mercredi, le samedi, en soirée et pendant les vacances. Enfants, familles et adultes.</p>
-                <a class="bouton bas" href="{{ path('app_ateliers') }}">Voir les ateliers</a>
-            </article>
-            <article class="carte">
-                <h3>Équiper sa cuisine</h3>
-                <p>Ustensiles, kits et carnets de recettes, à retirer à l'atelier.</p>
-                <a class="bouton bas" href="{{ path('app_boutique') }}">Aller à la boutique</a>
-            </article>
-            <article class="carte">
-                <h3>Offrir un atelier</h3>
-                <p>Une carte cadeau : la personne choisit elle-même son jour. Valable 1 an.</p>
-                <a class="bouton bas" href="{{ path('app_offrir') }}">Offrir</a>
-            </article>
-            <article class="carte">
-                <h3>Lire en plus grand</h3>
-                <p>Le mode confort agrandit les textes et les boutons sur tout le site.</p>
-                <a class="bouton bouton-secondaire bas" href="{{ path('app_confort') }}">Réglages d'affichage</a>
-            </article>
+{% block principal %}
+    <section class="section section-fond" aria-labelledby="titre-accueil">
+        <div class="conteneur">
+            {{ include('partials/_messages.html.twig') }}
+            <div class="heros">
+                <div>
+                    <span class="surtitre">Atelier de pâtisserie healthy · Troyes</span>
+                    <h1 id="titre-accueil" data-controller="titre">Qui cuisine aujourd'hui ?</h1>
+                    <p>Des goûters et des desserts moins sucrés, aussi bons, qu'on refait à la maison. En atelier, en famille ou entre grands.</p>
+                    <div class="actions">
+                        {% if app.user and app.user.profils|length > 1 %}
+                            <a class="bouton" href="{{ path('app_profils') }}">Qui cuisine aujourd'hui ?</a>
+                        {% else %}
+                            <a class="bouton" href="{{ path('app_ateliers') }}">Réserver un atelier</a>
+                        {% endif %}
+                        <a class="bouton bouton-secondaire" href="{{ path('app_recettes') }}">Voir les recettes</a>
+                    </div>
+                    <p class="etoiles-ligne"><span class="etoile" aria-hidden="true"></span><span class="etoile" aria-hidden="true"></span><span class="etoile" aria-hidden="true"></span>
+                        8 places par atelier · dès 4 ans en duo</p>
+                </div>
+                <div class="heros-photo">
+                    <img src="{{ asset('images/cz/ph-gateau-fruits.jpg') }}" alt="Gâteau aux fruits rouges coupé, préparé en atelier" width="1200" height="900">
+                    <span class="badge-festonne" aria-hidden="true">Moins<br>sucré !</span>
+                </div>
+            </div>
         </div>
     </section>
 
-    {% if prochains %}
-        <section aria-labelledby="titre-prochains" style="margin-top:3rem">
-            <div class="ligne-entre">
-                <h2 id="titre-prochains">Les prochains ateliers</h2>
-                <a href="{{ path('app_creneaux') }}">Tous les créneaux</a>
+    {{ _self.nappe('fond', 'burlywood') }}
+    <section class="section section-burly" aria-labelledby="titre-portes">
+        <div class="conteneur">
+            <div class="centre"><span class="surtitre">Pour qui ?</span><h2 id="titre-portes">Choisis ta porte</h2></div>
+            <div class="portes">
+                <a class="carte carte-mise-en-avant porte" href="{{ path('app_enfants') }}">
+                    {{ include('partials/_logo.html.twig') }}
+                    <h3>Je suis un apprenti pâtissier</h3>
+                    <p>Je cuisine, je goûte et je gagne des étoiles !</p>
+                    <span class="bouton bouton-enfant">C'est parti !</span>
+                </a>
+                <a class="carte porte porte-grands" href="{{ path('app_ateliers', {public: 'adulte'}) }}">
+                    <img src="{{ asset('images/cz/ph-eclairs.jpg') }}" alt="" loading="lazy">
+                    <h3>Je cuisine entre grands</h3>
+                    <p class="texte-doux">Des cours de 3 heures pour maîtriser les classiques avec moins de sucre : éclairs, tartes, entremets.</p>
+                    <span class="bouton bas" style="align-self: start">Voir les cours adultes</span>
+                </a>
             </div>
-            <ul class="liste-simple">
-                {% for creneau in prochains %}
-                    <li class="ligne-entre">
-                        <span>
-                            <strong>{{ creneau.activite.titre }}</strong> · {{ creneau.activite.publicLibelle }}<br>
-                            {{ creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr')|capitalize }}
-                        </span>
-                        <span class="ligne"><twig:Places :creneau="creneau" />
-                            <a class="bouton bouton-secondaire" href="{{ path('app_atelier', {slug: creneau.activite.slug}) }}">Voir</a></span>
-                    </li>
+        </div>
+    </section>
+
+    {{ _self.nappe('burlywood', 'fond') }}
+    <section class="section section-fond" aria-labelledby="titre-etapes">
+        <div class="conteneur">
+            <div class="centre"><span class="surtitre">Comment ça marche</span><h2 id="titre-etapes">Trois étapes, zéro stress</h2></div>
+            <ol class="grille-3 liste-simple" style="margin-top: 1.5rem">
+                {% for etape in [
+                    ['Je choisis un atelier', 'Seul, en duo avec un parent ou entre grands. On réserve en deux minutes.'],
+                    ['On cuisine ensemble', 'Un pâtissier montre chaque geste. Tout le monde met les mains dans la pâte.'],
+                    ['Je refais à la maison', 'Je repars avec mon dessert et la fiche recette pour le refaire chez moi.'],
+                ] %}
+                    <li class="carte etape-carte"><span class="numero">{{ loop.index }}</span><h3>{{ etape[0] }}</h3><p class="texte-doux">{{ etape[1] }}</p></li>
                 {% endfor %}
-            </ul>
-        </section>
-    {% endif %}
+            </ol>
+
+            <div class="entete-section" style="margin-top: 4rem">
+                <div><span class="surtitre">Nos formats</span><h2>Trois façons de cuisiner</h2></div>
+                <a class="lien-fleche" href="{{ path('app_ateliers') }}">Tous les ateliers</a>
+            </div>
+            <div class="grille-3">
+                {% for format in [
+                    {public: 'enfant_6_11', etiquette: '6 à 11 ans · 1 h 30', titre: 'Apprentis', texte: 'Les enfants cuisinent seuls avec un pâtissier. Les parents reviennent pour la dégustation.', photo: 'ph-enfant-toque'},
+                    {public: 'duo_4_5', etiquette: 'Dès 4 ans · en duo', titre: 'Duo parent enfant', texte: 'Un moment à deux, du tablier jusqu\'à la verrine. Chacun a son rôle.', photo: 'ph-duo-maman'},
+                    {public: 'adulte', etiquette: 'Entre grands · 3 h', titre: 'Cours adulte', texte: 'Pâte sablée, crème légère, fruits de saison. On apprend le geste juste.', photo: 'ph-tarte-pommes'},
+                ] %}
+                    <a class="carte carte-photo" href="{{ path('app_ateliers', {public: format.public}) }}">
+                        <img class="photo-carte" src="{{ asset('images/cz/' ~ format.photo ~ '.jpg') }}" alt="" loading="lazy">
+                        <div class="corps">
+                            <span><span class="etiquette etiquette-doree">{{ format.etiquette }}</span></span>
+                            <h3>{{ format.titre }}</h3>
+                            <p class="texte-doux">{{ format.texte }}</p>
+                            <span class="lien-fleche bas">Voir les dates</span>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {{ _self.nappe('fond', 'chocolat-lait', true) }}
+    <section class="section section-choc" aria-labelledby="titre-etoiles">
+        <div class="conteneur heros">
+            <div>
+                <span class="surtitre">Mes étoiles</span>
+                <h2 id="titre-etoiles">Une étoile à chaque atelier</h2>
+                <p>Les apprentis remplissent leur carte d'étoiles. À quatre étoiles, ils reçoivent leur diplôme de petit chef et une recette secrète.</p>
+                <a class="bouton bouton-citron" href="{{ path('app_enfants_badges') }}">Voir ma carte</a>
+            </div>
+            <div class="carte carte-etoiles">
+                <h3>Carte de Léon, 8 ans</h3>
+                <p class="ligne" aria-label="3 étoiles sur 4">
+                    <span class="etoile"></span><span class="etoile"></span><span class="etoile"></span><span class="etoile etoile-vide"></span>
+                </p>
+                <p>Encore 1 atelier avant le diplôme !</p>
+            </div>
+        </div>
+    </section>
+
+    {{ _self.nappe('chocolat-lait', 'creme') }}
+    <section class="section section-creme" aria-labelledby="titre-saison">
+        <div class="conteneur saison">
+            <div class="cadre-tartelette"><img src="{{ asset('images/cz/ph-entremets-caramel.jpg') }}" alt="Entremets au caramel" loading="lazy"></div>
+            <div>
+                <span class="surtitre">Au fil des saisons</span>
+                <h2 id="titre-saison">Moins de sucre, plus de fruits</h2>
+                <p>On cuisine les fruits de saison, cueillis près de Troyes. Leur goût sucré naturel permet d'enlever une bonne partie du sucre ajouté.</p>
+                <p class="ligne"><span class="etiquette etiquette-doree">Pommes</span><span class="etiquette">Poires</span><span class="etiquette">Noix</span><span class="etiquette etiquette-citron">Coings</span></p>
+            </div>
+        </div>
+    </section>
+
+    {{ _self.nappe('creme', 'fond') }}
+    <section class="section section-fond" aria-labelledby="titre-prochains">
+        <div class="conteneur">
+            {% if prochains %}
+                <div class="entete-section">
+                    <div><span class="surtitre">Réserver</span><h2 id="titre-prochains">Les prochains créneaux</h2></div>
+                    <a class="lien-fleche" href="{{ path('app_creneaux') }}">Tout le calendrier</a>
+                </div>
+                {% for creneau in prochains %}
+                    <article class="creneau-ligne">
+                        <span class="date-bloc">{{ creneau.debut|format_datetime(pattern: 'EEE', locale: 'fr')|trim('.') }}<b>{{ creneau.debut|date('j') }}</b>{{ creneau.debut|format_datetime(pattern: 'MMM', locale: 'fr')|trim('.') }}</span>
+                        <img src="{{ photo(creneau.activite) }}" alt="" loading="lazy">
+                        <div>
+                            <h3><a href="{{ path('app_atelier', {slug: creneau.activite.slug}) }}">{{ creneau.activite.titre }}</a></h3>
+                            <span class="texte-doux">{{ creneau.activite.publicLibelle }} · {{ creneau.debut|format_datetime(pattern: "H'h'mm", locale: 'fr') }}</span>
+                        </div>
+                        <twig:Places :creneau="creneau" />
+                        <a class="bouton bouton-petit" href="{{ path('app_atelier', {slug: creneau.activite.slug}) }}">Réserver<span class="visuellement-cache"> : {{ creneau.activite.titre }}</span></a>
+                    </article>
+                {% endfor %}
+            {% endif %}
+
+            <div class="carte lettre-info" style="margin-top: 3rem">
+                <div>
+                    <h2 class="h3">Offrir, équiper sa cuisine, lire en grand</h2>
+                    <p class="texte-doux">Une carte cadeau valable un an, des ustensiles et des kits à retirer à l'atelier, et le mode confort pour agrandir les textes et les boutons.</p>
+                </div>
+                <div class="ligne">
+                    <a class="bouton" href="{{ path('app_offrir') }}">Offrir un atelier</a>
+                    <a class="bouton bouton-secondaire" href="{{ path('app_boutique') }}">La boutique</a>
+                    <a class="bouton bouton-secondaire" href="{{ path('app_confort') }}">Réglages d'affichage</a>
+                </div>
+            </div>
+        </div>
+    </section>
 {% endblock %}

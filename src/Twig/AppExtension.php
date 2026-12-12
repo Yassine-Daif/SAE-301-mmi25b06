@@ -2,8 +2,12 @@
 
 namespace App\Twig;
 
+use App\Entity\Activite;
+use App\Entity\Produit;
+use App\Entity\Recette;
 use App\Service\Confort;
 use App\Service\PanierService;
+use Symfony\Component\Asset\Packages;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Attribute\AsTwigFilter;
 use Twig\Attribute\AsTwigFunction;
@@ -15,7 +19,65 @@ final class AppExtension
         private readonly Confort $confort,
         private readonly PanierService $panier,
         private readonly RequestStack $requestStack,
+        private readonly Packages $packages,
     ) {
+    }
+
+    /**
+     * Photos de la DA (assets/images/cz/) utilisées quand le gérant n'a pas encore mis d'image.
+     * Le premier mot de la liste trouvé dans le titre choisit la photo (l'ordre compte).
+     */
+    private const PHOTOS = [
+        'cookie' => 'ph-enfant-toque', 'muffin' => 'ph-enfant-fouet',
+        'chocolat' => 'ph-dome-chocolat', 'truffe' => 'ph-dome-chocolat', 'bûche' => 'ph-dome-chocolat',
+        'fraise' => 'ph-verrines-fraise', 'verrine' => 'ph-verrines-fraise', 'framboise' => 'ph-fondant-framboise',
+        'pomme' => 'ph-tarte-pommes', 'tarte' => 'ph-tarte-pommes', 'éclair' => 'ph-eclairs', 'pécan' => 'ph-entremets-pecan',
+        'caramel' => 'ph-entremets-caramel',
+        'duo' => 'ph-duo-maman', 'famille' => 'ph-famille', 'grands-parents' => 'ph-duo-papa', 'noël' => 'ph-enfant-cheffe',
+        'diététicienne' => 'ph-verrines-fraise', 'fruit' => 'ph-gateau-fruits',
+    ];
+    private const PHOTOS_SECOURS = ['ph-gateau-fruits', 'ph-entremets-caramel', 'ph-eclairs', 'ph-fondant-framboise', 'ph-enfant-cheffe'];
+
+    private const ILLUSTRATIONS = ['eclair', 'chou', 'cookie', 'cupcake', 'donut', 'macaron-rose', 'macaron-citron', 'madeleine', 'tartelette', 'croissant', 'brownie', 'cannele', 'religieuse', 'millefeuille'];
+
+    /** {{ illustration('Fouet inox') }} : une pâtisserie dessinée de la DA, toujours la même pour un même texte. */
+    #[AsTwigFunction('illustration')]
+    public function illustration(string $texte): string
+    {
+        return $this->packages->getUrl(\sprintf('images/cz/p-%s.svg', self::ILLUSTRATIONS[crc32($texte) % \count(self::ILLUSTRATIONS)]));
+    }
+
+    /**
+     * {{ photo(activite) }}, {{ photo(recette) }}, {{ photo(produit) }} ou {{ photo('tarte') }} : URL d'une photo.
+     * L'image envoyée dans le back-office passe en premier.
+     */
+    #[AsTwigFunction('photo')]
+    public function photo(Activite|Recette|Produit|string|null $sujet): string
+    {
+        if (\is_object($sujet) && $sujet->getImage()) {
+            $dossier = match (true) {
+                $sujet instanceof Activite => 'activites',
+                $sujet instanceof Recette => 'recettes',
+                default => 'produits',
+            };
+
+            return $this->packages->getUrl(\sprintf('uploads/%s/%s', $dossier, $sujet->getImage()));
+        }
+        $texte = mb_strtolower(match (true) {
+            $sujet instanceof Produit => (string) $sujet->getNom(),
+            \is_object($sujet) => (string) $sujet->getTitre(),
+            default => (string) $sujet,
+        });
+        $fichier = null;
+        foreach (self::PHOTOS as $mot => $photo) {
+            if (str_contains($texte, $mot)) {
+                $fichier = $photo;
+                break;
+            }
+        }
+        $fichier ??= self::PHOTOS_SECOURS[crc32($texte) % \count(self::PHOTOS_SECOURS)];
+
+        return $this->packages->getUrl('images/cz/'.$fichier.'.jpg');
     }
 
     /** {{ 4800|prix }} → « 48 € » ; {{ 1290|prix }} → « 12,90 € » (les prix sont stockés en centimes). */

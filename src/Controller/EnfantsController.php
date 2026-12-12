@@ -35,7 +35,7 @@ final class EnfantsController extends AbstractController
     }
 
     #[Route('', name: 'app_enfants')]
-    public function accueil(Request $request, DefiRepository $defis): Response
+    public function accueil(Request $request, DefiRepository $defis, RecetteRepository $recettes): Response
     {
         // Arrivée depuis « Qui cuisine aujourd'hui ? » avec un profil enfant.
         if (!$this->zone->isActive() && $id = $request->getSession()->get(AccueilController::SESSION_PROFIL)) {
@@ -48,7 +48,10 @@ final class EnfantsController extends AbstractController
             return $this->render('enfants/choisir.html.twig', ['enfants' => $this->profilsEnfants()]);
         }
 
-        return $this->afficher('enfants/accueil.html.twig', ['defi' => $defis->findEnCours()]);
+        return $this->afficher('enfants/accueil.html.twig', [
+            'defi' => $defis->findEnCours(),
+            'recettes' => \array_slice($recettes->findVisibles(true), 0, 3),
+        ]);
     }
 
     #[Route('/entrer', name: 'app_enfants_entrer', methods: ['POST'])]

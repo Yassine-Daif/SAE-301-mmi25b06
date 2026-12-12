@@ -1,0 +1,10 @@
+{# Mer de chocolat en haut du pied de page (labo de Lilian) : décorative, ignorée par les lecteurs d'écran. #}
+{% set patisseries = {} %}
+{% for nom in ['eclair', 'macaron-rose', 'chou', 'madeleine', 'tartelette', 'macaron-choco', 'croissant'] %}
+    {% set patisseries = patisseries|merge({(nom): asset('images/cz/p-' ~ nom ~ '.svg')}) %}
+{% endfor %}
+<div class="mer" aria-hidden="true" data-controller="mer" data-mer-images-value="{{ patisseries|json_encode }}">
+    <canvas data-mer-target="arriere"></canvas>
+    <img class="tentacule" data-mer-target="tentacule" src="{{ asset('images/cz/t-crochet.svg') }}" alt="">
+    <canvas class="mer-avant" data-mer-target="avant"></canvas>
+</div>

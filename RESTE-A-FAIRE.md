@@ -1,16 +1,20 @@
 # Ce qui reste à faire
 
-État au 11 décembre 2026. Le socle demandé fonctionne en local (Docker) et 50 tests
-automatiques passent. Rien n'est en ligne.
+État au 12 décembre 2026. Le socle demandé fonctionne en local (Docker) avec la V1 de la DA,
+et 52 tests automatiques passent. Rien n'est en ligne.
 
 ## À faire pour la version finale
 
-- **Intégrer les maquettes V1.** Le style actuel est volontairement neutre
-  (`assets/styles/app.css`). Chaque parcours a son layout et les blocs répétés sont des
-  composants Twig (`templates/components/`), donc l'intégration touche surtout le CSS et les
-  templates.
-- **Images.** Les fixtures n'ont pas de photos : les pages affichent des cadres gris. Les
-  images s'ajoutent depuis le back-office (ateliers, produits, recettes, partenaires) et sont
+- **Ajuster la V1 de l'intégration.** La DA officielle est appliquée à tout le site
+  (`assets/styles/da-chouzy.css` pour les couleurs, `assets/styles/app.css` pour le reste).
+  L'accueil commun et l'accueil de la zone enfants suivent les maquettes « Composition final DA ».
+  À reprendre avec l'équipe : une page dédiée « espace adultes » (maquette 08, pour l'instant le
+  catalogue filtré sur les adultes), les pages intérieures de la zone enfants (badges, défi, labo),
+  le menu sur mobile, et les autres composants de Lilian (carrousel présentoir, champ à
+  tentacule, tablette à gratter, FAQ à tentacule).
+- **Images.** Sans image envoyée depuis le back-office, les pages prennent une photo de la DA
+  choisie d'après le titre (fonction Twig `photo()`), ou une pâtisserie dessinée pour les
+  produits (`illustration()`). Les vraies photos s'ajoutent depuis le back-office et sont
   enregistrées dans `public/uploads/`.
 - **Mise en ligne sur le VPS.** Seulement quand la version locale est validée : base MariaDB,
   `.env.local` avec `APP_ENV=prod`, un vrai `APP_SECRET` et `MAILER_DSN`, puis les migrations.
@@ -26,7 +30,6 @@ automatiques passent. Rien n'est en ligne.
   composants de Lilian. Les routes n'existent qu'en dev, mais les fichiers bruts de
   `public/labo-fichiers/` (73 Mo de captures, code de Lilian) restent publics : les retirer ou les
   bloquer avant la mise en ligne. Les pages du labo chargent aussi Google Fonts (même remarque RGPD).
-  Pas encore construites : l'accueil commun, l'espace enfants et l'espace adultes de la DA finale.
 
 ## Limites connues (choix assumés pour la SAE)
 

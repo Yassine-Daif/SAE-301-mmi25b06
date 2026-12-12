@@ -8,7 +8,7 @@
     <div class="grille">
         {% for recette in recettes %}
             <article class="carte">
-                <div class="vignette" aria-hidden="true">Photo : {{ recette.titre }}</div>
+                <img class="vignette" src="{{ photo(recette) }}" alt="" loading="lazy">
                 <h2 class="h3"><a href="{{ path('app_recette', {slug: recette.slug}) }}">{{ recette.titre }}</a></h2>
                 <p>{{ recette.resume }}</p>
                 <p class="texte-doux bas">{{ recette.dureeMinutes|duree }} · {{ recette.portions }} parts{{ recette.sucreEnMoins ? ' · −' ~ recette.sucreEnMoins ~ ' % de sucre' }}</p>

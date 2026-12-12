@@ -4,8 +4,9 @@
 #}
 {% props activite, titreNiveau = 'h2' %}
 {% set prochain = activite.creneauxAVenir|filter(c => c.reservable)|first %}
-<article class="carte">
-    <div class="vignette" aria-hidden="true">Photo : {{ activite.titre }}</div>
+<article class="carte carte-photo">
+    <img class="photo-carte" src="{{ photo(activite) }}" alt="" loading="lazy">
+    <div class="corps">
     <div class="ligne">
         <span class="etiquette">{{ activite.publicLibelle }}</span>
         {% if activite.bio %}<span class="etiquette">Bio</span>{% endif %}
@@ -20,5 +21,6 @@
     <div class="bas ligne-entre">
         {% if activite.prixMin %}<span class="prix">{{ activite.tarifsActifs|length > 1 ? 'dès ' }}{{ activite.prixMin|prix }}</span>{% endif %}
         {% if prochain %}<twig:Places :creneau="prochain" />{% else %}<span class="texte-doux">Pas de date pour l'instant</span>{% endif %}
+    </div>
     </div>
 </article>
