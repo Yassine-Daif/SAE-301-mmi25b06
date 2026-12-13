@@ -53,7 +53,7 @@ final class AdminTest extends WebTestCase
     {
         $this->client->request('GET', '/admin');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('body', 'Commandes à préparer');
+        self::assertSelectorTextContains('.cz-carte--alerte', 'à préparer');
         self::assertSelectorTextContains('body', 'Tablier'); // stock bas des fixtures
     }
 

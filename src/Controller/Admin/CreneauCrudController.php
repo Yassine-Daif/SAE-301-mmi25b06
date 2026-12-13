@@ -174,7 +174,16 @@ class CreneauCrudController extends AbstractCrudController
     #[AdminRoute('/serie', name: 'serie', options: ['methods' => ['GET', 'POST']])]
     public function serie(Request $request, EntityManagerInterface $em): Response
     {
-        $form = $this->createForm(SerieCreneauxType::class);
+        // « Doubler le créneau » (tableau de bord) : la série reprend l'atelier, le jour et les places du créneau complet,
+        // et commence à l'heure où il finit.
+        $modele = $request->query->getInt('creneau') ? $em->find(Creneau::class, $request->query->getInt('creneau')) : null;
+        $form = $this->createForm(SerieCreneauxType::class, $modele ? [
+            'activite' => $modele->getActivite(),
+            'heure' => $modele->getFin(),
+            'jours' => [(int) $modele->getDebut()->format('N')],
+            'capacite' => $modele->getCapacite(),
+            'enfantsMax' => $modele->getEnfantsMax(),
+        ] : null);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $d = $form->getData();

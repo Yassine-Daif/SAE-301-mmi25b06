@@ -12,6 +12,7 @@ use App\Repository\ProduitRepository;
 use App\Repository\ReservationRepository;
 use App\Service\ReservationService;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -42,7 +43,25 @@ class DashboardController extends AbstractDashboardController
         $prochains = $this->creneaux->findEntre(new \DateTimeImmutable(), $aujourdhui->modify('+30 days'));
         $ouverts = array_filter($prochains, static fn (Creneau $c) => Creneau::STATUT_ANNULE !== $c->getStatut());
 
+        $lundi = new \DateTimeImmutable('monday this week');
+        $debutMois = new \DateTimeImmutable('first day of this month midnight');
+        $places = array_sum(array_map(static fn (Creneau $c) => $c->getCapacite(), $ouverts));
+
         return $this->render('admin/tableau_de_bord.html.twig', [
+            'chiffres' => [
+                'semaine' => $this->compterReservations($lundi, $lundi->modify('+7 days')),
+                'semaine_avant' => $this->compterReservations($lundi->modify('-7 days'), $lundi),
+                'remplissage' => $places ? (int) round(100 * array_sum(array_map(static fn (Creneau $c) => $c->getPlacesPrises(), $ouverts)) / $places) : 0,
+                'ca_ateliers' => (int) $this->reservations->createQueryBuilder('r')->select('COALESCE(SUM(r.montantTotal), 0)')
+                    ->andWhere('r.datePaiement >= :d')->andWhere('r.statut != :annulee')
+                    ->setParameter('d', $debutMois)->setParameter('annulee', Reservation::STATUT_ANNULEE)
+                    ->getQuery()->getSingleScalarResult(),
+                'ca_boutique' => (int) $this->commandes->createQueryBuilder('c')->select('COALESCE(SUM(c.total), 0)')
+                    ->andWhere('c.dateCommande >= :d')->andWhere('c.statut != :annulee')
+                    ->setParameter('d', $debutMois)->setParameter('annulee', Commande::STATUT_ANNULEE)
+                    ->getQuery()->getSingleScalarResult(),
+                'attente' => $this->reservations->count(['statut' => Reservation::STATUT_LISTE_ATTENTE]),
+            ],
             'du_jour' => array_filter($this->creneaux->findEntre($aujourdhui, $aujourdhui->modify('+1 day')), static fn (Creneau $c) => Creneau::STATUT_ANNULE !== $c->getStatut()),
             'presque_complets' => array_filter($ouverts, static fn (Creneau $c) => $c->isComplet() || $c->isPresqueComplet()),
             'attentes' => array_filter($ouverts, static fn (Creneau $c) => \count($c->getListeAttente()) > 0
@@ -53,11 +72,25 @@ class DashboardController extends AbstractDashboardController
         ]);
     }
 
+    private function compterReservations(\DateTimeImmutable $du, \DateTimeImmutable $au): int
+    {
+        return (int) $this->reservations->createQueryBuilder('r')->select('COUNT(r.id)')
+            ->andWhere('r.dateCreation >= :du')->andWhere('r.dateCreation < :au')->andWhere('r.statut IN (:occupe)')
+            ->setParameter('du', $du)->setParameter('au', $au)->setParameter('occupe', Reservation::STATUTS_OCCUPANT)
+            ->getQuery()->getSingleScalarResult();
+    }
+
+    public function configureAssets(): Assets
+    {
+        return Assets::new()->addCssFile('styles/admin.css');
+    }
+
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
             ->setTitle('Chou\'zy · Gestion')
-            ->setLocales(['fr']);
+            ->setLocales(['fr'])
+            ->disableDarkMode();
     }
 
     public function configureMenuItems(): iterable

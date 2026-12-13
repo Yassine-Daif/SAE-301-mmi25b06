@@ -1,62 +1,67 @@
+{#
+    Tableau de bord (maquette 06 V1) : les quatre chiffres du matin, puis les ateliers du jour et ce qui attend une action.
+    Chaque alerte mène directement à l'écran où on la règle.
+#}
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
-{% block content_title %}Aujourd'hui, {{ 'now'|format_date(pattern: 'EEEE d MMMM', locale: 'fr') }}{% endblock %}
+{% block content_title %}Bonjour {{ app.user.prenom }}{% endblock %}
+{% block page_actions %}
+    <a class="btn btn-secondary" href="{{ path('app_accueil') }}">Voir le site</a>
+    <a class="btn btn-primary" href="{{ path('admin_creneau_new') }}">+ Créer un créneau</a>
+{% endblock %}
 
 {% block main %}
-    <h2>Ateliers du jour</h2>
-    {% for c in du_jour %}
-        <p><strong>{{ c.debut|date('H\\hi') }} · {{ c.activite.titre }}</strong> · {{ c.placesPrises }} / {{ c.capacite }} places ·
-            {{ c.reservationsOccupantes|reduce((n, r) => n + r.participants|length, 0) }} participants
-            {% set allergies = c.reservationsOccupantes|filter(r => r.remarques)|map(r => r.remarques) %}
-            {% if allergies %}· <strong>Remarques :</strong> {{ allergies|join(' ; ') }}{% endif %}
-            · <a href="{{ path('admin_creneau_appel', {id: c.id}) }}">Faire l'appel</a></p>
-    {% else %}
-        <p>Pas d'atelier aujourd'hui.</p>
-    {% endfor %}
-    {% if a_encaisser %}<p><a href="{{ path('admin_reservation_index', {filters: {statut: {comparison: '=', value: ['sur_place']}}}) }}">{{ a_encaisser }} réservation(s) à encaisser sur place</a></p>{% endif %}
+    {% set ch = chiffres %}
+    {% set ca = ch.ca_ateliers + ch.ca_boutique %}
+    <div class="cz-chiffres">
+        <div class="cz-chiffre"><p>Réservations cette semaine</p><strong>{{ ch.semaine }}</strong>
+            <span>{{ ch.semaine - ch.semaine_avant >= 0 ? '+' }}{{ ch.semaine - ch.semaine_avant }} par rapport à la semaine dernière</span></div>
+        <div class="cz-chiffre"><p>Taux de remplissage</p><strong>{{ ch.remplissage }} %</strong><span>Créneaux des 30 prochains jours</span></div>
+        <div class="cz-chiffre"><p>Chiffre d'affaires du mois</p><strong>{{ ca|prix }}</strong>
+            <span>{% if ca %}Ateliers {{ (100 * ch.ca_ateliers / ca)|round }} %, boutique {{ (100 * ch.ca_boutique / ca)|round }} %{% else %}Aucune vente ce mois-ci{% endif %}</span></div>
+        <div class="cz-chiffre"><p>Personnes en liste d'attente</p><strong>{{ ch.attente }}</strong><span>Sur {{ attentes|length }} créneau{{ attentes|length > 1 ? 'x' }}</span></div>
+    </div>
 
-    <h2>Commandes à préparer ({{ commandes|length }})</h2>
-    <ul>
-        {% for c in commandes %}
-            <li><a href="{{ path('admin_commande_detail', {entityId: c.id}) }}">{{ c.numero }}</a> · {{ c.utilisateur }} ·
-                {{ c.lignes|map(l => l.quantite ~ ' × ' ~ l.libelle)|join(', ') }} · {{ c.dateCommande|format_date(pattern: 'd MMM', locale: 'fr') }}</li>
-        {% else %}
-            <li>Aucune commande en attente.</li>
-        {% endfor %}
-    </ul>
+    <div class="cz-deux">
+        <section class="cz-carte">
+            <h2>Aujourd'hui · {{ 'now'|format_date(pattern: 'EEEE d MMMM', locale: 'fr') }}</h2>
+            {% for c in du_jour %}
+                {% set remarques = c.reservationsOccupantes|filter(r => r.remarques)|map(r => r.remarques) %}
+                <div class="cz-ligne">
+                    <strong class="cz-ligne__heure">{{ c.debut|date('G') }} h{{ c.debut|date('i') != '00' ? c.debut|date('i') }}</strong>
+                    <div class="cz-ligne__texte"><strong>{{ c.activite.titre }}</strong>
+                        <span>{{ c.placesPrises }} sur {{ c.capacite }}{{ c.complet ? ' · complet' }}{{ c.listeAttente|length ? ' · ' ~ c.listeAttente|length ~ ' en attente' }}</span>
+                        {% if remarques %}<span class="cz-alerte">À savoir : {{ remarques|join(' ; ') }}</span>{% endif %}</div>
+                    <a class="btn btn-secondary" href="{{ path('admin_creneau_appel', {id: c.id}) }}">Faire l'appel</a>
+                </div>
+            {% else %}
+                <p>Pas d'atelier aujourd'hui.</p>
+            {% endfor %}
+        </section>
 
-    <h2>Créneaux presque complets (30 prochains jours)</h2>
-    <table class="table">
-        <thead><tr><th>Créneau</th><th>Remplissage</th><th>Liste d'attente</th></tr></thead>
-        <tbody>
-        {% for c in presque_complets %}
-            <tr>
-                <td><a href="{{ path('admin_creneau_detail', {entityId: c.id}) }}">{{ c.activite.titre }}, {{ c.debut|format_datetime(pattern: "EEE d MMM HH'h'mm", locale: 'fr') }}</a></td>
-                <td>{{ c.placesPrises }} / {{ c.capacite }}{{ c.complet ? ' · complet' }}</td>
-                <td>{{ c.listeAttente|length }}</td>
-            </tr>
-        {% else %}
-            <tr><td colspan="3">Aucun.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <h2>Listes d'attente</h2>
-    <ul>
-        {% for c in attentes %}
-            <li><a href="{{ path('admin_creneau_detail', {entityId: c.id}) }}">{{ c.activite.titre }}, {{ c.debut|format_datetime(pattern: "EEE d MMM HH'h'mm", locale: 'fr') }}</a> :
-                {{ c.reservations|filter(r => r.statut in ['liste_attente', 'place_proposee'])|map(r => r.utilisateur ~ ' (' ~ r.nbPlaces ~ ' pl., ' ~ r.statutLibelle|lower ~ ')')|join(', ') }}</li>
-        {% else %}
-            <li>Personne en attente.</li>
-        {% endfor %}
-    </ul>
-
-    <h2>Stocks bas</h2>
-    <ul>
-        {% for p in stocks_bas %}
-            <li><a href="{{ path('admin_produit_edit', {entityId: p.id}) }}">{{ p.nom }}</a> : {{ p.stock ? p.stock ~ ' en stock' : 'épuisé' }}</li>
-        {% else %}
-            <li>Tous les stocks sont bons.</li>
-        {% endfor %}
-    </ul>
+        <section class="cz-carte cz-carte--alerte">
+            <h2>À traiter</h2>
+            {% for c in commandes %}
+                <div class="cz-ligne"><p>Commande {{ c.numero }} à préparer : {{ c.lignes|map(l => l.quantite ~ ' × ' ~ l.libelle)|join(', ') }}.</p>
+                    <a class="btn btn-primary" href="{{ path('admin_commande_detail', {entityId: c.id}) }}">Préparer</a></div>
+            {% endfor %}
+            {% if a_encaisser %}
+                <div class="cz-ligne"><p>{{ a_encaisser }} réservation{{ a_encaisser > 1 ? 's' }} à encaisser sur place.</p>
+                    <a class="btn btn-primary" href="{{ path('admin_reservation_index', {filters: {statut: {comparison: '=', value: ['sur_place']}}}) }}">Encaisser</a></div>
+            {% endif %}
+            {% for c in attentes %}
+                <div class="cz-ligne"><p>{{ c.activite.titre }}, {{ c.debut|format_datetime(pattern: "EEE d MMM 'à' H'h'", locale: 'fr') }} : {{ c.listeAttente|length }} en liste d'attente.</p>
+                    <a class="btn btn-primary" href="{{ path('admin_creneau_detail', {entityId: c.id}) }}">Voir la liste</a></div>
+            {% endfor %}
+            {% for c in presque_complets|filter(c => c.complet and c not in attentes) %}
+                <div class="cz-ligne"><p>{{ c.activite.titre }}, {{ c.debut|format_datetime(pattern: "EEE d MMM 'à' H'h'", locale: 'fr') }} est complet.</p>
+                    <a class="btn btn-primary" href="{{ path('admin_creneau_serie', {creneau: c.id}) }}">Doubler le créneau</a></div>
+            {% endfor %}
+            {% for p in stocks_bas %}
+                <div class="cz-ligne"><p>{{ p.nom }} : {{ p.stock ? 'plus que ' ~ p.stock ~ ' en stock' : 'épuisé' }}.</p>
+                    <a class="btn btn-primary" href="{{ path('admin_produit_edit', {entityId: p.id}) }}">Mettre à jour</a></div>
+            {% endfor %}
+            {% if not (commandes or a_encaisser or attentes or stocks_bas) %}<p>Rien à traiter. Bonne journée.</p>{% endif %}
+        </section>
+    </div>
 {% endblock %}
