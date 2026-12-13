@@ -1,0 +1,16 @@
+/* anim-creneau-reserve : au clic sur « Réserver », une place se remplit dans la jauge, le compteur descend et le bouton devient « Réservé » avec une coche dessinée. */
+.anim-reserve { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
+.anim-reserve__places { display: inline-flex; align-items: center; gap: var(--e-2); font-size: var(--t-s); font-weight: 500; }
+.anim-reserve__compteur { display: inline-block; min-width: 1ch; font-weight: 700; font-variant-numeric: tabular-nums; }
+.anim-reserve__compteur.vient-de-changer { animation: anim-reserve-compte .5s var(--m-ressort); }
+.anim-reserve__jauge { display: inline-flex; gap: 3px; }
+.anim-reserve__place { width: 7px; height: 14px; border: 1.5px solid var(--r-contour); border-radius: 3px; transition: background var(--m-normal); }
+.anim-reserve__place--prise { background: var(--r-contour); }
+.anim-reserve__place--mienne { background: var(--cz-pate-doree); animation: anim-reserve-place .6s var(--m-ressort); }
+.anim-reserve__bouton { display: inline-flex; align-items: center; gap: var(--e-2); min-height: calc(var(--f-cible) - 8px); padding: var(--e-2) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-action); color: var(--r-action-texte); box-shadow: var(--f-ombre); font: 700 var(--t-s) / 1.2 var(--t-police-texte); cursor: pointer; transition: background var(--m-normal), color var(--m-normal), transform var(--m-rapide); }
+.anim-reserve__bouton svg { display: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; }
+.anim-reserve.est-reserve .anim-reserve__bouton { background: var(--cz-blanc-creme); color: var(--r-texte); box-shadow: none; cursor: default; }
+.anim-reserve.est-reserve .anim-reserve__bouton svg { display: block; animation: anim-reserve-coche .5s var(--m-sortie) .15s forwards; }
+@keyframes anim-reserve-compte { 0% { transform: translateY(-8px); opacity: 0; } }
+@keyframes anim-reserve-place { 0% { transform: translateY(-12px) scale(1.4); } }
+@keyframes anim-reserve-coche { to { stroke-dashoffset: 0; } }

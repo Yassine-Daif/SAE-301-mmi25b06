@@ -1,0 +1,12 @@
+/* anim-faq-tentacule : quand une question s'ouvre, un bras de la mascotte descend le long de la réponse, comme s'il la tirait. Adultes : discret. */
+.anim-faq { display: grid; gap: var(--e-3); max-width: 820px; }
+.anim-faq details { position: relative; border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-surface); }
+.anim-faq summary { min-height: var(--f-cible); padding: var(--e-3) var(--e-5) var(--e-3) 64px; font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; }
+.anim-faq summary::-webkit-details-marker { display: none; }
+.anim-faq__bras { position: absolute; left: 10px; top: 8px; width: 38px; height: 40px; overflow: hidden; pointer-events: none; transition: height 1s var(--m-ressort); }
+.anim-faq__bras svg { display: block; width: 38px; height: auto; transform-origin: 50% 0; }
+.anim-faq details[open] .anim-faq__bras { height: calc(100% - 16px); }
+.anim-faq details[open] .anim-faq__bras svg { animation: anim-faq-ondule 3s ease-in-out infinite; }
+.anim-faq__reponse { padding: 0 var(--e-5) var(--e-4) 64px; min-height: 100px; }
+.anim-faq__reponse > :last-child { margin-bottom: 0; }
+@keyframes anim-faq-ondule { 50% { rotate: calc(4deg * (var(--m-amplitude) + .3)); } }

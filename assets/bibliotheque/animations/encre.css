@@ -1,0 +1,4 @@
+/* anim-encre : passage vers la zone enfants. La mascotte lâche un nuage d'encre chocolat qui s'étale en cercle depuis le clic et recouvre l'écran. */
+.anim-encre { position: fixed; inset: 0; z-index: calc(var(--z-dialogue) + 1); pointer-events: none; background: radial-gradient(circle at var(--x) var(--y), var(--cz-chocolat-lait), var(--cz-chocolat-noir) 70%); clip-path: circle(0 at var(--x) var(--y)); }
+.anim-encre.s-etale { transition: clip-path .9s cubic-bezier(.5, 0, .2, 1); clip-path: circle(150% at var(--x) var(--y)); }
+.anim-encre__gouttes { position: absolute; inset: 0; background: radial-gradient(circle at calc(var(--x) + 60px) calc(var(--y) - 40px), var(--cz-chocolat-noir) 0 18px, transparent 19px), radial-gradient(circle at calc(var(--x) - 70px) calc(var(--y) + 30px), var(--cz-chocolat-noir) 0 12px, transparent 13px); }

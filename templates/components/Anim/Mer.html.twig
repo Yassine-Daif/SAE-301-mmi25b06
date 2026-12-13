@@ -1,0 +1,17 @@
+{# <twig:Anim:Mer hauteur="120px" />  Mer de chocolat : la surface gonfle (SVG animé), des bulles remontent. À poser juste au-dessus d'un pied de page chocolat noir. #}
+{% props hauteur = null %}
+<span class="anim-mer"{% if hauteur %} style="--anim-mer-hauteur: {{ hauteur }}"{% endif %} aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path fill="var(--cz-chocolat-lait)" d="M0 50 Q300 20 600 50 T1200 50 V120 H0Z">
+            <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"
+                values="M0 50 Q300 20 600 50 T1200 50 V120 H0Z; M0 44 Q300 74 600 44 T1200 44 V120 H0Z; M0 50 Q300 20 600 50 T1200 50 V120 H0Z"/>
+        </path>
+        <path fill="currentColor" d="M0 70 Q250 90 600 70 T1200 70 V120 H0Z">
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"
+                values="M0 70 Q250 90 600 70 T1200 70 V120 H0Z; M0 76 Q250 56 600 76 T1200 76 V120 H0Z; M0 70 Q250 90 600 70 T1200 70 V120 H0Z"/>
+        </path>
+    </svg>
+    {% for b in [[12, 8, 5, 0], [28, 12, 6.5, 1.5], [47, 6, 4.5, 3], [63, 10, 6, 0.8], [81, 7, 5.5, 2.2], [92, 11, 7, 4]] %}
+        <span class="anim-mer__bulle" style="--x: {{ b[0] }}%; --t: {{ b[1] }}px; --d: {{ b[2] }}s; --r: {{ b[3] }}s"></span>
+    {% endfor %}
+</span>

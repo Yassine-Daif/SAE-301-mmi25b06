@@ -1,0 +1,9 @@
+{# <twig:Anim:TabletteGratter image="…">Tu gagnes le badge « Roi du chou » !</twig:Anim:TabletteGratter> #}
+{% props image = null %}
+<div class="anim-gratter" data-controller="gratter">
+    <div class="anim-gratter__zone">
+        <div class="anim-gratter__surprise" data-gratter-target="surprise" aria-live="polite">{% if image %}<img src="{{ image }}" alt="">{% endif %}<span>{% block content %}{% endblock %}</span></div>
+        <canvas data-gratter-target="toile" aria-hidden="true"></canvas>
+    </div>
+    <twig:Enfant:Bouton type="button" ton="clair" data-action="gratter#toutDecouvrir" data-gratter-target="bouton">Tout découvrir</twig:Enfant:Bouton>
+</div>

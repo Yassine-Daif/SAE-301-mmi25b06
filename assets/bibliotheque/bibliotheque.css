@@ -67,6 +67,20 @@
 @import url("./animations/vague.css");
 @import url("./animations/nappage-coule.css");
 @import url("./animations/note.css");
+@import url("./animations/photo-tentacule.css");
+@import url("./animations/presentoir.css");
+@import url("./animations/tablette-gratter.css");
+@import url("./animations/verrine-places.css");
+@import url("./animations/jauge-pate.css");
+@import url("./animations/ruban-nappage.css");
+@import url("./animations/tour.css");
+@import url("./animations/creneau-reserve.css");
+@import url("./animations/faq-tentacule.css");
+@import url("./animations/mer.css");
+@import url("./animations/riviere.css");
+@import url("./animations/transition-glacee.css");
+@import url("./animations/encre.css");
+@import url("./animations/portions.css");
 
 /* Mouvement réduit : les animations en boucle des anim-* s'arrêtent sur leur état de repos. */
 @media (prefers-reduced-motion: reduce) {

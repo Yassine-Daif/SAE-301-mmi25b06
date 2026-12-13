@@ -1,0 +1,5 @@
+/* anim-transition-glacee : en changeant de page, un rideau de glaçage descend (bord en coulures), la page suivante se charge, le rideau remonte. */
+.anim-glacage { position: fixed; inset: 0 0 auto; z-index: calc(var(--z-dialogue) + 1); height: 115vh; background: var(--anim-glacage-couleur, var(--cz-pate-doree)); pointer-events: none; translate: 0 -120%; }
+.anim-glacage::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 40px; background: radial-gradient(18px 34px at 26px 0, var(--anim-glacage-couleur, var(--cz-pate-doree)) 98%, transparent) 0 0 / 60px 100% repeat-x; }
+.anim-glacage.descend { transition: translate .55s cubic-bezier(.6, 0, .4, 1); translate: 0 -12%; }
+.anim-glacage.remonte { transition: translate .6s cubic-bezier(.6, 0, .4, 1); translate: 0 -120%; }

@@ -1,0 +1,6 @@
+{#
+    <twig:Anim:TransitionGlacee />  À placer une fois dans le layout. Les liens avec data-glacage passent par le rideau.
+    Le rideau remonte à l'arrivée sur la page suivante (repère gardé dans sessionStorage).
+#}
+{% props couleur = null %}
+<div class="anim-glacage" data-controller="transition-glacee"{% if couleur %} style="--anim-glacage-couleur: {{ couleur }}"{% endif %} aria-hidden="true"></div>

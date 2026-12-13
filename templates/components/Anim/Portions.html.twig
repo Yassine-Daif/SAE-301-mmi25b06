@@ -1,0 +1,15 @@
+{# <twig:Anim:Portions :parts="6" :ingredients="[{nom: 'Farine', quantite: 150, unite: 'g'}]" />  Quantités recalculées de 1 à 24 parts. #}
+{% props parts = 4, ingredients = [] %}
+<div class="anim-portions" data-controller="portions" data-portions-base-value="{{ parts }}">
+    <div class="anim-portions__reglage">
+        <h3 class="anim-portions__titre">Pour combien ?</h3>
+        <div class="anim-portions__stepper">
+            <button type="button" data-action="portions#moins" data-portions-target="moins" aria-label="Une part de moins"><twig:Base:Icone nom="moins" /></button>
+            <output class="anim-portions__nombre" data-portions-target="nombre" aria-live="polite">{{ parts }} parts</output>
+            <button type="button" data-action="portions#plus" data-portions-target="plus" aria-label="Une part de plus"><twig:Base:Icone nom="plus" /></button>
+        </div>
+    </div>
+    <ul>
+        {% for i in ingredients %}<li><span>{{ i.nom }}</span><span class="anim-portions__quantite" data-portions-target="quantite" data-quantite="{{ i.quantite }}" data-unite="{{ i.unite ?? '' }}">{{ i.quantite }}{{ (i.unite ?? '') ? ' ' ~ i.unite }}</span></li>{% endfor %}
+    </ul>
+</div>

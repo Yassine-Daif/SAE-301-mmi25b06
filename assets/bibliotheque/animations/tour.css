@@ -1,0 +1,11 @@
+/* anim-tour : chaque étape réussie pose une pâtisserie de plus sur la pile ; la dernière tombe du ciel et rebondit. */
+.anim-tour { display: inline-grid; justify-items: center; gap: var(--e-2); }
+.anim-tour__pile { display: flex; flex-direction: column-reverse; align-items: center; min-height: var(--anim-tour-hauteur, 260px); justify-content: flex-start; }
+.anim-tour__etage { width: 84px; margin-top: -22px; }
+.anim-tour__etage:nth-child(even) { rotate: 6deg; }
+.anim-tour__etage:nth-child(3n) { rotate: -5deg; width: 76px; }
+.anim-tour__etage--vide { width: 72px; height: 34px; margin-top: 6px; border: 3px dashed var(--cz-moka); border-radius: 50%; opacity: .5; }
+.anim-tour__etage--nouveau { animation: anim-tour-tombe .9s var(--m-ressort) both; }
+.anim-tour__assiette { width: 140px; height: 16px; border: var(--f-contour); border-radius: 50%; background: var(--cz-blanc-creme); }
+.anim-tour__texte { font: var(--t-graisse-titre) var(--t-m) / 1 var(--t-police-titre); }
+@keyframes anim-tour-tombe { 0% { transform: translateY(-260px) rotate(-30deg); opacity: 0; } 60% { transform: translateY(0) scale(1.1, .85); opacity: 1; } 80% { transform: translateY(-10px); } }
