@@ -79,7 +79,7 @@ final class ParcoursTest extends WebTestCase
         // Étape 1 : une formule enfant, un participant ajouté à la main.
         $this->client->request('GET', '/reservation/creneau/'.$creneau->getId());
         self::assertResponseIsSuccessful();
-        $this->client->submitForm('Continuer vers le récapitulatif', [
+        $this->client->submitForm('Continuer', [
             "formules[$enfant]" => 1,
             'autres[0][prenom]' => 'Mila',
             'autres[0][type]' => 'enfant',
@@ -92,10 +92,10 @@ final class ParcoursTest extends WebTestCase
         $this->client->submitForm('Appliquer', ['code' => 'coachjulie']);
         $this->client->followRedirect();
         self::assertSelectorTextContains('.message-success', 'COACHJULIE');
-        self::assertSelectorTextContains('table', '40,80 €'); // 48 € - 15 %
+        self::assertSelectorTextContains('.reservation__total', '40,80 €'); // 48 € - 15 %
 
         // Étape 3 : paiement simulé, carte refusée puis acceptée.
-        $this->client->clickLink('Continuer vers le paiement (40,80 €)');
+        $this->client->clickLink('Aller au paiement (40,80 €)');
         $champs = ['paiement[titulaire]' => 'Lucas Martin', 'paiement[expiration]' => '12/30', 'paiement[cvc]' => '123', 'paiement[conditions]' => true];
         $this->client->submitForm('Confirmer la réservation (40,80 €)', $champs + ['paiement[numero]' => '4000 0000 0000 0002']);
         self::assertSelectorTextContains('.message-error', 'refusé');
@@ -103,6 +103,7 @@ final class ParcoursTest extends WebTestCase
         self::assertResponseRedirects();
         $this->client->followRedirect();
         self::assertSelectorTextContains('.message-success', 'Réservation confirmée');
+        self::assertSelectorTextContains('h1', 'C\'est réservé !');
         self::assertEmailCount(1);
     }
 

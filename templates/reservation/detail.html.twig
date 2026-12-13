@@ -8,14 +8,6 @@
     <p><strong>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM yyyy 'à' H'h'mm", locale: 'fr')|capitalize }}</strong>
         · Réservation {{ reservation.numero }} · <span class="etiquette">{{ reservation.statutLibelle }}</span></p>
 
-    {% if app.request.query.get('nouvelle') and reservation.statut in ['confirmee', 'sur_place'] %}
-        {# Idée de la pièce « Créneaux qui se réservent » de Lilian : les places du créneau défilent, puis le tampon tombe. #}
-        <div class="tampon-reserve" data-controller="tampon-reserve" data-tampon-reserve-depuis-value="{{ creneau.placesRestantes + reservation.participants|length }}">
-            <p>Places restantes sur ce créneau : <strong data-tampon-reserve-target="compteur">{{ creneau.placesRestantes }}</strong></p>
-            <span class="tampon-reserve__tampon" data-tampon-reserve-target="tampon">Réservé</span>
-        </div>
-    {% endif %}
-
     {% if reservation.statut == 'liste_attente' %}
         <p class="message message-info">Vous êtes {{ reservation.positionAttente }}{{ reservation.positionAttente == 1 ? 're' : 'e' }} sur la liste d'attente. Rien n'est payé.</p>
     {% elseif reservation.statut == 'place_proposee' %}

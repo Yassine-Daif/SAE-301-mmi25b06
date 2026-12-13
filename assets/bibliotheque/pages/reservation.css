@@ -1,0 +1,93 @@
+/* Réservation en trois étapes (maquettes 03) : contenu à gauche, « Votre réservation » collé à droite. */
+.reservation .a-etapes { margin-bottom: var(--e-7); }
+.reservation__grille { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--e-7); align-items: start; }
+.reservation__principal > .b-titre { margin: 0 0 var(--e-5); }
+.reservation__formulaire { display: grid; gap: var(--e-5); }
+.reservation__groupe { margin: 0; padding: 0; border: 0; }
+.reservation__groupe legend { margin-bottom: var(--e-3); font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
+.reservation__liste { display: grid; gap: var(--e-3); }
+.reservation__aide { margin: 0 0 var(--e-3); color: var(--r-texte-doux); font-size: var(--t-s); }
+.reservation__ajout { border: 2px dashed var(--r-contour); border-radius: var(--f-rayon-m); }
+.reservation__ajout summary { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); font-weight: 700; cursor: pointer; list-style: none; }
+.reservation__ajout summary::-webkit-details-marker { display: none; }
+.reservation__plus { display: grid; place-items: center; width: 40px; height: 40px; border: var(--f-contour); border-radius: 50%; font-size: var(--t-l); }
+.reservation__ajout[open] .reservation__plus { background: var(--cz-citron); }
+.reservation__autre { display: grid; grid-template-columns: 2fr 1.2fr 90px; gap: var(--e-2); padding: 0 var(--e-4) var(--e-3); }
+.reservation__formule { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-surface); }
+.reservation__formule label span { display: block; color: var(--r-texte-doux); font-size: var(--t-s); }
+.reservation__formule input { width: 88px; text-align: center; }
+.reservation__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-5); }
+.reservation .b-message { margin: var(--e-4) 0; }
+.reservation .b-message ul { margin: 0; padding-left: 1.2em; }
+
+/* Étape 2 : le récapitulatif en clair. */
+.reservation__recap { margin: 0 0 var(--e-3); padding: var(--e-2) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); }
+.reservation__recap > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--e-4); padding: var(--e-4) 0; border-bottom: 2px dashed var(--cz-burlywood); }
+.reservation__recap > div:last-child { border-bottom: 0; }
+.reservation__recap dt { color: var(--r-texte-doux); }
+.reservation__recap dd { margin: 0; font-weight: 700; }
+.reservation__code { display: grid; gap: var(--e-2); margin: var(--e-5) 0; }
+.reservation__code > div { display: flex; gap: var(--e-3); }
+.reservation__code input { flex: 1; }
+.reservation__retirer { justify-self: start; padding: 0; border: 0; background: none; color: var(--r-texte); text-decoration: underline; cursor: pointer; }
+
+/* Étape 3 : le formulaire de paiement simulé, rendu par form_row(). */
+.reservation__paiement form { display: grid; gap: var(--e-4); }
+.reservation__paiement fieldset { margin: 0; padding: var(--e-4) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); }
+.reservation__paiement legend { padding: 0 var(--e-2); font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); }
+.reservation__paiement label { display: block; margin: var(--e-3) 0 var(--e-1); font-weight: 700; }
+.reservation__paiement input:not([type="checkbox"], [type="radio"]), .reservation__paiement select { width: 100%; min-height: var(--f-cible); padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); font: inherit; }
+.reservation__paiement input[type="radio"] + label, .reservation__paiement input[type="checkbox"] + label { display: inline; margin-left: var(--e-2); font-weight: 400; }
+.reservation__paiement .ligne { display: flex; gap: var(--e-3); }
+.reservation__paiement div:has(> input[type="checkbox"]) { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: var(--e-3); }
+.reservation__paiement div:has(> input[type="checkbox"]) label { margin: 0; }
+.reservation__paiement input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--cz-chocolat-lait); }
+.reservation__paiement .champ-aide { color: var(--r-texte-doux); font-size: var(--t-s); }
+.reservation__paiement .message, .reservation__paiement ul { padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-citron); list-style: none; }
+.reservation__paiement .bouton-large { min-height: 52px; padding: 0 var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); box-shadow: var(--f-ombre); font: 700 var(--t-m) / 1 var(--t-police-texte); cursor: pointer; }
+
+/* Colonne « Votre réservation » : photo, créneau, lignes, total, annulation. */
+.reservation__resume { position: sticky; top: 96px; padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); box-shadow: var(--f-ombre-forte); }
+.reservation__resume h2 { margin: 0 0 var(--e-4); font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
+.reservation__resume > img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-m); }
+.reservation__atelier { margin: var(--e-4) 0 0; font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
+.reservation__atelier a { color: inherit; text-decoration: none; }
+.reservation__quand { margin: var(--e-1) 0 0; color: var(--r-texte-doux); }
+.reservation__lignes { margin: var(--e-4) 0 0; padding: var(--e-4) 0 0; border-top: 2px dashed var(--cz-burlywood); list-style: none; display: grid; gap: var(--e-2); }
+.reservation__lignes li { display: flex; justify-content: space-between; gap: var(--e-3); }
+.reservation__remise { color: var(--cz-chocolat-lait); font-style: italic; }
+.reservation__total { display: flex; align-items: baseline; justify-content: space-between; margin: var(--e-4) 0 0; padding-top: var(--e-3); border-top: 3px solid var(--r-contour); font-weight: 700; }
+.reservation__total strong { font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
+.reservation__note-prix { margin: var(--e-3) 0 0; color: var(--r-texte-doux); font-size: var(--t-s); }
+.reservation__annulation { display: flex; gap: var(--e-2); margin: var(--e-4) 0 0; padding: var(--e-3); border-radius: var(--f-rayon-m); background: var(--cz-creme-claire); color: var(--r-texte-doux); font-size: var(--t-s); }
+.reservation__annulation .b-icone { flex: none; width: 18px; }
+@media (max-width: 960px) {
+    .reservation__grille { grid-template-columns: 1fr; }
+    .reservation__resume { position: static; order: -1; }
+    .reservation__resume > img { display: none; }
+}
+@media (max-width: 600px) { .reservation__recap > div { grid-template-columns: 1fr; gap: var(--e-1); } .reservation__autre { grid-template-columns: 1fr 1fr; } .reservation__autre input:first-of-type { grid-column: 1 / -1; } }
+
+/* Confirmation (maquette 03 « Réservation confirmée ») : coche qui se dessine, toque, trois actions, infos pratiques. */
+.confirmee .bloc__contenu { max-width: 820px; text-align: center; }
+.confirmee__coche { position: relative; width: 140px; margin: 0 auto var(--e-4); }
+.confirmee__coche svg { display: block; width: 140px; }
+.confirmee__coche circle { fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); stroke-width: 5; transform-origin: center; animation: confirmee-anneau .5s var(--m-ressort) both; }
+.confirmee__coche path { fill: none; stroke: var(--cz-chocolat-noir); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90; stroke-dashoffset: 90; animation: confirmee-coche .4s .35s ease-out forwards; }
+.confirmee__coche img { position: absolute; right: -56px; bottom: -6px; width: 72px; animation: confirmee-toque .5s .6s var(--m-ressort) both; }
+@keyframes confirmee-anneau { from { scale: .3; } }
+@keyframes confirmee-coche { to { stroke-dashoffset: 0; } }
+@keyframes confirmee-toque { from { opacity: 0; translate: -20px 10px; rotate: -20deg; } }
+.confirmee .b-titre { margin: 0; }
+.confirmee .b-chapeau { margin: var(--e-3) auto var(--e-5); }
+.confirmee .tampon-reserve { margin-inline: auto; max-width: 520px; text-align: left; }
+.confirmee__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); margin: var(--e-5) 0 var(--e-6); }
+.confirmee__carte { margin-top: var(--e-4); padding: var(--e-4) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); text-align: left; }
+.confirmee__carte h2 { margin: 0 0 var(--e-2); font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
+.confirmee__carte p { margin: 0; color: var(--r-texte-doux); }
+.confirmee__carte--offre { display: flex; align-items: center; gap: var(--e-5); box-shadow: var(--f-ombre-forte); }
+.confirmee__carte--offre > div { flex: 1; }
+.confirmee__carte--offre img { width: 56px; transform-origin: 50% 100%; animation: confirmee-balance 2.4s ease-in-out infinite alternate; }
+@keyframes confirmee-balance { from { rotate: -6deg; } to { rotate: 6deg; } }
+@media (max-width: 600px) { .confirmee__carte--offre { flex-direction: column; align-items: start; } .confirmee__carte--offre img { display: none; } }
+@media (prefers-reduced-motion: reduce) { .confirmee__coche *, .confirmee__carte--offre img { animation: none; stroke-dashoffset: 0; } }

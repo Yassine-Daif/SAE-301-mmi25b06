@@ -1,0 +1,54 @@
+{#
+    Écran affiché juste après une réservation (maquette 03 « Réservation confirmée » V1).
+    Le tampon « Réservé » de Lilian tombe sur les places du créneau. En liste d'attente, l'écran dit la position, sans tampon.
+#}
+{% extends 'layouts/site.html.twig' %}
+
+{% block title %}{{ reservation.confirmee ? 'C\'est réservé !' : 'Vous êtes sur la liste d\'attente' }}{% endblock %}
+
+{% block contenu %}
+    {% set creneau = reservation.creneau %}
+    {% set a = creneau.activite %}
+    {% set prenoms = reservation.participants|map(p => p.prenom) %}
+    {% set prenoms = prenoms|length > 1 ? prenoms|slice(0, -1)|join(', ') ~ ' et ' ~ prenoms|last : prenoms|first %}
+    {% set quand = creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr')|replace({'h00': ' h'}) %}
+    <div class="bloc confirmee" data-univers="adultes">
+        <div class="bloc__contenu">
+            {% if reservation.statut in ['confirmee', 'sur_place'] %}
+                <div class="confirmee__coche" aria-hidden="true">
+                    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><path d="M36 62l16 16 32-36"/></svg>
+                    <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="80" height="66">
+                </div>
+                <h1 class="b-titre b-titre--1">C'est réservé !</h1>
+                <p class="b-chapeau">{{ prenoms }} {{ reservation.participants|length > 1 ? 'participent' : 'participe' }} à <strong>{{ a.titre }}</strong>, {{ quand }}.</p>
+                <div class="tampon-reserve" data-controller="tampon-reserve" data-tampon-reserve-depuis-value="{{ creneau.placesRestantes + reservation.participants|length }}">
+                    <p>Places restantes sur ce créneau : <strong data-tampon-reserve-target="compteur">{{ creneau.placesRestantes }}</strong></p>
+                    <span class="tampon-reserve__tampon" data-tampon-reserve-target="tampon">Réservé</span>
+                </div>
+                {% if reservation.statut == 'sur_place' %}<twig:Base:Message type="info">À payer sur place le jour de l'atelier : {{ reservation.resteAPayer|prix }}.</twig:Base:Message>{% endif %}
+            {% else %}
+                <h1 class="b-titre b-titre--1">Vous êtes sur la liste d'attente</h1>
+                <p class="b-chapeau">{{ prenoms }} · <strong>{{ a.titre }}</strong>, {{ quand }}. Vous êtes {{ reservation.positionAttente }}{{ reservation.positionAttente == 1 ? 're' : 'e' }} sur la liste. Rien n'est payé : si une place se libère, vous recevez un e-mail et vous avez 2 heures pour la confirmer.</p>
+            {% endif %}
+
+            {% set agenda = 'https://calendar.google.com/calendar/render?' ~ {action: 'TEMPLATE', text: a.titre ~ ' · Chou\'zy', dates: creneau.debut|date('Ymd\\THis') ~ '/' ~ creneau.fin|date('Ymd\\THis'), ctz: 'Europe/Paris', location: '12 rue de la Pâtisserie, 10000 Troyes'}|url_encode %}
+            <div class="confirmee__actions">
+                {% if reservation.confirmee %}<twig:Adulte:Bouton :href="agenda" variante="secondaire" icone="calendrier" iconeAvant target="_blank" rel="noopener">Ajouter à mon agenda</twig:Adulte:Bouton>{% endif %}
+                <twig:Adulte:Bouton :href="path('app_reservation_detail', {numero: reservation.numero})">Voir ma réservation</twig:Adulte:Bouton>
+                <twig:Adulte:Bouton :href="path('app_compte_reservations')" variante="secondaire">Toutes mes réservations</twig:Adulte:Bouton>
+            </div>
+
+            <section class="confirmee__carte">
+                <h2>Infos pratiques</h2>
+                <p>Chou'zy, 12 rue de la Pâtisserie, Troyes. Arrivez 10 minutes avant. Le tablier est fourni.{% if reservation.remarques %} Nous avons noté : « {{ reservation.remarques }} ».{% endif %}</p>
+            </section>
+            {% if reservation.confirmee %}
+                <section class="confirmee__carte confirmee__carte--offre">
+                    <img src="{{ asset('images/cz/t-enroulee.svg') }}" alt="" width="70" height="120">
+                    <div><h2>Envie de revenir ?</h2><p>L'abonnement au trimestre donne une séance par semaine à prix réduit.</p></div>
+                    <twig:Adulte:Bouton :href="path('app_offres')" variante="secondaire">Voir l'abonnement</twig:Adulte:Bouton>
+                </section>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

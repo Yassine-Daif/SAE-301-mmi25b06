@@ -1,0 +1,41 @@
+{#
+    Cadre commun des trois étapes de la réservation (maquettes 03, étapes 1 à 3).
+    Barre d'étapes nommée, titre, contenu à gauche ; à droite, « Votre réservation » reste visible pendant tout le parcours.
+    Variables : creneau, etapes, courante ; devis (étapes 2 et 3).
+#}
+{% extends 'layouts/site.html.twig' %}
+
+{% block contenu %}
+    {% set a = creneau.activite %}
+    <div class="bloc reservation" data-univers="adultes">
+        <div class="bloc__contenu">
+            <twig:Adulte:Etapes :etapes="etapes" :courante="courante" />
+            <div class="reservation__grille">
+                <div class="reservation__principal">
+                    <h1 class="b-titre b-titre--1">{% block titre_etape %}{% endblock %}</h1>
+                    {% block etape %}{% endblock %}
+                </div>
+                <aside class="reservation__resume" aria-labelledby="resume-titre">
+                    <h2 id="resume-titre">Votre réservation</h2>
+                    <img src="{{ photo(a) }}" alt="" width="640" height="300">
+                    <p class="reservation__atelier"><a href="{{ path('app_atelier', {slug: a.slug}) }}">{{ a.titre }}</a></p>
+                    <p class="reservation__quand">{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM", locale: 'fr')|capitalize }} · {{ creneau.debut|date('G \\h i')|replace({' 00': ''}) }} à {{ creneau.fin|date('G \\h i')|replace({' 00': ''}) }}</p>
+                    {% if devis is defined %}
+                        <ul class="reservation__lignes">
+                            {% for ligne in devis.lignes %}<li><span>{{ ligne.quantite }} × {{ ligne.tarif.libelle }}</span><span>{{ ligne.sousTotal|prix }}</span></li>{% endfor %}
+                            {% for remise in devis.remises %}<li class="reservation__remise"><span>{{ remise.libelle }}</span><span>− {{ remise.montant|prix }}</span></li>{% endfor %}
+                            {% if devis.carteCadeau %}<li class="reservation__remise"><span>Carte cadeau</span><span>− {{ devis.carteCadeau|prix }}</span></li>{% endif %}
+                        </ul>
+                        <p class="reservation__total"><span>{{ devis.carteCadeau ? 'À payer' : 'Total' }}</span><strong>{{ devis.aPayer|prix }}</strong></p>
+                    {% else %}
+                        <ul class="reservation__lignes">
+                            {% for tarif in a.tarifsActifs %}<li><span>{{ tarif.libelle }}</span><span>{{ tarif.prix|prix }}</span></li>{% endfor %}
+                        </ul>
+                        <p class="reservation__note-prix">Le total s'affiche à l'étape suivante, réduction 2e enfant comprise.</p>
+                    {% endif %}
+                    <p class="reservation__annulation"><twig:Base:Icone nom="coche" /> Annulation gratuite jusqu'au {{ creneau.limiteAnnulationGratuite|format_datetime(pattern: "EEEE d MMMM, H'h'mm", locale: 'fr')|replace({'h00': ' h'}) }}.</p>
+                </aside>
+            </div>
+        </div>
+    </div>
+{% endblock %}
