@@ -28,7 +28,8 @@ final class BibliothequeController extends AbstractController
     public function index(): Response
     {
         return $this->render('labo/bibliotheque/index.html.twig', [
-            'niveaux' => $this->catalogue->parNiveau(),
+            'groupes' => $this->catalogue->groupes(),
+            'niveaux' => $this->catalogue->parNiveauHorsGroupes(),
             'nomsNiveaux' => Catalogue::NIVEAUX,
             'statuts' => Catalogue::STATUTS,
             'selection' => $this->lireSelection(),

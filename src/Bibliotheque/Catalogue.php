@@ -12,6 +12,25 @@ final class Catalogue
 {
     public const NIVEAUX = ['base' => 'Éléments de base', 'adultes' => 'Composants adultes', 'enfants' => 'Composants enfants', 'animations' => 'Animations', 'blocs' => 'Blocs'];
 
+    /**
+     * Composants qui ont le même rôle avec un look différent : la bibliothèque les montre côte à côte
+     * pour que l'équipe garde une seule version. Les versions adultes et enfants d'un même composant
+     * (bouton, carte recette, en-tête) ne sont pas en concurrence : elles n'y figurent pas.
+     */
+    public const GROUPES = [
+        'places' => ['titre' => 'Places restantes', 'codes' => ['a-places', 'anim-verrine-places', 'anim-creneau-reserve']],
+        'faq' => ['titre' => 'Questions fréquentes', 'codes' => ['a-faq', 'anim-faq-tentacule']],
+        'bouton' => ['titre' => 'Bouton (adultes)', 'codes' => ['a-bouton', 'anim-bouton-nappage', 'anim-bouton-glace', 'anim-bouton-eclaboussure']],
+        'titre' => ['titre' => 'Titre animé', 'codes' => ['anim-lettres-pate', 'anim-titre-fond']],
+        'champ' => ['titre' => 'Champ de saisie', 'codes' => ['b-champ', 'anim-champ-tentacule']],
+        'photo' => ['titre' => 'Photo décorée', 'codes' => ['e-cadre-photo', 'anim-photo-tentacule']],
+        'progression' => ['titre' => 'Progression dans une recette', 'codes' => ['e-jauge-etapes', 'anim-jauge-pate', 'anim-tour']],
+        'produits' => ['titre' => 'Montrer les produits', 'codes' => ['a-carte-produit', 'anim-presentoir']],
+        'decor' => ['titre' => 'Décor au-dessus du pied de page', 'codes' => ['anim-vague', 'anim-nappage-coule', 'anim-mer', 'anim-riviere']],
+        'explosion' => ['titre' => 'Explosion au clic', 'codes' => ['anim-explosion-chou', 'anim-explosion-chocolat']],
+        'transition' => ['titre' => 'Passage d\'une page à l\'autre', 'codes' => ['anim-transition-glacee', 'anim-encre']],
+    ];
+
     public const STATUTS = ['a-faire' => 'À faire', 'a-valider' => 'À valider', 'valide' => 'Validé'];
 
     private const COMPOSANTS = [
@@ -328,5 +347,22 @@ final class Catalogue
     public function trouver(string $code): ?array
     {
         return $this->tous()[$code] ?? null;
+    }
+
+    /** @return array<string, array{titre: string, composants: list<array<string, mixed>>}> les groupes avec leurs fiches */
+    public function groupes(): array
+    {
+        return array_map(fn (array $g) => ['titre' => $g['titre'], 'composants' => array_values(array_filter(array_map($this->trouver(...), $g['codes'])))], self::GROUPES);
+    }
+
+    /** @return array<string, list<array<string, mixed>>> comme parNiveau(), sans les composants déjà montrés dans un groupe */
+    public function parNiveauHorsGroupes(): array
+    {
+        $groupes = array_merge(...array_column(self::GROUPES, 'codes'));
+
+        return array_filter(array_map(
+            static fn (array $composants) => array_values(array_filter($composants, static fn (array $c) => !\in_array($c['code'], $groupes, true))),
+            $this->parNiveau(),
+        ));
     }
 }
