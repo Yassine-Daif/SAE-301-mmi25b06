@@ -1,0 +1,33 @@
+{#
+    Accueil confort (maquette 05 V1) : trois grandes actions écrites en toutes lettres, sans menu caché.
+    Le téléphone est toujours affiché, car beaucoup de personnes âgées préfèrent réserver de vive voix.
+#}
+{% extends 'layouts/site.html.twig' %}
+
+{% block title %}Bienvenue{% endblock %}
+
+{% block contenu %}
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu guide">
+            <h1 class="b-titre b-titre--1">Bonjour, que souhaitez-vous faire ?</h1>
+            <ul class="guide__actions" role="list">
+                <li><a class="guide__action guide__action--principale" href="{{ path('app_confort_reserver') }}">
+                    <span class="guide__rond" aria-hidden="true"><twig:Base:Icone nom="horloge" /></span>
+                    <span><strong>Réserver un atelier</strong><span>Pour vous, ou avec vos petits-enfants</span></span>
+                    <twig:Base:Icone nom="fleche-droite" /></a></li>
+                <li><a class="guide__action" href="{{ path('app_offrir') }}">
+                    <span class="guide__rond" aria-hidden="true"><twig:Base:Icone nom="cadeau" /></span>
+                    <span><strong>Offrir un atelier</strong><span>Une carte cadeau à envoyer ou à imprimer</span></span>
+                    <twig:Base:Icone nom="fleche-droite" /></a></li>
+                <li><a class="guide__action" href="tel:+33325000000">
+                    <span class="guide__rond" aria-hidden="true"><twig:Base:Icone nom="telephone" /></span>
+                    <span><strong>Nous appeler</strong><span>Du mardi au samedi, de 9 h à 18 h · 03 25 00 00 00</span></span>
+                    <twig:Base:Icone nom="fleche-droite" /></a></li>
+            </ul>
+            {% if conseille %}
+                <p class="guide__conseil">Atelier conseillé : {{ conseille.activite.titre|lower }}, le {{ conseille.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'", locale: 'fr') }}.</p>
+            {% endif %}
+            <p class="guide__autres"><a href="{{ path('app_ateliers') }}">Voir tous les ateliers</a> · <a href="{{ path(app.user ? 'app_compte' : 'app_connexion') }}">{{ app.user ? 'Mon compte' : 'Se connecter' }}</a></p>
+        </div>
+    </div>
+{% endblock %}

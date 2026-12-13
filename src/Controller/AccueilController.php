@@ -25,8 +25,13 @@ final class AccueilController extends AbstractController
     public const SESSION_PORTE = 'porte';
 
     #[Route('/', name: 'app_accueil')]
-    public function index(CreneauRepository $creneaux, Request $request): Response
+    public function index(CreneauRepository $creneaux, Request $request, Confort $confort): Response
     {
+        // Maquette 05 « Accueil confort » : en mode confort, l'accueil n'a que trois grandes actions.
+        if ($confort->reglages($request)['actif']) {
+            return $this->render('confort/accueil.html.twig', ['conseille' => $creneaux->findProchainsConfort(1)[0] ?? null]);
+        }
+
         return $this->render('accueil/index.html.twig', [
             'prochains' => $creneaux->findProchains(4),
             'porte' => $request->hasPreviousSession() ? $request->getSession()->get(self::SESSION_PORTE) : null,

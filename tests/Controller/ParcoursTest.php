@@ -202,4 +202,22 @@ final class ParcoursTest extends WebTestCase
         $crawler = $this->client->request('GET', '/enfants');
         $this->client->submit($crawler->filter(\sprintf('button[name="profil"][value="%d"]', $profil))->form());
     }
+
+    public function testReservationGuideeEnModeConfort(): void
+    {
+        $this->client->getCookieJar()->set(new \Symfony\Component\BrowserKit\Cookie('confort', '1'));
+        $this->client->loginUser(self::utilisateur('sophie@exemple.fr'));
+
+        $this->client->request('GET', '/');
+        self::assertSelectorTextContains('h1', 'que souhaitez-vous faire');
+
+        $crawler = $this->client->request('GET', '/confort/reserver');
+        $crawler = $this->client->submit($crawler->selectButton('Suivant')->form(['formule' => 'grand_parent_enfant']));
+        self::assertSelectorTextContains('h1', 'Quel jour vous convient');
+        $this->client->submit($crawler->selectButton('Suivant')->form());
+        self::assertResponseRedirects();
+        $this->client->followRedirect();
+        // La suite est la réservation habituelle, avec la formule choisie déjà comptée.
+        self::assertSelectorExists('.reservation__formule input[value="1"]');
+    }
 }

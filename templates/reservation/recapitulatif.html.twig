@@ -9,7 +9,8 @@
     <dl class="reservation__recap">
         <div><dt>Atelier</dt><dd>{{ a.titre }} · {{ a.dureeMinutes|duree }}</dd></div>
         <div><dt>Date</dt><dd>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM", locale: 'fr')|capitalize }}, de {{ creneau.debut|date('G \\h i')|replace({' 00': ''}) }} à {{ creneau.fin|date('G \\h i')|replace({' 00': ''}) }}</dd></div>
-        <div><dt>Adresse</dt><dd>Chou'zy, 12 rue de la Pâtisserie, Troyes · accès PMR</dd></div>
+        <div><dt>Adresse</dt><dd>Chou'zy, 12 rue de la Pâtisserie, Troyes</dd></div>
+        <div><dt>Accès</dt><dd>De plain-pied, accessible en fauteuil. Les plans de travail se règlent en hauteur.</dd></div>
         <div><dt>{{ brouillon.participants|length > 1 ? 'Participants' : 'Participant' }}</dt><dd>{% for p in brouillon.participants %}{{ p.prenom }}, {{ p.enfant ? p.age ~ ' ans' : 'adulte' }}{{ not loop.last ? ' · ' }}{% endfor %}</dd></div>
         {% if brouillon.remarques %}<div><dt>Remarques</dt><dd>{{ brouillon.remarques }}</dd></div>{% endif %}
         <div><dt>À apporter</dt><dd>Rien, le tablier est fourni</dd></div>

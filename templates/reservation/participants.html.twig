@@ -57,7 +57,7 @@
                     <div class="reservation__formule">
                         <label for="f{{ tarif.id }}"><strong>{{ tarif.libelle }}</strong> · {{ tarif.prix|prix }}
                             <span>{{ tarif.critere }} ({{ tarif.nbPlaces }} place{{ tarif.nbPlaces > 1 ? 's' }})</span></label>
-                        <input class="b-champ__saisie" type="number" id="f{{ tarif.id }}" name="formules[{{ tarif.id }}]" min="0" max="10" value="{{ brouillon.formules[tarif.id] ?? 0 }}">
+                        <input class="b-champ__saisie" type="number" id="f{{ tarif.id }}" name="formules[{{ tarif.id }}]" min="0" max="10" value="{{ brouillon.formules[tarif.id] ?? (app.request.query.get('formule') == tarif.code ? 1 : 0) }}">
                     </div>
                 {% endfor %}
             </div>

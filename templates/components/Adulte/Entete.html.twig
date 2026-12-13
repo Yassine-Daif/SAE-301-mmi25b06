@@ -16,6 +16,19 @@
 {% set c = {app_atelier: 'app_ateliers', app_recette: 'app_recettes', app_offrir_carte: 'app_offrir'}[courante ?? ''] ?? (courante ?? '') %}
 {% set c = c starts with 'app_reservation_' ? 'app_creneaux' : c %}
 {% set compte = connecte ? {route: 'app_compte', texte: 'Mon compte'} : {route: 'app_connexion', texte: 'Se connecter'} %}
+{% if confort %}
+{# Maquettes 05 : en mode confort, pas de menu caché. Le téléphone reste toujours visible, Aa mène aux réglages. #}
+<header class="a-entete a-entete--confort">
+    <div class="a-entete__barre">
+        <twig:Base:Logo taille="petit" :href="path('app_accueil')" />
+        <p class="a-entete__confort-etat">Mode confort activé</p>
+        <div class="a-entete__actions">
+            <a class="a-entete__gros" href="tel:+33325000000"><twig:Base:Icone nom="telephone" /> Appeler : 03 25 00 00 00</a>
+            <a class="a-entete__gros" href="{{ path('app_confort') }}"><span aria-hidden="true">Aa</span> Taille du texte</a>
+        </div>
+    </div>
+</header>
+{% else %}
 <header class="a-entete" data-controller="menu">
     <div class="a-entete__barre">
         <twig:Base:Logo taille="petit" :href="path('app_accueil')" />
@@ -40,3 +53,4 @@
         </div>
     </div>
 </header>
+{% endif %}

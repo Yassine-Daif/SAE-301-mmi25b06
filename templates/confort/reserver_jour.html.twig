@@ -1,0 +1,31 @@
+{% extends 'confort/_guide.html.twig' %}
+{% set etape = 2 %}
+
+{% block title %}Réserver : quel jour ?{% endblock %}
+{% block question %}Quel jour vous convient ?{% endblock %}
+
+{% block reponses %}
+    {% if creneaux %}
+        <form method="get" action="{{ path('app_confort_reserver_suite') }}">
+            <input type="hidden" name="formule" value="{{ formule }}">
+            <fieldset class="guide__choix">
+                <legend class="b-cache">Quel jour vous convient ?</legend>
+                {% for c in creneaux %}
+                    <label class="guide__carte guide__carte--jour">
+                        <input type="radio" name="creneau" value="{{ c.id }}" required{{ loop.first ? ' checked' }}>
+                        <strong>{{ c.debut|format_date(pattern: 'EEEE d MMMM', locale: 'fr')|capitalize }}</strong>
+                        <span>de {{ c.debut|date('G') }} h{{ c.debut|date('i') != '00' ? ' ' ~ c.debut|date('i') }} à {{ c.fin|date('G') }} h{{ c.fin|date('i') != '00' ? ' ' ~ c.fin|date('i') }}</span>
+                        <span class="guide__places">{{ c.placesRestantes }} place{{ c.placesRestantes > 1 ? 's' }}</span>
+                    </label>
+                {% endfor %}
+            </fieldset>
+            <div class="guide__boutons">
+                <twig:Adulte:Bouton :href="path('app_confort_reserver')" variante="secondaire" icone="fleche-gauche" iconeAvant>Retour</twig:Adulte:Bouton>
+                <twig:Adulte:Bouton icone="fleche-droite" iconeAvant>Suivant</twig:Adulte:Bouton>
+            </div>
+        </form>
+    {% else %}
+        <p class="guide__vide">Il n'y a plus de place pour le moment. Appelez-nous, nous vous inscrirons sur la liste d'attente : <a href="tel:+33325000000">03 25 00 00 00</a>.</p>
+        <div class="guide__boutons"><twig:Adulte:Bouton :href="path('app_confort_reserver')" variante="secondaire" icone="fleche-gauche" iconeAvant>Retour</twig:Adulte:Bouton></div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'confort/_guide.html.twig' %}
+{% set etape = 1 %}
+
+{% block title %}Réserver : quel atelier ?{% endblock %}
+{% block question %}Quel atelier vous intéresse ?{% endblock %}
+
+{% block reponses %}
+    <form method="get" action="{{ path('app_confort_reserver_jour') }}">
+        <fieldset class="guide__choix">
+            <legend class="b-cache">Quel atelier vous intéresse ?</legend>
+            {% for code, tarif in formules %}
+                <label class="guide__carte">
+                    <input type="radio" name="formule" value="{{ code }}" required{{ loop.first ? ' checked' }}>
+                    <span><strong>{{ titres[code] }}</strong><span>{{ tarif.critere }} · {{ tarif.prix|prix }}{{ tarif.nbPlaces > 1 ? ' pour ' ~ tarif.nbPlaces : '' }}</span></span>
+                </label>
+            {% endfor %}
+            <label class="guide__carte">
+                <input type="radio" name="formule" value="offrir">
+                <span><strong>Je veux offrir un atelier</strong><span>Carte cadeau, sans date à choisir</span></span>
+            </label>
+        </fieldset>
+        <div class="guide__boutons">
+            <twig:Adulte:Bouton :href="path('app_accueil')" variante="secondaire" icone="fleche-gauche" iconeAvant>Retour</twig:Adulte:Bouton>
+            <twig:Adulte:Bouton icone="fleche-droite" iconeAvant>Suivant</twig:Adulte:Bouton>
+        </div>
+    </form>
+{% endblock %}
