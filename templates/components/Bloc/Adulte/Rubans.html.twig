@@ -1,0 +1,15 @@
+{#
+    <twig:Bloc:Adulte:Rubans :engagements="['Produits bio et locaux', …]" />  Ruban de nappage (maquette 01 V2, n° 14).
+    Deux rubans défilent lentement en sens inverse. Les lecteurs d'écran lisent la liste une seule fois.
+#}
+{% props engagements = ['Produits bio et locaux', 'Petits groupes de 8', 'Annulation gratuite 48 h avant', 'Recettes relues par une diététicienne'], devises = ["bake it healthy & easy", "chou'zy", 'moins sucré, aussi bon'] %}
+<section class="bloc-rubans" aria-label="Nos engagements">
+    <ul class="b-cache">{% for e in engagements %}<li>{{ e }}</li>{% endfor %}</ul>
+    {% for ligne in [engagements, devises] %}
+        <div class="bloc-ruban bloc-ruban--{{ loop.index }}" aria-hidden="true">
+            <div class="bloc-ruban__piste">
+                {% for tour in 1..4 %}{% for mot in ligne %}<span>{{ mot }}</span><span class="bloc-ruban__etoile">✦</span>{% endfor %}{% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+</section>

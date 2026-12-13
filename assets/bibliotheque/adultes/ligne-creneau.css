@@ -33,4 +33,9 @@
     .a-ligne-creneau__action { grid-column: 1 / -1; }
     .a-ligne-creneau__action .a-bouton { width: 100%; }
 }
+/* Avec photo (accueil, maquette 01 V1) : pavé citron, vignette, puis l'atelier. */
+.a-ligne-creneau--photo { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.a-ligne-creneau--photo .a-ligne-creneau__date { border: var(--f-contour); background: var(--cz-citron); color: var(--cz-chocolat-noir); }
+.a-ligne-creneau__photo { width: 96px; height: 72px; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-s); }
+@media (max-width: 600px) { .a-ligne-creneau--photo { grid-template-columns: auto minmax(0, 1fr); } .a-ligne-creneau__photo { display: none; } }
 .a-ligne-creneau .a-places { white-space: normal; }

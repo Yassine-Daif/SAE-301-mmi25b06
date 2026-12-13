@@ -1,34 +1,23 @@
 {#
-    Espace adultes (maquette « 08 · L'espace adultes ») : les cours de pâtisserie classique avec moins de sucre.
-    La lettre d'information de la maquette est remplacée par la liste des cours (pas d'envoi de newsletter).
+    Accueil de la zone grands (maquette 01 V2) : accroche, trois boutons d'intention, rubans des engagements.
+    Dessous : les formats d'atelier, les prochains créneaux de tous les publics, puis l'offre cadeau.
 #}
 {% extends 'layouts/site.html.twig' %}
 
-{% block title %}Cours de pâtisserie pour adultes{% endblock %}
-{% block description %}Cours de pâtisserie pour adultes à Troyes : éclairs, tartes, entremets avec moins de sucre. 3 heures, 8 personnes au plus, la fiche recette à emporter.{% endblock %}
-{% block image_partage %}images/cz/ph-eclairs.jpg{% endblock %}
+{% block title %}Ateliers de pâtisserie healthy pour les grands{% endblock %}
+{% block description %}Réserver un atelier de pâtisserie healthy à Troyes pour vos enfants, en famille ou entre adultes, ou l'offrir. Produits bio et locaux, groupes de 8.{% endblock %}
+{% block image_partage %}images/cz/ph-gateau-fruits.jpg{% endblock %}
 
 {% block contenu %}
-    <twig:Bloc:Adulte:Heros surtitre="Cours adultes · Troyes" titre="Les classiques de la pâtisserie, avec moins de sucre."
-        texte="Éclairs, tartes, entremets. En trois heures, vous apprenez le bon geste et vous repartez avec la recette pour la refaire chez vous."
-        :boutons="[{texte: 'Voir les prochains cours', href: '#prochains'}, {texte: 'Offrir un cours', href: path('app_offrir')}]"
-        :chiffres="[{valeur: '3 h', libelle: 'par cours'}, {valeur: '8', libelle: 'personnes au plus'}, {valeur: 'Fiche', libelle: 'recette à emporter'}]"
-        :photo="asset('images/cz/ph-eclairs.jpg')" />
+    <twig:Bloc:Vague haut="fond" bas="fond" />
+    <twig:Bloc:Adulte:Accroche />
+    <twig:Bloc:Adulte:Rubans />
+    <twig:Bloc:Adulte:Formats />
     <twig:Bloc:Vague haut="fond" bas="creme" />
-    <div id="prochains"><twig:Bloc:Adulte:ProchainsCours surtitre="Ce mois-ci" titre="Les prochains cours" :creneaux="prochains" fond="creme-claire" /></div>
-    <twig:Bloc:Vague haut="creme" bas="fond" />
-    <twig:Bloc:Adulte:TroisPoints surtitre="Notre façon de faire" titre="Moins de sucre, sans perdre le goût" :points="[
-        {titre: 'Le sucre juste', texte: 'On retire le sucre qui ne sert à rien et on garde celui qui tient la texture.'},
-        {titre: 'Les fruits de saison', texte: 'Leur goût sucré naturel remplace une partie du sucre ajouté.'},
-        {titre: 'Une recette à refaire', texte: 'Chaque cours finit avec une fiche simple, pensée pour votre cuisine.'},
-    ]" />
-    <twig:Bloc:Adulte:BandeauPhoto :photo="asset('images/cz/ph-fondant-framboise.jpg')" surtitre="Pour vos enfants" titre="Ils cuisinent aussi"
-        texte="Les Apprentis de 6 à 11 ans cuisinent seuls avec un pâtissier. En Duo, dès 4 ans, vous cuisinez ensemble."
-        :bouton="{texte: 'Voir l\'espace enfants', href: path('app_enfants')}" />
-    <twig:Bloc:Vague haut="fond" bas="chocolat" />
-    <twig:Bloc:Adulte:BandeauChocolat surtitre="Offrir" titre="Offrez un cours de pâtisserie"
-        texte="La carte cadeau est valable un an, sur tous les cours adultes et les ateliers enfants. Elle arrive par e-mail, prête à imprimer."
+    <twig:Bloc:Adulte:ProchainsCours surtitre="Réserver" titre="Les prochains créneaux" :nombre="4" lignes fond="creme-claire" />
+    <twig:Bloc:Vague haut="creme" bas="chocolat" />
+    <twig:Bloc:Adulte:BandeauChocolat surtitre="Offrir" titre="Offrez un atelier de pâtisserie"
+        texte="La carte cadeau est valable un an, sur tous les ateliers enfants et les cours adultes. La personne choisit elle-même son créneau."
         :bouton="{texte: 'Offrir une carte cadeau', href: path('app_offrir')}" cadeau />
     <twig:Bloc:Vague haut="chocolat" bas="fond" />
-    <twig:Bloc:Adulte:Grille surtitre="Au programme" titre="Tous les cours adultes" source="ateliers_adultes" :nombre="6" />
 {% endblock %}

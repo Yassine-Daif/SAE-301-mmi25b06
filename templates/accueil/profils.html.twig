@@ -1,32 +1,55 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Choix du profil quand la famille est connectée (maquette 01 V3 « Qui cuisine aujourd'hui ? »).
+    Chaque profil est une tartelette avec l'initiale : l'âge enregistré ouvre le bon espace sans rien demander.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Qui cuisine aujourd'hui ?{% endblock %}
 
 {% block contenu %}
-    <h1 class="centre">Qui cuisine aujourd'hui ?</h1>
-    <p class="centre texte-doux">L'âge enregistré ouvre le bon espace : mode duo pour les 4-5 ans, apprenti dès 6 ans,
-        zone grands pour les parents, mode confort pour les grands-parents.</p>
-    <ul class="profils">
-        {% for profil in app.user.profils %}
-            <li>
-                <form method="post" action="{{ path('app_profil_choisir', {id: profil.id}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('profil') }}">
-                    <button type="submit" class="profil-bouton">
-                        <span class="avatar" aria-hidden="true">{{ profil.avatar ?: '🙂' }}</span>
-                        <strong>{{ profil.prenom }}</strong>
-                        <span>
-                            {%- if profil.enfant -%}
-                                {{ profil.age }} ans · mode {{ profil.modeEnfant }}
-                            {%- elseif profil.type == 'confort' -%}
-                                Mode confort
-                            {%- else -%}
-                                Zone grands
-                            {%- endif -%}
-                        </span>
-                    </button>
-                </form>
-            </li>
-        {% endfor %}
-    </ul>
-    <p class="centre"><a href="{{ path('app_compte') }}">Gérer les profils dans l'espace parent</a></p>
+    <twig:Bloc:Vague haut="fond" bas="fond" />
+    <section class="bloc profils-famille" data-univers="adultes">
+        <div class="bloc__contenu">
+            <div class="bloc__entete bloc__entete--centre">
+                <p class="b-surtitre">Profils de la famille</p>
+                <h1 class="b-titre b-titre--1 lettres-pate" data-controller="lettres-pate">Qui cuisine aujourd'hui ?</h1>
+                <p class="b-chapeau">Choisis ton profil : la bonne zone s'ouvre toute seule.</p>
+            </div>
+            <ul class="tartelettes">
+                {% for profil in app.user.profils %}
+                    <li>
+                        <form method="post" action="{{ path('app_profil_choisir', {id: profil.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('profil') }}">
+                            <button type="submit" class="tartelette{{ profil.enfant ? ' tartelette--enfant' }}">
+                                <img class="tartelette__toque" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="64" height="53">
+                                <span class="tartelette__croute" aria-hidden="true"><span>{{ profil.prenom|first|upper }}</span></span>
+                                <strong class="tartelette__prenom">{{ profil.prenom }}</strong>
+                                <span class="tartelette__info">
+                                    {%- if profil.enfant -%}
+                                        {{ profil.age }} ans · {{ profil.modeEnfant == 'duo' ? 'mode duo' : 'apprenti' }}
+                                    {%- elseif profil.type == 'confort' -%}
+                                        Mode confort
+                                    {%- else -%}
+                                        Parent · zone grands
+                                    {%- endif -%}
+                                </span>
+                            </button>
+                        </form>
+                    </li>
+                {% endfor %}
+                <li>
+                    <a class="tartelette tartelette--ajouter" href="{{ path('app_compte_profil_ajouter') }}">
+                        <span class="tartelette__croute" aria-hidden="true"><span>+</span></span>
+                        <strong class="tartelette__prenom">Ajouter</strong>
+                        <span class="tartelette__info">un profil</span>
+                    </a>
+                </li>
+            </ul>
+            <p class="profils-famille__pied">
+                <twig:Adulte:Bouton :href="path('app_compte')" variante="secondaire">Gérer les profils</twig:Adulte:Bouton>
+                <twig:Base:Lien :href="path('app_compte')" fleche>Espace parent</twig:Base:Lien>
+            </p>
+        </div>
+    </section>
+    <twig:Bloc:Vague haut="fond" bas="fond" />
 {% endblock %}

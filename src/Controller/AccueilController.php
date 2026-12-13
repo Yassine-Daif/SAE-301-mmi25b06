@@ -54,7 +54,7 @@ final class AccueilController extends AbstractController
         if ($profil->isEnfant()) {
             return $this->redirectToRoute('app_enfants');
         }
-        $reponse = $this->redirectToRoute('app_ateliers');
+        $reponse = $this->redirectToRoute('app_entre_grands');
         // Le profil « mode confort » active tout seul le grand affichage.
         if (Profil::TYPE_CONFORT === $profil->getType()) {
             $reglages = $confort->reglages($request);

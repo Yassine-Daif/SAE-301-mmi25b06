@@ -1,0 +1,31 @@
+/* bloc-accroche : accueil de la zone grands (maquette 01 V2). Accroche, trois boutons empilés, photo à tentacule. */
+.bloc-accroche__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-7); align-items: center; }
+.bloc-accroche .b-titre { margin: var(--e-3) 0; }
+.bloc-accroche__boutons { display: grid; gap: var(--e-3); max-width: 460px; margin-top: var(--e-5); }
+.bloc-accroche__boutons > * { width: 100%; justify-content: center; }
+.bloc-accroche__photo { position: relative; }
+.bloc-accroche__photo > img:not(.bloc-accroche__tentacule) { position: relative; display: block; width: 100%; aspect-ratio: 8 / 7; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); }
+.bloc-accroche__tentacule { position: absolute; left: -64px; bottom: -40px; width: 110px; transform-origin: 50% 100%; transition: rotate var(--m-lent) var(--m-ressort); }
+.bloc-accroche__photo:hover .bloc-accroche__tentacule { rotate: -8deg; }
+.bloc-accroche__badge {
+    position: absolute; z-index: 1; top: -28px; right: -20px; display: grid; place-items: center; width: 150px; height: 150px; padding: 0 30px; line-height: .95;
+    clip-path: polygon(50% 0, 61% 12%, 76% 6%, 80% 22%, 95% 25%, 90% 40%, 100% 50%, 90% 60%, 95% 75%, 80% 78%, 76% 94%, 61% 88%, 50% 100%, 39% 88%, 24% 94%, 20% 78%, 5% 75%, 10% 60%, 0 50%, 10% 40%, 5% 25%, 20% 22%, 24% 6%, 39% 12%);
+    background: var(--cz-citron); color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-l) / .95 var(--t-police-titre); text-align: center; rotate: 12deg;
+    transition: rotate var(--m-lent) var(--m-ressort);
+}
+.bloc-accroche__photo:hover .bloc-accroche__badge { rotate: -4deg; }
+@media (max-width: 860px) { .bloc-accroche__grille { grid-template-columns: 1fr; } .bloc-accroche__photo { order: -1; max-width: 520px; } .bloc-accroche__tentacule { display: none; } .bloc-accroche__badge { right: 8px; width: 104px; height: 104px; font-size: var(--t-m); } }
+
+/* bloc-rubans : deux rubans de nappage qui défilent en sens inverse, figés au survol, en mode confort et si on réduit les animations. */
+.bloc-rubans { overflow: clip; padding: var(--e-5) 0 var(--e-6); background: var(--cz-fond); }
+.bloc-ruban { width: 104%; margin-left: -2%; padding: var(--e-3) 0; border-block: var(--f-contour); overflow: hidden; }
+.bloc-ruban--1 { rotate: 1.5deg; background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); }
+.bloc-ruban--2 { rotate: -2deg; margin-top: -6px; background: var(--cz-pate-doree); color: var(--cz-chocolat-noir); }
+.bloc-ruban__piste { display: flex; gap: var(--e-5); width: max-content; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); white-space: nowrap; animation: bloc-ruban 40s linear infinite; }
+.bloc-ruban--2 .bloc-ruban__piste { animation-direction: reverse; }
+.bloc-ruban__etoile { color: var(--cz-citron); }
+.bloc-ruban--2 .bloc-ruban__etoile { color: var(--cz-blanc-creme); }
+.bloc-rubans:hover .bloc-ruban__piste { animation-play-state: paused; }
+@keyframes bloc-ruban { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .bloc-ruban__piste { animation: none; } }
+body.confort .bloc-ruban__piste { animation: none; }

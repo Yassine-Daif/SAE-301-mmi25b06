@@ -2,15 +2,16 @@
     <twig:Adulte:LigneCreneau :date="date" atelier="…" href="…" heure="10 h – 13 h" public="Adultes" :restantes="2" :total="8" reserver="/reserver/12" />
     date : un objet date (\DateTimeInterface). Complet : le bouton propose la liste d'attente.
 #}
-{% props date, atelier, href, heure, public = null, restantes = 0, total = 8, reserver = null, titreNiveau = 'h3' %}
+{% props date, atelier, href, heure, public = null, restantes = 0, total = 8, reserver = null, titreNiveau = 'h3', photo = null %}
 {% set jours = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'] %}
 {% set mois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] %}
-<article {{ attributes.defaults({class: 'a-ligne-creneau' ~ (restantes <= 0 ? ' a-ligne-creneau--complet')}) }}>
+<article {{ attributes.defaults({class: 'a-ligne-creneau' ~ (photo ? ' a-ligne-creneau--photo') ~ (restantes <= 0 ? ' a-ligne-creneau--complet')}) }}>
     <time class="a-ligne-creneau__date" datetime="{{ date|date('Y-m-d\\TH:i') }}">
         <span class="a-ligne-creneau__jour">{{ jours[date|date('w')] }}</span>
         <span class="a-ligne-creneau__numero">{{ date|date('j') }}</span>
         <span class="a-ligne-creneau__mois">{{ mois[date|date('n') - 1] }}</span>
     </time>
+    {% if photo %}<img class="a-ligne-creneau__photo" src="{{ photo }}" alt="" width="96" height="72" loading="lazy">{% endif %}
     <div>
         <{{ titreNiveau }} class="a-ligne-creneau__titre"><a href="{{ href }}">{{ atelier }}</a></{{ titreNiveau }}>
         <div class="a-ligne-creneau__infos">

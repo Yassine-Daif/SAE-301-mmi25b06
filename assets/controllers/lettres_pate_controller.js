@@ -8,13 +8,21 @@ export default class extends Controller {
         const texte = this.element.textContent;
         this.element.setAttribute('aria-label', texte);
         this.element.textContent = '';
-        this.lettres = [...texte].map((c) => {
-            const s = document.createElement('span');
-            s.className = c === ' ' ? 'lettres-pate__espace' : 'lettres-pate__lettre';
-            s.textContent = c;
-            s.setAttribute('aria-hidden', 'true');
-            this.element.append(s);
-            return { el: s, x: 0, y: 0, vx: 0, vy: 0, w: 30, repos: true };
+        // Les lettres d'un même mot restent dans un bloc insécable : le titre ne se coupe jamais au milieu d'un mot.
+        this.lettres = [];
+        texte.trim().split(/\s+/).forEach((mot, n) => {
+            if (n) this.element.append(' ');
+            const bloc = document.createElement('span');
+            bloc.className = 'lettres-pate__mot';
+            bloc.setAttribute('aria-hidden', 'true');
+            for (const c of mot) {
+                const s = document.createElement('span');
+                s.className = 'lettres-pate__lettre';
+                s.textContent = c;
+                bloc.append(s);
+                this.lettres.push({ el: s, x: 0, y: 0, vx: 0, vy: 0, w: 30, repos: true });
+            }
+            this.element.append(bloc);
         });
         this.prise = null;
         this.lettres.forEach((L, i) => {

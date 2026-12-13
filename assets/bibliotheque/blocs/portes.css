@@ -1,14 +1,46 @@
-/* bloc-a-portes : l'accueil commun (planche DA). Porte enfants : carte citron et mascotte, dans le style enfants. Porte adultes : carte crème avec photo. */
-.bloc__entete--centre { justify-content: center; text-align: center; }
+/* bloc-portes : accueil commun (maquette 01 V1). Deux portes de même taille : enfants (citron, toque) et grands (crème, photo à tentacule). */
+.bloc-accueil__titre { margin: 0; font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
+.bloc-accueil .b-surtitre { flex-basis: 100%; margin: 0; }
 .bloc-portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6); }
-.bloc-porte { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); color: var(--r-texte); text-decoration: none; box-shadow: var(--f-ombre-forte); transition: transform var(--m-normal) var(--m-ressort); }
-.bloc-porte:hover { transform: translateY(calc(-6px * (var(--m-amplitude) + .3))); }
-.bloc-porte__titre { font: var(--t-graisse-titre) var(--t-2xl) / 1.1 var(--t-police-titre); }
-.bloc-porte__texte { color: var(--r-texte-doux); }
-.bloc-porte__appel { align-self: start; margin-top: auto; padding: var(--e-3) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-action); color: var(--r-action-texte); font-weight: 700; box-shadow: var(--f-ombre); }
+.bloc-porte { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre-forte); }
+.bloc-porte__titre { margin: 0; font: var(--t-graisse-titre) var(--t-2xl) / 1.1 var(--t-police-titre); }
+.bloc-porte__texte { margin: 0 0 var(--e-3); color: var(--r-texte-doux); }
+.bloc-porte > :last-child { align-self: start; margin-top: auto; }
 .bloc-porte--enfants { align-items: center; text-align: center; background: var(--cz-citron); }
-.bloc-porte--enfants .bloc-porte__texte { color: var(--cz-chocolat-noir); }
-.bloc-porte--enfants .bloc-porte__appel { align-self: center; background: var(--cz-pate-doree); color: var(--cz-chocolat-noir); font-size: var(--t-l); }
-.bloc-porte__mascotte { width: 150px; height: auto; }
-.bloc-porte__photo { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-m); }
-@media (max-width: 760px) { .bloc-portes { grid-template-columns: 1fr; } }
+.bloc-porte--enfants .bloc-porte__texte { color: var(--cz-chocolat-noir); font-size: var(--t-l); }
+.bloc-porte--enfants > :last-child { align-self: center; }
+.bloc-porte__toque { width: 190px; padding: 0; cursor: pointer; }
+.bloc-porte__toque img, .bloc-porte__toque svg { display: block; width: 100%; height: auto; }
+/* Photo à tentacule : au survol de la porte, la tentacule s'accroche au cadre et la photo zoome un peu. */
+.bloc-porte__cadre { position: relative; margin-bottom: var(--e-2); }
+.bloc-porte__photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-m); transition: scale var(--m-lent) var(--m-sortie); }
+.bloc-porte__tentacule { position: absolute; right: -38px; top: -22px; width: 96px; rotate: 25deg; scale: .6; opacity: 0; transform-origin: 80% 10%; transition: rotate var(--m-lent) var(--m-ressort), scale var(--m-lent) var(--m-ressort), opacity var(--m-normal); pointer-events: none; }
+.bloc-porte--grands:hover .bloc-porte__photo, .bloc-porte--grands:focus-within .bloc-porte__photo { scale: 1.03; }
+.bloc-porte--grands:hover .bloc-porte__tentacule, .bloc-porte--grands:focus-within .bloc-porte__tentacule { rotate: 0deg; scale: 1; opacity: 1; }
+@media (hover: none) { .bloc-porte__tentacule { rotate: 0deg; scale: 1; opacity: 1; } }
+@media (max-width: 760px) { .bloc-portes { grid-template-columns: 1fr; } .bloc-porte { padding: var(--e-5); } .bloc-porte__toque { width: 140px; } .bloc-porte__tentacule { right: -12px; } }
+@media (prefers-reduced-motion: reduce) { .bloc-porte__photo, .bloc-porte__tentacule { transition: none; } }
+
+/* Profils de la famille (maquette 01 V3) : une tartelette par profil. Au survol, la croûte tourne d'un cran, la tartelette se soulève et la toque apparaît. */
+.profils-famille .b-titre { margin: var(--e-2) 0; }
+.tartelettes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-6); margin: var(--e-7) 0 var(--e-6); padding: 0; list-style: none; }
+.tartelette { position: relative; display: grid; justify-items: center; gap: var(--e-1); width: 180px; padding: var(--e-5) 0 0; border: 0; background: none; color: var(--r-texte); font: inherit; text-decoration: none; cursor: pointer; }
+.tartelette__croute {
+    display: grid; place-items: center; width: 170px; height: 170px; margin-bottom: var(--e-2);
+    background: var(--cz-burlywood); filter: drop-shadow(4px 5px 0 var(--cz-chocolat-noir));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l6 4 7-2 4 6 7 0 2 7 6 3-1 7 5 5-3 6 3 6-5 5 1 7-6 3-2 7-7 0-4 6-7-2-6 4-6-4-7 2-4-6-7 0-2-7-6-3 1-7-5-5 3-6-3-6 5-5-1-7 6-3 2-7 7 0 4-6 7 2z'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate var(--m-lent) var(--m-ressort), translate var(--m-normal) var(--m-ressort), filter var(--m-normal);
+}
+.tartelette__croute > span { display: grid; place-items: center; width: 74%; aspect-ratio: 1; border: 3px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-creme-claire); font: var(--t-graisse-titre) 3.4rem / 1 var(--t-police-titre); }
+.tartelette--enfant .tartelette__croute > span { background: var(--cz-citron); }
+.tartelette__prenom { font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
+.tartelette__info { color: var(--r-texte-doux); font-size: var(--t-s); }
+.tartelette__toque { position: absolute; top: -18px; z-index: 1; width: 64px; opacity: 0; translate: 0 16px; transition: opacity var(--m-normal), translate var(--m-normal) var(--m-ressort); pointer-events: none; }
+.tartelette:hover .tartelette__croute, .tartelette:focus-visible .tartelette__croute { rotate: 15deg; translate: 0 -6px; filter: drop-shadow(6px 10px 0 var(--cz-chocolat-noir)); }
+.tartelette:hover .tartelette__croute > span, .tartelette:focus-visible .tartelette__croute > span { rotate: -15deg; }
+.tartelette:hover .tartelette__toque, .tartelette:focus-visible .tartelette__toque { opacity: 1; translate: 0 0; }
+.tartelette--ajouter .tartelette__croute { background: none; filter: none; mask: none; }
+.tartelette--ajouter .tartelette__croute > span { width: 128px; border: 3px dashed var(--cz-chocolat-noir); background: var(--cz-fond); }
+.profils-famille__pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e-5); margin: 0; }
+@media (max-width: 600px) { .tartelette { width: 140px; } .tartelette__croute { width: 130px; height: 130px; } .tartelette__croute > span { font-size: 2.6rem; } }
+@media (prefers-reduced-motion: reduce) { .tartelette__croute, .tartelette__toque { transition: none; } }

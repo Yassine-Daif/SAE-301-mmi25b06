@@ -1,6 +1,6 @@
 /* bloc-a-trois-points : trois promesses numérotées, gros numéro en pâte dorée. */
 .bloc-points { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: point; }
-.bloc-points li { position: relative; padding: var(--e-7) var(--e-5) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); counter-increment: point; }
-.bloc-points li::before { content: counter(point, decimal-leading-zero); position: absolute; top: calc(-1 * var(--e-5)); left: var(--e-5); display: grid; place-items: center; width: 56px; height: 56px; border: var(--f-contour); border-radius: 50%; background: var(--cz-pate-doree); font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); }
+.bloc-points li { position: relative; padding: calc(var(--e-5) + 64px) var(--e-5) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); counter-increment: point; }
+.bloc-points li::before { content: counter(point); position: absolute; top: var(--e-5); left: var(--e-5); display: grid; place-items: center; width: 48px; height: 48px; border: var(--f-contour); border-radius: 50%; background: var(--cz-pate-doree); font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); }
 .bloc-points h3 { margin: 0 0 var(--e-2); font: var(--t-graisse-titre) var(--t-xl) / 1.15 var(--t-police-titre); }
 .bloc-points p { margin: 0; color: var(--r-texte-doux); }

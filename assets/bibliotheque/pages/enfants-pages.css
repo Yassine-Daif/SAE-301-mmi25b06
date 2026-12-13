@@ -88,6 +88,7 @@
 @keyframes champ-tentacule-salut { from { rotate: -8deg; } to { rotate: 9deg; } }
 
 /* Lettres en pâte (Qui sommes-nous) */
+.lettres-pate__mot { display: inline-block; white-space: nowrap; }
 .lettres-pate__lettre { display: inline-block; cursor: grab; transform-origin: 50% 60%; touch-action: none; user-select: none; }
 .lettres-pate__lettre.est-prise { cursor: grabbing; color: var(--cz-pate-doree); }
 

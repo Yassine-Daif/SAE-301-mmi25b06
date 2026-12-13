@@ -1,9 +1,8 @@
 {#
-    Entrée commune (maquette « Composition final DA », page d'accueil commune).
-    On n'y demande pas l'âge : chacun choisit sa porte selon son envie (cuisiner et gagner des étoiles,
-    ou réserver et cuisiner entre grands). Le site se souvient de la dernière porte (session).
-    Les sections pleine largeur sont reliées par des nappages qui ondulent (couleur du bloc du dessus).
-    Faite avec les blocs de la bibliothèque, dans l'ordre de la planche.
+    Entrée commune, maquette 01 V1 (page d'accueil commune).
+    On n'y demande pas l'âge : deux portes de même taille, une par intention.
+    Sous les portes, on rassure : comment ça marche, puis les prochains créneaux avec les places restantes.
+    La V2 de la maquette (accroche, trois boutons, rubans) est devenue la page Entre grands.
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -30,32 +29,14 @@
             <twig:Base:Message type="info">Re-bonjour, petit chef ! Ta cuisine t'attend. <a href="{{ path('app_enfants') }}">Retourner en cuisine</a></twig:Base:Message>
         </div></div>
     {% endif %}
-    <twig:Bloc:Adulte:Heros surtitre="Atelier de pâtisserie healthy · Troyes" titre="Qui cuisine aujourd'hui ?"
-        texte="Des goûters et des desserts moins sucrés, aussi bons, qu'on refait à la maison. En atelier, en famille ou entre grands."
-        :boutons="[
-            app.user and app.user.profils|length > 1 ? {texte: 'Qui cuisine aujourd\'hui ?', href: path('app_profils')} : {texte: 'Réserver un atelier', href: path('app_ateliers')},
-            {texte: 'Voir les recettes', href: path('app_recettes')},
-        ]"
-        mention="8 places par atelier · dès 4 ans en duo" :photo="asset('images/cz/ph-gateau-fruits.jpg')" badge="Moins sucré !" />
     <twig:Bloc:Vague haut="fond" bas="burly" />
     <twig:Bloc:Adulte:Portes />
     <twig:Bloc:Vague haut="burly" bas="fond" />
     <twig:Bloc:Adulte:TroisPoints surtitre="Comment ça marche" titre="Trois étapes, zéro stress" :points="[
         {titre: 'Je choisis un atelier', texte: 'Seul, en duo avec un parent ou entre grands. On réserve en deux minutes.'},
-        {titre: 'On cuisine ensemble', texte: 'Un pâtissier montre chaque geste. Tout le monde met les mains dans la pâte.'},
+        {titre: 'On cuisine ensemble', texte: 'Un coach pâtissier montre chaque geste. Tout le monde met les mains dans la pâte.'},
         {titre: 'Je refais à la maison', texte: 'Je repars avec mon dessert et la fiche recette pour le refaire chez moi.'},
     ]" />
-    <twig:Bloc:Adulte:Formats />
-    <twig:Bloc:Vague haut="fond" bas="chocolat" />
-    <twig:Bloc:Adulte:BandeauChocolat surtitre="Mes étoiles" titre="Une étoile à chaque atelier"
-        texte="Les apprentis remplissent leur carte d'étoiles. À quatre étoiles, ils reçoivent leur diplôme de petit chef et une recette secrète."
-        :bouton="{texte: 'Voir ma carte', href: path('app_enfants_badges')}"
-        :etoiles="{titre: 'Carte de Léon, 8 ans', gagnees: 3, sur: 4, texte: 'Encore 1 atelier avant le diplôme !'}" />
-    <twig:Bloc:Vague haut="chocolat" bas="creme" />
-    <twig:Bloc:Adulte:BandeauPhoto :photo="asset('images/cz/ph-entremets-caramel.jpg')" surtitre="Au fil des saisons" titre="Moins de sucre, plus de fruits"
-        texte="On cuisine les fruits de saison, cueillis près de Troyes. Leur goût sucré naturel permet d'enlever une bonne partie du sucre ajouté."
-        cadre :etiquettes="['Pommes', 'Poires', 'Noix', 'Coings']" fond="creme-claire" />
-    <twig:Bloc:Vague haut="creme" bas="fond" />
-    <twig:Bloc:Adulte:ProchainsCours surtitre="Réserver" titre="Les prochains créneaux" :nombre="3" lignes />
-    <twig:Bloc:Adulte:Presentoir />
+    <twig:Bloc:Vague haut="fond" bas="creme" />
+    <twig:Bloc:Adulte:ProchainsCours surtitre="Réserver" titre="Les prochains créneaux" :nombre="3" lignes fond="creme-claire" />
 {% endblock %}
