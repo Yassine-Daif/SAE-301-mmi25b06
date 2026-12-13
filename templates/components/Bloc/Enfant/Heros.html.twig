@@ -1,25 +1,40 @@
 {#
-    <twig:Bloc:Enfant:Heros titre="Salut, petit chef !" texte="…" :bouton="{texte: '…', href: '…'}" bulle="Coucou ! On cuisine ?" />
-    Héros de l'accueil enfants, repris du héros du labo vol. 3 de Lilian : nappage chocolat, toque vivante,
-    pâtisseries en orbite à donner à manger à la toque. Sans JavaScript : le texte, le bouton et le logo restent.
+    <twig:Bloc:Enfant:Heros titre="Salut, petit chef !" texte="…" :boutons="[{texte: '…', href: '…'}]" bulle="Coucou ! On cuisine ?" />
+    Héros du labo vol. 3 de Lilian : nappage chocolat, toque vivante (le poulpe), pâtisseries en orbite à lui donner à manger.
+    univers="adultes" : mêmes animations, boutons adultes (le premier plein, les suivants en secondaire) et astuce au vouvoiement.
+    Sans JavaScript : le texte, les boutons et le logo restent.
 #}
-{% props titre = 'Salut, petit chef !', texte = null, bouton = null, bulle = 'Coucou ! On cuisine ?' %}
+{% props titre = 'Salut, petit chef !', surtitre = null, texte = null, bouton = null, boutons = [], bulle = 'Coucou ! On cuisine ?', univers = 'enfants' %}
+{% set boutons = bouton ? [bouton]|merge(boutons) : boutons %}
+{% set adultes = univers == 'adultes' %}
 {% set patisseries = ['eclair', 'macaron-rose', 'chou', 'tartelette', 'croissant', 'cupcake', 'macaron-citron', 'cannele']|map(n => asset('images/cz/p-' ~ n ~ '.svg')) %}
-<section class="bloc e-heros" data-univers="enfants" data-controller="heros-toque"
+<section class="bloc e-heros{{ adultes ? ' e-heros--adultes' }}" data-univers="{{ univers }}" data-controller="heros-toque"
     data-heros-toque-patisseries-value="{{ patisseries|json_encode }}"
-    data-heros-toque-phrases-value="{{ ['Bake it healthy & easy !', 'On cuisine ?', 'Coucou !', 'Moins sucré, aussi bon !']|json_encode }}">
+    data-heros-toque-phrases-value="{{ (adultes ? ['Moins sucré, aussi bon !', 'Bio et local !', 'On réserve ?', 'Bake it healthy & easy !'] : ['Bake it healthy & easy !', 'On cuisine ?', 'Coucou !', 'Moins sucré, aussi bon !'])|json_encode }}">
     <div class="e-heros__nappe" data-heros-toque-target="nappe" aria-hidden="true"></div>
     <img class="e-heros__tentacule" src="{{ asset('images/cz/t-enroulee.svg') }}" alt="" aria-hidden="true">
     <div class="bloc__contenu e-heros__grille">
         <div class="e-heros__texte">
+            {% if surtitre %}<span class="b-surtitre">{{ surtitre }}</span>{% endif %}
             <h1 class="e-heros__titre" data-heros-toque-target="titre">{{ titre }}</h1>
             {% if texte %}<p class="b-chapeau">{{ texte }}</p>{% endif %}
-            {% if bouton %}<twig:Enfant:Bouton :href="bouton.href" icone="fleche-droite" nappage>{{ bouton.texte }}</twig:Enfant:Bouton>{% endif %}
-            <p class="e-heros__astuce"><span aria-hidden="true">★</span> Clique sur la toque, ou donne-lui une pâtisserie !</p>
+            {% if boutons %}
+                <div class="e-heros__boutons">
+                    {% for b in boutons %}
+                        {% if adultes %}
+                            <twig:Adulte:Bouton :href="b.href" :variante="loop.first ? 'principal' : 'secondaire'" :icone="loop.first ? 'fleche-droite' : null">{{ b.texte }}</twig:Adulte:Bouton>
+                        {% else %}
+                            <twig:Enfant:Bouton :href="b.href" icone="fleche-droite">{{ b.texte }}</twig:Enfant:Bouton>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <p class="e-heros__astuce"><span aria-hidden="true">★</span> {{ adultes ? 'Cliquez sur la toque, ou glissez-lui une pâtisserie.' : 'Clique sur la toque, ou donne-lui une pâtisserie !' }}</p>
         </div>
         <div class="e-heros__scene" data-heros-toque-target="scene">
             <div class="e-heros__halo" aria-hidden="true"></div>
-            <button type="button" class="e-heros__toque toque-vivante" data-heros-toque-target="toque" data-svg="{{ asset('images/cz/logo-vivant.svg') }}" data-action="heros-toque#sauter" aria-label="La toque Chou'zy : clique pour la faire sauter">
+            <div class="e-heros__ombre" aria-hidden="true"></div>
+            <button type="button" class="e-heros__toque" data-heros-toque-target="toque" data-svg="{{ asset('images/cz/logo-vivant.svg') }}" data-action="heros-toque#sauter" aria-label="La toque Chou'zy : {{ adultes ? 'cliquez' : 'clique' }} pour la faire sauter">
                 <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
             </button>
             <p class="e-heros__bulle" data-heros-toque-target="bulle" aria-live="polite">{{ bulle }}</p>

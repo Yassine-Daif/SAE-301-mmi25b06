@@ -9,8 +9,9 @@
 {% block image_partage %}images/cz/ph-gateau-fruits.jpg{% endblock %}
 
 {% block contenu %}
-    <twig:Bloc:Vague haut="fond" bas="fond" />
-    <twig:Bloc:Adulte:Accroche />
+    <twig:Bloc:Enfant:Heros univers="adultes" surtitre="Atelier de pâtisserie healthy · Troyes" titre="Moins de sucre, autant de plaisir."
+        texte="Des ateliers de pâtisserie healthy et bio pour les enfants, les familles et les adultes, à Troyes." bulle="Moins sucré, aussi bon !"
+        :boutons="[{texte: 'Réserver un atelier', href: path('app_ateliers')}, {texte: 'Offrir un atelier', href: path('app_offrir')}, {texte: 'Zone enfants', href: path('app_enfants')}]" />
     <twig:Bloc:Adulte:Rubans />
     <twig:Bloc:Adulte:Formats />
     <twig:Bloc:Vague haut="fond" bas="creme" />

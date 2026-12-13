@@ -1,70 +1,66 @@
 {#
-    Créneaux de la semaine (maquette « Les créneaux qui vous arrangent V3 »). La personne coche ses moments libres,
-    la page ne montre que les créneaux compatibles. Le choix passe en GET : l'adresse se garde en favori.
+    Créneaux de la semaine (maquette « Créneaux V2 ») : la barre des jours permet de sauter à un jour,
+    puis une ligne complète par créneau : heure, atelier, public, places, prix, bouton.
+    Un créneau complet a un contour pointillé et propose la liste d'attente.
 #}
 {% extends 'layouts/site.html.twig' %}
 
 {% block title %}Créneaux de la semaine{% endblock %}
-{% block description %}Les créneaux d'ateliers de pâtisserie de la semaine chez Chou'zy à Troyes, filtrés selon vos moments libres.{% endblock %}
+{% block description %}Les créneaux d'ateliers de pâtisserie de la semaine chez Chou'zy à Troyes : horaires, places restantes et prix.{% endblock %}
 
 {% set dimanche = lundi|date_modify('+6 days') %}
-{% set tous = jours|reduce((liste, c) => liste|merge(c), []) %}
 {% block contenu %}
-    <section class="bloc bloc--serre">
-        <div class="bloc__contenu page-creneaux-v3">
-            <form method="get" class="page-libre" aria-labelledby="titre-libre">
-                <h1 id="titre-libre" class="b-titre b-titre--3">Quand êtes-vous libre ?</h1>
-                <p class="page-fiche__note">Cochez vos moments libres, on vous montre ce qui vous arrange.</p>
-                <input type="hidden" name="semaine" value="{{ lundi|date('Y-m-d') }}">
-                <table class="page-libre__grille">
-                    <thead><tr><td></td><th scope="col">Matin</th><th scope="col">Après-midi</th><th scope="col">Soir</th></tr></thead>
-                    <tbody>
-                        {% for n, jour in {1: 'Lundi', 2: 'Mardi', 3: 'Mercredi', 4: 'Jeudi', 5: 'Vendredi', 6: 'Samedi', 7: 'Dimanche'} %}
-                            <tr><th scope="row">{{ jour }}</th>
-                                {% for moment, libelle in {'matin': 'matin', 'apres-midi': 'après-midi', 'soir': 'soir'} %}
-                                    <td><label class="page-libre__case"><input type="checkbox" name="libre[]" value="{{ n }}-{{ moment }}" {{ (n ~ '-' ~ moment) in libres ? 'checked' }}><span class="b-cache">{{ jour }} {{ libelle }}</span></label></td>
-                                {% endfor %}
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-                <label class="page-libre__public">Pour qui
-                    <select name="public">
-                        <option value="">Tout le monde</option>
-                        {% for libelle, valeur in publics %}<option value="{{ valeur }}" {{ public == valeur ? 'selected' }}>{{ libelle }}</option>{% endfor %}
-                    </select>
-                </label>
-                <twig:Adulte:Bouton plein>Voir mes créneaux</twig:Adulte:Bouton>
-                {% if libres or public %}<twig:Base:Lien :href="path('app_creneaux', {semaine: lundi|date('Y-m-d')})">Tout effacer</twig:Base:Lien>{% endif %}
-            </form>
-
-            <div class="page-creneaux-v3__liste">
-                <h2 class="b-titre b-titre--2">{{ tous|length }} créneau{{ tous|length > 1 ? 'x' }} {{ libres ? 'vous arrange' ~ (tous|length > 1 ? 'nt') : 'cette semaine' }}</h2>
-                <nav class="page-semaines" aria-label="Changer de semaine">
-                    {% if semaine_precedente %}<twig:Base:Lien :href="path('app_creneaux', {semaine: semaine_precedente|date('Y-m-d'), public: public, libre: libres}|filter(v => v))">← Semaine précédente</twig:Base:Lien>{% else %}<span></span>{% endif %}
-                    <strong>Du {{ lundi|format_datetime(pattern: 'd MMMM', locale: 'fr') }} au {{ dimanche|format_datetime(pattern: 'd MMMM', locale: 'fr') }}</strong>
-                    <twig:Base:Lien :href="path('app_creneaux', {semaine: lundi|date_modify('+7 days')|date('Y-m-d'), public: public, libre: libres}|filter(v => v))" fleche>Semaine suivante</twig:Base:Lien>
-                </nav>
-                <div class="page-liste">
-                    {% for creneau in tous %}
-                        {% set a = creneau.activite %}
-                        <article class="page-creneau-ligne">
-                            <span class="page-creneau-ligne__etoile" aria-hidden="true"><twig:Base:Icone nom="etoile" /></span>
-                            <div>
-                                <p class="page-creneau-ligne__quand">{{ creneau.debut|format_datetime(pattern: "EEEE d · H'h'mm", locale: 'fr')|capitalize|replace({'h00': ' h'}) }}</p>
-                                <h3><a href="{{ path('app_atelier', {slug: a.slug}) }}">{{ a.titre }}</a></h3>
-                                <p class="page-fiche__note">{{ a.publicLibelle }}{% if a.prixMin %} · {{ a.tarifsActifs|length > 1 ? 'dès ' }}{{ a.prixMin|prix }}{% endif %}</p>
-                                <twig:Adulte:Places :restantes="creneau.placesRestantes" :total="creneau.capacite" :attente="creneau.complet" />
-                            </div>
-                            {% if creneau.reservable and (not creneau.complet or creneau.listeAttenteOuverte) %}
-                                <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: creneau.id})" :variante="creneau.complet ? 'secondaire' : 'principal'" petit>{{ creneau.complet ? 'Liste d\'attente' : 'Réserver' }}<span class="b-cache"> : {{ a.titre }}</span></twig:Adulte:Bouton>
-                            {% else %}<span class="page-fiche__note">Clos</span>{% endif %}
-                        </article>
-                    {% else %}
-                        <p class="bloc__vide">Aucun créneau ne tombe sur ces moments cette semaine. Essayez la semaine suivante ou cochez d'autres cases.</p>
-                    {% endfor %}
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu creneaux" data-controller="jours">
+            <div class="creneaux__entete">
+                <div>
+                    <span class="b-surtitre">Créneaux · du {{ lundi|format_datetime(pattern: 'd', locale: 'fr') }}{{ lundi|date('m') != dimanche|date('m') ? ' ' ~ lundi|format_datetime(pattern: 'MMMM', locale: 'fr') }} au {{ dimanche|format_datetime(pattern: 'd MMMM', locale: 'fr') }}</span>
+                    <h1 class="b-titre b-titre--1">Les créneaux</h1>
                 </div>
+                <nav class="creneaux__semaines" aria-label="Changer de semaine">
+                    {% if semaine_precedente %}<a class="rond" href="{{ path('app_creneaux', {semaine: semaine_precedente|date('Y-m-d'), public: public}|filter(v => v)) }}" title="Semaine précédente"><twig:Base:Icone nom="fleche-gauche" /><span class="b-cache">Semaine précédente</span></a>{% endif %}
+                    <a class="rond" href="{{ path('app_creneaux', {semaine: lundi|date_modify('+7 days')|date('Y-m-d'), public: public}|filter(v => v)) }}" title="Semaine suivante"><twig:Base:Icone nom="fleche-droite" /><span class="b-cache">Semaine suivante</span></a>
+                </nav>
             </div>
+
+            <nav aria-label="Jours de la semaine">
+                <ul class="creneaux__jours" role="list" data-jours-target="barre">
+                    <li class="creneaux__pilule" aria-hidden="true" data-jours-target="pilule"></li>
+                    {% for date, liste in jours %}
+                        <li><a class="creneaux__jour" href="#jour-{{ date }}" data-jours-target="jour" data-action="jours#choisir" {{ date == actif ? 'aria-current="date"' }}{{ not liste ? ' aria-disabled="true"' }}>
+                            <span>{{ date|format_datetime(pattern: 'EEE', locale: 'fr')|trim('.')|capitalize }}</span>
+                            <strong>{{ date|date('j') }}</strong>
+                            <span class="creneaux__points" aria-hidden="true">{% if liste %}{% for i in 1..min(liste|length, 3) %}•{% endfor %}{% endif %}</span>
+                            <span class="b-cache">{{ liste|length }} créneau{{ liste|length > 1 ? 'x' }}</span>
+                        </a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            {% for date, liste in jours|filter(l => l) %}
+                <section class="creneaux__jour-liste" id="jour-{{ date }}" aria-labelledby="titre-{{ date }}">
+                    <h2 class="creneaux__titre-jour" id="titre-{{ date }}">{{ date|format_datetime(pattern: 'EEEE d MMMM', locale: 'fr')|capitalize }}</h2>
+                    {% for c in liste %}
+                        {% set a = c.activite %}
+                        <article class="cr-ligne{{ c.complet ? ' cr-ligne--complet' }}">
+                            <p class="cr-ligne__heure"><strong>{{ c.debut|date('G \\h i')|replace({' 00': ''}) }}</strong><span>{{ a.dureeMinutes|duree }}</span></p>
+                            <div class="cr-ligne__atelier">
+                                <h3><a href="{{ path('app_atelier', {slug: a.slug}) }}">{{ a.titre }}</a></h3>
+                                <p><span class="cr-ligne__point cr-ligne__point--{{ a.public }}" aria-hidden="true"></span>{{ a.publicLibelle }}{{ a.bio ? ' · Bio' }}</p>
+                            </div>
+                            <div class="cr-ligne__places">
+                                {% if c.complet %}<span class="cr-ligne__plein">Complet</span>{% else %}<twig:Adulte:Places :restantes="c.placesRestantes" :total="c.capacite" />{% endif %}
+                            </div>
+                            <p class="cr-ligne__prix">{% if a.prixMin is not null %}<twig:Adulte:Prix :centimes="a.prixMin" :des="a.tarifsActifs|length > 1" />{% endif %}</p>
+                            {% if c.reservable and (not c.complet or c.listeAttenteOuverte) %}
+                                <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: c.id})" :variante="c.complet ? 'secondaire' : 'principal'" petit>{{ c.complet ? 'Liste d\'attente' : 'Réserver' }}<span class="b-cache"> : {{ a.titre }}, {{ c.debut|date('G \\h i')|replace({' 00': ''}) }}</span></twig:Adulte:Bouton>
+                            {% else %}<span class="cr-ligne__clos">Clos</span>{% endif %}
+                        </article>
+                    {% endfor %}
+                </section>
+            {% else %}
+                <p class="creneaux__vide">Aucun créneau cette semaine. <a class="lien" href="{{ path('app_creneaux', {semaine: lundi|date_modify('+7 days')|date('Y-m-d')}) }}">Voir la semaine suivante</a></p>
+            {% endfor %}
         </div>
-    </section>
+    </div>
 {% endblock %}

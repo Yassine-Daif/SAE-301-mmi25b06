@@ -25,27 +25,40 @@ final class AtelierController extends AbstractController
         'vacances' => 'Vacances scolaires',
     ];
 
+    /**
+     * Catalogue (maquette « Catalogue des ateliers V1 ») : filtres en cases à cocher, une carte par atelier.
+     * Le filtrage se fait aussi dans le navigateur (filtre_ateliers) ; le serveur le refait quand JavaScript manque.
+     */
     #[Route('/ateliers', name: 'app_ateliers')]
     public function catalogue(Request $request, ActiviteRepository $activites): Response
     {
-        $public = $this->filtre($request, 'public', Activite::PUBLICS);
-        $niveau = $this->filtre($request, 'niveau', Activite::NIVEAUX);
-        $quand = \array_key_exists($request->query->getString('quand'), self::QUAND) ? $request->query->getString('quand') : null;
-
-        $liste = $activites->findCatalogue($public, $niveau);
-        if ($quand) {
-            $liste = array_values(array_filter($liste, fn (Activite $a) => array_filter($a->getCreneauxAVenir(), fn (Creneau $c) => $this->correspond($c, $quand))));
-        }
+        $tous = $activites->findCatalogue(null, null);
         // Tri « prochaines dates » : les ateliers sans date passent à la fin.
         $prochaineDate = static fn (Activite $a) => ($a->getCreneauxAVenir()[0] ?? null)?->getDebut()->getTimestamp() ?? PHP_INT_MAX;
-        usort($liste, static fn (Activite $a, Activite $b) => $prochaineDate($a) <=> $prochaineDate($b));
+        usort($tous, static fn (Activite $a, Activite $b) => $prochaineDate($a) <=> $prochaineDate($b));
+
+        $quandDe = fn (Activite $a) => array_keys(array_filter(self::QUAND, fn (string $l, string $q) => (bool) array_filter($a->getCreneauxAVenir(), fn (Creneau $c) => $this->correspond($c, $q)), \ARRAY_FILTER_USE_BOTH));
+        $groupes = [
+            'public' => ['titre' => 'Pour qui', 'choix' => array_flip(Activite::PUBLICS), 'de' => static fn (Activite $a) => [$a->getPublic()]],
+            'quand' => ['titre' => 'Quand', 'choix' => self::QUAND, 'de' => $quandDe],
+            'niveau' => ['titre' => 'Niveau', 'choix' => array_flip(Activite::NIVEAUX), 'de' => static fn (Activite $a) => [$a->getNiveau()]],
+        ];
+        $cartes = array_map(static fn (Activite $a) => ['activite' => $a] + array_map(static fn (array $g) => ($g['de'])($a), $groupes), $tous);
+
+        $coches = [];
+        foreach ($groupes as $nom => $g) {
+            $coches[$nom] = array_values(array_intersect((array) ($request->query->all()[$nom] ?? []), array_keys($g['choix'])));
+            foreach ($g['choix'] as $valeur => $libelle) {
+                $groupes[$nom]['nombres'][$valeur] = \count(array_filter($cartes, static fn (array $c) => \in_array($valeur, $c[$nom], true)));
+            }
+        }
+        $visibles = array_filter($cartes, static fn (array $c) => !array_filter(array_keys($groupes), static fn (string $nom) => $coches[$nom] && !array_intersect($coches[$nom], $c[$nom])));
 
         return $this->render('atelier/catalogue.html.twig', [
-            'activites' => $liste,
-            'publics' => Activite::PUBLICS,
-            'niveaux' => Activite::NIVEAUX,
-            'quands' => self::QUAND,
-            'filtres' => ['public' => $public, 'niveau' => $niveau, 'quand' => $quand],
+            'cartes' => $cartes,
+            'visibles' => array_keys($visibles),
+            'groupes' => $groupes,
+            'coches' => $coches,
         ]);
     }
 
@@ -63,7 +76,10 @@ final class AtelierController extends AbstractController
         ]);
     }
 
-    /** Agenda de la semaine : les jours en colonnes, les ateliers en blocs (wireframe « Créneaux de la semaine »). */
+    /**
+     * Créneaux de la semaine (maquette « Créneaux V2 ») : une barre des sept jours, puis une liste par jour,
+     * plus simple à lire et plus accessible au lecteur d'écran qu'une grille.
+     */
     #[Route('/creneaux', name: 'app_creneaux')]
     public function creneaux(Request $request, CreneauRepository $creneaux): Response
     {
@@ -79,21 +95,18 @@ final class AtelierController extends AbstractController
         for ($i = 0; $i < 7; ++$i) {
             $jours[$lundi->modify("+$i days")->format('Y-m-d')] = [];
         }
-        // Grille « Quand êtes-vous libre ? » (maquette Créneaux V3) : des cases « jour-moment », ex. 2-soir pour mardi soir.
-        $libres = array_values(array_filter($request->query->all('libre'), static fn ($c) => \is_string($c) && preg_match('/^[1-7]-(matin|apres-midi|soir)$/', $c)));
         foreach ($creneaux->findEntre($lundi, $lundi->modify('+7 days'), $public) as $creneau) {
-            if ($libres && !\in_array($this->caseDe($creneau), $libres, true)) {
-                continue;
-            }
             $jours[$creneau->getDebut()->format('Y-m-d')][] = $creneau;
         }
+        // Le jour allumé dans la barre : aujourd'hui s'il est dans la semaine, sinon le premier jour qui a un créneau.
+        $aujourdhui = (new \DateTimeImmutable())->format('Y-m-d');
+        $actif = isset($jours[$aujourdhui]) ? $aujourdhui : (array_key_first(array_filter($jours)) ?? array_key_first($jours));
 
         return $this->render('atelier/creneaux.html.twig', [
             'lundi' => $lundi,
             'jours' => $jours,
-            'publics' => Activite::PUBLICS,
+            'actif' => $actif,
             'public' => $public,
-            'libres' => $libres,
             'semaine_precedente' => $lundi < new \DateTimeImmutable('monday this week') ? null : $lundi->modify('-7 days'),
         ]);
     }
@@ -113,14 +126,6 @@ final class AtelierController extends AbstractController
         $valeur = $request->query->getString($nom);
 
         return \in_array($valeur, $valeurs, true) ? $valeur : null;
-    }
-
-    /** La case de la grille où tombe le début du créneau : jour de la semaine (1 = lundi) et moment de la journée. */
-    private function caseDe(Creneau $creneau): string
-    {
-        $heure = (int) $creneau->getDebut()->format('G');
-
-        return $creneau->getDebut()->format('N').'-'.($heure < 12 ? 'matin' : ($heure < 18 ? 'apres-midi' : 'soir'));
     }
 
     private function correspond(Creneau $creneau, string $quand): bool

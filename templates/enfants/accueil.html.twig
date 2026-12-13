@@ -9,13 +9,13 @@
 
 {% block contenu %}
     {% set prenom = profil_enfant ? profil_enfant.prenom : null %}
-    <div class="bloc zone-enfants" data-univers="enfants">
+    <twig:Bloc:Enfant:Heros titre="À toi de cuisiner !"
+        texte="Ici, on fait des desserts moins sucrés et c'est toi qui cuisines. Choisis ta recette, gagne des étoiles et refais-la à la maison."
+        :bouton="{texte: 'Je choisis ma recette', href: '#recettes'}" />
+    <div class="bloc zone-enfants" data-univers="enfants" id="recettes">
         <div class="bloc__contenu">
             <div class="e-accueil__bandeau">
-                <button type="button" class="toque-vivante e-accueil__toque" data-controller="toque-vivante" data-toque-vivante-svg-value="{{ asset('images/cz/logo-vivant.svg') }}" data-toque-vivante-humeur-value="ravi" data-action="toque-vivante#sauter" aria-label="La toque Chou'zy">
-                    <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
-                </button>
-                <h1 class="e-accueil__question">On fait quoi aujourd'hui{{ prenom ? ', ' ~ prenom }} ?</h1>
+                <h2 class="e-accueil__question">On fait quoi aujourd'hui{{ prenom ? ', ' ~ prenom }} ?</h2>
                 <twig:Enfant:Ecouter :texte="'On fait quoi aujourd\'hui ? Choisis une recette !'" />
             </div>
             <ul class="e-recettes e-recettes--trois" role="list">
