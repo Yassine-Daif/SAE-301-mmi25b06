@@ -1,0 +1,9 @@
+{# <twig:Base:FilAriane :liens="[{texte: 'Accueil', href: '/'}, {texte: 'Ateliers', href: '/ateliers'}, {texte: 'Cookies'}]" /> #}
+{% props liens = [] %}
+<nav class="b-fil-ariane" aria-label="Fil d'Ariane">
+    <ol>
+        {% for lien in liens %}
+            <li>{% if lien.href is defined and not loop.last %}<a href="{{ lien.href }}">{{ lien.texte }}</a>{% else %}<span aria-current="page">{{ lien.texte }}</span>{% endif %}</li>
+        {% endfor %}
+    </ol>
+</nav>

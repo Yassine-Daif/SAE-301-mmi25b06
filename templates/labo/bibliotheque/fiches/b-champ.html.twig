@@ -1,0 +1,12 @@
+<div class="fiche-grille">
+    <div class="fiche-variante"><span class="fiche-legende">Vide, avec aide</span>
+        <twig:Base:Champ etiquette="E-mail" nom="d1" type="email" placeholder="prenom@exemple.fr" aide="Le récapitulatif arrive à cette adresse." requis /></div>
+    <div class="fiche-variante"><span class="fiche-legende">Rempli</span>
+        <twig:Base:Champ etiquette="Prénom" nom="d2" valeur="Sophie" requis /></div>
+    <div class="fiche-variante"><span class="fiche-legende">Erreur</span>
+        <twig:Base:Champ etiquette="Téléphone" nom="d3" valeur="06 12" erreur="Le numéro doit avoir 10 chiffres." requis /></div>
+    <div class="fiche-variante"><span class="fiche-legende">Facultatif, désactivé</span>
+        <twig:Base:Champ etiquette="Code partenaire" nom="d4" desactive /></div>
+    <div class="fiche-variante"><span class="fiche-legende">Zone de texte</span>
+        <twig:Base:Champ etiquette="Votre message" nom="d5" type="textarea" placeholder="Pour mon petit chef préféré…" /></div>
+</div>

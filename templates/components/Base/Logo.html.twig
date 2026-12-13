@@ -1,0 +1,7 @@
+{# <twig:Base:Logo taille="petit|normal|grand" nom slogan href="/" /> #}
+{% props taille = 'normal', nom = true, slogan = false, href = null %}
+{% set balise = href ? 'a' : 'span' %}
+<{{ balise }} {{ attributes.defaults({class: 'b-logo b-logo--' ~ taille}) }}{% if href %} href="{{ href }}" aria-label="Chou'zy, accueil"{% endif %}>
+    <img src="{{ asset('images/chouzy/logo.svg') }}" alt="" width="96" height="96">
+    {% if nom %}<span><span class="b-logo__nom">Chou'zy</span>{% if slogan %}<span class="b-logo__slogan">Bake it healthy &amp; easy</span>{% endif %}</span>{% endif %}
+</{{ balise }}>

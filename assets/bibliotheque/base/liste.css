@@ -1,0 +1,10 @@
+/* b-liste-deroulante : même gabarit que b-champ, avec un chevron. */
+.b-liste .b-champ__saisie {
+    appearance: none;
+    padding-right: var(--e-7);
+    cursor: pointer;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23432617" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right var(--e-4) center;
+    background-size: 1.2em;
+}

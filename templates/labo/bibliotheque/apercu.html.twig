@@ -1,0 +1,31 @@
+{# Aperçu isolé d'un composant, affiché dans un cadre de la page Bibliothèque. #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ composant.nom }} · Bibliothèque</title>
+    {{ importmap('bibliotheque') }}
+    <style>
+        .fiche { padding: var(--e-6) var(--e-5); }
+        .fiche-variantes { display: grid; gap: var(--e-6); }
+        .fiche-variante > .fiche-legende { display: block; margin-bottom: var(--e-3); font: 700 12px/1.2 var(--t-police-texte); letter-spacing: .1em; text-transform: uppercase; color: var(--r-texte-doux); }
+        .fiche-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4); }
+        .fiche-grille { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    </style>
+</head>
+<body data-univers="{{ univers }}">
+    <div class="fiche">
+        <div class="fiche-variantes">
+            {{ include('labo/bibliotheque/fiches/' ~ composant.code ~ '.html.twig') }}
+        </div>
+    </div>
+    <script>
+        // Donne sa hauteur au cadre parent, pour qu'il n'ait pas de barre de défilement.
+        const envoyer = () => parent.postMessage({ bibliotheque: '{{ composant.code }}', hauteur: document.documentElement.scrollHeight }, location.origin);
+        new ResizeObserver(envoyer).observe(document.body);
+        addEventListener('load', envoyer);
+    </script>
+</body>
+</html>

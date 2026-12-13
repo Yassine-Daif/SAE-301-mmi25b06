@@ -1,0 +1,7 @@
+/* a-prix : montant, « dès », prix barré, unité. */
+.a-prix { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--e-2); color: var(--r-texte); }
+.a-prix__des { font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-prix__montant { white-space: nowrap; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
+.a-prix__barre { font-size: var(--t-s); color: var(--r-texte-doux); text-decoration: line-through; }
+.a-prix__unite { font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-prix--grand .a-prix__montant { font-size: var(--t-3xl); }

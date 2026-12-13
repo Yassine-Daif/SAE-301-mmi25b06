@@ -1,0 +1,14 @@
+/* b-lien : lien dans le texte, lien fléché « Tout voir ». */
+.b-lien {
+    color: var(--r-action);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
+    transition: text-decoration-color var(--m-rapide);
+}
+.b-lien:hover { text-decoration-color: var(--r-accent); }
+.b-lien--fleche { display: inline-flex; align-items: center; gap: var(--e-2); font-weight: 700; text-decoration: none; }
+.b-lien--fleche .b-icone { transition: transform var(--m-normal) var(--m-sortie); }
+.b-lien--fleche:hover .b-icone { transform: translateX(calc(4px * var(--m-amplitude) + 1px)); }
+.b-lien--fleche:hover { text-decoration: underline; text-underline-offset: .25em; }

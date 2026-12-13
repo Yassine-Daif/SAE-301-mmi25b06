@@ -27,4 +27,5 @@ return [
     '@hotwired/stimulus' => ['version' => '3.2.2'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'bibliotheque' => ['path' => './assets/bibliotheque.js', 'entrypoint' => true],
 ];

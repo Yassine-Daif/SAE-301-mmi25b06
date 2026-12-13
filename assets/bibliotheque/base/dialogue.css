@@ -1,0 +1,21 @@
+/* b-dialogue : <dialog> natif, ouvert par le contrôleur Stimulus « dialogue ». */
+.b-dialogue {
+    width: min(92vw, 520px);
+    padding: 0;
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-l);
+    background: var(--r-fond);
+    color: var(--r-texte);
+    box-shadow: var(--f-ombre-forte);
+}
+.b-dialogue::backdrop { background: rgb(67 38 23 / .55); }
+.b-dialogue[open] { animation: b-dialogue-ouverture var(--m-normal) var(--m-ressort); }
+.b-dialogue[open]::backdrop { animation: b-dialogue-voile var(--m-normal) ease-out; }
+.b-dialogue__entete { display: flex; align-items: start; justify-content: space-between; gap: var(--e-4); padding: var(--e-5) var(--e-5) 0; }
+.b-dialogue__entete .b-titre { margin: 0; }
+.b-dialogue__corps { padding: var(--e-3) var(--e-5) var(--e-5); }
+.b-dialogue__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--e-3); padding: var(--e-4) var(--e-5); border-top: var(--f-contour); background: var(--r-surface); }
+.b-dialogue__fermer { display: grid; place-items: center; width: 2.5em; height: 2.5em; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.b-dialogue__fermer:hover { background: var(--r-surface-alt); }
+@keyframes b-dialogue-ouverture { from { opacity: 0; transform: translateY(calc(16px * var(--m-amplitude))) scale(.97); } }
+@keyframes b-dialogue-voile { from { opacity: 0; } }

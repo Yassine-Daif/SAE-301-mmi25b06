@@ -1,0 +1,17 @@
+{#
+    <twig:Base:Champ etiquette="E-mail" nom="email" type="email" aide="…" erreur="…" requis />
+    type="textarea" pour une zone de texte. Les attributs en plus vont sur la saisie.
+#}
+{% props etiquette, nom, type = 'text', valeur = null, aide = null, erreur = null, requis = false, desactive = false, id = null %}
+{% set id = id ?? 'champ-' ~ nom %}
+{% set decrit = [aide ? id ~ '-aide', erreur ? id ~ '-erreur']|filter(v => v)|join(' ') %}
+<div class="b-champ{{ erreur ? ' b-champ--erreur' }}">
+    <label class="b-champ__etiquette" for="{{ id }}">{{ etiquette }}{% if not requis %} <span class="b-champ__requis">(facultatif)</span>{% endif %}</label>
+    {% if type == 'textarea' %}
+        <textarea id="{{ id }}" name="{{ nom }}" {{ attributes.defaults({class: 'b-champ__saisie'}) }}{{ requis ? ' required' }}{{ desactive ? ' disabled' }}{% if erreur %} aria-invalid="true"{% endif %}{% if decrit %} aria-describedby="{{ decrit }}"{% endif %}>{{ valeur }}</textarea>
+    {% else %}
+        <input id="{{ id }}" name="{{ nom }}" type="{{ type }}" value="{{ valeur }}" {{ attributes.defaults({class: 'b-champ__saisie'}) }}{{ requis ? ' required' }}{{ desactive ? ' disabled' }}{% if erreur %} aria-invalid="true"{% endif %}{% if decrit %} aria-describedby="{{ decrit }}"{% endif %}>
+    {% endif %}
+    {% if aide %}<span class="b-champ__aide" id="{{ id }}-aide">{{ aide }}</span>{% endif %}
+    {% if erreur %}<span class="b-champ__erreur" id="{{ id }}-erreur"><twig:Base:Icone nom="erreur" />{{ erreur }}</span>{% endif %}
+</div>

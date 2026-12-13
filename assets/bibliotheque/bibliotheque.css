@@ -1,0 +1,23 @@
+/*
+ * Bibliothèque Chou'zy : un fichier par composant. Chaque composant n'utilise que les tokens
+ * (assets/styles/tokens.css). Préfixes : b- base, a- adultes, e- enfants.
+ */
+@import url("./base/socle.css");
+@import url("./base/texte.css");
+@import url("./base/lien.css");
+@import url("./base/icone.css");
+@import url("./base/champ.css");
+@import url("./base/choix.css");
+@import url("./base/liste.css");
+@import url("./base/message.css");
+@import url("./base/fil-ariane.css");
+@import url("./base/pagination.css");
+@import url("./base/chargement.css");
+@import url("./base/dialogue.css");
+@import url("./base/logo.css");
+@import url("./adultes/bouton.css");
+@import url("./adultes/pastille.css");
+@import url("./adultes/etiquette.css");
+@import url("./adultes/places.css");
+@import url("./adultes/prix.css");
+@import url("./adultes/carte-atelier.css");

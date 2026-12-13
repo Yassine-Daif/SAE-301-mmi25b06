@@ -1,0 +1,13 @@
+{#
+    <twig:Adulte:Bouton href="/ateliers" variante="principal|secondaire|discret" petit plein icone="fleche-droite">Réserver</twig:Adulte:Bouton>
+    Sans href : un <button> (type="submit" par défaut). iconeAvant place l'icône à gauche.
+#}
+{% props href = null, variante = 'principal', petit = false, plein = false, icone = null, iconeAvant = false, type = 'submit', desactive = false %}
+{% set classes = 'a-bouton a-bouton--' ~ variante ~ (petit ? ' a-bouton--petit') ~ (plein ? ' a-bouton--plein') %}
+{% if href and not desactive %}<a href="{{ href }}" {{ attributes.defaults({class: classes}) }}>
+{%- elseif href %}<a {{ attributes.defaults({class: classes, 'aria-disabled': 'true', role: 'link'}) }}>
+{%- else %}<button type="{{ type }}" {{ attributes.defaults({class: classes}) }}{{ desactive ? ' disabled' }}>{% endif -%}
+    {% if icone and iconeAvant %}<twig:Base:Icone :nom="icone" />{% endif %}
+    <span>{% block content %}{% endblock %}</span>
+    {% if icone and not iconeAvant %}<twig:Base:Icone :nom="icone" />{% endif %}
+{%- if href %}</a>{% else %}</button>{% endif %}

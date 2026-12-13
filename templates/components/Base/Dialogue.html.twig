@@ -1,0 +1,16 @@
+{#
+    <twig:Base:Dialogue id="annuler" titre="Annuler la réservation ?">
+        Texte…
+        <twig:block name="actions">…boutons…</twig:block>
+    </twig:Base:Dialogue>
+    Un bouton l'ouvre avec : data-controller="dialogue" data-dialogue-cible-value="annuler" data-action="dialogue#ouvrir".
+#}
+{% props id, titre %}
+<dialog id="{{ id }}" class="b-dialogue" aria-labelledby="{{ id }}-titre">
+    <div class="b-dialogue__entete">
+        <h2 class="b-titre b-titre--3" id="{{ id }}-titre">{{ titre }}</h2>
+        <form method="dialog"><button class="b-dialogue__fermer" aria-label="Fermer"><twig:Base:Icone nom="fermer" /></button></form>
+    </div>
+    <div class="b-dialogue__corps">{% block content %}{% endblock %}</div>
+    <div class="b-dialogue__actions">{% block actions %}{% endblock %}</div>
+</dialog>

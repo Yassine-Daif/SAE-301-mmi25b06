@@ -1,0 +1,4 @@
+{# <twig:Base:Titre niveau="2" surtitre="Ce mois-ci">Les prochains cours</twig:Base:Titre>  taille : force l'aspect d'un autre niveau. #}
+{% props niveau = 2, taille = null, surtitre = null %}
+{% if surtitre %}<span class="b-surtitre">{{ surtitre }}</span>{% endif %}
+<h{{ niveau }} {{ attributes.defaults({class: 'b-titre b-titre--' ~ (taille ?? niveau)}) }}>{% block content %}{% endblock %}</h{{ niveau }}>

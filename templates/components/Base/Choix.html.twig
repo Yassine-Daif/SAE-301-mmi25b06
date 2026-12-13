@@ -1,0 +1,6 @@
+{# <twig:Base:Choix type="checkbox|radio|interrupteur" etiquette="…" nom="…" valeur="1" coche desactive /> #}
+{% props etiquette, nom, type = 'checkbox', valeur = '1', coche = false, desactive = false %}
+<label class="b-choix b-choix--{{ type == 'interrupteur' ? 'interrupteur' : type }}">
+    <input class="b-choix__entree" type="{{ type == 'radio' ? 'radio' : 'checkbox' }}" name="{{ nom }}" value="{{ valeur }}"{{ type == 'interrupteur' ? ' role="switch"' }}{{ coche ? ' checked' }}{{ desactive ? ' disabled' }} {{ attributes }}>
+    <span>{{ etiquette }}</span>
+</label>

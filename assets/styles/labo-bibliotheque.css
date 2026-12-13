@@ -1,0 +1,49 @@
+/* Interface de la page Bibliothèque du labo (outil interne, sobre). */
+.lb { background: var(--cz-blanc-creme); }
+.lb-entete {
+    position: sticky; top: 0; z-index: var(--z-entete);
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-5);
+    padding: var(--e-3) var(--e-5);
+    background: var(--cz-fond); border-bottom: var(--f-contour);
+}
+.lb-entete__titre { font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); padding-left: var(--e-4); border-left: 2px solid var(--r-contour); }
+.lb-entete__retour { margin-left: auto; color: var(--r-texte); font-size: var(--t-s); }
+.lb-outils { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.lb-segment { display: inline-flex; padding: 3px; border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--r-surface); }
+.lb-segment button { padding: .45em 1em; border: 0; border-radius: var(--f-rayon-rond); background: transparent; color: var(--r-texte); font: 700 var(--t-s) / 1 var(--t-police-texte); cursor: pointer; }
+.lb-segment button small { font-weight: 400; opacity: .7; }
+.lb-segment button[aria-checked="true"] { background: var(--r-surface-forte); color: var(--r-texte-sur-fort); }
+.lb-corps { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+.lb-sommaire { position: sticky; top: 74px; align-self: start; max-height: calc(100vh - 74px); overflow-y: auto; padding: var(--e-5) var(--e-4); border-right: 1.5px solid var(--cz-pate); }
+.lb-sommaire h2 { margin: var(--e-4) 0 var(--e-2); font: 700 var(--t-xs) / 1.2 var(--t-police-texte); letter-spacing: .1em; text-transform: uppercase; color: var(--r-texte-doux); }
+.lb-sommaire ul { margin: 0; padding: 0; list-style: none; }
+.lb-sommaire a { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); padding: .35em .6em; border-radius: var(--f-rayon-s); color: var(--r-texte); font-size: var(--t-s); text-decoration: none; }
+.lb-sommaire a:hover { background: var(--cz-fond); }
+.lb-statut { width: .6em; height: .6em; border-radius: 50%; background: var(--cz-pate); }
+.lb-statut--a-valider { background: var(--cz-pate-doree); }
+.lb-statut--valide { background: var(--r-succes); }
+.lb-fiches { padding: var(--e-6) var(--e-6) var(--e-9); min-width: 0; }
+.lb-intro h1 { margin: 0 0 var(--e-3); font: var(--t-graisse-titre) var(--t-3xl) / 1.1 var(--t-police-titre); }
+.lb-intro p { max-width: 75ch; color: var(--r-texte-doux); }
+.lb-niveau { margin: var(--e-8) 0 var(--e-4); padding-top: var(--e-4); border-top: var(--f-contour); font: var(--t-graisse-titre) var(--t-2xl) / 1.1 var(--t-police-titre); }
+.lb-fiche { margin-bottom: var(--e-7); scroll-margin-top: 90px; }
+.lb-fiche__entete { display: flex; align-items: start; justify-content: space-between; gap: var(--e-4); }
+.lb-fiche__entete h3 { margin: 0; font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
+.lb-fiche__code { margin: var(--e-1) 0 0; font-size: var(--t-xs); color: var(--r-texte-doux); }
+.lb-fiche__role { max-width: 75ch; margin: var(--e-3) 0 var(--e-4); }
+.lb-badge { flex: none; padding: .25em .8em; border: 1.5px solid var(--r-contour); border-radius: var(--f-rayon-rond); font-size: var(--t-xs); font-weight: 700; background: var(--cz-pate); }
+.lb-badge--a-valider { background: var(--cz-pate-doree); }
+.lb-badge--valide { background: #CFE3C6; }
+.lb-cadre {
+    overflow-x: auto;
+    padding: var(--e-4);
+    border: 1.5px dashed var(--cz-moka);
+    border-radius: var(--f-rayon-m);
+    background: repeating-conic-gradient(var(--cz-blanc-creme) 0 25%, #F7EFDF 0 50%) 0 0 / 20px 20px;
+}
+.lb-cadre iframe { display: block; width: var(--lb-largeur, 1200px); max-width: none; height: 200px; margin: 0 auto; border: var(--f-contour); border-radius: var(--f-rayon-s); background: var(--cz-fond); transition: width var(--m-normal) var(--m-sortie); }
+.lb-reglages { margin: var(--e-3) 0 var(--e-2); }
+.lb-reglages summary { cursor: pointer; font-weight: 700; }
+.lb-reglages dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--e-1) var(--e-4); margin: var(--e-3) 0 0; font-size: var(--t-s); }
+.lb-reglages dd { margin: 0; color: var(--r-texte-doux); }
+@media (max-width: 900px) { .lb-corps { grid-template-columns: 1fr; } .lb-sommaire { display: none; } .lb-fiches { padding: var(--e-4); } }

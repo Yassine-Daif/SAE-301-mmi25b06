@@ -1,0 +1,49 @@
+/* b-choix : case à cocher, bouton radio, interrupteur. Dessinés, mais le vrai <input> reste. */
+.b-choix { display: inline-flex; align-items: center; gap: var(--e-3); min-height: var(--f-cible); cursor: pointer; }
+.b-choix__entree {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0;
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-s);
+    background: var(--r-surface);
+    cursor: pointer;
+    transition: background var(--m-rapide), transform var(--m-normal) var(--m-ressort);
+}
+.b-choix__entree::after {
+    content: "";
+    width: .8em;
+    height: .8em;
+    background: var(--r-action-texte);
+    clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 72%);
+    transform: scale(0);
+    transition: transform var(--m-normal) var(--m-ressort);
+}
+.b-choix__entree:checked { background: var(--r-action); border-color: var(--r-action); }
+.b-choix__entree:checked::after { transform: scale(1); }
+.b-choix__entree:active { transform: scale(.9); }
+.b-choix--radio .b-choix__entree { border-radius: 50%; }
+.b-choix--radio .b-choix__entree::after { width: .6em; height: .6em; border-radius: 50%; clip-path: none; }
+.b-choix--interrupteur .b-choix__entree {
+    width: 2.75em;
+    border-radius: var(--f-rayon-rond);
+    place-items: center start;
+    padding: 0 .2em;
+}
+.b-choix--interrupteur .b-choix__entree::after {
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    clip-path: none;
+    background: var(--r-contour);
+    transform: none;
+    transition: translate var(--m-normal) var(--m-ressort), background var(--m-rapide);
+}
+.b-choix--interrupteur .b-choix__entree:checked::after { translate: 1.15em 0; background: var(--r-action-texte); }
+.b-choix:has(.b-choix__entree:disabled) { opacity: .55; cursor: not-allowed; }
+.b-choix:has(.b-choix__entree:disabled) .b-choix__entree { cursor: not-allowed; }
+.b-choix__entree:focus-visible { outline: 3px solid var(--r-focus); outline-offset: 3px; }

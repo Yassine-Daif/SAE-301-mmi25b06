@@ -1,0 +1,12 @@
+/* Socle : remise à zéro légère et texte courant. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--r-fond);
+    color: var(--r-texte);
+    font: 400 var(--t-m) / var(--t-interligne) var(--t-police-texte);
+    -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--r-focus); outline-offset: 3px; }
+.b-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

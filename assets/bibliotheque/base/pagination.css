@@ -1,0 +1,12 @@
+/* b-pagination */
+.b-pagination ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-2); margin: var(--e-6) 0; padding: 0; list-style: none; }
+.b-pagination a, .b-pagination span {
+    display: inline-grid; place-items: center;
+    min-width: var(--f-cible); height: var(--f-cible); padding: 0 var(--e-3);
+    border: var(--f-contour); border-radius: var(--f-rayon-m);
+    background: var(--r-surface); color: var(--r-texte); font-weight: 700; text-decoration: none;
+    transition: transform var(--m-rapide), box-shadow var(--m-rapide);
+}
+.b-pagination a:hover { transform: translate(-2px, -2px); box-shadow: var(--f-ombre); }
+.b-pagination [aria-current="page"] { background: var(--r-surface-forte); color: var(--r-texte-sur-fort); }
+.b-pagination .b-pagination__vide { border-color: transparent; background: transparent; }

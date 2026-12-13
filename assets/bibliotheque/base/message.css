@@ -1,0 +1,31 @@
+/* b-message : succès, alerte, erreur, info. Arrive en glissant (concept « Notifications », vol. 1). */
+.b-message {
+    --b-message-ton: var(--r-action);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--e-3);
+    align-items: start;
+    padding: var(--e-4) var(--e-4) var(--e-4) var(--e-5);
+    border: var(--f-contour);
+    border-left-width: 8px;
+    border-left-color: var(--b-message-ton);
+    border-radius: var(--f-rayon-m);
+    background: var(--r-surface);
+    box-shadow: var(--f-ombre);
+    animation: b-message-arrivee var(--m-lent) var(--m-ressort) both;
+}
+.b-message--succes { --b-message-ton: var(--r-succes); }
+.b-message--alerte { --b-message-ton: var(--r-alerte); }
+.b-message--erreur { --b-message-ton: var(--r-erreur); }
+.b-message--info { --b-message-ton: var(--r-action); }
+.b-message > .b-icone { color: var(--b-message-ton); --b-icone-taille: 1.5em; }
+.b-message__titre { display: block; font-weight: 700; }
+.b-message__contenu > :last-child { margin-bottom: 0; }
+.b-message__fermer {
+    display: grid; place-items: center;
+    width: 2.25em; height: 2.25em; margin: -.4em -.4em 0 0;
+    border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+}
+.b-message__fermer:hover { background: var(--r-surface-alt); }
+.b-message[hidden] { display: none; }
+@keyframes b-message-arrivee { from { opacity: 0; transform: translateY(calc(-12px * var(--m-amplitude))); } }

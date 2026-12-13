@@ -1,0 +1,8 @@
+{# <twig:Adulte:Prix :centimes="4800" :barre="5200" des unite="par enfant" grand /> #}
+{% props centimes, barre = null, des = false, unite = null, grand = false %}
+<span class="a-prix{{ grand ? ' a-prix--grand' }}">
+    {% if des %}<span class="a-prix__des">dès</span>{% endif %}
+    <span class="a-prix__montant">{{ (centimes / 100)|number_format(centimes % 100 ? 2 : 0, ',', ' ') }} €</span>
+    {% if barre %}<span class="a-prix__barre"><span class="b-cache">au lieu de </span>{{ (barre / 100)|number_format(barre % 100 ? 2 : 0, ',', ' ') }} €</span>{% endif %}
+    {% if unite %}<span class="a-prix__unite">{{ unite }}</span>{% endif %}
+</span>

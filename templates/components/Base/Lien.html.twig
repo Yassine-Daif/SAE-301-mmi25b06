@@ -1,0 +1,3 @@
+{# <twig:Base:Lien href="/ateliers" fleche>Tous les ateliers</twig:Base:Lien> #}
+{% props href, fleche = false %}
+<a href="{{ href }}" {{ attributes.defaults({class: 'b-lien' ~ (fleche ? ' b-lien--fleche')}) }}>{% block content %}{% endblock %}{% if fleche %}<twig:Base:Icone nom="fleche-droite" />{% endif %}</a>
