@@ -1,0 +1,9 @@
+/* bloc-a-bandeau-chocolat : section sombre, texte crème, visuel à droite (carte cadeau ou photo). */
+.bloc-chocolat { --bloc-fond: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); }
+.bloc-chocolat .b-titre, .bloc-chocolat .b-chapeau { color: var(--cz-blanc-creme); }
+.bloc-chocolat .b-surtitre { color: var(--cz-pate-doree); }
+.bloc-chocolat__grille { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--e-7); align-items: center; }
+.bloc-chocolat__visuel { display: grid; justify-items: center; }
+.bloc-chocolat__visuel > img { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--cz-blanc-creme); border-radius: 50%; }
+.bloc-chocolat .a-bouton--secondaire { --a-bouton-fond: var(--cz-pate-doree); --a-bouton-texte: var(--cz-chocolat-noir); }
+@media (max-width: 760px) { .bloc-chocolat__grille { grid-template-columns: 1fr; } }

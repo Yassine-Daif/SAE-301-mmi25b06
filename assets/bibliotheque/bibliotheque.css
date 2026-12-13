@@ -81,6 +81,15 @@
 @import url("./animations/transition-glacee.css");
 @import url("./animations/encre.css");
 @import url("./animations/portions.css");
+@import url("./blocs/socle.css");
+@import url("./blocs/heros.css");
+@import url("./blocs/trois-points.css");
+@import url("./blocs/bandeau-photo.css");
+@import url("./blocs/bandeau-chocolat.css");
+@import url("./blocs/texte.css");
+@import url("./blocs/contact.css");
+@import url("./blocs/portes.css");
+@import url("./blocs/enfants.css");
 
 /* Mouvement réduit : les animations en boucle des anim-* s'arrêtent sur leur état de repos. */
 @media (prefers-reduced-motion: reduce) {

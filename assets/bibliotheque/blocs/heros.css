@@ -1,0 +1,8 @@
+/* bloc-a-heros : texte à gauche, photo à droite ; chiffres clés sous les boutons. */
+.bloc-heros__grille { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--e-7); align-items: center; }
+.bloc-heros__boutons { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-5); }
+.bloc-heros__chiffres { display: flex; flex-wrap: wrap; gap: var(--e-6); margin: var(--e-7) 0 0; padding: var(--e-5) 0 0; border-top: 1.5px dashed var(--r-contour); list-style: none; }
+.bloc-heros__chiffres strong { display: block; font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
+.bloc-heros__chiffres span { font-size: var(--t-s); color: var(--r-texte-doux); }
+.bloc-heros__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l) var(--f-rayon-l) var(--f-rayon-l) 120px; box-shadow: var(--f-ombre-forte); }
+@media (max-width: 860px) { .bloc-heros__grille { grid-template-columns: 1fr; } .bloc-heros__photo img { aspect-ratio: 16 / 10; border-radius: var(--f-rayon-l); } }

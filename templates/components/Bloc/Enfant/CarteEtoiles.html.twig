@@ -1,0 +1,14 @@
+{# <twig:Bloc:Enfant:CarteEtoiles :gagnees="4" :objectif="10" />  Une étoile par recette finie ; le diplôme au bout. #}
+{% props gagnees = 0, objectif = 10, titre = 'Ma carte d\'étoiles' %}
+<section class="bloc bloc--serre" data-univers="enfants">
+    <div class="bloc__contenu bloc-e-etoiles">
+        <div>
+            <twig:Base:Titre niveau="2">{{ titre }}</twig:Base:Titre>
+            <p class="b-paragraphe">{% if gagnees >= objectif %}Bravo, ton diplôme de petit chef est prêt !{% else %}Encore {{ objectif - gagnees }} étoile{{ objectif - gagnees > 1 ? 's' }} et tu gagnes ton diplôme.{% endif %}</p>
+            <ol class="bloc-e-etoiles__cases" aria-label="{{ gagnees }} étoiles sur {{ objectif }}">
+                {% for i in 1..objectif %}<li class="{{ i <= gagnees ? 'est-gagnee' }}">{% if i <= gagnees %}<twig:Base:Icone nom="etoile" />{% endif %}</li>{% endfor %}
+            </ol>
+        </div>
+        <div class="bloc-e-etoiles__diplome" aria-hidden="true"><span><twig:Base:Icone nom="etoile" /></span><span>Diplôme<br>de petit chef</span></div>
+    </div>
+</section>

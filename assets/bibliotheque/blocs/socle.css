@@ -1,0 +1,11 @@
+/* Blocs de page : une section pleine largeur, un fond, un contenu centré. Les blocs s'empilent dans le constructeur. */
+.bloc { padding: var(--bloc-espace, var(--e-8)) var(--e-5); overflow-x: clip; background: var(--bloc-fond, transparent); color: var(--r-texte); }
+.bloc__contenu { max-width: var(--largeur-max); margin: 0 auto; }
+.bloc__entete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e-3) var(--e-5); margin-bottom: var(--e-6); }
+.bloc__entete .b-titre { margin: 0; }
+.bloc--creme { --bloc-fond: var(--cz-blanc-creme); }
+.bloc--pate { --bloc-fond: var(--cz-pate); }
+.bloc--serre { --bloc-espace: var(--e-6); }
+.bloc__grille { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.bloc__vide { padding: var(--e-6); border: 2px dashed var(--r-contour); border-radius: var(--f-rayon-m); text-align: center; color: var(--r-texte-doux); }
+@media (max-width: 600px) { .bloc { --bloc-espace: var(--e-7); padding-inline: var(--e-4); } }

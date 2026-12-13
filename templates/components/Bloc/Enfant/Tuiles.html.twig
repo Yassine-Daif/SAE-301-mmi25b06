@@ -1,0 +1,13 @@
+{# <twig:Bloc:Enfant:Tuiles />  Défi, jeux, badges, ateliers. #}
+{% props titre = 'Et maintenant ?' %}
+<section class="bloc bloc--serre" data-univers="enfants">
+    <div class="bloc__contenu">
+        <div class="bloc__entete"><twig:Base:Titre niveau="2">{{ titre }}</twig:Base:Titre></div>
+        <div class="bloc__grille" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr))">
+            <twig:Enfant:Tuile :href="path('app_enfants_defi')" titre="Le défi" sousTitre="de la semaine" :image="asset('images/cz/p-cookie.svg')" ton="citron" pastille="Nouveau" />
+            <twig:Enfant:Tuile :href="path('app_enfants_jeux')" titre="Les jeux" sousTitre="Mascotte & co" :image="asset('images/cz/p-donut.svg')" ton="dore" />
+            <twig:Enfant:Tuile :href="path('app_enfants_badges')" titre="Mes badges" :image="asset('images/cz/p-chou.svg')" ton="pate" />
+            <twig:Enfant:Tuile :href="path('app_enfants_ateliers')" titre="Les ateliers" sousTitre="en vrai, à Troyes" :image="asset('images/cz/p-cupcake.svg')" />
+        </div>
+    </div>
+</section>

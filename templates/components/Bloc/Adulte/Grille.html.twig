@@ -1,0 +1,25 @@
+{# <twig:Bloc:Adulte:Grille titre="…" source="ateliers|ateliers_adultes|recettes|produits" :nombre="6" />  Données réelles. #}
+{% props titre, source = 'ateliers', nombre = 6, surtitre = null, fond = null %}
+{% set liste = bloc_donnees(source, nombre) %}
+{% set toutVoir = {ateliers: 'app_ateliers', ateliers_adultes: 'app_ateliers', recettes: 'app_recettes', produits: 'app_boutique'}[source] ?? null %}
+<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu">
+        <div class="bloc__entete"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre>{% if toutVoir %}<twig:Base:Lien :href="path(toutVoir)" fleche>Tout voir</twig:Base:Lien>{% endif %}</div>
+        <div class="bloc__grille">
+            {% for e in liste %}
+                {% if source starts with 'ateliers' %}
+                    <twig:Adulte:CarteAtelier :titre="e.titre" :href="path('app_atelier', {slug: e.slug})" :photo="photo(e)" :public="e.publicLibelle" :accroche="e.accroche"
+                        :duree="(e.dureeMinutes // 60) ~ ' h' ~ (e.dureeMinutes % 60 ? ' ' ~ e.dureeMinutes % 60)" :prix="e.prixMin" :prixDes="e.tarifsActifs|length > 1" />
+                {% elseif source == 'recettes' %}
+                    <twig:Adulte:CarteRecette :titre="e.titre" :href="path('app_recette', {slug: e.slug})" :photo="photo(e)" :duree="e.dureeMinutes ~ ' min'" :parts="e.portions ~ ' parts'" :sucre="e.sucreEnMoins ? '−' ~ e.sucreEnMoins ~ ' % de sucre' : null" />
+                {% else %}
+                    <twig:Adulte:CarteProduit :nom="e.nom" :href="path('app_boutique_produit', {slug: e.slug})" :image="photo(e)" photo :prix="e.prix" :stock="e.stock">
+                        <twig:block name="action"><twig:Adulte:Bouton :href="path('app_boutique_produit', {slug: e.slug})" petit>Voir</twig:Adulte:Bouton></twig:block>
+                    </twig:Adulte:CarteProduit>
+                {% endif %}
+            {% else %}
+                <p class="bloc__vide">Rien à montrer pour l'instant.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
