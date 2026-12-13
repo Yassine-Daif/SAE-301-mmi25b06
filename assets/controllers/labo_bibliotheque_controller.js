@@ -5,7 +5,7 @@ import { Controller } from '@hotwired/stimulus';
  * Le choix est gardé dans le navigateur (localStorage) pour la prochaine visite.
  */
 export default class extends Controller {
-    static targets = ['cadre'];
+    static targets = ['cadre', 'compteur', 'modifie'];
 
     connect() {
         this.reglages = { largeur: 1200, univers: 'adultes', ...JSON.parse(localStorage.getItem('cz-bibliotheque') || '{}') };
@@ -15,11 +15,38 @@ export default class extends Controller {
             if (cadre) cadre.style.height = `${e.data.hauteur}px`;
         };
         addEventListener('message', this.surMessage);
+        // La barre de sélection se colle sous l'en-tête, dont la hauteur change selon la largeur.
+        const entete = this.element.querySelector('.lb-entete');
+        this.observateur = new ResizeObserver(() => this.element.style.setProperty('--lb-entete-h', `${entete.offsetHeight}px`));
+        this.observateur.observe(entete);
         this.appliquer();
     }
 
     disconnect() {
         removeEventListener('message', this.surMessage);
+        removeEventListener('beforeunload', this.surDepart);
+        this.observateur.disconnect();
+    }
+
+    /* Sélection : compteur, repère dans le sommaire, et alerte si on quitte sans enregistrer. */
+    compter(e) {
+        if (e.target.name === 'choisis[]') {
+            this.element.querySelector(`[data-lien-code="${e.target.value}"]`)?.classList.toggle('est-choisi', e.target.checked);
+            this.compteurTarget.textContent = this.element.querySelectorAll('input[name="choisis[]"]:checked').length;
+        }
+        this.modifie();
+    }
+
+    modifie() {
+        this.modifieTarget.hidden = false;
+        if (!this.surDepart) {
+            this.surDepart = (e) => e.preventDefault();
+            addEventListener('beforeunload', this.surDepart);
+        }
+    }
+
+    enregistre() {
+        removeEventListener('beforeunload', this.surDepart);
     }
 
     largeur(e) {

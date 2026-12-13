@@ -38,17 +38,24 @@
                 <h2>{{ nomsNiveaux[niveau] }}</h2>
                 <ul>
                     {% for c in composants %}
-                        <li><a href="#{{ c.code }}"><span>{{ c.nom }}</span><span class="lb-statut lb-statut--{{ c.statut }}" title="{{ statuts[c.statut] }}"></span></a></li>
+                        <li><a href="#{{ c.code }}"{{ c.code in selection.choisis ? ' class="est-choisi"' }} data-lien-code="{{ c.code }}"><span>{{ c.nom }}</span><span class="lb-statut lb-statut--{{ c.statut }}" title="{{ statuts[c.statut] }}"></span></a></li>
                     {% endfor %}
                 </ul>
             {% endfor %}
         </nav>
 
-        <main class="lb-fiches">
+        <form class="lb-fiches" method="post" action="{{ path('app_labo_bibliotheque_selection') }}" data-action="change->labo-bibliotheque#compter input->labo-bibliotheque#modifie submit->labo-bibliotheque#enregistre">
+            <input type="hidden" name="_token" value="{{ csrf_token('selection') }}">
+            <div class="lb-selection" role="region" aria-label="Ma sélection">
+                {% for m in app.flashes('succes') %}<span class="lb-selection__ok">{{ m }}</span>{% endfor %}
+                <span><strong data-labo-bibliotheque-target="compteur">{{ selection.choisis|length }}</strong> composant(s) choisi(s){% if selection.enregistreeLe is defined %} · dernier enregistrement le {{ selection.enregistreeLe|date('d/m à H:i') }}{% endif %}</span>
+                <span class="lb-selection__modifie" data-labo-bibliotheque-target="modifie" hidden>Modifications non enregistrées</span>
+                <button type="submit" class="lb-selection__bouton">Enregistrer ma sélection</button>
+            </div>
             <section class="lb-intro">
                 <h1>Bibliothèque de composants</h1>
                 <p>Chaque composant n'utilise que les tokens de la DA. Les éléments de base suivent l'univers choisi en haut ; les composants adultes et enfants restent dans leur univers.
-                    Un composant « à valider » attend votre avis ; seuls les composants « validés » entreront dans le constructeur de pages.</p>
+                        Cochez « Je l'utilise » sur chaque composant que vous voulez dans les pages, ajoutez une remarque si besoin, puis enregistrez : la sélection sert à faire la V1 des pages.</p>
             </section>
             {% for niveau, composants in niveaux %}
                 <h2 class="lb-niveau">{{ nomsNiveaux[niveau] }}</h2>
@@ -59,7 +66,7 @@
                                 <h3>{{ c.nom }}</h3>
                                 <p class="lb-fiche__code"><code>{{ c.code }}</code> · <code>&lt;twig:{{ c.composant }}&gt;</code></p>
                             </div>
-                            <span class="lb-badge lb-badge--{{ c.statut }}">{{ statuts[c.statut] }}</span>
+                            <label class="lb-choix"><input type="checkbox" name="choisis[]" value="{{ c.code }}"{{ c.code in selection.choisis ? ' checked' }}> Je l'utilise</label>
                         </header>
                         <p class="lb-fiche__role">{{ c.role }}</p>
                         <div class="lb-cadre" data-labo-bibliotheque-target="cadre">
@@ -71,11 +78,13 @@
                             <summary>Réglages</summary>
                             <dl>{% for cle, description in c.reglages %}<dt><code>{{ cle }}</code></dt><dd>{{ description }}</dd>{% endfor %}</dl>
                         </details>
+                        <label class="lb-note"><span>Remarque pour l'intégration (facultatif)</span>
+                            <textarea name="notes[{{ c.code }}]" rows="2" placeholder="Ex. : seulement sur l'accueil, en plus petit…">{{ selection.notes[c.code] ?? '' }}</textarea></label>
                         <a class="b-lien b-petit" href="{{ path('app_labo_bibliotheque_apercu', {code: c.code}) }}" target="_blank" rel="noopener">Ouvrir seul</a>
                     </article>
                 {% endfor %}
             {% endfor %}
-        </main>
+        </form>
     </div>
 </body>
 </html>
