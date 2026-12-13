@@ -168,3 +168,122 @@
     .panier__ligne img { width: 72px; }
     .panier__quantite { grid-column: 2; }
 }
+
+/* Formulaires des pages grands (rendus par form_row) : libellés au-dessus, champs à contour chocolat. */
+.formulaire-cz { display: grid; gap: var(--e-5); }
+.formulaire-cz fieldset { display: grid; gap: var(--e-3); margin: 0; padding: 0; border: 0; }
+.formulaire-cz legend { margin-bottom: var(--e-3); padding: 0; font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
+.formulaire-cz label { display: block; margin-bottom: var(--e-1); font-size: var(--t-s); font-weight: 600; }
+.formulaire-cz input:not([type=radio], [type=checkbox], [type=hidden]), .formulaire-cz textarea, .formulaire-cz select { width: 100%; min-height: 48px; padding: var(--e-2) var(--e-3); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font: inherit; }
+.formulaire-cz textarea { min-height: 96px; }
+.formulaire-cz :is(input, textarea, select):focus-visible { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
+.formulaire-cz .form-help, .formulaire-cz small { color: var(--r-texte-doux); font-size: var(--t-xs); }
+.formulaire-cz ul:has(> li) { margin: var(--e-1) 0 0; padding: 0; list-style: none; color: #a1361c; font-size: var(--t-s); font-weight: 600; }
+.formulaire-cz > .a-bouton { justify-self: start; }
+.formulaire-cz div:has(> input[type=checkbox]) { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: var(--e-2); }
+.formulaire-cz div:has(> input[type=checkbox]) label { margin: 0; }
+.formulaire-cz input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--cz-chocolat-noir); }
+.choix-pilules > div { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.choix-pilule { display: inline-flex !important; align-items: center; gap: var(--e-2); min-height: 44px; margin: 0 !important; padding: 0 var(--e-4); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); cursor: pointer; }
+.choix-pilule input { position: absolute; opacity: 0; pointer-events: none; }
+.choix-pilule:has(input:checked) { background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
+.choix-pilule:has(input:focus-visible) { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
+
+/* Offrir : formulaire à gauche, aperçu collant à droite. */
+.offrir { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: var(--e-7); align-items: start; }
+.offrir .b-chapeau { margin-bottom: var(--e-5); }
+.offrir__apercu { position: sticky; top: var(--e-5); display: grid; gap: var(--e-3); padding: var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-pate); box-shadow: var(--f-ombre-forte); }
+.offrir__apercu > p { margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
+
+/* Carte cadeau à imprimer. */
+.carte-imprimable { display: grid; justify-items: center; gap: var(--e-5); }
+.carte-imprimable__carte { display: grid; justify-items: center; gap: var(--e-2); max-width: 560px; padding: var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); text-align: center; }
+.carte-imprimable__carte p { margin: 0; }
+.carte-imprimable__surtitre { padding: .2em .9em; border-radius: var(--f-rayon-rond); background: var(--cz-citron); font-size: var(--t-xs); font-weight: 700; }
+.carte-imprimable__montant { font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
+.carte-imprimable__code strong { font-size: 1.4em; letter-spacing: .1em; }
+.carte-imprimable__aide { color: var(--r-texte-doux); font-size: var(--t-s); }
+.carte-imprimable__actions { display: flex; gap: var(--e-3); }
+@media print { .a-entete, .a-pied, .carte-imprimable__actions, .bloc-vague { display: none !important; } .carte-imprimable__carte { box-shadow: none; } }
+@media (max-width: 900px) { .offrir { grid-template-columns: 1fr; } .offrir__apercu { position: static; } }
+/* Le champ « montant libre » n'apparaît que si ce choix est coché. */
+.offrir form:not(:has(.choix-pilule input[value=""]:checked)) .offrir__libre { display: none; }
+
+/* Espace parent : menu à gauche, cartes blanches à contour épais. */
+.compte { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--e-6); align-items: start; }
+.compte > .a-menu-compte { position: sticky; top: var(--e-5); }
+.compte__page { display: grid; gap: var(--e-5); align-content: start; min-width: 0; }
+.compte__page > .b-titre { margin: 0; }
+.compte__haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.compte__haut .b-titre { margin: 0; }
+.compte__carte { display: grid; gap: var(--e-3); align-content: start; padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); }
+.compte__carte h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); margin: 0; font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
+.compte__carte > ul:not([class]) { margin: 0; padding-left: 1.2em; }
+.compte__carte--demandes { border-color: #d9692b; }
+.compte__compteur { padding: .15em .7em; border-radius: var(--f-rayon-rond); background: #d9692b; color: #fff; font: 700 var(--t-xs) / 1.4 var(--t-police-texte); }
+.compte__deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--e-5); align-items: start; }
+.compte__liste { display: grid; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+.compte__liste > li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
+.compte__initiale { flex: none; display: grid; place-items: center; width: 40px; aspect-ratio: 1; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-pate); font-weight: 700; }
+.compte__texte { flex: 1; display: grid; min-width: 12rem; }
+.compte__texte span { color: var(--r-texte-doux); font-size: var(--t-xs); }
+.compte__plus { font-size: var(--t-s); }
+.compte__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.detail__prix { width: 100%; border-collapse: collapse; font-size: var(--t-s); }
+.detail__prix td, .detail__prix th { padding: var(--e-1) 0; text-align: left; }
+.detail__prix .nombre { text-align: right; }
+.detail__prix tr:has(th) { border-top: 2px solid var(--cz-chocolat-noir); }
+.recap--statique { position: static; max-width: 520px; }
+.reporter__choix { display: flex !important; align-items: center; gap: var(--e-3); padding: var(--e-3); border: 2px solid var(--cz-pate); border-radius: var(--f-rayon-m); font-weight: 500 !important; }
+.reporter__choix:has(input:checked) { border-color: var(--cz-chocolat-noir); background: var(--cz-pate); }
+
+/* Mes réservations : une carte par réservation. */
+.resas { display: grid; gap: var(--e-4); margin: 0; padding: 0; list-style: none; }
+.resa { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; align-items: center; gap: var(--e-4); padding: var(--e-3); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.resa img { width: 120px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--f-rayon-m); }
+.resa__texte { display: grid; gap: 2px; }
+.resa__texte h3 { margin: 0; font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
+.resa__texte p { margin: 0; font-size: var(--t-s); }
+.resa__date { font-size: var(--t-s); }
+.resa__regle { color: var(--r-texte-doux); font-size: var(--t-xs) !important; }
+.resa__statut { padding: .1em .6em; border-radius: var(--f-rayon-rond); background: var(--cz-pate); font-size: var(--t-xs); font-weight: 700; }
+.resa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
+.resa__agenda { display: inline-flex; align-items: center; gap: var(--e-1); color: inherit; font-size: var(--t-s); font-weight: 600; }
+.resas__vide { padding: var(--e-4); }
+@media (max-width: 900px) {
+    .compte { grid-template-columns: 1fr; }
+    .compte > .a-menu-compte { position: static; }
+    .resa { grid-template-columns: 80px minmax(0, 1fr); }
+    .resa img { width: 80px; }
+    .resa__actions { grid-column: 1 / -1; }
+}
+
+/* Connexion et création de compte : photo à gauche, formulaire à droite. */
+.acces { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e-7); align-items: stretch; }
+.acces__photo { width: 100%; height: 100%; max-height: 720px; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); }
+.acces__formulaire { display: grid; gap: var(--e-4); align-content: center; max-width: 480px; }
+.acces__formulaire .b-titre, .acces__formulaire > p { margin: 0; }
+.acces__mdp { position: relative; }
+.acces__mdp input { padding-right: 6rem !important; }
+.acces__mdp .lien { position: absolute; right: var(--e-3); bottom: 14px; font-size: var(--t-s); }
+.acces__deux { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
+.acces__autre { display: grid; gap: var(--e-3); padding-top: var(--e-4); border-top: 1px solid var(--cz-chocolat-lait); }
+.acces__autre h2 { margin: 0; font-size: var(--t-l); }
+.acces__autre p { margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
+@media (max-width: 900px) { .acces { grid-template-columns: 1fr; } .acces__photo { max-height: 240px; } }
+
+/* Événements : une carte par soirée, la date en pastille. */
+.evenements { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--e-5); margin: 0; padding: 0; list-style: none; }
+.evenements > li > * { height: 100%; }
+.evenement { display: grid; gap: var(--e-2); align-content: start; padding: var(--e-3); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); }
+.evenement img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--f-rayon-m); }
+.evenement h2 { margin: 0; font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
+.evenement p { margin: 0; }
+.evenement__date { justify-self: start; padding: .15em .7em; border-radius: var(--f-rayon-rond); background: var(--cz-pate); font-size: var(--t-xs); font-weight: 700; }
+.evenement__expert { display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-s); }
+.evenement__expert .compte__initiale { width: 30px; font-size: var(--t-xs); }
+.evenement__pied { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); margin-top: var(--e-2); }
+.evenement__pied strong { font-size: var(--t-l); }
+/* Sur téléphone, le menu du compte défile dans sa ligne au lieu d'élargir la page. */
+.compte > * { min-width: 0; }
+@media (max-width: 900px) { .compte > .a-menu-compte { overflow-x: auto; } .resa__texte { min-width: 0; } .resa__statut { display: inline-block; } }

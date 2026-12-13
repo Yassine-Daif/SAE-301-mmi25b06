@@ -1,31 +1,54 @@
+{#
+    Mes réservations (maquette 04 « Mon compte ») : trois onglets, une carte par réservation
+    avec la date en gras, les participants, la règle d'annulation et les actions.
+#}
 {% extends 'layouts/compte.html.twig' %}
 
 {% block title %}Mes réservations{% endblock %}
 
-{% macro liste(reservations) %}
-    <table>
-        <thead><tr><th>Atelier</th><th>Date</th><th>Participants</th><th>Statut</th><th class="nombre">Total</th><th><span class="visuellement-cache">Actions</span></th></tr></thead>
-        <tbody>
-        {% for r in reservations %}
-            <tr>
-                <td>{{ r.creneau.activite.titre }}<br><span class="texte-doux">{{ r.numero }}</span></td>
-                <td>{{ r.creneau.debut|format_datetime(pattern: "EEE d MMM yyyy · H'h'mm", locale: 'fr')|capitalize }}</td>
-                <td>{{ r.participants|map(p => p.prenom)|join(', ') }}</td>
-                <td>{{ r.statutLibelle }}{% if r.positionAttente %}<br><span class="texte-doux">{{ r.positionAttente }}{{ r.positionAttente == 1 ? 're' : 'e' }} sur la liste</span>{% endif %}</td>
-                <td class="nombre">{{ r.montantTotal|prix }}</td>
-                <td><a href="{{ path('app_reservation_detail', {numero: r.numero}) }}">Détail</a></td>
-            </tr>
-        {% else %}
-            <tr><td colspan="6">Aucune réservation.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+{% macro carte(r) %}
+    {% set c = r.creneau %}
+    <li class="resa">
+        <img src="{{ photo(c.activite) }}" alt="" width="120" height="90" loading="lazy">
+        <div class="resa__texte">
+            <strong class="resa__date">{{ c.debut|format_datetime(pattern: "EEE d MMM · H'h'mm", locale: 'fr')|capitalize }}</strong>
+            <h3>{{ c.activite.titre }}</h3>
+            <p>{{ r.participants|map(p => p.prenom)|join(', ') }} · <span class="resa__statut">{{ r.statutLibelle }}</span></p>
+            <p class="resa__regle">
+                {% if r.positionAttente %}{{ r.positionAttente }}{{ r.positionAttente == 1 ? 're' : 'e' }} sur la liste d'attente, rien n'est payé.
+                {% elseif c.passe %}Réservation {{ r.numero }} · {{ r.montantTotal|prix }}
+                {% elseif r.annulableGratuitement %}Annulation gratuite jusqu'au {{ c.limiteAnnulationGratuite|format_date(pattern: 'd MMM', locale: 'fr') }}
+                {% elseif r.reportable %}Moins de 48 h : report possible une fois
+                {% endif %}
+            </p>
+        </div>
+        <div class="resa__actions">
+            {% if r.confirmee and not c.passe %}
+                {% set agenda = 'https://calendar.google.com/calendar/render?' ~ {action: 'TEMPLATE', text: c.activite.titre ~ ' · Chou\'zy', dates: c.debut|date('Ymd\\THis') ~ '/' ~ c.fin|date('Ymd\\THis'), ctz: 'Europe/Paris', location: '12 rue de la Pâtisserie, 10000 Troyes'}|url_encode %}
+                <a class="resa__agenda" href="{{ agenda }}" target="_blank" rel="noopener"><twig:Base:Icone nom="calendrier" /> Agenda</a>
+            {% endif %}
+            <twig:Adulte:Bouton :href="path('app_reservation_detail', {numero: r.numero})" variante="secondaire" petit>Détail</twig:Adulte:Bouton>
+        </div>
+    </li>
 {% endmacro %}
 
 {% block compte %}
-    <h1>Mes réservations</h1>
-    <h2>À venir</h2>
-    {{ _self.liste(a_venir) }}
-    <h2 style="margin-top:2rem">Passées</h2>
-    {{ _self.liste(passees) }}
+    {% set attente = a_venir|filter(r => r.statut in ['liste_attente', 'place_proposee']) %}
+    {% set venir = a_venir|filter(r => r.statut not in ['liste_attente', 'place_proposee']) %}
+    {% set onglets = {('À venir (' ~ venir|length ~ ')'): venir, ('Passées (' ~ passees|length ~ ')'): passees, ('Liste d\'attente (' ~ attente|length ~ ')'): attente} %}
+    <h1 class="b-titre b-titre--2">Mes réservations</h1>
+    <div data-controller="onglets">
+        <div class="comparer__onglets" role="tablist" aria-label="Mes réservations">
+            {% for titre in onglets|keys %}
+                <button type="button" role="tab" id="onglet-resa-{{ loop.index }}" aria-controls="panneau-resa-{{ loop.index }}" aria-selected="{{ loop.first ? 'true' : 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-onglets-target="onglet" data-action="onglets#choisir keydown->onglets#clavier">{{ titre }}</button>
+            {% endfor %}
+        </div>
+        {% for titre, liste in onglets %}
+            <div role="tabpanel" id="panneau-resa-{{ loop.index }}" aria-labelledby="onglet-resa-{{ loop.index }}" data-onglets-target="panneau"{% if not loop.first %} hidden{% endif %}>
+                <ul class="resas" role="list">
+                    {% for r in liste %}{{ _self.carte(r) }}{% else %}<li class="resas__vide">Rien ici pour le moment. <a href="{{ path('app_creneaux') }}">Voir les créneaux</a></li>{% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
 {% endblock %}

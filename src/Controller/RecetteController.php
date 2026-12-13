@@ -31,8 +31,11 @@ final class RecetteController extends AbstractController
     }
 
     #[Route('/partenaires', name: 'app_partenaires')]
-    public function partenaires(PartenaireRepository $partenaires): Response
+    public function partenaires(PartenaireRepository $partenaires, CreneauRepository $creneaux): Response
     {
-        return $this->render('recette/partenaires.html.twig', ['partenaires' => $partenaires->findBy(['visible' => true], ['nom' => 'ASC'])]);
+        return $this->render('recette/partenaires.html.twig', [
+            'partenaires' => $partenaires->findBy(['visible' => true], ['nom' => 'ASC']),
+            'evenements' => $creneaux->findEvenements(),
+        ]);
     }
 }

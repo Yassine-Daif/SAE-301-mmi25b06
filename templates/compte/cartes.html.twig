@@ -3,21 +3,18 @@
 {% block title %}Cartes cadeaux{% endblock %}
 
 {% block compte %}
-    <div class="ligne-entre"><h1>Cartes cadeaux offertes</h1><a class="bouton" href="{{ path('app_offrir') }}">Offrir un atelier</a></div>
-    <table>
-        <thead><tr><th>Code</th><th>Pour</th><th>Offert</th><th class="nombre">Solde</th><th>Valable jusqu'au</th></tr></thead>
-        <tbody>
+    <div class="compte__haut"><h1 class="b-titre b-titre--2">Cartes cadeaux offertes</h1><twig:Adulte:Bouton :href="path('app_offrir')" icone="cadeau" iconeAvant>Offrir un atelier</twig:Adulte:Bouton></div>
+    <twig:Adulte:Tableau :colonnes="['Code', 'Pour', 'Offert', 'Solde', 'Valable jusqu\'au']" :nombres="[3]">
         {% for carte in cartes %}
             <tr>
-                <td><a href="{{ path('app_offrir_carte', {code: carte.code}) }}">{{ carte.code }}</a></td>
-                <td>{{ carte.destinataire }}</td>
-                <td>{{ carte.libelle }} · {{ carte.montantInitial|prix }}</td>
-                <td class="nombre">{{ carte.solde|prix }}</td>
-                <td>{{ carte.dateExpiration|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
+                <th scope="row"><a href="{{ path('app_offrir_carte', {code: carte.code}) }}">{{ carte.code }}</a></th>
+                <td data-titre="Pour">{{ carte.destinataire }}</td>
+                <td data-titre="Offert">{{ carte.libelle }} · {{ carte.montantInitial|prix }}</td>
+                <td data-titre="Solde" class="a-tableau__nombre">{{ carte.solde|prix }}</td>
+                <td data-titre="Valable jusqu'au">{{ carte.dateExpiration|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
             </tr>
         {% else %}
             <tr><td colspan="5">Aucune carte cadeau.</td></tr>
         {% endfor %}
-        </tbody>
-    </table>
+    </twig:Adulte:Tableau>
 {% endblock %}

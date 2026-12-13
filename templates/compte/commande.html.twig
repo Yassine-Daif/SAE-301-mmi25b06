@@ -3,14 +3,12 @@
 {% block title %}Commande {{ commande.numero }}{% endblock %}
 
 {% block compte %}
-    <h1>Commande {{ commande.numero }}</h1>
+    <twig:FilAriane :liens="{'Mes commandes': path('app_compte_commandes'), (commande.numero): null}" />
+    <h1 class="b-titre b-titre--2">Commande {{ commande.numero }}</h1>
     <p>Passée le {{ commande.dateCommande|format_datetime(pattern: "d MMMM yyyy 'à' H'h'mm", locale: 'fr') }} · <strong>{{ commande.statutLibelle }}</strong></p>
-    <table>
-        {% for ligne in commande.lignes %}
-            <tr><td>{{ ligne.quantite }} × {{ ligne.libelle }}</td><td class="nombre">{{ ligne.sousTotal|prix }}</td></tr>
-        {% endfor %}
-        <tr><th>Total</th><th class="nombre">{{ commande.total|prix }}</th></tr>
-    </table>
-    <p class="texte-doux">Retrait à l'atelier, 12 rue de la Pâtisserie, Troyes.</p>
-    <a href="{{ path('app_compte_commandes') }}">Toutes mes commandes</a>
+    <div class="recap recap--statique">
+        <dl>{% for ligne in commande.lignes %}<div><dt>{{ ligne.libelle }}{{ ligne.quantite > 1 ? ' × ' ~ ligne.quantite }}</dt><dd>{{ ligne.sousTotal|prix }}</dd></div>{% endfor %}</dl>
+        <p class="recap__total"><span>Total</span><strong>{{ commande.total|prix }}</strong></p>
+        <p>Retrait à l'atelier, 12 rue de la Pâtisserie, Troyes.</p>
+    </div>
 {% endblock %}

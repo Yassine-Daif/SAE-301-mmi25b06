@@ -52,6 +52,21 @@ class CreneauRepository extends ServiceEntityRepository
             ->getQuery()->getResult();
     }
 
+    /** @return list<Creneau> prochaines soirées animées par un partenaire (page « Événements et partenaires ») */
+    public function findEvenements(int $nombre = 6): array
+    {
+        return $this->createQueryBuilder('c')
+            ->addSelect('a', 'p')
+            ->join('c.activite', 'a')
+            ->join('a.partenaire', 'p')
+            ->andWhere('c.debut > :maintenant')->setParameter('maintenant', new \DateTimeImmutable())
+            ->andWhere('c.statut = :ouvert')->setParameter('ouvert', Creneau::STATUT_OUVERT)
+            ->andWhere('a.actif = true')
+            ->orderBy('c.debut')
+            ->setMaxResults($nombre)
+            ->getQuery()->getResult();
+    }
+
     /** Prochain créneau ouvert d'un atelier qui suit cette recette, ou null. */
     public function findProchainPourRecette(Recette $recette): ?Creneau
     {

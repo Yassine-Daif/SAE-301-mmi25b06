@@ -12,6 +12,6 @@
         {% for route, l in liens %}
             <li><a href="{{ path(route) }}"{{ route == courante ? ' aria-current="page"' }}><twig:Base:Icone :nom="l[1]" />{{ l[0] }}{% if route == 'app_compte' and demandes %}<span class="a-menu-compte__compteur"><span class="b-cache">, demandes en attente : </span>{{ demandes }}</span>{% endif %}</a></li>
         {% endfor %}
-        <li class="a-menu-compte__sortie"><a href="{{ path('app_deconnexion') }}"><twig:Base:Icone nom="fleche-droite" />Se déconnecter</a></li>
+        <li class="a-menu-compte__sortie"><a href="{{ logout_path() }}"><twig:Base:Icone nom="fleche-droite" />Se déconnecter</a></li>
     </ul>
 </nav>
