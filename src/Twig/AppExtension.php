@@ -78,6 +78,9 @@ final class AppExtension
 
             return $this->packages->getUrl(\sprintf('uploads/%s/%s', $dossier, $sujet->getImage()));
         }
+        if ($sujet instanceof Produit && $sujet->getGalerie()) {
+            return $this->packages->getUrl('images/produits/'.$sujet->getGalerie()[0]);
+        }
         $texte = mb_strtolower(match (true) {
             $sujet instanceof Produit => (string) $sujet->getNom(),
             \is_object($sujet) => (string) $sujet->getTitre(),
@@ -93,6 +96,23 @@ final class AppExtension
         $fichier ??= self::PHOTOS_SECOURS[crc32($texte) % \count(self::PHOTOS_SECOURS)];
 
         return $this->packages->getUrl('images/cz/'.$fichier.'.jpg');
+    }
+
+    /**
+     * {% for url in photos_produit(produit) %} : toutes les vues d'un produit pour la galerie de sa fiche,
+     * l'image envoyée dans le back-office d'abord.
+     *
+     * @return list<string>
+     */
+    #[AsTwigFunction('photos_produit')]
+    public function photosProduit(Produit $produit): array
+    {
+        $photos = $produit->getImage() ? [$this->photo($produit)] : [];
+        foreach ($produit->getGalerie() as $fichier) {
+            $photos[] = $this->packages->getUrl('images/produits/'.$fichier);
+        }
+
+        return $photos ?: [$this->photo($produit)];
     }
 
     /** {{ 4800|prix }} → « 48 € » ; {{ 1290|prix }} → « 12,90 € » (les prix sont stockés en centimes). */

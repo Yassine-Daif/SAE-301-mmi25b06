@@ -7,7 +7,7 @@
 {% block contenu %}
     <twig:FilAriane :liens="{'Boutique': path('app_boutique'), (produit.categorie.nom ?? 'Produits'): produit.categorie ? path('app_boutique', {categorie: produit.categorie.slug}) : null, (produit.nom): null}" />
     <div class="deux-colonnes">
-        {% if produit.image %}<img class="vignette" src="{{ photo(produit) }}" alt="">{% else %}<img class="vignette vignette-illustration vignette-produit" src="{{ illustration(produit.nom) }}" alt="" width="600" height="450">{% endif %}
+        <twig:Adulte:Galerie :photos="photos_produit(produit)" :nom="produit.nom" />
         <div class="pile">
             <h1>{{ produit.nom }}</h1>
             <p class="prix">{{ produit.prix|prix }}</p>

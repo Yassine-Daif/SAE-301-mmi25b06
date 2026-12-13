@@ -342,31 +342,32 @@ class AppFixtures extends Fixture
     private function chargerBoutique(): void
     {
         $categories = [];
-        foreach (['ustensiles' => 'Ustensiles', 'kits' => 'Kits à faire chez soi', 'livres' => 'Livres et carnets'] as $slug => $nom) {
+        // Les produits sont ceux des mockups de la maquette Figma (page « Mockups + flyers »), avec leurs vues.
+        foreach (['tenue' => 'Tenue de chef', 'cuisine' => 'Cuisine et goûter', 'carnets' => 'Carnets et sacs'] as $slug => $nom) {
             $categories[$slug] = (new Categorie())->setNom($nom)->setSlug($slug)->setOrdre(\count($categories));
             $this->om->persist($categories[$slug]);
         }
 
         foreach ([
-            ['fouet-silicone', 'Fouet en silicone', 'Un fouet doux pour les petites mains, qui ne raye pas les bols.', 1290, 14, 'ustensiles', false],
-            ['spatule-enfant', 'Spatule enfant', 'Une spatule à la taille des enfants, manche en bois de hêtre.', 890, 20, 'ustensiles', false],
-            ['moule-muffins', 'Moule à 6 muffins', 'Moule en silicone sans BPA, le même qu\'à l\'atelier.', 1990, 8, 'ustensiles', true],
-            ['tablier-enfant', 'Tablier enfant Chou\'zy', 'Tablier en coton bio, taille 4 à 11 ans.', 1690, 2, 'ustensiles', true],
-            ['kit-cookies', 'Kit cookies géants', 'Tous les ingrédients secs bio et la recette illustrée, pour 6 cookies.', 2490, 3, 'kits', true],
-            ['kit-arc-en-ciel', 'Kit muffins arc-en-ciel', 'Les poudres de légumes pour colorer sans colorant, et la recette.', 2690, 10, 'kits', false],
-            ['carnet-recettes', 'Carnet de recettes Chou\'zy', '20 recettes healthy illustrées, à faire en famille.', 1500, 25, 'livres', false],
-            ['set-emporte-pieces', 'Set d\'emporte-pièces', 'Six formes en inox : étoile, cœur, poulpe…', 1190, 0, 'ustensiles', false],
-        ] as [$slug, $nom, $description, $prix, $stock, $categorie, $enAvant]) {
+            ['carnet-recettes', 'Carnet de recettes Chou\'zy', 'Les recettes de l\'atelier, moins sucrées, avec les étapes illustrées et le mot de Chou\'zy. Pour cuisiner en famille.', 1500, 25, 'carnets', true, ['carnet-1', 'carnet-5', 'carnet-3', 'carnet-7', 'carnet-4', 'carnet-6', 'carnet-2']],
+            ['tablier-chef-du-gouter', 'Tablier « Chef du goûter »', 'Tablier crème avec le nappage chocolat et Chou\'zy, liens noirs réglables.', 1690, 12, 'tenue', true, ['tablier-clair-1', 'tablier-clair-2', 'tablier-clair-3']],
+            ['tablier-pas-touche', 'Tablier « Pas touche à mes choux ! »', 'Tablier chocolat avec le nappage doré et Chou\'zy, liens noirs réglables.', 1690, 2, 'tenue', false, ['tablier-chocolat-1', 'tablier-chocolat-2', 'tablier-chocolat-3']],
+            ['toque-chouzy', 'Toque de chef Chou\'zy', 'Toque blanche avec le bandeau nappage chocolat et le logo Chou\'zy.', 1290, 10, 'tenue', false, ['toque-1']],
+            ['tasse-pause-gouter', 'Tasse « Ma pause goûter »', 'Tasse blanche à anse noire, nappage chocolat sur le bord.', 1290, 18, 'cuisine', true, ['tasse-1', 'tasse-2', 'tasse-3', 'tasse-4']],
+            ['planche-gravee', 'Planche à découper gravée', 'Planche en bois avec Chou\'zy gravé, rainure pour le jus.', 2490, 0, 'cuisine', false, ['planche-1']],
+            ['tote-bag-chouzy', 'Tote bag Chou\'zy', 'Sac en toile crème, anses rouges, avec Chou\'zy et ses gourmandises.', 1490, 15, 'carnets', false, ['tote-1', 'tote-2', 'tote-3', 'tote-4']],
+        ] as [$slug, $nom, $description, $prix, $stock, $categorie, $enAvant, $vues]) {
             $produit = (new Produit())->setSlug($slug)->setNom($nom)->setDescription($description)->setPrix($prix)
-                ->setStock($stock)->setCategorie($categories[$categorie])->setEnAvant($enAvant);
+                ->setStock($stock)->setCategorie($categories[$categorie])->setEnAvant($enAvant)
+                ->setGalerie(array_map(static fn (string $vue): string => $vue.'.jpg', $vues));
             $this->om->persist($produit);
             $this->produits[$slug] = $produit;
         }
 
-        $this->commande('CMD-2026-0001', $this->utilisateurs['sophie'], Commande::STATUT_A_PREPARER, '-1 day', ['kit-cookies' => 1, 'tablier-enfant' => 1]);
+        $this->commande('CMD-2026-0001', $this->utilisateurs['sophie'], Commande::STATUT_A_PREPARER, '-1 day', ['tablier-chef-du-gouter' => 1, 'toque-chouzy' => 1]);
         $this->commande('CMD-2026-0002', $this->utilisateurs['martine'], Commande::STATUT_PRETE, '-3 days', ['carnet-recettes' => 2]);
-        $this->commande('CMD-2026-0003', $this->utilisateurs['lucas'], Commande::STATUT_RETIREE, '-12 days', ['moule-muffins' => 1, 'fouet-silicone' => 1]);
-        $this->commande('CMD-2026-0004', $this->utilisateurs['emma@exemple.fr'], Commande::STATUT_A_PREPARER, '-2 hours', ['spatule-enfant' => 2]);
+        $this->commande('CMD-2026-0003', $this->utilisateurs['lucas'], Commande::STATUT_RETIREE, '-12 days', ['tasse-pause-gouter' => 1, 'tote-bag-chouzy' => 1]);
+        $this->commande('CMD-2026-0004', $this->utilisateurs['emma@exemple.fr'], Commande::STATUT_A_PREPARER, '-2 hours', ['tasse-pause-gouter' => 2]);
 
         $carte = (new CarteCadeau())->setCode('CHZ-4F7K-2026')->setLibelle('Atelier enfant')->setMontantInitial(4800)->setSolde(4800)
             ->setDestinataire('Sacha')->setMessage('Pour mon petit chef préféré. Bisous, Mamie.')->setAcheteur($this->utilisateurs['martine']);
