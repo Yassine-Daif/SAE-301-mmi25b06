@@ -111,6 +111,8 @@ docker compose down -v
 
 ## Bibliothèque de composants (en cours, branche `refonte-bibliotheque`)
 
+La bibliothèque se consulte dans le labo : http://localhost:8301/labo/bibliotheque (dev seulement). Chaque fiche montre le composant dans un cadre, en largeur téléphone, tablette ou bureau, et dans l'univers adultes ou enfants. Le registre est `src/Bibliotheque/Catalogue.php`. Les composants sont dans `templates/components/Base` et `Adulte`, leur CSS dans `assets/bibliotheque/`.
+
 - L'intégration V1 de la DA est retirée : le site revient à un style neutre pendant que la
   bibliothèque se construit.
 - Tokens (palette, polices, espacements, formes, mouvement) : `assets/styles/tokens.css`.
