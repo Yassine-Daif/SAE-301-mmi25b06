@@ -67,3 +67,8 @@
 @import url("./animations/vague.css");
 @import url("./animations/nappage-coule.css");
 @import url("./animations/note.css");
+
+/* Mouvement réduit : les animations en boucle des anim-* s'arrêtent sur leur état de repos. */
+@media (prefers-reduced-motion: reduce) {
+    [class*="anim-"], [class*="anim-"] *, [class*="anim-"]::before, [class*="anim-"]::after { animation: none !important; }
+}
