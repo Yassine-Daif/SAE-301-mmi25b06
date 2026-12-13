@@ -9,7 +9,8 @@
 
 {% block entete %}
     {% if block('univers') == 'enfants' %}
-        <twig:Enfant:Entete :courante="app.request.attributes.get('_route')" />
+        <twig:Enfant:Entete :courante="app.request.attributes.get('_route')" :mode="mode ?? 'duo'"
+            :prenom="profil_enfant ?? false ? profil_enfant.prenom : null" :etoiles="profil_enfant ?? false ? profil_enfant.badgesObtenus|length : null" />
     {% else %}
         <twig:Adulte:Entete :courante="app.request.attributes.get('_route')" :connecte="app.user is not null" :confort="reglages_confort.actif" />
     {% endif %}
@@ -21,4 +22,14 @@
     {% block contenu %}{% endblock %}
 {% endblock %}
 
-{% block pied %}<twig:Adulte:Pied />{% endblock %}
+{% block pied %}
+    {% if block('univers') == 'enfants' %}
+        {# Zone enfants : ni prix ni boutique, la seule sortie est l'espace parents (code parent). #}
+        <footer class="e-pied" data-univers="enfants">
+            <span class="e-pied__marque"><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="48" height="48"> Chou'zy</span>
+            <nav aria-label="Pied de page"><a href="{{ path('app_enfants_quitter') }}">Espace parents</a><a href="{{ path('app_enfants_quitter') }}">Besoin d'aide ?</a></nav>
+        </footer>
+    {% else %}
+        <twig:Adulte:Pied />
+    {% endif %}
+{% endblock %}

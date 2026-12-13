@@ -1,6 +1,7 @@
 {# <twig:Bloc:Adulte:ProchainsCours titre="Les prochains cours" :nombre="3" />  Données réelles : prochains créneaux ouverts. #}
-{% props titre = 'Les prochains cours', surtitre = null, nombre = 3, fond = null, lignes = false %}
-{% set creneaux = bloc_donnees('prochains_cours', nombre) %}
+{% props titre = 'Les prochains cours', surtitre = null, nombre = 3, fond = null, lignes = false, creneaux = null %}
+{# creneaux : une liste déjà choisie par la page (ex. les cours adultes) ; sinon, les prochains créneaux ouverts. #}
+{% set creneaux = creneaux ?? bloc_donnees('prochains_cours', nombre) %}
 <section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
     <div class="bloc__contenu">
         <div class="bloc__entete"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre><twig:Base:Lien :href="path('app_creneaux')" fleche>Tout le calendrier</twig:Base:Lien></div>

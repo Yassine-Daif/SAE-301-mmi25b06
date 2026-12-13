@@ -1,6 +1,6 @@
 {# <twig:Bloc:Adulte:TroisPoints titre="…" :points="[{titre: '…', texte: '…'}]" /> #}
-{% props titre = null, surtitre = null, points = [], fond = null %}
-<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+{% props titre = null, surtitre = null, points = [], fond = null, univers = 'adultes' %}
+<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="{{ univers }}">
     <div class="bloc__contenu">
         {% if titre %}<div class="bloc__entete bloc__entete--centre"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre></div>{% endif %}
         <ol class="bloc-points">{% for p in points %}<li><h3>{{ p.titre }}</h3><p>{{ p.texte }}</p></li>{% endfor %}</ol>

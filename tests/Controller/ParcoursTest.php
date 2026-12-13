@@ -176,7 +176,7 @@ final class ParcoursTest extends WebTestCase
 
         $this->client->submit($crawler->selectButton('On cuisine à deux')->form());
         $this->client->followRedirect();
-        self::assertSelectorTextContains('.interrupteur-mode [aria-pressed="true"]', 'À deux');
+        self::assertSelectorTextContains('.e-mode [aria-pressed="true"]', 'À deux');
 
         // L'enfant passe en « tout seul » sans quitter la page où il est.
         $crawler = $this->client->request('GET', '/enfants/recettes');

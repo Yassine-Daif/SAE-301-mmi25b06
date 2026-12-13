@@ -2,81 +2,26 @@
     Accueil de la zone enfants (maquette « Composition final DA », espace enfants) :
     la mascotte salue, la carte d'étoiles, trois recettes et les autres coins de la zone.
 #}
-{% extends 'layouts/enfants.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
+
+{% block univers %}enfants{% endblock %}
 
 {% block title %}Zone enfants{% endblock %}
 
-{% block principal %}
-    {% set etoiles = profil_enfant ? profil_enfant.badgesObtenus|length : 0 %}
-    <section class="section section-burly" aria-labelledby="titre-enfants">
-        <div class="conteneur">
-            {{ include('partials/_messages.html.twig') }}
-            <div class="enfants-heros">
-                <div class="centre">
-                    <span class="bulle">Coucou ! On cuisine ?</span>
-                    {{ include('partials/_logo.html.twig') }}
-                </div>
-                <div>
-                    <h1 id="titre-enfants">Salut, {{ profil_enfant ? profil_enfant.prenom : 'petit chef' }} !</h1>
-                    <p>Ici, on fait des desserts moins sucrés et c'est toi qui cuisines. Choisis ta recette, gagne des étoiles et refais-la à la maison.</p>
-                    <p>Tu es en mode <strong>{{ mode }}</strong>{{ mode == 'duo' ? ' : on cuisine avec un grand' }}.</p>
-                    <a class="bouton bouton-enfant" href="{{ path('app_enfants_recettes') }}">Je choisis ma recette</a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="section section-fond" aria-labelledby="titre-carte">
-        <div class="conteneur">
-            <a class="carte carte-etoiles-enfant" href="{{ path('app_enfants_badges') }}">
-                <div>
-                    <h2 id="titre-carte">Ma carte d'étoiles</h2>
-                    <p class="ligne" aria-label="{{ min(etoiles, 4) }} étoiles sur 4">
-                        {% for i in 1..4 %}<span class="etoile{{ i > etoiles ? ' etoile-vide' }}"></span>{% endfor %}
-                    </p>
-                    <p>{% if not profil_enfant %}Sans compte, tes étoiles ne sont pas gardées.{% elseif etoiles >= 4 %}Bravo, tu as ton diplôme de petit chef !{% else %}Encore {{ 4 - etoiles }} étoile{{ 4 - etoiles > 1 ? 's' }} avant ton diplôme de petit chef !{% endif %}</p>
-                </div>
-                <span class="badge-festonne badge-festonne-statique" aria-hidden="true">Bravo !</span>
-            </a>
-
-            {% if recettes %}
-                <h2 style="margin-top: 3.5rem">Choisis ton dessert !</h2>
-                <div class="grille-3">
-                    {% for recette in recettes %}
-                        <a class="carte centre" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}">
-                            <span class="cadre-tartelette"><img src="{{ photo(recette) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
-                            <h3>{{ recette.titre }}</h3>
-                            <span class="etoiles-ligne" style="justify-content: center">
-                                {% for i in 1..3 %}<span class="etoile{{ i > recette.difficulte ? ' etoile-vide' }}" aria-hidden="true"></span>{% endfor %}
-                                <span>{{ ['Facile', 'Moyen', 'Défi'][recette.difficulte - 1] ?? '' }}</span>
-                            </span>
-                            <span class="texte-doux">{{ recette.dureeMinutes|duree }}</span>
-                            <span class="bouton bouton-enfant bas">Je veux le faire !</span>
-                        </a>
-                    {% endfor %}
-                </div>
-            {% endif %}
-        </div>
-    </section>
-    <section class="section section-doree" aria-labelledby="titre-coins">
-        <div class="conteneur">
-            <h2 id="titre-coins" class="centre">Et aussi…</h2>
-            <div class="grille-3">
-                <a class="carte grosse-tuile" href="{{ path('app_enfants_defi') }}"><img src="{{ asset('images/cz/p-cupcake.svg') }}" alt="" width="64" height="64"> Le défi{{ defi ? ' : ' ~ defi.titre }}</a>
-                <a class="carte grosse-tuile" href="{{ path('app_enfants_jeux') }}"><img src="{{ asset('images/cz/p-donut.svg') }}" alt="" width="64" height="64"> Les jeux de Chou'zy</a>
-                <a class="carte grosse-tuile" href="{{ path('app_enfants_labo') }}"><img src="{{ asset('images/cz/p-macaron-rose.svg') }}" alt="" width="64" height="64"> Le labo du poulpe</a>
-            </div>
-        </div>
-    </section>
-    <section class="section section-fond">
-        <div class="conteneur">
-            <a class="carte carte-mise-en-avant cta-parents" href="{{ path('app_enfants_ateliers') }}">
-                {{ include('partials/_logo.html.twig') }}
-                <div>
-                    <h2>Tu as trouvé ton atelier ?</h2>
-                    <p>Ce sont tes parents qui réservent. Montre-leur ton choix, ils reçoivent tout par e-mail.</p>
-                </div>
-                <span class="bouton bouton-enfant">Montre à tes parents !</span>
-            </a>
-        </div>
-    </section>
+{% block contenu %}
+    <twig:Bloc:Enfant:Accueil :titre="'Salut, ' ~ (profil_enfant ? profil_enfant.prenom : 'petit chef') ~ ' !'"
+        texte="Ici, on fait des desserts moins sucrés et c'est toi qui cuisines. Choisis ton atelier, gagne des étoiles et refais ta recette à la maison."
+        :bouton="{texte: 'Je choisis ma recette', href: path('app_enfants_recettes')}" />
+    <twig:Bloc:Vague haut="burly" bas="fond" />
+    <twig:Bloc:Enfant:CarteEtoiles :gagnees="min(profil_enfant ? profil_enfant.badgesObtenus|length : 0, 4)" :objectif="4" />
+    <twig:Bloc:Enfant:ChoisisDessert titre="Choisis ton dessert !" :nombre="3" />
+    <twig:Bloc:Vague haut="fond" bas="doree" />
+    <twig:Bloc:Adulte:TroisPoints univers="enfants" fond="doree" titre="Comment ça se passe ?" :points="[
+        {titre: 'Je mets mon tablier', texte: 'Un pâtissier t\'accueille. Tu as ton plan de travail rien qu\'à toi.'},
+        {titre: 'Je cuisine', texte: 'Tu pèses, tu mélanges, tu goûtes. Le pâtissier t\'aide si besoin.'},
+        {titre: 'Je repars avec', texte: 'Ton dessert, ta fiche recette et une nouvelle étoile !'},
+    ]" />
+    <twig:Bloc:Vague haut="doree" bas="fond" />
+    <twig:Bloc:Enfant:Tuiles />
+    <twig:Bloc:Enfant:MontreParents />
 {% endblock %}

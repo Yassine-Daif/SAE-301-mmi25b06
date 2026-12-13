@@ -14,5 +14,5 @@
 .e-mode { display: inline-flex; padding: 4px; border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); }
 .e-mode button { padding: .35em .9em; border: 0; border-radius: var(--f-rayon-rond); background: transparent; color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-s) / 1 var(--t-police-titre); cursor: pointer; transition: background var(--m-normal) var(--m-ressort); }
 .e-mode button[aria-pressed="true"] { background: var(--cz-pate-doree); box-shadow: inset 0 0 0 2px var(--cz-chocolat-noir); }
-@media (max-width: 1200px) { .e-entete__nav { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: var(--e-2); } .e-entete__nav .e-onglets { flex-wrap: nowrap; } .e-entete__droite { margin-left: auto; } }
+@media (max-width: 1360px) { .e-entete__nav { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: var(--e-2); } .e-entete__nav .e-onglets { flex-wrap: nowrap; } .e-entete__droite { margin-left: auto; } }
 @media (max-width: 600px) { .e-entete__salut span { font-size: var(--t-l); } .e-entete__salut img { width: 48px; height: 48px; } .e-entete__parents span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
