@@ -1,0 +1,16 @@
+{# <twig:Adulte:Pied /> : pied de page commun de l'univers adultes, liens vers les vraies routes. #}
+<footer class="a-pied">
+    <div class="a-pied__grille">
+        <div class="a-pied__marque">
+            <twig:Base:Logo slogan :href="path('app_accueil')" />
+            <address class="a-pied__adresse">Atelier Chou'zy<br>Troyes<br><a href="{{ path('app_contact') }}">Nous écrire</a></address>
+        </div>
+        <nav aria-labelledby="pied-ateliers"><h2 id="pied-ateliers">Ateliers</h2>
+            <ul><li><a href="{{ path('app_ateliers') }}">Tous les ateliers</a></li><li><a href="{{ path('app_creneaux') }}">Créneaux</a></li><li><a href="{{ path('app_entre_grands') }}">Cours adultes</a></li><li><a href="{{ path('app_enfants') }}">Zone enfants</a></li></ul></nav>
+        <nav aria-labelledby="pied-chouzy"><h2 id="pied-chouzy">Chou'zy</h2>
+            <ul><li><a href="{{ path('app_qui_sommes_nous') }}">Qui sommes-nous</a></li><li><a href="{{ path('app_recettes') }}">Recettes</a></li><li><a href="{{ path('app_boutique') }}">Boutique</a></li><li><a href="{{ path('app_partenaires') }}">Partenaires</a></li><li><a href="{{ path('app_offrir') }}">Offrir un atelier</a></li></ul></nav>
+        <nav aria-labelledby="pied-infos"><h2 id="pied-infos">Infos</h2>
+            <ul><li><a href="{{ path('app_contact') }}">Contact</a></li><li><a href="{{ path('app_accessibilite') }}">Accessibilité</a></li><li><a href="{{ path('app_confort') }}">Mode confort</a></li><li><a href="{{ path('app_mentions_legales') }}">Mentions légales</a></li><li><a href="{{ path('app_confidentialite') }}">Confidentialité</a></li></ul></nav>
+    </div>
+    <div class="a-pied__bas"><span>© {{ 'now'|date('Y') }} Chou'zy</span><span>Pâtisserie healthy, à Troyes</span></div>
+</footer>

@@ -1,0 +1,10 @@
+{# <twig:Adulte:Faq :questions="[{question: '…', reponse: '…'}]" :ouverte="1" />  ouverte : numéro de la question ouverte au départ. #}
+{% props questions = [], ouverte = null %}
+<div class="a-faq">
+    {% for q in questions %}
+        <details{{ loop.index == ouverte ? ' open' }}>
+            <summary>{{ q.question }}<twig:Base:Icone nom="plus" /></summary>
+            <div class="a-faq__reponse"><p class="b-paragraphe">{{ q.reponse }}</p></div>
+        </details>
+    {% endfor %}
+</div>

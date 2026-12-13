@@ -1,0 +1,36 @@
+/* a-ligne-creneau : une ligne de la liste des créneaux. Date en pavé, atelier, heure, places, Réserver. */
+.a-ligne-creneau {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--e-2) var(--e-4);
+    align-items: center;
+    padding: var(--e-3) var(--e-4) var(--e-3) var(--e-3);
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-m);
+    background: var(--r-surface);
+    transition: background var(--m-rapide), transform var(--m-rapide) var(--m-sortie);
+}
+.a-ligne-creneau:hover { background: var(--cz-blanc-creme); transform: translateX(calc(4px * var(--m-amplitude))); }
+.a-ligne-creneau__date {
+    display: grid; place-items: center;
+    width: 64px; padding: var(--e-2) 0;
+    border-radius: var(--f-rayon-s);
+    background: var(--r-surface-forte); color: var(--r-texte-sur-fort);
+    line-height: 1;
+}
+.a-ligne-creneau__jour { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; }
+.a-ligne-creneau__numero { font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
+.a-ligne-creneau__mois { font-size: var(--t-xs); }
+.a-ligne-creneau__titre { margin: 0; font: var(--t-graisse-titre) var(--t-l) / 1.15 var(--t-police-titre); }
+.a-ligne-creneau__titre a { color: inherit; text-decoration: none; }
+.a-ligne-creneau__titre a:hover { text-decoration: underline; }
+.a-ligne-creneau__infos { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); margin-top: var(--e-1); font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-ligne-creneau__infos > span { display: inline-flex; align-items: center; gap: var(--e-1); }
+.a-ligne-creneau--complet { background: transparent; border-style: dashed; }
+.a-ligne-creneau--complet .a-ligne-creneau__date { background: var(--r-surface-alt); color: var(--r-texte); }
+@media (max-width: 600px) {
+    .a-ligne-creneau { grid-template-columns: auto minmax(0, 1fr); }
+    .a-ligne-creneau__action { grid-column: 1 / -1; }
+    .a-ligne-creneau__action .a-bouton { width: 100%; }
+}
+.a-ligne-creneau .a-places { white-space: normal; }

@@ -1,0 +1,38 @@
+/* a-entete : en-tête de l'univers adultes. Une ligne sur bureau, menu repliable sous 1100 px (contrôleur « menu »). */
+.a-entete {
+    position: sticky; top: 0; z-index: var(--z-entete);
+    background: var(--r-fond);
+    border-bottom: var(--f-contour);
+}
+.a-entete__barre { display: flex; align-items: center; gap: var(--e-4); max-width: var(--largeur-max); margin: 0 auto; padding: var(--e-3) var(--e-5); }
+.a-entete__nav { flex: 1; }
+.a-entete__nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-1); margin: 0; padding: 0; list-style: none; }
+.a-entete__nav a {
+    display: block; padding: var(--e-2) var(--e-3);
+    border-radius: var(--f-rayon-s);
+    color: var(--r-texte); font-weight: 500; text-decoration: none;
+    background: linear-gradient(var(--r-accent) 0 0) 50% 100% / 0 2px no-repeat;
+    transition: background-size var(--m-normal) var(--m-sortie), color var(--m-rapide);
+}
+.a-entete__nav a:hover { background-size: calc(100% - 2 * var(--e-3)) 2px; }
+.a-entete__nav [aria-current="page"] { font-weight: 700; background-size: calc(100% - 2 * var(--e-3)) 3px; background-image: linear-gradient(var(--r-texte) 0 0); }
+.a-entete__actions { display: flex; align-items: center; gap: var(--e-2); }
+.a-entete__menu { display: none; }
+@media (max-width: 1100px) {
+    .a-entete__barre { flex-wrap: wrap; }
+    .a-entete__actions { margin-left: auto; }
+    .a-entete.menu-pret .a-entete__menu { display: inline-flex; }
+    .a-entete.menu-pret .a-entete__nav { display: none; order: 3; flex-basis: 100%; }
+    .a-entete.menu-ouvert .a-entete__nav { display: block; animation: a-entete-menu var(--m-normal) var(--m-sortie); }
+    .a-entete__nav ul { flex-direction: column; padding: var(--e-2) 0 var(--e-3); }
+    .a-entete__nav a { padding: var(--e-3); font-size: var(--t-l); border-bottom: 1px solid var(--cz-pate); border-radius: 0; background: none; }
+    .a-entete__nav [aria-current="page"] { background: var(--r-surface); }
+}
+@media (max-width: 480px) { .a-entete .b-logo__nom { font-size: var(--t-m); } .a-entete__menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .a-entete__actions { gap: var(--e-1); } .a-entete .b-logo { --b-logo-taille: 30px; gap: var(--e-2); } .a-entete__barre { gap: var(--e-2); padding-inline: var(--e-4); } }
+@keyframes a-entete-menu { from { opacity: 0; transform: translateY(-8px); } }
+/* Entre 1100 et 1280 px, les pastilles gardent seulement leur icône pour laisser la place à la navigation. */
+@media (max-width: 1280px) {
+    .a-entete .a-pastille__libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .a-entete .a-pastille { padding: 0 var(--e-3); }
+}
+@media (max-width: 400px) { .a-entete .b-logo__nom { display: none; } }

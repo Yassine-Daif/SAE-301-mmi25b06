@@ -1,0 +1,14 @@
+{# <twig:Adulte:CarteRecette titre="…" href="…" photo="…" duree="45 min" parts="6 parts" niveau="Facile" sucre="−40 % de sucre" /> #}
+{% props titre, href, photo, duree = null, parts = null, niveau = null, sucre = null, titreNiveau = 'h3' %}
+<article {{ attributes.defaults({class: 'a-carte-recette'}) }}>
+    <div class="a-carte-recette__photo">
+        <img src="{{ photo }}" alt="" width="800" height="600" loading="lazy" decoding="async">
+        {% if sucre %}<twig:Adulte:Etiquette ton="sucre" class="a-carte-recette__sucre">{{ sucre }}</twig:Adulte:Etiquette>{% endif %}
+    </div>
+    <{{ titreNiveau }} class="a-carte-recette__titre"><a href="{{ href }}">{{ titre }}</a></{{ titreNiveau }}>
+    <ul class="a-carte-recette__infos">
+        {% if duree %}<li><twig:Base:Icone nom="horloge" /> {{ duree }}</li>{% endif %}
+        {% if parts %}<li><twig:Base:Icone nom="personnes" /> {{ parts }}</li>{% endif %}
+        {% if niveau %}<li><twig:Base:Icone nom="etoile" /> {{ niveau }}</li>{% endif %}
+    </ul>
+</article>

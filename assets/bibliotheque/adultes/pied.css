@@ -1,0 +1,14 @@
+/* a-pied : pied de page sombre (chocolat), quatre colonnes qui passent à une seule sur téléphone. */
+.a-pied { margin-top: var(--e-9); background: var(--cz-chocolat-noir); color: var(--cz-creme); font-size: var(--t-s); }
+.a-pied__grille { display: grid; gap: var(--e-6); grid-template-columns: 1.4fr repeat(3, 1fr); max-width: var(--largeur-max); margin: 0 auto; padding: var(--e-8) var(--e-5) var(--e-6); }
+.a-pied .b-logo { color: var(--cz-blanc-creme); }
+.a-pied .b-logo__slogan { color: var(--cz-burlywood); }
+.a-pied__adresse { margin: var(--e-4) 0 0; font-style: normal; line-height: 1.7; }
+.a-pied h2 { margin: 0 0 var(--e-3); font: 700 var(--t-xs) / 1.2 var(--t-police-texte); letter-spacing: .12em; text-transform: uppercase; color: var(--cz-burlywood); }
+.a-pied ul { display: grid; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
+.a-pied a { color: var(--cz-blanc-creme); text-decoration: none; }
+.a-pied a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.a-pied :focus-visible { outline-color: var(--cz-citron); }
+.a-pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3); max-width: var(--largeur-max); margin: 0 auto; padding: var(--e-4) var(--e-5); border-top: 1px solid rgb(238 215 177 / .25); color: var(--cz-burlywood); }
+@media (max-width: 900px) { .a-pied__grille { grid-template-columns: 1fr 1fr; } .a-pied__marque { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .a-pied__grille { grid-template-columns: 1fr; } }

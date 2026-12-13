@@ -1,0 +1,12 @@
+/* a-faq : questions repliables (<details> natif), le signe + tourne en ×. */
+.a-faq { display: grid; gap: var(--e-3); max-width: 820px; }
+.a-faq details { border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-surface); transition: background var(--m-rapide); }
+.a-faq details[open] { background: var(--cz-blanc-creme); }
+.a-faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); min-height: var(--f-cible); padding: var(--e-3) var(--e-4) var(--e-3) var(--e-5); font-weight: 700; cursor: pointer; list-style: none; }
+.a-faq summary::-webkit-details-marker { display: none; }
+.a-faq summary .b-icone { transition: transform var(--m-normal) var(--m-ressort); }
+.a-faq details[open] summary .b-icone { transform: rotate(45deg); }
+.a-faq__reponse { padding: 0 var(--e-5) var(--e-4); max-width: var(--largeur-texte); }
+.a-faq__reponse > :last-child { margin-bottom: 0; }
+.a-faq details[open] .a-faq__reponse { animation: a-faq-ouverture var(--m-normal) var(--m-sortie); }
+@keyframes a-faq-ouverture { from { opacity: 0; transform: translateY(calc(-6px * var(--m-amplitude))); } }

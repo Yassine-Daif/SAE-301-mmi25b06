@@ -1,0 +1,28 @@
+{#
+    <twig:Adulte:LigneCreneau :date="date" atelier="…" href="…" heure="10 h – 13 h" public="Adultes" :restantes="2" :total="8" reserver="/reserver/12" />
+    date : un objet date (\DateTimeInterface). Complet : le bouton propose la liste d'attente.
+#}
+{% props date, atelier, href, heure, public = null, restantes = 0, total = 8, reserver = null, titreNiveau = 'h3' %}
+{% set jours = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'] %}
+{% set mois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] %}
+<article {{ attributes.defaults({class: 'a-ligne-creneau' ~ (restantes <= 0 ? ' a-ligne-creneau--complet')}) }}>
+    <time class="a-ligne-creneau__date" datetime="{{ date|date('Y-m-d\\TH:i') }}">
+        <span class="a-ligne-creneau__jour">{{ jours[date|date('w')] }}</span>
+        <span class="a-ligne-creneau__numero">{{ date|date('j') }}</span>
+        <span class="a-ligne-creneau__mois">{{ mois[date|date('n') - 1] }}</span>
+    </time>
+    <div>
+        <{{ titreNiveau }} class="a-ligne-creneau__titre"><a href="{{ href }}">{{ atelier }}</a></{{ titreNiveau }}>
+        <div class="a-ligne-creneau__infos">
+            <span><twig:Base:Icone nom="horloge" /> {{ heure }}</span>
+            {% if public %}<span><twig:Base:Icone nom="personnes" /> {{ public }}</span>{% endif %}
+            <twig:Adulte:Places :restantes="restantes" :total="total" :attente="restantes <= 0" />
+        </div>
+    </div>
+    {% if reserver %}
+        <div class="a-ligne-creneau__action">
+            {% if restantes > 0 %}<twig:Adulte:Bouton :href="reserver" petit>Réserver</twig:Adulte:Bouton>
+            {% else %}<twig:Adulte:Bouton :href="reserver" variante="secondaire" petit>Liste d'attente</twig:Adulte:Bouton>{% endif %}
+        </div>
+    {% endif %}
+</article>

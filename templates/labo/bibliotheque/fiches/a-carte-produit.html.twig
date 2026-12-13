@@ -1,0 +1,6 @@
+<div class="fiche-grille" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))">
+    {% set ajout %}<form><twig:Adulte:Bouton petit type="button" icone="plus" iconeAvant>Ajouter</twig:Adulte:Bouton></form>{% endset %}
+    <twig:Adulte:CarteProduit nom="Pâte à tartiner noisette" href="#" :image="asset('images/cz/p-chou.svg')" :prix="890" detail="Bocal de 250 g, 30 % de sucre en moins"><twig:block name="action">{{ ajout }}</twig:block></twig:Adulte:CarteProduit>
+    <twig:Adulte:CarteProduit nom="Kit cookies" href="#" :image="asset('images/cz/ph-gateau-fruits.jpg')" photo :prix="1490" detail="Pour 12 cookies" :stock="3"><twig:block name="action">{{ ajout }}</twig:block></twig:Adulte:CarteProduit>
+    <twig:Adulte:CarteProduit nom="Moules à cupcakes" href="#" :image="asset('images/cz/p-cupcake.svg')" :prix="1200" :stock="0"><twig:block name="action"><twig:Adulte:Bouton petit desactive>Épuisé</twig:Adulte:Bouton></twig:block></twig:Adulte:CarteProduit>
+</div>

@@ -1,0 +1,14 @@
+{#
+    <twig:Adulte:Tuiles legende="Montant" nom="montant" valeur="50" :choix="[{valeur: '30', titre: '30 €', detail: 'Un atelier enfant'}, …]" min="140px" />
+#}
+{% props legende, nom, choix = [], valeur = null, min = null %}
+<fieldset class="a-tuiles"{% if min %} style="--a-tuile-min: {{ min }}"{% endif %}>
+    <legend>{{ legende }}</legend>
+    {% for c in choix %}
+        <label class="a-tuile">
+            <input type="radio" name="{{ nom }}" value="{{ c.valeur }}"{{ c.valeur == valeur ? ' checked' }}{{ (c.desactive ?? false) ? ' disabled' }}>
+            <span class="a-tuile__titre">{{ c.titre }}</span>
+            {% if c.detail is defined %}<span class="a-tuile__detail">{{ c.detail }}</span>{% endif %}
+        </label>
+    {% endfor %}
+</fieldset>

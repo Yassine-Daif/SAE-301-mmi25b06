@@ -1,0 +1,31 @@
+{#
+    <twig:Adulte:Entete courante="app_ateliers" :panier="2" :confort="false" :connecte="true" />
+    Les liens pointent vers les vraies routes. courante : la route de la page, pour aria-current.
+#}
+{% props courante = null, panier = 0, confort = false, connecte = false %}
+{% set liens = {
+    app_ateliers: 'Ateliers',
+    app_creneaux: 'Créneaux',
+    app_recettes: 'Recettes',
+    app_boutique: 'Boutique',
+    app_offrir: 'Offrir',
+    app_qui_sommes_nous: 'Qui sommes-nous',
+} %}
+<header class="a-entete" data-controller="menu">
+    <div class="a-entete__barre">
+        <twig:Base:Logo taille="petit" :href="path('app_accueil')" />
+        <nav class="a-entete__nav" id="a-entete-nav" aria-label="Navigation principale" data-menu-target="panneau">
+            <ul>
+                {% for route, libelle in liens %}
+                    <li><a href="{{ path(route) }}"{{ route == courante ? ' aria-current="page"' }}>{{ libelle }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <div class="a-entete__actions">
+            <twig:Adulte:Pastille :href="path('app_confort')" aa libelle="Confort" :presse="confort" compacte />
+            <twig:Adulte:Pastille :href="path('app_panier')" icone="panier" libelle="Panier" :compteur="panier" compacte />
+            <twig:Adulte:Pastille :href="path(connecte ? 'app_compte' : 'app_connexion')" icone="utilisateur" :libelle="connecte ? 'Mon compte' : 'Connexion'" compacte />
+            <button type="button" class="a-pastille a-entete__menu" aria-expanded="false" aria-controls="a-entete-nav" data-menu-target="bouton" data-action="menu#basculer"><twig:Base:Icone nom="menu" /><span>Menu</span></button>
+        </div>
+    </div>
+</header>

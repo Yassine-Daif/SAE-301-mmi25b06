@@ -1,0 +1,21 @@
+/* a-etapes-reservation : trois étapes reliées par un trait qui se remplit. */
+.a-etapes { margin: 0 0 var(--e-6); }
+.a-etapes ol { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+.a-etapes li { position: relative; display: grid; justify-items: center; gap: var(--e-2); text-align: center; font-size: var(--t-s); color: var(--r-texte-doux); counter-increment: etape; }
+.a-etapes li::before {
+    content: counter(etape);
+    position: relative; z-index: 1;
+    display: grid; place-items: center;
+    width: 2.5em; height: 2.5em;
+    border: var(--f-contour); border-radius: 50%;
+    background: var(--r-fond); color: var(--r-texte);
+    font: var(--t-graisse-titre) var(--t-m) / 1 var(--t-police-titre);
+}
+.a-etapes li + li::after { content: ""; position: absolute; top: calc(var(--t-m) * 1.25); right: 50%; width: 100%; height: 3px; background: var(--cz-pate); translate: 0 -50%; z-index: 0; }
+.a-etapes .a-etapes__faite::before { content: "✓"; background: var(--r-surface-forte); color: var(--r-texte-sur-fort); }
+.a-etapes .a-etapes__faite, .a-etapes [aria-current] { color: var(--r-texte); }
+.a-etapes .a-etapes__faite::after, .a-etapes [aria-current]::after { background: var(--r-surface-forte); }
+.a-etapes [aria-current]::before { background: var(--r-action); color: var(--r-action-texte); box-shadow: var(--f-ombre); }
+.a-etapes [aria-current] { font-weight: 700; }
+.a-etapes__resume { display: none; font-weight: 700; }
+@media (max-width: 480px) { .a-etapes li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .a-etapes__resume { display: block; margin-top: var(--e-3); text-align: center; } }

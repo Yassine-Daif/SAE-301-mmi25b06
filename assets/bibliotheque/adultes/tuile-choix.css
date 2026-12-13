@@ -1,0 +1,13 @@
+/* a-tuile-choix : un bouton radio en forme de tuile (montant, mode d'envoi). */
+.a-tuiles { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fill, minmax(var(--a-tuile-min, 140px), 1fr)); margin: 0 0 var(--e-5); padding: 0; border: 0; }
+.a-tuiles legend { margin-bottom: var(--e-3); padding: 0; font-weight: 700; }
+.a-tuile { position: relative; display: grid; gap: var(--e-1); padding: var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-surface); cursor: pointer; transition: transform var(--m-rapide) var(--m-sortie), box-shadow var(--m-rapide), background var(--m-rapide); }
+.a-tuile:hover { transform: translate(-2px, -2px); box-shadow: var(--f-ombre); }
+.a-tuile input { position: absolute; opacity: 0; pointer-events: none; }
+.a-tuile__titre { font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
+.a-tuile__detail { font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-tuile::after { content: ""; position: absolute; top: var(--e-3); right: var(--e-3); width: 1.25em; height: 1.25em; border: var(--f-contour); border-radius: 50%; background: var(--r-fond); transition: background var(--m-rapide), box-shadow var(--m-rapide); }
+.a-tuile:has(input:checked) { background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); border-width: 3px; }
+.a-tuile:has(input:checked)::after { background: var(--r-action); box-shadow: inset 0 0 0 3px var(--r-fond); }
+.a-tuile:has(input:focus-visible) { outline: 3px solid var(--r-focus); outline-offset: 3px; }
+.a-tuile:has(input:disabled) { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
