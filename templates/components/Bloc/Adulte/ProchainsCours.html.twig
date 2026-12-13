@@ -1,9 +1,9 @@
 {# <twig:Bloc:Adulte:ProchainsCours titre="Les prochains cours" :nombre="3" />  Données réelles : prochains créneaux ouverts. #}
-{% props titre = 'Les prochains cours', surtitre = null, nombre = 3, fond = null %}
-{% set creneaux = bloc_donnees('prochains_cours', nombre) %}
+{% props titre = 'Les prochains cours', surtitre = null, nombre = 3, adultes = false, fond = null %}
+{% set creneaux = bloc_donnees(adultes ? 'prochains_cours_adultes' : 'prochains_cours', nombre) %}
 <section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
     <div class="bloc__contenu">
-        <div class="bloc__entete"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre><twig:Base:Lien :href="path('app_creneaux')" fleche>Tout le calendrier</twig:Base:Lien></div>
+        <div class="bloc__entete"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre><twig:Base:Lien :href="path('app_creneaux', adultes ? {public: 'adulte'} : {})" fleche>Tout le calendrier</twig:Base:Lien></div>
         {% if creneaux %}
             <div class="bloc__grille">
                 {% for c in creneaux %}

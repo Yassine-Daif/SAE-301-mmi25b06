@@ -31,6 +31,7 @@ final class SchemaBlocs
             'surtitre' => ['type' => 'texte', 'libelle' => 'Surtitre', 'defaut' => 'Calendrier'],
             'titre' => ['type' => 'texte', 'libelle' => 'Titre', 'defaut' => 'Les prochains cours'],
             'nombre' => ['type' => 'nombre', 'libelle' => 'Nombre de cours', 'defaut' => 3],
+            'adultes' => ['type' => 'case', 'libelle' => 'Cours adultes seulement', 'defaut' => false],
             'fond' => self::FOND,
         ],
         'bloc-a-trois-points' => [

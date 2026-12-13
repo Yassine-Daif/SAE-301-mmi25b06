@@ -116,6 +116,20 @@ La bibliothèque se consulte dans le labo : http://localhost:8301/labo/bibliothe
 - L'intégration V1 de la DA est retirée : le site revient à un style neutre pendant que la
   bibliothèque se construit.
 - Tokens (palette, polices, espacements, formes, mouvement) : `assets/styles/tokens.css`.
+
+### Constructeur de pages
+
+Le constructeur est dans le back-office : http://localhost:8301/admin/constructeur. Une page est une liste de blocs, rangée dans la table `page`. Le projet n'a pas de migrations, donc la table se crée avec cette commande :
+
+```powershell
+docker compose exec web php bin/console doctrine:schema:update --force
+```
+
+Les pages vitrines (accueil, espace adultes, qui sommes-nous, contact, accessibilité, mentions légales, confidentialité) se créent en brouillon avec la commande suivante. Une page publiée remplace l'ancienne page à la même adresse (`src/Bibliotheque/PagesDuSite.php`). Si on la dépublie, l'ancienne page revient.
+
+```powershell
+docker compose exec web php bin/console app:pages-du-site
+```
   `data-univers="enfants"` ou `"adultes"` sur `<body>` choisit l'univers.
 - L'inventaire des composants, page par page, et la banque de concepts de Lilian :
   `BIBLIOTHEQUE.md`.

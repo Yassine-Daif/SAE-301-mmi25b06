@@ -2,6 +2,7 @@
 
 namespace App\Tests\Controller;
 
+use App\Bibliotheque\PagesDuSite;
 use App\Entity\Page;
 use App\Tests\BaseDeDemo;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -68,5 +69,42 @@ final class ConstructeurTest extends WebTestCase
 
         $this->client->request('GET', '/pages/brouillon');
         self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testUnePagePublieeRemplaceLaPageDuSite(): void
+    {
+        $this->client->request('GET', '/contact');
+        self::assertSelectorNotExists('.bloc', 'sans page construite publiée, l\'ancienne page reste');
+
+        $em = self::getContainer()->get('doctrine')->getManager();
+        $page = (new Page())->setTitre('Contact')->setSlug('contact')->setBlocs(PagesDuSite::pages()['contact']['blocs']);
+        $em->persist($page);
+        $em->flush();
+        $this->client->request('GET', '/contact');
+        self::assertSelectorNotExists('.bloc', 'un brouillon ne remplace rien');
+
+        // Le client redémarre le noyau entre deux requêtes : on relit la page avec le nouveau gestionnaire.
+        $em = self::getContainer()->get('doctrine')->getManager();
+        $em->getRepository(Page::class)->findOneBy(['slug' => 'contact'])->setPubliee(true);
+        $em->flush();
+        $this->client->request('GET', '/contact');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('.bloc-contact');
+        self::assertSelectorTextContains('main', '03 25 00 00 00');
+    }
+
+    public function testLesPagesDuSiteSAffichent(): void
+    {
+        $em = self::getContainer()->get('doctrine')->getManager();
+        foreach (PagesDuSite::pages() as $slug => $donnees) {
+            $em->persist((new Page())->setTitre($donnees['titre'])->setSlug('essai-'.$slug)->setBlocs($donnees['blocs'])->setPubliee(true));
+        }
+        $em->flush();
+
+        foreach (array_keys(PagesDuSite::pages()) as $slug) {
+            $this->client->request('GET', '/pages/essai-'.$slug);
+            self::assertResponseIsSuccessful($slug);
+            self::assertSelectorExists('main .bloc', $slug);
+        }
     }
 }
