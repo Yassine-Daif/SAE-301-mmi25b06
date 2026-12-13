@@ -13,6 +13,7 @@
             <twig:Base:Champ nom="titre" etiquette="Titre" :valeur="page.titre" requis />
             <twig:Base:Champ nom="slug" etiquette="Adresse : /pages/…" :valeur="page.slug" requis />
             <label class="cst-champ"><span>Univers</span><select name="univers" class="b-champ__saisie">{% for nom, v in constant('App\\Entity\\Page::UNIVERS') %}<option value="{{ v }}"{{ page.univers == v ? ' selected' }}>{{ nom }}</option>{% endfor %}</select></label>
+            <label class="cst-champ"><span>Page du site refaite</span><select name="refait" class="b-champ__saisie" data-constructeur-target="refait"><option value="">Aucune, page nouvelle</option>{% for route, nom in constant('App\\Entity\\Page::PAGES_DU_SITE') %}<option value="{{ route }}" data-url="{{ path(route) }}"{{ page.refait == route ? ' selected' }}>{{ nom }}</option>{% endfor %}</select><small class="b-texte-doux">Tant que la page n'a pas de bloc, l'aperçu montre cette page actuelle.</small></label>
             <label class="cst-case"><input type="checkbox" name="publiee" value="1"{{ page.publiee ? ' checked' }}> Publiée (visible par tout le monde)</label>
         </details>
 

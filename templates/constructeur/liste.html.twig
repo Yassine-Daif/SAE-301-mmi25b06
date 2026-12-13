@@ -27,6 +27,7 @@
         <twig:Base:Champ nom="titre" etiquette="Titre" requis data-action="input->constructeur-slug#remplir" data-constructeur-slug-target="titre" />
         <twig:Base:Champ nom="slug" etiquette="Adresse" aide="Minuscules, chiffres et tirets : « atelier-noel »." requis data-constructeur-slug-target="slug" />
         <label class="cst-champ"><span>Univers</span><select name="univers" class="b-champ__saisie"><option value="adultes">Adultes</option><option value="enfants">Enfants</option></select></label>
+        <label class="cst-champ"><span>Page du site refaite (facultatif)</span><select name="refait" class="b-champ__saisie"><option value="">Aucune, page nouvelle</option>{% for route, nom in constant('App\\Entity\\Page::PAGES_DU_SITE') %}<option value="{{ route }}">{{ nom }}</option>{% endfor %}</select></label>
         <input type="hidden" name="_token" value="{{ csrf_token('constructeur') }}">
         <twig:Adulte:Bouton icone="plus" iconeAvant>Créer la page</twig:Adulte:Bouton>
     </form>

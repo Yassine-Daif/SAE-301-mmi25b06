@@ -44,7 +44,8 @@ final class ConstructeurController extends AbstractController
         $page = (new Page())
             ->setTitre(trim($request->request->getString('titre')))
             ->setSlug(trim($request->request->getString('slug')))
-            ->setUnivers($request->request->getString('univers', 'adultes'));
+            ->setUnivers($request->request->getString('univers', 'adultes'))
+            ->setRefait($request->request->getString('refait'));
         $erreurs = $this->validator->validate($page);
         if (\count($erreurs) > 0) {
             $this->addFlash('erreur', $erreurs[0]->getPropertyPath().' : '.$erreurs[0]->getMessage());
@@ -77,6 +78,7 @@ final class ConstructeurController extends AbstractController
         $page->setTitre(trim($request->request->getString('titre')))
             ->setSlug(trim($request->request->getString('slug')))
             ->setUnivers($request->request->getString('univers', 'adultes'))
+            ->setRefait($request->request->getString('refait'))
             ->setPubliee($request->request->getBoolean('publiee'))
             ->setBlocs($this->lireBlocs($request));
         $erreurs = $this->validator->validate($page);

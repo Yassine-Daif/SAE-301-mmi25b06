@@ -32,9 +32,10 @@ final class ConstructeurTest extends WebTestCase
         $crawler = $this->client->request('GET', '/admin/constructeur');
         self::assertResponseIsSuccessful();
 
-        $this->client->submit($crawler->selectButton('Créer la page')->form(['titre' => 'Atelier de Noël', 'slug' => 'atelier-noel', 'univers' => 'adultes']));
+        $this->client->submit($crawler->selectButton('Créer la page')->form(['titre' => 'Atelier de Noël', 'slug' => 'atelier-noel', 'univers' => 'adultes', 'refait' => 'app_contact']));
         $crawler = $this->client->followRedirect();
         self::assertSelectorExists('[data-controller="constructeur"]');
+        self::assertSelectorExists('select[name="refait"] option[selected][data-url="/contact"]', 'l\'aperçu d\'une page vide montre la page actuelle');
 
         $blocs = [
             ['code' => 'bloc-a-heros', 'reglages' => ['titre' => 'Noël sans trop de sucre', 'boutons' => 'Réserver | /creneaux', 'photo' => 'images/cz/ph-famille.jpg']],
@@ -49,6 +50,7 @@ final class ConstructeurTest extends WebTestCase
 
         $page = self::getContainer()->get('doctrine')->getRepository(Page::class)->findOneBy(['slug' => 'atelier-noel']);
         self::assertTrue($page->isPubliee());
+        self::assertSame('app_contact', $page->getRefait());
         self::assertSame(['bloc-a-heros', 'bloc-a-faq'], array_column($page->getBlocs(), 'code'), 'un bloc inconnu est écarté');
         self::assertArrayNotHasKey('pirate', $page->getBlocs()[1]['reglages'], 'un réglage inconnu est écarté');
 

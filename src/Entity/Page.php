@@ -18,6 +18,24 @@ class Page
 {
     public const UNIVERS = ['Adultes' => 'adultes', 'Enfants' => 'enfants'];
 
+    /** Pages du site qu'une page construite peut refaire : route => nom. L'aperçu montre la page actuelle tant qu'il n'y a pas de bloc. */
+    public const PAGES_DU_SITE = [
+        'app_accueil' => 'Accueil',
+        'app_entre_grands' => 'Espace adultes',
+        'app_enfants' => 'Accueil enfants',
+        'app_ateliers' => 'Ateliers',
+        'app_creneaux' => 'Calendrier',
+        'app_recettes' => 'Recettes',
+        'app_boutique' => 'Boutique',
+        'app_offrir' => 'Offrir',
+        'app_partenaires' => 'Partenaires',
+        'app_qui_sommes_nous' => 'Qui sommes-nous',
+        'app_contact' => 'Contact',
+        'app_accessibilite' => 'Accessibilité',
+        'app_mentions_legales' => 'Mentions légales',
+        'app_confidentialite' => 'Confidentialité',
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -42,6 +60,10 @@ class Page
 
     #[ORM\Column]
     private bool $publiee = false;
+
+    #[ORM\Column(length: 60, nullable: true)]
+    #[Assert\Choice(callback: [self::class, 'routesDuSite'])]
+    private ?string $refait = null;
 
     #[ORM\Column]
     private \DateTimeImmutable $modifieeLe;
@@ -117,6 +139,25 @@ class Page
         $this->publiee = $publiee;
 
         return $this;
+    }
+
+    /** Route de la page du site que cette page refait, ou null. */
+    public function getRefait(): ?string
+    {
+        return $this->refait;
+    }
+
+    public function setRefait(?string $refait): static
+    {
+        $this->refait = $refait ?: null;
+
+        return $this;
+    }
+
+    /** @return list<string> */
+    public static function routesDuSite(): array
+    {
+        return array_keys(self::PAGES_DU_SITE);
     }
 
     public function getModifieeLe(): \DateTimeImmutable

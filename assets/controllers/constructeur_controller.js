@@ -3,11 +3,12 @@ import { Controller } from '@hotwired/stimulus';
 /*
  * Constructeur de pages. L'état de la page est une liste de blocs : [{code, reglages: {champ: valeur}}].
  * Chaque bloc s'affiche replié ; ouvert, il montre ses champs, tirés du schéma (SchemaBlocs.php).
+ * Tant que la page n'a pas de bloc, l'aperçu montre la page actuelle du site qu'elle refait (champ « refait »).
  * À chaque saisie, la liste part en JSON dans le champ caché « blocs » et l'aperçu se recharge (après une courte pause).
  */
 export default class extends Controller {
     static values = { blocs: Array, champs: Object, catalogue: Array, images: Array };
-    static targets = ['liste', 'donnees', 'choixBloc', 'formulaire', 'formApercu', 'cadre'];
+    static targets = ['liste', 'donnees', 'choixBloc', 'formulaire', 'formApercu', 'cadre', 'refait'];
 
     connect() {
         this.blocs = this.blocsValue.map((b) => ({ code: b.code, reglages: { ...b.reglages } }));
@@ -64,6 +65,14 @@ export default class extends Controller {
         this.donneesTarget.value = json;
         clearTimeout(this.minuteur);
         this.minuteur = setTimeout(() => {
+            // Page encore vide : on montre la page actuelle du site qu'elle va refaire, comme point de départ.
+            const actuelle = this.refaitTarget.selectedOptions[0]?.dataset.url;
+            if (!this.blocs.length && actuelle) {
+                if (this.cadreTarget.dataset.actuelle !== actuelle) this.cadreTarget.src = actuelle;
+                this.cadreTarget.dataset.actuelle = actuelle;
+                return;
+            }
+            delete this.cadreTarget.dataset.actuelle;
             const f = this.formApercuTarget;
             f.elements.blocs.value = json;
             f.elements.univers.value = this.formulaireTarget.elements.univers.value;
