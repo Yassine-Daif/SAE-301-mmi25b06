@@ -1,48 +1,64 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Panier (maquette 04) : une carte par article avec − et +, le récapitulatif à droite.
+    Les ateliers ne passent pas par le panier : ils se réservent depuis leur créneau.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Panier{% endblock %}
 
 {% block contenu %}
-    <h1>Panier</h1>
-    {% if lignes is empty %}
-        <p>Votre panier est vide.</p>
-        <p><a class="bouton" href="{{ path('app_boutique') }}">Voir la boutique</a></p>
-        <p class="texte-doux">Pour un atelier, la réservation se fait depuis la page de l'atelier.</p>
-    {% else %}
-        <div class="deux-colonnes">
-            <table>
-                <caption class="visuellement-cache">Articles du panier</caption>
-                <thead><tr><th>Article</th><th>Quantité</th><th class="nombre">Prix</th><th><span class="visuellement-cache">Actions</span></th></tr></thead>
-                <tbody>
-                {% for ligne in lignes %}
-                    <tr>
-                        <td><a href="{{ path('app_boutique_produit', {slug: ligne.produit.slug}) }}">{{ ligne.produit.nom }}</a><br>
-                            <span class="texte-doux">{{ ligne.produit.prix|prix }} l'unité</span></td>
-                        <td>
-                            <form method="post" action="{{ path('app_panier_modifier', {id: ligne.produit.id}) }}" class="ligne">
-                                <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
-                                <label class="visuellement-cache" for="q{{ ligne.produit.id }}">Quantité de {{ ligne.produit.nom }}</label>
-                                <input type="number" id="q{{ ligne.produit.id }}" name="quantite" value="{{ ligne.quantite }}" min="0" max="{{ ligne.produit.stock }}" style="width:5rem">
-                                <button type="submit" class="bouton-secondaire bouton">Mettre à jour</button>
-                            </form>
-                        </td>
-                        <td class="nombre">{{ ligne.sousTotal|prix }}</td>
-                        <td>
-                            <form method="post" action="{{ path('app_panier_retirer', {id: ligne.produit.id}) }}">
-                                <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
-                                <button type="submit" class="bouton-lien">Retirer</button>
-                            </form>
-                        </td>
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
-            <aside class="panneau pile">
-                <p class="ligne-entre"><span>Total</span><span class="prix">{{ total|prix }}</span></p>
-                <p class="texte-doux">Retrait gratuit à l'atelier. Pas de frais de livraison.</p>
-                <a class="bouton bouton-large" href="{{ path('app_commande') }}">Commander</a>
-                <a href="{{ path('app_boutique') }}">Continuer mes achats</a>
-            </aside>
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu">
+            <h1 class="b-titre b-titre--1">Mon panier</h1>
+            {% if lignes is empty %}
+                <div class="panier-vide">
+                    <p>Votre panier est vide.</p>
+                    <twig:Adulte:Bouton :href="path('app_boutique')">Voir la boutique</twig:Adulte:Bouton>
+                    <p>Pour un atelier, la réservation se fait depuis <a href="{{ path('app_creneaux') }}">ses créneaux</a>.</p>
+                </div>
+            {% else %}
+                <div class="panier">
+                    <ul class="panier__lignes" role="list">
+                        {% for ligne in lignes %}
+                            {% set p = ligne.produit %}
+                            <li class="panier__ligne">
+                                <img src="{{ photo(p) }}" alt="" width="96" height="72">
+                                <div class="panier__nom">
+                                    <a href="{{ path('app_boutique_produit', {slug: p.slug}) }}">{{ p.nom }}</a>
+                                    <span>{{ p.prix|prix }} l'unité</span>
+                                </div>
+                                <div class="panier__quantite">
+                                    {% for pas in [-1, 1] %}
+                                        <form method="post" action="{{ path('app_panier_modifier', {id: p.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                                            <input type="hidden" name="quantite" value="{{ ligne.quantite + pas }}">
+                                            <button type="submit" class="rond" aria-label="{{ pas < 0 ? 'Un de moins' : 'Un de plus' }} : {{ p.nom }}"{{ pas > 0 and ligne.quantite >= p.stock ? ' disabled' }}><twig:Base:Icone :nom="pas < 0 ? 'moins' : 'plus'" /></button>
+                                        </form>
+                                        {% if loop.first %}<span aria-label="Quantité">{{ ligne.quantite }}</span>{% endif %}
+                                    {% endfor %}
+                                </div>
+                                <strong class="panier__prix">{{ ligne.sousTotal|prix }}</strong>
+                                <form method="post" action="{{ path('app_panier_retirer', {id: p.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                                    <button type="submit" class="lien">Supprimer</button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <aside class="recap">
+                        <h2>Récapitulatif</h2>
+                        <dl>
+                            <div><dt>Sous-total</dt><dd>{{ total|prix }}</dd></div>
+                            <div><dt>Retrait</dt><dd>Gratuit à l'atelier</dd></div>
+                        </dl>
+                        <p class="recap__total"><span>Total</span><strong>{{ total|prix }}</strong></p>
+                        <twig:Adulte:Bouton :href="path('app_commande')" plein>Passer la commande</twig:Adulte:Bouton>
+                        <twig:Adulte:Bouton :href="path('app_boutique')" variante="discret" plein>Continuer mes achats</twig:Adulte:Bouton>
+                    </aside>
+                </div>
+            {% endif %}
         </div>
-    {% endif %}
+    </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

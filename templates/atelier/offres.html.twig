@@ -1,55 +1,129 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Offres et tarifs (maquettes 04 V1 puis V2 sur la même page) : d'abord cinq cartes pour choisir vite,
+    puis le tableau qui compare les formules d'un même public. Les prix viennent des tarifs du back-office.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Offres et tarifs{% endblock %}
 {% block description %}Tarifs des ateliers Chou'zy : enfant, duo, famille, adulte, soirée expert. Réduction fratrie, annulation et report.{% endblock %}
 
+{% set t = {} %}{% for tarif in tarifs %}{% set t = t|merge({(tarif.code): tarif}) %}{% endfor %}
+{% set cartes = [
+    {code: 'duo_4_5', nom: 'Petits chefs en duo', pour: '4 et 5 ans avec un parent', unite: 'le duo · 1 h', points: ['Recette en images', 'Le parent cuisine avec l\'enfant', 'Diplôme'], public: 'duo_4_5'},
+    {code: 'enfant', nom: 'Apprentis', pour: '6 à 11 ans', unite: 'par atelier · 1 h 30', points: ['8 enfants maximum', '6 cookies à emporter', 'Recette à refaire'], public: 'enfant_6_11'},
+    {code: null, nom: 'Abonnement trimestre', pour: '6 à 11 ans', prix: 25200, unite: '6 ateliers · 42 € la séance', points: ['Un mercredi sur deux', 'Séance rattrapable', 'Badge abonné'], public: 'enfant_6_11'},
+    {code: 'duo_parent_enfant', nom: 'En famille', pour: 'Parent et enfant 6 à 11 ans', unite: 'pour deux · 1 h 30', points: ['Un plan de travail à deux', 'Un gâteau à partager', 'Photo souvenir'], public: 'famille'},
+    {code: 'adulte', nom: 'Cours adulte', pour: 'Dès 12 ans', unite: '2 h 30', points: ['Technique et astuces', 'Niveau découverte à expert', 'Fiche recette précise'], public: 'adulte'},
+] %}
+{# Lignes du comparatif : par public, trois formules au plus. « pour » vient du critère du tarif. #}
+{% set comparatifs = {
+    'Enfants': [
+        {nom: 'À l\'unité', prix: t.enfant.prix ?? 4800, seance: t.enfant.prix ?? 4800, nombre: '1', pour: t.enfant.critere ?? '', manquee: 'Report une fois'},
+        {nom: 'Abonnement trimestre', prix: 25200, seance: 4200, nombre: '6', pour: 'Un mercredi sur deux, de 6 à 11 ans.', manquee: 'Rattrapage possible', fort: true},
+        {nom: 'Stage vacances', prix: t.stage.prix ?? 13500, seance: 4500, nombre: '3 matinées', pour: t.stage.critere ?? '', manquee: 'Report une fois'},
+    ],
+    'Famille': [
+        {nom: 'Duo 4-5 ans + parent', prix: t.duo_4_5.prix ?? 5200, seance: t.duo_4_5.prix ?? 5200, nombre: '1', pour: t.duo_4_5.critere ?? '', manquee: 'Report une fois'},
+        {nom: 'Duo parent + enfant', prix: t.duo_parent_enfant.prix ?? 8500, seance: t.duo_parent_enfant.prix ?? 8500, nombre: '1', pour: t.duo_parent_enfant.critere ?? '', manquee: 'Report une fois', fort: true},
+        {nom: 'Famille (2 + 2)', prix: t.famille.prix ?? 15000, seance: t.famille.prix ?? 15000, nombre: '1', pour: t.famille.critere ?? '', manquee: 'Report une fois'},
+    ],
+    'Adultes': [
+        {nom: 'Cours adulte', prix: t.adulte.prix ?? 7500, seance: t.adulte.prix ?? 7500, nombre: '1', pour: t.adulte.critere ?? '', manquee: 'Report une fois', fort: true},
+        {nom: 'Atelier express', prix: t.express.prix ?? 4900, seance: t.express.prix ?? 4900, nombre: '1', pour: t.express.critere ?? '', manquee: 'Report une fois'},
+        {nom: 'Soirée expert', prix: t.soiree_expert.prix ?? 5900, seance: t.soiree_expert.prix ?? 5900, nombre: '1', pour: t.soiree_expert.critere ?? '', manquee: 'Report une fois'},
+    ],
+    'Mode confort': [
+        {nom: 'Atelier confort', prix: t.confort.prix ?? 6000, seance: t.confort.prix ?? 6000, nombre: '1', pour: t.confort.critere ?? '', manquee: 'Report une fois', fort: true},
+        {nom: 'Grand-parent + petit-enfant', prix: t.grand_parent_enfant.prix ?? 8000, seance: t.grand_parent_enfant.prix ?? 8000, nombre: '1', pour: t.grand_parent_enfant.critere ?? '', manquee: 'Report une fois'},
+    ],
+} %}
+
 {% block contenu %}
-    <h1>Nos offres</h1>
-    <p>Des ateliers en plus de l'école et du travail : le mercredi, le samedi, en soirée et pendant les vacances.</p>
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly offres">
+        <div class="bloc__contenu">
+            <h1 class="b-titre b-titre--1">Nos offres</h1>
+            <p class="b-chapeau">Des ateliers en plus de l'école et du travail : le mercredi, le samedi, en soirée et pendant les vacances.</p>
+            <ul class="offres__cartes" role="list">
+                {% for c in cartes %}
+                    {% set prix = c.prix ?? t[c.code].prix ?? null %}
+                    <li class="offre{{ c.code is null ? ' offre--avant' }}">
+                        {% if c.code is null %}<span class="offre__ruban">Le plus avantageux</span>{% endif %}
+                        <h2 class="offre__nom">{{ c.nom }}</h2>
+                        <p class="offre__pour">{{ c.pour }}</p>
+                        <p class="offre__prix">{{ prix|prix }}</p>
+                        <p class="offre__unite">{{ c.unite }}</p>
+                        <ul class="offre__points" role="list">{% for p in c.points %}<li><twig:Base:Icone nom="coche" /> {{ p }}</li>{% endfor %}</ul>
+                        <twig:Adulte:Bouton :href="path('app_creneaux', {public: c.public})" :variante="c.code is null ? 'principal' : 'secondaire'" plein>Voir les créneaux</twig:Adulte:Bouton>
+                    </li>
+                {% endfor %}
+            </ul>
 
-    <h2>Les tarifs, et pour qui</h2>
-    <p>Chaque formule compte un nombre de places précis : c'est ce qui est retiré des places du créneau quand vous réservez.</p>
-    <div class="grille">
-        {% for tarif in tarifs %}
-            <article class="carte">
-                <h3>{{ tarif.libelle }}</h3>
-                <p class="prix">{{ tarif.prix|prix }}</p>
-                <p>{{ tarif.critere }}</p>
-                <p class="texte-doux bas">
-                    {{ tarif.nbPlaces }} place{{ tarif.nbPlaces > 1 ? 's' }}
-                    ({% if tarif.nbEnfants %}{{ tarif.nbEnfants }} enfant{{ tarif.nbEnfants > 1 ? 's' }}{% endif %}{% if tarif.nbEnfants and tarif.nbAdultes %} et {% endif %}{% if tarif.nbAdultes %}{{ tarif.nbAdultes }} adulte{{ tarif.nbAdultes > 1 ? 's' }}{% endif %})
-                </p>
-            </article>
-        {% endfor %}
-        <article class="carte carte-mise-en-avant">
-            <span class="etiquette etiquette-forte">Le plus avantageux</span>
-            <h3>Abonnement trimestre</h3>
-            <p class="prix">252 €</p>
-            <p>6 ateliers apprentis, un mercredi sur deux : 42 € la séance au lieu de 48 €. Séance rattrapable, badge abonné.</p>
-            <p class="texte-doux bas">Sur place ou par téléphone pour le moment.</p>
-        </article>
+            <div class="offres__bio">
+                <span class="offres__pastille-bio" aria-hidden="true">Bio</span>
+                <div>
+                    <h2>Pourquoi nos prix sont un peu plus élevés ?</h2>
+                    <p>Nous cuisinons avec des produits bio et locaux : un panier de fruits et légumes bio coûte environ 60 % de plus qu'un panier classique.
+                        Nos groupes sont petits pour que chacun apprenne vraiment.{% if fratrie %} {{ fratrie.libelle }} : {{ fratrie.valeurLibelle }}.{% endif %}</p>
+                </div>
+            </div>
+
+            <ul class="offres__autres" role="list">
+                <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><strong>Soirée avec un expert</strong><span>Coach, diététicienne · {{ (t.soiree_expert.prix ?? 5900)|prix }}</span></a></li>
+                <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><strong>Atelier express du soir</strong><span>1 h · {{ (t.express.prix ?? 4900)|prix }}</span></a></li>
+                <li><a href="{{ path('app_creneaux', {public: 'enfant_6_11'}) }}"><strong>Stage vacances</strong><span>3 matinées · {{ (t.stage.prix ?? 13500)|prix }}</span></a></li>
+                <li><a href="{{ path('app_offrir') }}"><strong>Carte cadeau</strong><span>À offrir dès 25 €</span></a></li>
+            </ul>
+        </div>
     </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 
-    <h2 style="margin-top:2rem">Réductions</h2>
-    <ul>
-        {% if fratrie %}<li><strong>{{ fratrie.libelle }} : {{ fratrie.valeurLibelle }}</strong>, appliqué tout seul sur chaque enfant après le premier d'une même réservation.</li>{% endif %}
-        <li><strong>Codes partenaires</strong> (coach, diététicienne…) : à saisir au récapitulatif de la réservation.</li>
-        <li><strong>Cartes cadeaux</strong> : le code se saisit au même endroit.</li>
-    </ul>
+    <div class="bloc bloc--fond">
+        <div class="bloc__contenu">
+            <h2 class="b-titre b-titre--2">Comparer les formules</h2>
+            <div class="comparer" data-controller="onglets">
+                <div class="comparer__onglets" role="tablist" aria-label="Public">
+                    {% for public in comparatifs|keys %}
+                        <button type="button" role="tab" id="onglet-{{ loop.index }}" aria-controls="panneau-{{ loop.index }}" aria-selected="{{ loop.first ? 'true' : 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-onglets-target="onglet" data-action="onglets#choisir keydown->onglets#clavier">{{ public }}</button>
+                    {% endfor %}
+                </div>
+                {% for public, formules in comparatifs %}
+                    <div class="comparer__panneau" role="tabpanel" id="panneau-{{ loop.index }}" aria-labelledby="onglet-{{ loop.index }}" data-onglets-target="panneau"{% if not loop.first %} hidden{% endif %}>
+                        <table class="comparer__tableau">
+                            <caption class="b-cache">Formules {{ public|lower }}</caption>
+                            <thead><tr><td></td>{% for f in formules %}<th scope="col"{{ f.fort ?? false ? ' class="comparer__fort"' }}>{{ f.nom }}</th>{% endfor %}</tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Prix</th>{% for f in formules %}<td>{{ f.prix|prix }}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Prix par séance</th>{% for f in formules %}<td>{{ f.seance|prix }}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Nombre de séances</th>{% for f in formules %}<td>{{ f.nombre }}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Pour qui</th>{% for f in formules %}<td>{{ f.pour }}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Séance manquée</th>{% for f in formules %}<td>{{ f.manquee }}</td>{% endfor %}</tr>
+                            </tbody>
+                            <tfoot><tr><td></td>{% for f in formules %}<td><twig:Adulte:Bouton :href="path('app_creneaux')" :variante="(f.fort ?? false) ? 'principal' : 'secondaire'" petit plein>Choisir</twig:Adulte:Bouton></td>{% endfor %}</tr></tfoot>
+                        </table>
+                    </div>
+                {% endfor %}
+            </div>
 
-    <section class="panneau" style="margin-top:2rem">
-        <h2>Pourquoi nos prix sont un peu plus élevés ?</h2>
-        <p>Nous cuisinons avec des produits bio et locaux : un panier de fruits et légumes bio coûte environ 60 % de plus qu'un panier classique.
-            Nos groupes sont petits pour que chacun apprenne vraiment. Le 2e enfant d'une famille bénéficie d'une réduction.</p>
-    </section>
-
-    <section id="conditions" style="margin-top:2rem">
-        <h2>Annulation, report et liste d'attente</h2>
-        <ul>
-            <li><strong>Annulation gratuite</strong> jusqu'à 48 h avant l'atelier (le délai exact est affiché sur chaque créneau) : vous êtes remboursé.</li>
-            <li><strong>Après ce délai</strong>, pas de remboursement, mais vous pouvez <strong>reporter une fois</strong> sur un autre créneau du même atelier.</li>
-            <li><strong>Créneau complet</strong> : inscrivez-vous sur la liste d'attente, sans payer. Si une place se libère, vous recevez un e-mail et vous avez <strong>2 heures</strong> pour confirmer et payer.</li>
-            <li>Chaque créneau a une <strong>date limite de réservation</strong>, affichée avant le paiement.</li>
-        </ul>
-    </section>
+            <div class="offres__regles" id="conditions">
+                <section>
+                    <h2>Réductions</h2>
+                    <ul>
+                        {% if fratrie %}<li><strong>{{ fratrie.libelle }} : {{ fratrie.valeurLibelle }}</strong>, appliqué tout seul à chaque enfant après le premier d'une même réservation.</li>{% endif %}
+                        <li><strong>Codes partenaires</strong> (coach, diététicienne…) : à saisir au récapitulatif de la réservation.</li>
+                        <li><strong>Cartes cadeaux</strong> : le code se saisit au même endroit.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Annulation, report et liste d'attente</h2>
+                    <ul>
+                        <li><strong>Annulation gratuite</strong> jusqu'à 48 h avant l'atelier (le délai exact est affiché sur chaque créneau).</li>
+                        <li><strong>Après ce délai</strong>, pas de remboursement, mais vous pouvez <strong>reporter une fois</strong>.</li>
+                        <li><strong>Créneau complet</strong> : la liste d'attente est gratuite. Si une place se libère, vous avez <strong>2 heures</strong> pour confirmer.</li>
+                    </ul>
+                </section>
+            </div>
+            <p class="offres__faq">Une autre question ? <a href="{{ path('app_faq') }}">Questions fréquentes</a></p>
+        </div>
+    </div>
 {% endblock %}

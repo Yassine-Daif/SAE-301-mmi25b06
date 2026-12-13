@@ -1,24 +1,45 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Commande (maquette 04) : trois cartes numérotées (coordonnées, retrait, paiement) et la commande à droite.
+    Il n'y a pas de livraison : seul le retrait à l'atelier est proposé.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Commande{% endblock %}
 
 {% block contenu %}
-    <twig:EtapesParcours :etapes="['Panier', 'Paiement', 'Confirmation']" :courante="2" />
-    <h1>Paiement de votre commande</h1>
-    <div class="deux-colonnes">
-        <section>
-            {{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ total|prix}) }}
-        </section>
-        <aside class="panneau colonne-collante pile">
-            <h2>Votre commande</h2>
-            <ul class="liste-simple">
-                {% for ligne in lignes %}
-                    <li class="ligne-entre"><span>{{ ligne.quantite }} × {{ ligne.produit.nom }}</span><span>{{ ligne.sousTotal|prix }}</span></li>
-                {% endfor %}
-            </ul>
-            <p class="ligne-entre"><strong>Total</strong><span class="prix">{{ total|prix }}</span></p>
-            <p class="texte-doux">À retirer à l'atelier sous 15 jours. Nous vous prévenons par e-mail quand elle est prête.</p>
-            <a href="{{ path('app_panier') }}">Modifier le panier</a>
-        </aside>
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu">
+            <twig:FilAriane :liens="{'Panier': path('app_panier'), 'Commande': null}" />
+            <h1 class="b-titre b-titre--1">Finaliser ma commande</h1>
+            <div class="panier">
+                <div class="commande">
+                    <section class="commande__etape">
+                        <h2><span>1</span> Vos coordonnées</h2>
+                        <p>{{ app.user.prenom }} {{ app.user.nom }}<br>{{ app.user.email }}{% if app.user.telephone %}<br>{{ app.user.telephone }}{% endif %}</p>
+                        <a href="{{ path('app_compte') }}">Modifier dans mon compte</a>
+                    </section>
+                    <section class="commande__etape">
+                        <h2><span>2</span> Retrait</h2>
+                        <p class="commande__choix"><twig:Base:Icone nom="lieu" /> <strong>Retrait à l'atelier</strong> <span>Gratuit · sous 15 jours</span></p>
+                        <p class="commande__aide">Nous vous écrivons quand la commande est prête.</p>
+                    </section>
+                    <section class="commande__etape reservation__paiement">
+                        <h2><span>3</span> Paiement</h2>
+                        {{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ total|prix}) }}
+                    </section>
+                </div>
+                <aside class="recap">
+                    <h2>Votre commande</h2>
+                    <dl>
+                        {% for ligne in lignes %}<div><dt>{{ ligne.produit.nom }}{{ ligne.quantite > 1 ? ' × ' ~ ligne.quantite }}</dt><dd>{{ ligne.sousTotal|prix }}</dd></div>{% endfor %}
+                        <div><dt>Retrait</dt><dd>Gratuit</dd></div>
+                    </dl>
+                    <p class="recap__total"><span>Total</span><strong>{{ total|prix }}</strong></p>
+                    <a href="{{ path('app_panier') }}">Modifier le panier</a>
+                </aside>
+            </div>
+        </div>
     </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

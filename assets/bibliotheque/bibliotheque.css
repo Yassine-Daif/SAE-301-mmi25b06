@@ -69,6 +69,7 @@
 @import url("./pages/enfants-pages.css");
 @import url("./pages/reservation.css");
 @import url("./pages/zone-enfants.css");
+@import url("./pages/grands.css");
 @import url("./blocs/enfants.css");
 
 /* Mouvement réduit : les animations en boucle des anim-* s'arrêtent sur leur état de repos. */

@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Creneau;
+use App\Entity\Recette;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -49,6 +50,21 @@ class CreneauRepository extends ServiceEntityRepository
             // pas de jointure sur les réservations ici : avec une limite, Doctrine couperait les collections
             ->setMaxResults($nombre)
             ->getQuery()->getResult();
+    }
+
+    /** Prochain créneau ouvert d'un atelier qui suit cette recette, ou null. */
+    public function findProchainPourRecette(Recette $recette): ?Creneau
+    {
+        return $this->createQueryBuilder('c')
+            ->addSelect('a')
+            ->join('c.activite', 'a')
+            ->andWhere('a.recette = :recette')->setParameter('recette', $recette)
+            ->andWhere('c.debut > :maintenant')->setParameter('maintenant', new \DateTimeImmutable())
+            ->andWhere('c.statut = :ouvert')->setParameter('ouvert', Creneau::STATUT_OUVERT)
+            ->andWhere('a.actif = true')
+            ->orderBy('c.debut')
+            ->setMaxResults(1)
+            ->getQuery()->getOneOrNullResult();
     }
 
     /** Autres créneaux ouverts de la même activité, pour un report. @return list<Creneau> */

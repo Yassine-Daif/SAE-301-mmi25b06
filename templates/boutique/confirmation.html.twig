@@ -1,19 +1,25 @@
-{% extends 'layouts/grands.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Commande confirmée{% endblock %}
 
 {% block contenu %}
-    <twig:EtapesParcours :etapes="['Panier', 'Paiement', 'Confirmation']" :courante="3" />
-    <div class="pile formulaire">
-        <h1>Merci, votre commande est payée</h1>
-        <p>Numéro de commande : <strong>{{ commande.numero }}</strong>. Un e-mail de confirmation vous a été envoyé.</p>
-        <table>
-            {% for ligne in commande.lignes %}
-                <tr><td>{{ ligne.quantite }} × {{ ligne.libelle }}</td><td class="nombre">{{ ligne.sousTotal|prix }}</td></tr>
-            {% endfor %}
-            <tr><th>Total payé</th><th class="nombre">{{ commande.total|prix }}</th></tr>
-        </table>
-        <p>Nous préparons votre commande. Vous recevrez un e-mail quand elle sera prête à retirer à l'atelier.</p>
-        <p class="ligne"><a class="bouton" href="{{ path('app_compte_commandes') }}">Mes commandes</a> <a href="{{ path('app_boutique') }}">Retour à la boutique</a></p>
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu confirmation-commande">
+            <h1 class="b-titre b-titre--1">Merci, votre commande est payée</h1>
+            <p class="b-chapeau">Commande <strong>{{ commande.numero }}</strong>. Un e-mail de confirmation vous a été envoyé.</p>
+            <div class="recap">
+                <dl>
+                    {% for ligne in commande.lignes %}<div><dt>{{ ligne.libelle }}{{ ligne.quantite > 1 ? ' × ' ~ ligne.quantite }}</dt><dd>{{ ligne.sousTotal|prix }}</dd></div>{% endfor %}
+                </dl>
+                <p class="recap__total"><span>Total payé</span><strong>{{ commande.total|prix }}</strong></p>
+            </div>
+            <p>Nous préparons votre commande. Vous recevrez un e-mail quand elle sera prête à retirer à l'atelier.</p>
+            <div class="confirmation-commande__actions">
+                <twig:Adulte:Bouton :href="path('app_compte_commandes')">Mes commandes</twig:Adulte:Bouton>
+                <twig:Adulte:Bouton :href="path('app_boutique')" variante="secondaire">Retour à la boutique</twig:Adulte:Bouton>
+            </div>
+        </div>
     </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}
