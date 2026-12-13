@@ -1,0 +1,12 @@
+/* a-menu-compte : menu de l'espace parent. Colonne sur bureau, rangée défilante sur téléphone. */
+.a-menu-compte ul { display: grid; gap: var(--e-1); margin: 0; padding: var(--e-2); list-style: none; border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); }
+.a-menu-compte a { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); border-radius: var(--f-rayon-m); color: var(--r-texte); font-weight: 500; text-decoration: none; white-space: nowrap; transition: background var(--m-rapide); }
+.a-menu-compte a:hover { background: var(--cz-blanc-creme); }
+.a-menu-compte [aria-current="page"] { background: var(--r-surface-forte); color: var(--r-texte-sur-fort); font-weight: 700; }
+.a-menu-compte__compteur { margin-left: auto; min-width: 1.6em; padding: 0 .4em; border-radius: var(--f-rayon-rond); background: var(--cz-citron); color: var(--cz-chocolat-noir); font-size: var(--t-xs); font-weight: 700; text-align: center; line-height: 1.6; }
+.a-menu-compte__sortie { margin-top: var(--e-2); padding-top: var(--e-2); border-top: 1.5px solid var(--cz-pate); }
+@media (max-width: 800px) {
+    .a-menu-compte ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+    .a-menu-compte li { scroll-snap-align: start; }
+    .a-menu-compte__sortie { margin: 0; padding: 0; border: 0; }
+}

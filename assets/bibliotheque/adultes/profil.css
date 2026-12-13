@@ -1,0 +1,10 @@
+/* a-profil : un membre de la famille dans l'espace parent. */
+.a-profil { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-3) var(--e-4); align-items: center; padding: var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); }
+.a-profil__prenom { margin: 0; font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
+.a-profil__type { margin: var(--e-1) 0 0; font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-profil__infos { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.a-profil__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--e-2); padding-top: var(--e-3); border-top: 1.5px dashed var(--r-contour); }
+.a-profil--ajout { place-content: center; justify-items: center; grid-template-columns: 1fr; min-height: 180px; border-style: dashed; background: transparent; color: var(--r-texte); text-align: center; text-decoration: none; font-weight: 700; transition: background var(--m-rapide); }
+.a-profil--ajout:hover { background: var(--r-surface); }
+.a-profil--ajout .b-icone { --b-icone-taille: 2rem; transition: transform var(--m-normal) var(--m-ressort); }
+.a-profil--ajout:hover .b-icone { transform: rotate(90deg); }

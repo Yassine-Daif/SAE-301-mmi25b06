@@ -1,0 +1,29 @@
+/* a-agenda-semaine : 7 colonnes sur bureau ; liste des jours qui ont des créneaux sur téléphone. */
+.a-agenda { border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); overflow: hidden; }
+.a-agenda__entete { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-3) var(--e-4); border-bottom: var(--f-contour); background: var(--r-fond); }
+.a-agenda__periode { margin: 0; font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); text-align: center; }
+.a-agenda__fleche { display: grid; place-items: center; width: var(--f-cible); height: var(--f-cible); border: var(--f-contour); border-radius: 50%; background: var(--r-surface); color: var(--r-texte); transition: background var(--m-rapide), transform var(--m-rapide) var(--m-sortie); }
+.a-agenda__fleche:hover { background: var(--cz-blanc-creme); }
+.a-agenda__fleche:first-child:hover { transform: translateX(-3px); }
+.a-agenda__fleche:last-child:hover { transform: translateX(3px); }
+.a-agenda__jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.a-agenda__jour { display: flex; flex-direction: column; gap: var(--e-2); min-height: 180px; padding: var(--e-3) var(--e-2); border-right: 1.5px solid var(--cz-pate); }
+.a-agenda__jour:last-child { border-right: 0; }
+.a-agenda__jour--aujourdhui { background: var(--cz-blanc-creme); }
+.a-agenda__date { display: grid; justify-items: center; line-height: 1.1; color: var(--r-texte-doux); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em; }
+.a-agenda__date strong { font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); color: var(--r-texte); text-transform: none; letter-spacing: 0; }
+.a-agenda__jour--aujourdhui .a-agenda__date strong { display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--r-surface-forte); color: var(--r-texte-sur-fort); }
+.a-agenda__vide { margin: auto 0; text-align: center; font-size: var(--t-xs); color: var(--r-texte-doux); }
+.a-agenda__creneau { display: grid; gap: 2px; padding: var(--e-2); border: 1.5px solid var(--r-contour); border-left-width: 4px; border-radius: var(--f-rayon-s); background: var(--cz-blanc-creme); color: var(--r-texte); font-size: var(--t-xs); text-decoration: none; transition: transform var(--m-rapide) var(--m-sortie), box-shadow var(--m-rapide); }
+.a-agenda__creneau:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--r-contour); }
+.a-agenda__creneau strong { font-size: var(--t-s); line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+.a-agenda__creneau--enfants { border-left-color: var(--cz-pate-doree); }
+.a-agenda__creneau--adultes { border-left-color: var(--cz-chocolat-lait); }
+.a-agenda__creneau--complet { opacity: .6; border-style: dashed; }
+@media (max-width: 900px) {
+    .a-agenda__jours { grid-template-columns: 1fr; }
+    .a-agenda__jour { flex-direction: row; flex-wrap: wrap; align-items: center; min-height: 0; padding: var(--e-3) var(--e-4); border-right: 0; border-bottom: 1.5px solid var(--cz-pate); }
+    .a-agenda__jour:has(.a-agenda__vide) { display: none; }
+    .a-agenda__date { width: 56px; }
+    .a-agenda__creneau { flex: 1 1 200px; }
+}

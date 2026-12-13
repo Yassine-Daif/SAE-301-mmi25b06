@@ -1,0 +1,19 @@
+/* a-filtres : panneau de filtres (<details>), ouvert sur bureau, replié sur téléphone (contrôleur « replie »). */
+.a-filtres { border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); }
+.a-filtres > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); min-height: var(--f-cible); padding: var(--e-3) var(--e-5); font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); cursor: pointer; list-style: none; }
+.a-filtres > summary::-webkit-details-marker { display: none; }
+.a-filtres > summary .b-icone { transition: transform var(--m-normal) var(--m-sortie); }
+.a-filtres[open] > summary .b-icone { transform: rotate(180deg); }
+.a-filtres__nombre { margin-left: auto; padding: .15em .6em; border-radius: var(--f-rayon-rond); background: var(--r-action); color: var(--r-action-texte); font: 700 var(--t-xs) / 1.4 var(--t-police-texte); }
+.a-filtres__corps { display: grid; gap: var(--e-5); padding: 0 var(--e-5) var(--e-5); }
+.a-filtres fieldset { margin: 0; padding: 0; border: 0; }
+.a-filtres legend { margin-bottom: var(--e-2); padding: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--r-texte-doux); }
+.a-filtres__puces { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.a-filtres__puce { position: relative; cursor: pointer; }
+.a-filtres__puce input { position: absolute; opacity: 0; pointer-events: none; }
+.a-filtres__puce span { display: inline-flex; align-items: center; gap: var(--e-1); padding: .45em .95em; border: 1.5px solid var(--r-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font-size: var(--t-s); font-weight: 500; transition: background var(--m-rapide), color var(--m-rapide); }
+.a-filtres__puce:hover span { background: var(--r-surface-alt); }
+.a-filtres__puce input:checked + span { background: var(--r-surface-forte); color: var(--r-texte-sur-fort); }
+.a-filtres__puce input:checked + span::before { content: "✓"; font-size: .85em; }
+.a-filtres__puce input:focus-visible + span { outline: 3px solid var(--r-focus); outline-offset: 2px; }
+.a-filtres__actions { display: flex; flex-wrap: wrap; gap: var(--e-2); }

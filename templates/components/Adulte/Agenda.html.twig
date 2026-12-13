@@ -1,0 +1,34 @@
+{#
+    <twig:Adulte:Agenda :lundi="date('2026-12-14')" :creneaux="[{date: date(…), titre: '…', href: '…', univers: 'enfants|adultes', restantes: 3}]" precedente="?semaine=…" suivante="?semaine=…" />
+    Les créneaux sont rangés dans leur jour d'après leur date.
+#}
+{% props lundi, creneaux = [], precedente = null, suivante = null, aujourdhui = null %}
+{% set noms = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'] %}
+{% set mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] %}
+{% set dimanche = lundi|date_modify('+6 days') %}
+{% set aujourdhui = (aujourdhui ?? 'now')|date('Y-m-d') %}
+<section class="a-agenda" aria-labelledby="agenda-periode">
+    <div class="a-agenda__entete">
+        {% if precedente %}<a class="a-agenda__fleche" href="{{ precedente }}" aria-label="Semaine précédente"><twig:Base:Icone nom="fleche-gauche" /></a>{% else %}<span></span>{% endif %}
+        <h2 class="a-agenda__periode" id="agenda-periode">Du {{ lundi|date('j') }}{{ lundi|date('n') != dimanche|date('n') ? ' ' ~ mois[lundi|date('n') - 1] }} au {{ dimanche|date('j') }} {{ mois[dimanche|date('n') - 1] }}</h2>
+        {% if suivante %}<a class="a-agenda__fleche" href="{{ suivante }}" aria-label="Semaine suivante"><twig:Base:Icone nom="fleche-droite" /></a>{% else %}<span></span>{% endif %}
+    </div>
+    <ol class="a-agenda__jours">
+        {% for i in 0..6 %}
+            {% set jour = lundi|date_modify('+' ~ i ~ ' days') %}
+            {% set duJour = creneaux|filter(c => c.date|date('Y-m-d') == jour|date('Y-m-d'))|sort((a, b) => a.date <=> b.date) %}
+            <li class="a-agenda__jour{{ jour|date('Y-m-d') == aujourdhui ? ' a-agenda__jour--aujourdhui' }}">
+                <span class="a-agenda__date">{{ noms[i] }} <strong>{{ jour|date('j') }}</strong></span>
+                {% for c in duJour %}
+                    <a class="a-agenda__creneau a-agenda__creneau--{{ c.univers ?? 'adultes' }}{{ (c.restantes ?? 1) <= 0 ? ' a-agenda__creneau--complet' }}" href="{{ c.href }}">
+                        <span>{{ c.date|date('G') }} h{{ c.date|date('i') != '00' ? c.date|date('i') }}</span>
+                        <strong>{{ c.titre }}</strong>
+                        <span>{{ (c.restantes ?? 1) <= 0 ? 'Complet' : (c.restantes ~ ' place' ~ (c.restantes > 1 ? 's')) }}</span>
+                    </a>
+                {% else %}
+                    <span class="a-agenda__vide">Pas d'atelier</span>
+                {% endfor %}
+            </li>
+        {% endfor %}
+    </ol>
+</section>

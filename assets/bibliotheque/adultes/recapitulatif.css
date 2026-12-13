@@ -1,0 +1,14 @@
+/* a-recapitulatif : ticket de caisse. Lignes, réductions en vert, total en grand. */
+.a-recap { padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.a-recap__titre { margin: 0 0 var(--e-4); font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); }
+.a-recap dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-2) var(--e-4); margin: 0; }
+.a-recap dt { color: var(--r-texte); }
+.a-recap dt small { display: block; font-size: var(--t-xs); color: var(--r-texte-doux); }
+.a-recap dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.a-recap__reduction { color: var(--r-succes); font-weight: 700; }
+.a-recap__total { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-4); margin-top: var(--e-4); padding-top: var(--e-4); border-top: 2px dashed var(--r-contour); }
+.a-recap__total span { font-weight: 700; }
+.a-recap__total strong { font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); font-variant-numeric: tabular-nums; }
+.a-recap__note { margin: var(--e-3) 0 0; font-size: var(--t-xs); color: var(--r-texte-doux); }
+.a-recap__action { margin-top: var(--e-4); }
+.a-recap__action:not(:has(*)) { display: none; }

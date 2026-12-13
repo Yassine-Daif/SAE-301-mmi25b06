@@ -1,0 +1,20 @@
+{#
+    <twig:Adulte:Recapitulatif :lignes="[{libelle: 'Entremets pécan', detail: 'Sam. 19 déc.', centimes: 7500}, {libelle: 'Code CHOUZY10', centimes: -750}]" note="…">
+        <twig:block name="action">bouton</twig:block>
+    </twig:Adulte:Recapitulatif>
+    Les montants négatifs sont des réductions. Le total est calculé.
+#}
+{% props lignes = [], titre = 'Récapitulatif', note = null %}
+{% set total = 0 %}{% for l in lignes %}{% set total = total + l.centimes %}{% endfor %}
+<aside class="a-recap" aria-labelledby="recap-titre">
+    <h2 class="a-recap__titre" id="recap-titre">{{ titre }}</h2>
+    <dl>
+        {% for l in lignes %}
+            <dt{{ l.centimes < 0 ? ' class="a-recap__reduction"' }}>{{ l.libelle }}{% if l.detail is defined %}<small>{{ l.detail }}</small>{% endif %}</dt>
+            <dd{{ l.centimes < 0 ? ' class="a-recap__reduction"' }}>{{ l.centimes < 0 ? '−' }}{{ (l.centimes|abs / 100)|number_format(2, ',', ' ') }} €</dd>
+        {% endfor %}
+    </dl>
+    <div class="a-recap__total"><span>Total</span><strong>{{ (total / 100)|number_format(2, ',', ' ') }} €</strong></div>
+    {% if note %}<p class="a-recap__note">{{ note }}</p>{% endif %}
+    <div class="a-recap__action">{% block action %}{% endblock %}</div>
+</aside>

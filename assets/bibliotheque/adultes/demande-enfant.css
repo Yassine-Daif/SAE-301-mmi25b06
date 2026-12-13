@@ -1,0 +1,9 @@
+/* a-demande-enfant : un enfant demande un atelier depuis sa zone ; le parent répond. */
+.a-demande { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-3) var(--e-4); padding: var(--e-4) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.a-demande__texte { margin: 0; font-size: var(--t-l); }
+.a-demande__texte strong { font-family: var(--t-police-titre); }
+.a-demande__quand { display: block; margin-top: var(--e-1); font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-demande__mot { grid-column: 2; margin: 0; padding: var(--e-2) var(--e-3); border-radius: 4px var(--f-rayon-m) var(--f-rayon-m) var(--f-rayon-m); background: var(--cz-citron); font-family: var(--t-police-badge); font-size: var(--t-m); }
+.a-demande__actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.a-demande__actions form { margin: 0; }
+@media (max-width: 480px) { .a-demande__mot, .a-demande__actions { grid-column: 1 / -1; } }

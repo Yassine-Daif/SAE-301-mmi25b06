@@ -1,0 +1,15 @@
+/* a-participant : une ligne de l'étape « Qui participe ? ». Case à cocher, profil, tarif appliqué. */
+.a-participant { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: var(--e-3); align-items: center; padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-surface); cursor: pointer; transition: background var(--m-rapide); }
+.a-participant:hover { background: var(--cz-blanc-creme); }
+.a-participant:has(input:checked) { background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.a-participant:has(input:disabled) { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.a-participant .b-choix__entree { margin: 0; }
+.a-participant__nom { display: block; font-weight: 700; }
+.a-participant__info { display: block; font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-participant__tarif { text-align: right; font-weight: 700; white-space: nowrap; }
+.a-participant__tarif small { display: block; font-weight: 400; font-size: var(--t-xs); color: var(--r-texte-doux); }
+.a-avatar { display: grid; place-items: center; flex: none; width: var(--a-avatar-taille, 44px); aspect-ratio: 1; overflow: hidden; border: var(--f-contour); border-radius: 50%; background: var(--a-avatar-fond, var(--cz-pate)); color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) calc(var(--a-avatar-taille, 44px) * .42) / 1 var(--t-police-titre); }
+.a-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.a-avatar--enfant { --a-avatar-fond: var(--cz-citron); }
+.a-avatar--duo { --a-avatar-fond: var(--cz-pate-doree); }
+@media (max-width: 480px) { .a-participant { grid-template-columns: auto auto minmax(0, 1fr); } .a-participant__tarif { grid-column: 3; text-align: left; } }
