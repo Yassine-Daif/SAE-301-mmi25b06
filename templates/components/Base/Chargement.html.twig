@@ -1,6 +1,0 @@
-{# <twig:Base:Chargement texte="Chargement des créneaux" grand /> #}
-{% props texte = 'Chargement…', grand = false, texteVisible = true %}
-<span class="b-chargement{{ grand ? ' b-chargement--grand' }}" role="status">
-    <span class="b-chargement__choux" aria-hidden="true"><span class="b-chargement__chou"></span><span class="b-chargement__chou"></span><span class="b-chargement__chou"></span></span>
-    <span class="{{ texteVisible ? '' : 'b-cache' }}">{{ texte }}</span>
-</span>

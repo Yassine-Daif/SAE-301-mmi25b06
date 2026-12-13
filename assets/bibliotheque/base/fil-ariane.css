@@ -1,7 +1,0 @@
-/* b-fil-ariane */
-.b-fil-ariane ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-2); margin: 0 0 var(--e-5); padding: 0; list-style: none; font-size: var(--t-s); }
-.b-fil-ariane li { display: inline-flex; align-items: center; gap: var(--e-2); color: var(--r-texte-doux); }
-.b-fil-ariane li + li::before { content: ""; width: .4em; height: .4em; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); opacity: .6; }
-.b-fil-ariane a { color: var(--r-texte-doux); text-decoration: none; }
-.b-fil-ariane a:hover { color: var(--r-action); text-decoration: underline; }
-.b-fil-ariane [aria-current] { color: var(--r-texte); font-weight: 700; }
