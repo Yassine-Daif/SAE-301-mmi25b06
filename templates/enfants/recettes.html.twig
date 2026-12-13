@@ -1,26 +1,15 @@
-{% extends 'layouts/enfants.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
+{% block univers %}enfants{% endblock %}
 
 {% block title %}Recettes{% endblock %}
 
 {% block contenu %}
-    <h1>Choisis ta recette</h1>
-    {# Cartes recette (labo vol. 1 de Lilian) : la carte s'incline vers la souris, le cadre tourne, une tentacule sort de derrière. #}
-    <ul class="e-recettes" role="list">
-        {% for recette in recettes %}
-            {% set faite = profil_enfant and recette.id in profil_enfant.recettesTerminees|map(r => r.recette.id) %}
-            <li class="e-recettes__case">
-                <img class="e-carte-recette__tentacule" src="{{ asset('images/cz/t-coin.svg') }}" alt="" aria-hidden="true">
-                <a class="e-carte-recette" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser">
-                    <span class="e-carte-recette__photo"><img src="{{ photo(recette) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
-                    <strong class="e-carte-recette__titre">{{ recette.titre }}</strong>
-                    <span class="e-carte-recette__infos">
-                        <span>{{ recette.dureeMinutes|duree }}</span>
-                        <span>{{ ['Facile', 'Moyen', 'Défi'][recette.difficulte - 1] ?? 'Facile' }}</span>
-                        {% if faite %}<span class="est-faite">Déjà faite</span>{% endif %}
-                    </span>
-                    <span class="e-carte-recette__lien">Voir la recette <span aria-hidden="true">→</span></span>
-                </a>
-            </li>
-        {% endfor %}
-    </ul>
+    <div class="bloc zone-enfants" data-univers="enfants">
+        <div class="bloc__contenu">
+            <h1 class="b-titre b-titre--1">Choisis ta recette</h1>
+            <ul class="e-recettes" role="list">
+                {% for recette in recettes %}{{ include('enfants/_carte_recette.html.twig') }}{% endfor %}
+            </ul>
+        </div>
+    </div>
 {% endblock %}

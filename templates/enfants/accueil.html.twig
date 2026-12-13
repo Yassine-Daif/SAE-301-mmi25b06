@@ -1,26 +1,27 @@
 {#
-    Accueil de la zone enfants (maquette « Composition final DA », espace enfants) :
-    la mascotte salue, la carte d'étoiles, trois recettes et les autres coins de la zone.
+    Accueil de la zone enfants (maquette 02 V1) : la toque parle dans un bandeau citron, avec un bouton pour écouter,
+    puis trois recettes en grandes cartes. Une seule action par carte : choisir sa recette.
 #}
 {% extends 'layouts/site.html.twig' %}
-
 {% block univers %}enfants{% endblock %}
 
 {% block title %}Zone enfants{% endblock %}
 
 {% block contenu %}
-    <twig:Bloc:Enfant:Heros :titre="'Salut, ' ~ (profil_enfant ? profil_enfant.prenom : 'petit chef') ~ ' !'"
-        texte="Ici, on fait des desserts moins sucrés et c'est toi qui cuisines. Choisis ton atelier, gagne des étoiles et refais ta recette à la maison."
-        :bouton="{texte: 'Je choisis ma recette', href: path('app_enfants_recettes')}" />
-        <twig:Bloc:Enfant:CarteEtoiles :gagnees="min(profil_enfant ? profil_enfant.badgesObtenus|length : 0, 4)" :objectif="4" />
-    <twig:Bloc:Enfant:ChoisisDessert titre="Choisis ton dessert !" :nombre="3" />
-    <twig:Bloc:Vague haut="fond" bas="doree" />
-    <twig:Bloc:Adulte:TroisPoints univers="enfants" fond="doree" titre="Comment ça se passe ?" :points="[
-        {titre: 'Je mets mon tablier', texte: 'Un pâtissier t\'accueille. Tu as ton plan de travail rien qu\'à toi.'},
-        {titre: 'Je cuisine', texte: 'Tu pèses, tu mélanges, tu goûtes. Le pâtissier t\'aide si besoin.'},
-        {titre: 'Je repars avec', texte: 'Ton dessert, ta fiche recette et une nouvelle étoile !'},
-    ]" />
-    <twig:Bloc:Vague haut="doree" bas="fond" />
-    <twig:Bloc:Enfant:Tuiles />
-    <twig:Bloc:Enfant:MontreParents />
+    {% set prenom = profil_enfant ? profil_enfant.prenom : null %}
+    <div class="bloc zone-enfants" data-univers="enfants">
+        <div class="bloc__contenu">
+            <div class="e-accueil__bandeau">
+                <button type="button" class="toque-vivante e-accueil__toque" data-controller="toque-vivante" data-toque-vivante-svg-value="{{ asset('images/cz/logo-vivant.svg') }}" data-toque-vivante-humeur-value="ravi" data-action="toque-vivante#sauter" aria-label="La toque Chou'zy">
+                    <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+                </button>
+                <h1 class="e-accueil__question">On fait quoi aujourd'hui{{ prenom ? ', ' ~ prenom }} ?</h1>
+                <twig:Enfant:Ecouter :texte="'On fait quoi aujourd\'hui ? Choisis une recette !'" />
+            </div>
+            <ul class="e-recettes e-recettes--trois" role="list">
+                {% for recette in recettes %}{{ include('enfants/_carte_recette.html.twig') }}{% endfor %}
+            </ul>
+            <p class="e-accueil__suite"><twig:Enfant:Bouton :href="path('app_enfants_recettes')" ton="clair">Voir toutes les recettes</twig:Enfant:Bouton></p>
+        </div>
+    </div>
 {% endblock %}

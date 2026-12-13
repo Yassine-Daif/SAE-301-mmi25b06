@@ -1,26 +1,34 @@
-{% extends 'layouts/enfants.html.twig' %}
+{#
+    « Montre à tes parents » (maquette 02 V1) : l'enfant choisit l'atelier qui lui plaît, sans prix ni paiement.
+    Le bouton crée une demande dans l'espace parent : c'est le lien entre la zone enfants et la réservation.
+#}
+{% extends 'layouts/site.html.twig' %}
+{% block univers %}enfants{% endblock %}
 
-{% block title %}Les ateliers{% endblock %}
+{% block title %}Montre à tes parents{% endblock %}
 
 {% block contenu %}
-    <h1>Les ateliers à l'atelier Chou'zy</h1>
-    <p>Un atelier te plaît ? Montre-le à tes parents !</p>
-    <div class="grille">
-        {% for activite in activites %}
-            <div class="carte pile">
-                <span class="cadre-tartelette"><img src="{{ photo(activite) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
-                <strong>{{ activite.titre }}</strong>
-                <span>{{ activite.accroche }}</span>
-                {% if activite.ageMin %}<span class="texte-doux">À partir de {{ activite.ageMin }} ans</span>{% endif %}
-                {% if activite.id in demandees %}
-                    <span class="etiquette">Demande envoyée ✓</span>
-                {% else %}
-                    <form method="post" action="{{ path('app_enfants_demander', {id: activite.id}) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
-                        <button type="submit">Montre à tes parents</button>
-                    </form>
-                {% endif %}
-            </div>
-        {% endfor %}
+    <div class="bloc zone-enfants" data-univers="enfants">
+        <div class="bloc__contenu">
+            <h1 class="b-titre b-titre--2">Tu veux le faire avec un vrai chef ?</h1>
+            <ul class="e-ateliers" role="list">
+                {% for activite in activites %}
+                    <li class="e-atelier{{ activite.id in demandees ? ' e-atelier--demande' }}">
+                        <img src="{{ photo(activite) }}" alt="" width="400" height="260" loading="lazy">
+                        <h2>{{ activite.titre }}</h2>
+                        {% if activite.ageMin %}<p class="e-atelier__age">Dès {{ activite.ageMin }} ans</p>{% endif %}
+                        {% if activite.id in demandees %}
+                            <p class="e-atelier__envoye"><twig:Base:Icone nom="coche" /> Demande envoyée</p>
+                        {% else %}
+                            <form method="post" action="{{ path('app_enfants_demander', {id: activite.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
+                                <twig:Enfant:Bouton plein>Montre à tes parents</twig:Enfant:Bouton>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+            <p class="e-ateliers__note">Tes parents verront ta demande dans leur espace. Ils choisissent la date avec toi.</p>
+        </div>
     </div>
 {% endblock %}

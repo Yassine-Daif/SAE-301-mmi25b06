@@ -1,26 +1,33 @@
-{% extends 'layouts/enfants.html.twig' %}
+{#
+    Bravo (maquette 02 V1) : le badge gagné en grand, puis trois choix. Le bouton principal mène à « Montre à tes parents »,
+    car c'est lui qui peut amener l'enfant à l'atelier. La toque vivante saute de joie.
+#}
+{% extends 'layouts/site.html.twig' %}
+{% block univers %}enfants{% endblock %}
 
 {% block title %}Bravo !{% endblock %}
 
 {% block contenu %}
-    <div class="centre pile">
-        <button type="button" class="toque-vivante toque-vivante--bravo" data-controller="toque-vivante" data-toque-vivante-svg-value="{{ asset('images/cz/logo-vivant.svg') }}" data-toque-vivante-humeur-value="gourmand" data-action="toque-vivante#sauter" aria-label="La toque Chou'zy est fière de toi">
-            <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
-        </button>
-        <h1>Bravo{{ profil_enfant ? ' ' ~ profil_enfant.prenom }} !</h1>
-        <p>Tu as réussi : {{ recette.titre }}.</p>
-        {% if gagnes %}
-            <h2>Nouveau badge !</h2>
-            <ul class="badges">
-                {% for badge in gagnes %}<li class="carte"><span style="font-size:3rem" aria-hidden="true">{{ badge.icone }}</span><strong>{{ badge.nom }}</strong></li>{% endfor %}
-            </ul>
-        {% elseif not profil_enfant %}
-            <p class="texte-doux">Pour garder tes badges, un parent doit se connecter.</p>
-        {% endif %}
-        {% if recette.secretDuChef %}<p class="panneau"><strong>Le secret du chef :</strong> {{ recette.secretDuChef }}</p>{% endif %}
-        <p class="ligne" style="justify-content:center">
-            <a class="bouton" href="{{ path('app_enfants_badges') }}">Mes badges</a>
-            <a class="bouton bouton-secondaire" href="{{ path('app_enfants_recettes') }}">Une autre recette</a>
-        </p>
+    <div class="bloc zone-enfants e-bravo" data-univers="enfants">
+        <div class="bloc__contenu">
+            <span class="e-bravo__etoile e-bravo__etoile--1" aria-hidden="true">★</span><span class="e-bravo__etoile e-bravo__etoile--2" aria-hidden="true">★</span><span class="e-bravo__etoile e-bravo__etoile--3" aria-hidden="true">★</span>
+            <button type="button" class="toque-vivante toque-vivante--bravo" data-controller="toque-vivante" data-toque-vivante-svg-value="{{ asset('images/cz/logo-vivant.svg') }}" data-toque-vivante-humeur-value="gourmand" data-action="toque-vivante#sauter" aria-label="La toque Chou'zy est fière de toi">
+                <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+            </button>
+            <h1 class="b-titre b-titre--1">Bravo{{ profil_enfant ? ' ' ~ profil_enfant.prenom }} !</h1>
+            {% if gagnes %}
+                <p class="b-chapeau">Tu as gagné le badge {% for badge in gagnes %}« {{ badge.nom }} »{{ not loop.last ? ' et ' }}{% endfor %}</p>
+                <ul class="e-bravo__badges" role="list">{% for badge in gagnes %}<li><span class="medaillon-badge" aria-hidden="true">{{ badge.icone }}</span></li>{% endfor %}</ul>
+            {% else %}
+                <p class="b-chapeau">Tu as réussi : {{ recette.titre }}.</p>
+                {% if not profil_enfant %}<p class="e-bravo__note">Pour garder tes badges, un parent doit se connecter.</p>{% endif %}
+            {% endif %}
+            {% if recette.secretDuChef %}<p class="e-bravo__secret"><strong>Le secret du chef :</strong> {{ recette.secretDuChef }}</p>{% endif %}
+            <div class="e-bravo__actions">
+                <twig:Enfant:Bouton :href="path('app_enfants_ateliers')" nappage>Montre à tes parents</twig:Enfant:Bouton>
+                <twig:Enfant:Bouton :href="path('app_enfants_badges')" ton="clair">Mes badges</twig:Enfant:Bouton>
+                <twig:Enfant:Bouton :href="path('app_enfants_recettes')" ton="clair">Autre recette</twig:Enfant:Bouton>
+            </div>
+        </div>
     </div>
 {% endblock %}

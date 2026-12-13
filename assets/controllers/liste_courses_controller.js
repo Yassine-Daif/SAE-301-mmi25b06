@@ -2,7 +2,7 @@ import { Controller } from '@hotwired/stimulus';
 
 /* Liste de courses (labo vol. 1 de Lilian) : rature en vague dessinée à la largeur du texte, compteur, barre et « Tout est prêt ! ». */
 export default class extends Controller {
-    static targets = ['compte', 'barre', 'pret'];
+    static targets = ['compte', 'barre', 'pret', 'reste'];
 
     connect() {
         this.ratures();
@@ -35,5 +35,10 @@ export default class extends Controller {
         this.compteTarget.textContent = `${n} sur ${cases.length}`;
         this.barreTarget.style.width = `${(n / cases.length) * 100}%`;
         this.pretTarget.classList.toggle('est-visible', n === cases.length);
+        // Bouton « C'est parti ! » de la maquette 02 : il dit ce qu'il reste à préparer, sans bloquer l'enfant.
+        if (this.hasResteTarget) {
+            const reste = cases.length - n;
+            this.resteTarget.textContent = reste ? ` (encore ${reste} chose${reste > 1 ? 's' : ''})` : '';
+        }
     }
 }

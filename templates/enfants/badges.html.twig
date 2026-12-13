@@ -1,26 +1,35 @@
 {#
-    Collection de badges (maquette « Mes badges ») : les badges gagnés sont des médaillons citron,
-    les autres restent cachés derrière un « ? » avec un indice, pour donner envie de revenir.
+    Collection de badges (maquette 02 « Mes badges ») : les badges gagnés sont des médaillons citron,
+    les autres restent cachés derrière un « ? » avec un indice. En bas, la rangée d'étoiles montre le chemin parcouru.
 #}
-{% extends 'layouts/enfants.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
+{% block univers %}enfants{% endblock %}
 
 {% block title %}Mes badges{% endblock %}
 
 {% block contenu %}
     {% set gagnes = badges|filter(b => profil_enfant and profil_enfant.aLeBadge(b))|length %}
-    <div class="entete-section">
-        <h1>Ma collection</h1>
-        <span class="pastille pastille-citron">{{ gagnes }} badge{{ gagnes > 1 ? 's' }} sur {{ badges|length }}</span>
+    <div class="bloc zone-enfants" data-univers="enfants">
+        <div class="bloc__contenu">
+            <div class="e-badges__entete">
+                <h1 class="b-titre b-titre--2">Ma collection</h1>
+                <span class="e-badges__compte">{{ gagnes }} badge{{ gagnes > 1 ? 's' }} sur {{ badges|length }}</span>
+            </div>
+            {% if not profil_enfant %}<p class="e-bravo__note">Sans compte, tes badges ne sont pas gardés.</p>{% endif %}
+            <ul class="collection" role="list">
+                {% for badge in badges %}
+                    {% set obtenu = profil_enfant and profil_enfant.aLeBadge(badge) %}
+                    <li class="{{ obtenu ? 'gagne' : 'cache' }}" style="--i: {{ loop.index0 }}">
+                        <span class="medaillon-badge" aria-hidden="true">{{ obtenu ? badge.icone : '?' }}</span>
+                        <strong>{{ obtenu ? badge.nom : (badge.indice ?? badge.description) }}</strong>
+                        {% if obtenu %}<span class="b-cache">Gagné</span>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="e-badges__etoiles">
+                <p><span>Mes étoiles</span><strong>{{ gagnes }} badge{{ gagnes > 1 ? 's' }} sur {{ badges|length }}</strong></p>
+                <ol aria-hidden="true">{% for b in badges %}<li class="{{ loop.index <= gagnes ? 'pleine' }}">★</li>{% endfor %}</ol>
+            </div>
+        </div>
     </div>
-    {% if not profil_enfant %}<p class="texte-doux">Sans compte, tes badges ne sont pas gardés.</p>{% endif %}
-    <ul class="collection">
-        {% for badge in badges %}
-            {% set obtenu = profil_enfant and profil_enfant.aLeBadge(badge) %}
-            <li class="{{ obtenu ? 'gagne' : 'cache' }}" style="--i: {{ loop.index0 }}">
-                <span class="medaillon-badge" aria-hidden="true">{{ obtenu ? badge.icone : '?' }}</span>
-                <strong>{{ badge.nom }}</strong>
-                <span class="texte-doux">{{ obtenu ? 'Gagné !' : badge.indice ?? badge.description }}</span>
-            </li>
-        {% endfor %}
-    </ul>
 {% endblock %}

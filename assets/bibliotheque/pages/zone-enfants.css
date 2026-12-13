@@ -1,0 +1,106 @@
+/* Zone enfants (maquettes 02) : pensée pour la tablette en paysage. Textes de 22 px, titres de 34 px, boutons de 64 px, une action principale par écran. */
+.zone-enfants { --bloc-espace: var(--e-6); font-size: 1.375rem; }
+.zone-enfants .b-titre { margin: 0 0 var(--e-5); }
+.zone-enfants .e-bouton { min-height: 64px; }
+
+/* Accueil : bandeau citron où la toque parle. */
+.e-accueil__bandeau { display: flex; align-items: center; gap: var(--e-5); padding: var(--e-4) var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-citron); box-shadow: var(--f-ombre); }
+.e-accueil__toque { flex: none; width: 110px; padding: 0; cursor: pointer; }
+.e-accueil__toque img, .e-accueil__toque svg { display: block; width: 100%; height: auto; }
+.e-accueil__question { flex: 1; margin: 0; padding: var(--e-3) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font: var(--t-graisse-titre) var(--t-2xl) / 1.15 var(--t-police-titre); }
+.e-recettes--trois { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--e-7); }
+.e-accueil__suite { margin: var(--e-3) 0 0; }
+
+/* Matériel : photo à gauche, grandes cases à droite. */
+.e-recette { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e-7); align-items: start; }
+.e-recette__photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); }
+.e-recette__nom { margin: var(--e-4) 0 var(--e-1); font: var(--t-graisse-titre) var(--t-2xl) / 1.1 var(--t-police-titre); }
+.e-recette__infos { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; }
+.e-recette__infos span, .e-cuisine__ingredients li { padding: .2em .8em; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font-size: var(--t-s); font-weight: 700; }
+.e-recette__duo { margin: 0 0 var(--e-3); font-weight: 700; }
+.e-recette .e-courses { display: grid; gap: var(--e-4); }
+.e-recette .e-courses__liste { display: grid; gap: var(--e-3); margin: 0; padding: 0; }
+.e-recette .e-courses__liste label { min-height: 56px; padding: var(--e-2) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); }
+
+/* Étape : barre du haut, image à gauche, consigne à droite. */
+.e-cuisine__haut { display: flex; align-items: center; gap: var(--e-5); margin-bottom: var(--e-5); }
+.e-cuisine__haut .e-pas { flex: 1; }
+.e-cuisine__quitter { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 48px; padding: 0 var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font-size: var(--t-m); font-weight: 700; text-decoration: none; }
+.e-cuisine__numero { padding: .3em .9em; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-citron); font-size: var(--t-s); font-weight: 700; white-space: nowrap; }
+.e-cuisine__corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-7); align-items: start; }
+.e-cuisine__image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); }
+.e-cuisine__consigne { display: grid; gap: var(--e-4); }
+.e-cuisine__texte { margin: 0; font: var(--t-graisse-titre) clamp(1.8rem, 3.2vw, 2.6rem) / 1.15 var(--t-police-titre); }
+.e-cuisine__aide { margin: 0; padding: var(--e-2) var(--e-4); border-radius: var(--f-rayon-m); background: var(--cz-citron); font-weight: 700; }
+.e-cuisine__ecouter { display: flex; align-items: center; gap: var(--e-3); font-weight: 700; }
+.e-cuisine__ingredients { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
+.e-cuisine__secret { border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-citron); }
+.e-cuisine__secret summary { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-3) var(--e-4); font-weight: 700; cursor: pointer; }
+.e-cuisine__secret p { margin: 0; padding: 0 var(--e-4) var(--e-3); }
+.e-cuisine__actions { display: grid; gap: var(--e-3); margin-top: var(--e-2); }
+.e-cuisine__avant { display: inline-flex; align-items: center; gap: var(--e-2); justify-self: start; color: var(--cz-chocolat-lait); font-size: var(--t-m); }
+.e-cuisine__parent { margin: var(--e-6) 0 0; padding: var(--e-3) var(--e-5); border-radius: var(--f-rayon-m); background: var(--cz-citron); font-size: var(--t-m); }
+
+/* Bravo : la toque et les étoiles fêtent la recette. */
+.e-bravo .bloc__contenu { position: relative; max-width: 900px; text-align: center; }
+.e-bravo .toque-vivante--bravo { width: 220px; margin: 0 auto; }
+.e-bravo .b-chapeau { margin: 0 auto var(--e-4); }
+.e-bravo__etoile { position: absolute; color: var(--cz-citron); font-size: 3rem; -webkit-text-stroke: 2px var(--cz-chocolat-noir); animation: e-bravo-etoile 1.6s ease-in-out infinite alternate; }
+.e-bravo__etoile--1 { left: 6%; top: 8%; } .e-bravo__etoile--2 { right: 8%; top: 14%; animation-delay: -.6s; } .e-bravo__etoile--3 { left: 16%; bottom: 10%; animation-delay: -1.1s; font-size: 2rem; }
+@keyframes e-bravo-etoile { from { rotate: -12deg; scale: .9; } to { rotate: 12deg; scale: 1.1; } }
+.e-bravo__badges { display: flex; justify-content: center; gap: var(--e-4); margin: 0 0 var(--e-4); padding: 0; list-style: none; }
+.e-bravo__secret { max-width: 640px; margin: 0 auto var(--e-5); padding: var(--e-3) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); }
+.e-bravo__note { color: var(--r-texte-doux); }
+.e-bravo__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); }
+
+/* Médaillons de badges (bravo et collection). */
+.medaillon-badge { display: grid; place-items: center; width: 96px; aspect-ratio: 1; border: var(--f-contour); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--cz-citron), var(--cz-pate-doree) 70%); box-shadow: var(--f-ombre); font-size: 2.6rem; }
+.collection { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--e-6) var(--e-4); margin: var(--e-5) 0; padding: 0; list-style: none; }
+.collection li { display: grid; justify-items: center; gap: var(--e-2); text-align: center; font-size: var(--t-m); animation: e-badge-arrive .4s var(--m-ressort) calc(var(--i) * 40ms) both; }
+.collection .cache .medaillon-badge { border-style: dashed; background: var(--cz-fond); box-shadow: none; color: var(--cz-chocolat-lait); font: var(--t-graisse-titre) 2.4rem / 1 var(--t-police-titre); }
+.collection .cache strong { color: var(--r-texte-doux); font-weight: 500; font-size: var(--t-s); }
+.collection .gagne:hover .medaillon-badge { rotate: -8deg; scale: 1.06; }
+.collection .medaillon-badge { transition: rotate var(--m-normal) var(--m-ressort), scale var(--m-normal) var(--m-ressort); }
+@keyframes e-badge-arrive { from { opacity: 0; translate: 0 12px; } }
+.e-badges__entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-3); }
+.e-badges__compte { padding: .3em 1em; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-citron); font-size: var(--t-s); font-weight: 700; }
+.e-badges__etoiles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4); padding: var(--e-4) var(--e-5); border-radius: var(--f-rayon-l); background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
+.e-badges__etoiles p { display: grid; margin: 0; font-size: var(--t-m); }
+.e-badges__etoiles p span { color: var(--cz-citron); font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; }
+.e-badges__etoiles ol { display: flex; flex-wrap: wrap; gap: var(--e-1); margin: 0; padding: 0; list-style: none; color: rgb(255 251 240 / .3); font-size: 1.6rem; }
+.e-badges__etoiles .pleine { color: var(--cz-citron); }
+
+/* Montre à tes parents : trois cartes, un bouton chacune. */
+.e-ateliers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--e-5); margin: 0; padding: 0; list-style: none; }
+.e-atelier { display: grid; gap: var(--e-2); align-content: start; padding: var(--e-3); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.e-atelier img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-m); }
+.e-atelier h2 { margin: 0; font: var(--t-graisse-titre) var(--t-xl) / 1.15 var(--t-police-titre); }
+.e-atelier__age { margin: 0; font-size: var(--t-m); }
+.e-atelier__envoye { display: flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: 64px; margin: 0; border-radius: var(--f-rayon-m); background: var(--cz-citron); font-weight: 700; }
+.e-atelier--demande { box-shadow: none; }
+.e-ateliers__note { margin-top: var(--e-5); color: var(--r-texte-doux); font-size: var(--t-m); }
+
+/* Défi de la semaine. */
+.e-defisemaine { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: var(--e-7); align-items: start; }
+.e-defisemaine__photo { width: 100%; aspect-ratio: 6 / 7; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); }
+.e-defisemaine__dates { display: inline-block; margin: 0 0 var(--e-3); padding: .2em .9em; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-citron); font-size: var(--t-s); font-weight: 700; }
+.e-defisemaine__consigne { margin: 0 0 var(--e-4); }
+.e-defisemaine__astuce, .e-defisemaine__badge { display: flex; align-items: center; gap: var(--e-3); margin: 0 0 var(--e-3); padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); font-size: var(--t-m); }
+.e-defisemaine__actions { display: grid; gap: var(--e-3); max-width: 480px; margin-top: var(--e-5); }
+.e-defisemaine__autres { margin: var(--e-8) 0 var(--e-4); font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
+.e-defisemaine__tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-5); }
+
+/* Code parent : la fenêtre s'ouvre sur un voile chocolat. */
+.e-quitter { display: grid; place-items: center; min-height: 70vh; padding: var(--e-6) var(--e-4); background: rgb(59 26 13 / .55); }
+.e-quitter__fenetre { display: grid; justify-items: center; gap: var(--e-4); }
+.e-quitter__toque { width: 90px; margin-bottom: -40px; position: relative; z-index: 1; }
+.e-quitter .b-titre { margin: 0; color: var(--cz-blanc-creme); }
+.e-code__valider { justify-self: stretch; min-height: 48px; border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); font: 700 var(--t-m) / 1 var(--t-police-texte); cursor: pointer; }
+
+@media (max-width: 900px) {
+    .e-recettes--trois, .e-recette, .e-cuisine__corps, .e-defisemaine, .e-defisemaine__tuiles { grid-template-columns: 1fr; }
+    .e-accueil__bandeau { flex-wrap: wrap; justify-content: center; text-align: center; }
+    .e-cuisine__haut { flex-wrap: wrap; }
+    .e-cuisine__haut .e-pas { order: 3; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .e-bravo__etoile, .collection li { animation: none; } }

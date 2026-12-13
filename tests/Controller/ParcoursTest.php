@@ -123,7 +123,7 @@ final class ParcoursTest extends WebTestCase
 
         $this->client->request('GET', '/enfants/quitter');
         $this->client->submitForm('Valider', ['code' => '0000']);
-        self::assertSelectorTextContains('.message-error', 'pas le bon code');
+        self::assertSelectorTextContains('.e-code__erreur', 'pas le bon code');
         $this->client->submitForm('Valider', ['code' => '1234']);
         self::assertResponseRedirects('/espace');
 
@@ -145,7 +145,7 @@ final class ParcoursTest extends WebTestCase
         $this->client->followRedirect();
         self::assertSelectorTextContains('h1', 'Bravo '.$theo->getPrenom());
         if ($recette->getBadge()) {
-            self::assertSelectorTextContains('.badges', $recette->getBadge()->getNom());
+            self::assertSelectorTextContains('.e-bravo .b-chapeau', $recette->getBadge()->getNom());
         }
     }
 

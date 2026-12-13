@@ -15,5 +15,7 @@
         <button type="button" class="e-code__touche e-code__touche--zero" data-action="code-parent#taper" data-chiffre="0">0</button>
         <button type="button" class="e-code__touche e-code__touche--effacer" data-action="code-parent#effacer" aria-label="Effacer le dernier chiffre">Effacer</button>
     </div>
+    {# Le formulaire part tout seul au 4e chiffre ; le bouton sert au clavier et sans JavaScript. #}
+    <button type="submit" class="e-code__valider">Valider</button>
     <p class="b-cache" aria-live="polite" data-code-parent-target="annonce"></p>
 </form>
