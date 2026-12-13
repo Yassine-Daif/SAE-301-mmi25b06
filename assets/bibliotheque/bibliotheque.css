@@ -34,6 +34,7 @@
 @import url("./adultes/profil.css");
 @import url("./adultes/demande-enfant.css");
 @import url("./adultes/carte-cadeau.css");
+@import url("./adultes/ligne-atelier.css");
 @import url("./enfants/bouton.css");
 @import url("./enfants/onglet.css");
 @import url("./enfants/bulle.css");
@@ -60,6 +61,8 @@
 @import url("./blocs/contact.css");
 @import url("./blocs/portes.css");
 @import url("./blocs/formats.css");
+@import url("./pages/pages.css");
+@import url("./pages/heritage.css");
 @import url("./blocs/enfants.css");
 
 /* Mouvement réduit : les animations en boucle des anim-* s'arrêtent sur leur état de repos. */

@@ -183,7 +183,7 @@ final class ParcoursTest extends WebTestCase
         $this->client->submit($crawler->selectButton('Tout seul')->form());
         self::assertResponseRedirects('/enfants/recettes');
         $this->client->followRedirect();
-        self::assertSelectorTextContains('.interrupteur-mode [aria-pressed="true"]', 'Tout seul');
+        self::assertSelectorTextContains('.e-mode [aria-pressed="true"]', 'Tout seul');
 
         // L'accueil se souvient de la porte choisie.
         $this->client->request('GET', '/');

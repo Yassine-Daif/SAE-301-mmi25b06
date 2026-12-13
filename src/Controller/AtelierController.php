@@ -79,7 +79,12 @@ final class AtelierController extends AbstractController
         for ($i = 0; $i < 7; ++$i) {
             $jours[$lundi->modify("+$i days")->format('Y-m-d')] = [];
         }
+        // Grille « Quand êtes-vous libre ? » (maquette Créneaux V3) : des cases « jour-moment », ex. 2-soir pour mardi soir.
+        $libres = array_values(array_filter($request->query->all('libre'), static fn ($c) => \is_string($c) && preg_match('/^[1-7]-(matin|apres-midi|soir)$/', $c)));
         foreach ($creneaux->findEntre($lundi, $lundi->modify('+7 days'), $public) as $creneau) {
+            if ($libres && !\in_array($this->caseDe($creneau), $libres, true)) {
+                continue;
+            }
             $jours[$creneau->getDebut()->format('Y-m-d')][] = $creneau;
         }
 
@@ -88,6 +93,7 @@ final class AtelierController extends AbstractController
             'jours' => $jours,
             'publics' => Activite::PUBLICS,
             'public' => $public,
+            'libres' => $libres,
             'semaine_precedente' => $lundi < new \DateTimeImmutable('monday this week') ? null : $lundi->modify('-7 days'),
         ]);
     }
@@ -107,6 +113,14 @@ final class AtelierController extends AbstractController
         $valeur = $request->query->getString($nom);
 
         return \in_array($valeur, $valeurs, true) ? $valeur : null;
+    }
+
+    /** La case de la grille où tombe le début du créneau : jour de la semaine (1 = lundi) et moment de la journée. */
+    private function caseDe(Creneau $creneau): string
+    {
+        $heure = (int) $creneau->getDebut()->format('G');
+
+        return $creneau->getDebut()->format('N').'-'.($heure < 12 ? 'matin' : ($heure < 18 ? 'apres-midi' : 'soir'));
     }
 
     private function correspond(Creneau $creneau, string $quand): bool
