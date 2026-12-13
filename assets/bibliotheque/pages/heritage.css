@@ -157,4 +157,9 @@
     input, select, textarea { border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); }
     .etiquette { border: 1.5px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-creme); }
     table { background: var(--cz-blanc-creme); }
+    /* Menu du compte (planche « Espace parent ») : des pastilles, la page courante en chocolat. */
+    .menu-compte a { display: block; padding: var(--e-2) var(--e-3); border-radius: var(--f-rayon-m); text-decoration: none; font-weight: 600; }
+    .menu-compte a:hover { background: var(--cz-creme); }
+    .menu-compte a[aria-current="page"] { background: var(--r-action); color: var(--r-action-texte); }
+    .menu-compte .liste-simple > li { border: 0; padding: 0; }
 }

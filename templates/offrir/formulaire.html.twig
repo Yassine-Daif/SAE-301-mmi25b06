@@ -21,8 +21,10 @@
 
 {% block contenu %}
     <h1>Offrir un atelier</h1>
-    <p>La personne choisira elle-même son jour. Valable 1 an.</p>
-    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+    <p class="texte-doux">La personne choisira elle-même son jour. Valable 1 an.</p>
+    {# Maquette « Offrir un atelier V1 » : le formulaire à gauche, l'aperçu de la carte à droite, mis à jour pendant la saisie. #}
+    <div class="deux-colonnes" data-controller="apercu-cadeau">
+    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate', 'data-action': 'input->apercu-cadeau#maj change->apercu-cadeau#maj'}}) }}
         {{ form_errors(form) }}
         {{ _self.tuiles(form.tarif) }}
         {{ form_row(form.montantLibre) }}
@@ -32,4 +34,10 @@
         {{ form_row(form.emailDestinataire) }}
         <button type="submit" class="bouton-large">Continuer vers le paiement</button>
     {{ form_end(form) }}
+        <aside class="colonne-collante pile" aria-label="Aperçu de la carte">
+            <p class="texte-doux">Aperçu</p>
+            <div data-apercu-cadeau-target="carte"><twig:Adulte:CarteCadeau :centimes="4800" :pour="form.destinataire.vars.value ?: 'Sacha'" ton="creme" /></div>
+            <p class="texte-doux">Un atelier de pâtisserie chez Chou'zy, valable un an. Le code arrive après le paiement.</p>
+        </aside>
+    </div>
 {% endblock %}
