@@ -12,5 +12,5 @@
         <nav aria-labelledby="pied-infos"><h2 id="pied-infos">Infos</h2>
             <ul><li><a href="{{ path('app_contact') }}">Contact</a></li><li><a href="{{ path('app_accessibilite') }}">Accessibilité</a></li><li><a href="{{ path('app_confort') }}">Mode confort</a></li><li><a href="{{ path('app_mentions_legales') }}">Mentions légales</a></li><li><a href="{{ path('app_confidentialite') }}">Confidentialité</a></li></ul></nav>
     </div>
-    <div class="a-pied__bas"><span>© {{ 'now'|date('Y') }} Chou'zy</span><span>Pâtisserie healthy, à Troyes</span></div>
+    <div class="a-pied__bas"><span>© {{ 'now'|date('Y') }} Chou'zy</span><button type="button" class="oeuf" data-controller="explosion" data-action="explosion#exploser" aria-label="Un chou à la crème. Attention, il est très rempli."><img src="{{ asset('images/cz/p-chou.svg') }}" alt="" width="34" height="34"></button><span>Pâtisserie healthy, à Troyes</span></div>
 </footer>

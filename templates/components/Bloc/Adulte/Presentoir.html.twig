@@ -3,20 +3,21 @@
     Carrousel présentoir (labo vol. 3 de Lilian) : douze pâtisseries en anneau. On le fait tourner en glissant,
     avec les flèches ou au clavier ; la pâtisserie de devant sautille et donne son nom. Sans JavaScript, la liste reste lisible.
 #}
-{% props surtitre = 'La vitrine', titre = 'Ce qu\'on fait à l\'atelier' %}
-{% set patisseries = [
-    ['eclair', 'L\'éclair chocolat', 'Crème légère, un quart de sucre en moins'],
-    ['chou', 'Le chou à la crème', 'Pâte à choux et chantilly vanille'],
-    ['tartelette', 'La tartelette aux fruits', 'Sablé, crème et fruits de saison'],
-    ['macaron-rose', 'Le macaron framboise', 'Coque framboise, ganache blanche'],
-    ['cookie', 'Le cookie', 'Pépites de chocolat noir, sucre complet'],
-    ['madeleine', 'La madeleine', 'Miel de Champagne et zeste de citron'],
-    ['croissant', 'Le croissant', 'Pur beurre, le goûter du dimanche'],
-    ['cupcake', 'Le cupcake', 'Crème fouettée et framboise'],
-    ['gateau', 'Le fraisier chocolat', 'Biscuit, crème et coulis de fraise'],
-    ['cannele', 'Le cannelé', 'Caramélisé dehors, fondant dedans'],
-    ['tarte-citron', 'La tarte citron', 'Meringue toastée, citron de saison'],
-    ['millefeuille', 'Le mille-feuille', 'Feuilletage et crème vanille'],
+{% props surtitre = 'La vitrine', titre = 'Ce qu\'on fait à l\'atelier', pieces = null %}
+{# pieces : liste de [image (chemin d'asset), nom, description] ; par défaut les douze pâtisseries de la DA. #}
+{% set patisseries = pieces ?? [
+    ['images/cz/p-eclair.svg', 'L\'éclair chocolat', 'Crème légère, un quart de sucre en moins'],
+    ['images/cz/p-chou.svg', 'Le chou à la crème', 'Pâte à choux et chantilly vanille'],
+    ['images/cz/p-tartelette.svg', 'La tartelette aux fruits', 'Sablé, crème et fruits de saison'],
+    ['images/cz/p-macaron-rose.svg', 'Le macaron framboise', 'Coque framboise, ganache blanche'],
+    ['images/cz/p-cookie.svg', 'Le cookie', 'Pépites de chocolat noir, sucre complet'],
+    ['images/cz/p-madeleine.svg', 'La madeleine', 'Miel de Champagne et zeste de citron'],
+    ['images/cz/p-croissant.svg', 'Le croissant', 'Pur beurre, le goûter du dimanche'],
+    ['images/cz/p-cupcake.svg', 'Le cupcake', 'Crème fouettée et framboise'],
+    ['images/cz/p-gateau.svg', 'Le fraisier chocolat', 'Biscuit, crème et coulis de fraise'],
+    ['images/cz/p-cannele.svg', 'Le cannelé', 'Caramélisé dehors, fondant dedans'],
+    ['images/cz/p-tarte-citron.svg', 'La tarte citron', 'Meringue toastée, citron de saison'],
+    ['images/cz/p-millefeuille.svg', 'Le mille-feuille', 'Feuilletage et crème vanille'],
 ] %}
 <section class="bloc">
     <div class="bloc__contenu">
@@ -25,7 +26,7 @@
             data-action="keydown->presentoir#clavier pointerdown->presentoir#saisir pointermove->presentoir#glisser pointerup->presentoir#lacher pointercancel->presentoir#lacher pointerenter->presentoir#survol pointerleave->presentoir#quitter">
             <ul class="a-presentoir__anneau" data-presentoir-target="anneau">
                 {% for p in patisseries %}
-                    <li data-presentoir-target="piece" data-nom="{{ p[1] }}" data-texte="{{ p[2] }}"><img src="{{ asset('images/cz/p-' ~ p[0] ~ '.svg') }}" alt="{{ p[1] }}" width="150" height="150"></li>
+                    <li data-presentoir-target="piece" data-nom="{{ p[1] }}" data-texte="{{ p[2] }}"><img src="{{ asset(p[0]) }}" alt="{{ p[1] }}" width="150" height="150"></li>
                 {% endfor %}
             </ul>
             <svg class="a-presentoir__plat" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="400" cy="58" rx="390" ry="44"/><ellipse class="filet" cx="400" cy="52" rx="330" ry="30"/></svg>

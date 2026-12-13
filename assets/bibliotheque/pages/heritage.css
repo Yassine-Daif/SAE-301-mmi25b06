@@ -163,4 +163,7 @@
     .menu-compte a[aria-current="page"] { background: var(--r-action); color: var(--r-action-texte); }
     .menu-compte .liste-simple > li { border: 0; padding: 0; }
     .toque-vivante { border: 0; box-shadow: none; background: none; }
+    .oeuf, .a-presentoir__fleche { box-shadow: none; }
+    .a-presentoir__fleche { box-shadow: 3px 3px 0 var(--cz-chocolat-noir); border: 3px solid var(--cz-chocolat-noir); background: var(--cz-blanc-creme); color: var(--r-texte); }
+    .oeuf { border: 0; background: none; }
 }

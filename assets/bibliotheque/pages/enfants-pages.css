@@ -117,3 +117,11 @@
 .a-presentoir__fleche--g { left: 18px; } .a-presentoir__fleche--d { right: 18px; }
 .a-presentoir:not(.est-anime) .a-presentoir__plat, .a-presentoir:not(.est-anime) .a-presentoir__fleche { display: none; }
 @media (max-width: 560px) { .a-presentoir { min-height: 360px; } .a-presentoir.est-anime li { width: 104px; height: 104px; } .a-presentoir__plat { bottom: 84px; } }
+
+/* Easter eggs : une pâtisserie discrète dans le pied de page, un présentoir replié en bas de la boutique. */
+.oeuf { padding: 0; border: 0; background: none; cursor: pointer; opacity: .85; transition: opacity .2s, rotate .3s var(--m-ressort); }
+.oeuf:hover, .oeuf:focus-visible { opacity: 1; rotate: -10deg; }
+.oeuf img { display: block; }
+.oeuf-presentoir { margin-top: var(--e-7); }
+.oeuf-presentoir > summary { display: inline-flex; align-items: center; gap: var(--e-2); font-weight: 700; color: var(--r-texte-doux); cursor: pointer; list-style: none; }
+.oeuf-presentoir > summary::-webkit-details-marker { display: none; }
