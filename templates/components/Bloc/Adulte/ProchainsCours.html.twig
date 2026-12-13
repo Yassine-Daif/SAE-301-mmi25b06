@@ -1,10 +1,18 @@
 {# <twig:Bloc:Adulte:ProchainsCours titre="Les prochains cours" :nombre="3" />  Données réelles : prochains créneaux ouverts. #}
-{% props titre = 'Les prochains cours', surtitre = null, nombre = 3, fond = null %}
+{% props titre = 'Les prochains cours', surtitre = null, nombre = 3, fond = null, lignes = false %}
 {% set creneaux = bloc_donnees('prochains_cours', nombre) %}
 <section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
     <div class="bloc__contenu">
         <div class="bloc__entete"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre><twig:Base:Lien :href="path('app_creneaux')" fleche>Tout le calendrier</twig:Base:Lien></div>
-        {% if creneaux %}
+        {% if creneaux and lignes %}
+            <div class="bloc-lignes">
+                {% for c in creneaux %}
+                    {% set a = c.activite %}
+                    <twig:Adulte:LigneCreneau :date="c.debut" :atelier="a.titre" :href="path('app_atelier', {slug: a.slug})" :heure="c.debut|date('G \\h i')|replace({' 00': ''}) ~ ' – ' ~ c.fin|date('G \\h i')|replace({' 00': ''})"
+                        :public="a.publicLibelle" :restantes="c.placesRestantes" :total="c.capacite" :reserver="path('app_atelier', {slug: a.slug})" />
+                {% endfor %}
+            </div>
+        {% elseif creneaux %}
             <div class="bloc__grille">
                 {% for c in creneaux %}
                     {% set a = c.activite %}

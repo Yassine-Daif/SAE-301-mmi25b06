@@ -1,11 +1,30 @@
 /* Blocs de page : une section pleine largeur, un fond, un contenu centré. Les blocs s'empilent dans le constructeur. */
+/* Les attributs width et height réservent la place ; la hauteur suit ensuite la largeur réelle. */
+img { max-width: 100%; height: auto; }
 .bloc { padding: var(--bloc-espace, var(--e-8)) var(--e-5); overflow-x: clip; background: var(--bloc-fond, transparent); color: var(--r-texte); }
 .bloc__contenu { max-width: var(--largeur-max); margin: 0 auto; }
 .bloc__entete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e-3) var(--e-5); margin-bottom: var(--e-6); }
 .bloc__entete .b-titre { margin: 0; }
+.bloc__entete--centre { justify-content: center; text-align: center; }
+:root { --bloc-fond-fond: var(--cz-fond); --bloc-fond-creme: var(--cz-creme-claire); --bloc-fond-pate: var(--cz-pate); --bloc-fond-burly: var(--cz-burlywood); --bloc-fond-doree: var(--cz-pate-doree); --bloc-fond-chocolat: var(--cz-chocolat-lait); --bloc-fond-nuit: var(--cz-chocolat-noir); }
 .bloc--creme { --bloc-fond: var(--cz-blanc-creme); }
 .bloc--pate { --bloc-fond: var(--cz-pate); }
+.bloc--burly { --bloc-fond: var(--cz-burlywood); }
+.bloc--doree { --bloc-fond: var(--cz-pate-doree); }
+.bloc--fond { --bloc-fond: var(--cz-fond); }
+.bloc--creme-claire { --bloc-fond: var(--cz-creme-claire); }
+/* Vague entre deux blocs : deux nappages superposés, le plus clair en transparence. */
+.bloc-vague { position: relative; height: 56px; background: var(--vague-haut); }
+.bloc-vague::before, .bloc-vague::after { content: ""; position: absolute; inset: 0; background: var(--vague-bas);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C30 10 50 10 80 26 S130 44 160 28 S210 8 240 30 V56 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 240px 100%; }
+.bloc-vague::before { opacity: .45; translate: -70px -12px; }
 .bloc--serre { --bloc-espace: var(--e-6); }
 .bloc__grille { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 .bloc__vide { padding: var(--e-6); border: 2px dashed var(--r-contour); border-radius: var(--f-rayon-m); text-align: center; color: var(--r-texte-doux); }
 @media (max-width: 600px) { .bloc { --bloc-espace: var(--e-7); padding-inline: var(--e-4); } }
+.bloc-lignes { display: grid; gap: var(--e-3); }
+/* Lien d'évitement du squelette commun : caché tant qu'il n'a pas le focus clavier. */
+.lien-evitement { position: absolute; left: var(--e-3); top: -100px; z-index: 100; padding: var(--e-2) var(--e-4); border-radius: var(--f-rayon-m); background: var(--r-action); color: var(--r-action-texte); }
+.lien-evitement:focus { top: var(--e-3); }
+.b-titre-groupe > .b-surtitre { display: block; margin-bottom: var(--e-2); }
+.b-titre-groupe > .b-titre { margin: 0; }

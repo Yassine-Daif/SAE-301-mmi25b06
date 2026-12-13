@@ -1,16 +1,19 @@
-{# <twig:Bloc:Adulte:Portes />  Accueil commun : porte enfants (style enfants) et porte adultes. Textes réglables. #}
-{% props titreEnfants = 'Les petits chefs', texteEnfants = 'Recettes en images, défis, badges et ateliers dès 4 ans.', titreAdultes = 'Entre grands', texteAdultes = 'Cours de pâtisserie healthy, ateliers en duo et cartes cadeaux.' %}
-<section class="bloc bloc--serre" data-univers="adultes">
-    <div class="bloc__contenu bloc-portes">
-        <a class="bloc-porte bloc-porte--enfants" href="{{ path('app_enfants') }}" data-univers="enfants">
-            <img src="{{ asset('images/cz/ph-enfant-toque.jpg') }}" alt="" width="800" height="600" loading="lazy">
-            <span class="bloc-porte__titre">{{ titreEnfants }}</span><span class="bloc-porte__texte">{{ texteEnfants }}</span>
-            <span class="bloc-porte__appel">J'entre <twig:Base:Icone nom="fleche-droite" /></span>
-        </a>
-        <a class="bloc-porte bloc-porte--adultes" href="{{ path('app_entre_grands') }}">
-            <img src="{{ asset('images/cz/ph-entremets-pecan.jpg') }}" alt="" width="800" height="600" loading="lazy">
-            <span class="bloc-porte__titre">{{ titreAdultes }}</span><span class="bloc-porte__texte">{{ texteAdultes }}</span>
-            <span class="bloc-porte__appel">Découvrir <twig:Base:Icone nom="fleche-droite" /></span>
-        </a>
+{# <twig:Bloc:Adulte:Portes />  Accueil commun (planche DA) : la porte enfants, carte citron avec la mascotte ; la porte adultes, carte photo. Textes réglables. #}
+{% props titre = 'Choisis ta porte', surtitre = 'Pour qui ?', titreEnfants = 'Je suis un apprenti pâtissier', texteEnfants = 'Je cuisine, je goûte et je gagne des étoiles !', titreAdultes = 'Je cuisine entre grands', texteAdultes = 'Des cours de 3 heures pour maîtriser les classiques avec moins de sucre : éclairs, tartes, entremets.', fond = 'burly' %}
+<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu">
+        <div class="bloc__entete bloc__entete--centre"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre></div>
+        <div class="bloc-portes">
+            <a class="bloc-porte bloc-porte--enfants" href="{{ path('app_enfants') }}" data-univers="enfants">
+                <img class="bloc-porte__mascotte" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="150" height="150">
+                <span class="bloc-porte__titre">{{ titreEnfants }}</span><span class="bloc-porte__texte">{{ texteEnfants }}</span>
+                <span class="bloc-porte__appel">C'est parti !</span>
+            </a>
+            <a class="bloc-porte bloc-porte--adultes" href="{{ path('app_entre_grands') }}">
+                <img class="bloc-porte__photo" src="{{ asset('images/cz/ph-eclairs.jpg') }}" alt="" width="800" height="500" loading="lazy">
+                <span class="bloc-porte__titre">{{ titreAdultes }}</span><span class="bloc-porte__texte">{{ texteAdultes }}</span>
+                <span class="bloc-porte__appel">Voir les cours adultes</span>
+            </a>
+        </div>
     </div>
 </section>

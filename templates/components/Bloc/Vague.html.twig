@@ -1,0 +1,3 @@
+{# <twig:Bloc:Vague haut="fond" bas="burly" />  Nappage qui ondule entre deux blocs (élément graphique de la DA). haut et bas : fonds des blocs voisins. #}
+{% props haut = 'fond', bas = 'fond' %}
+<div class="bloc-vague" style="--vague-haut: var(--bloc-fond-{{ haut }}); --vague-bas: var(--bloc-fond-{{ bas }})" aria-hidden="true"></div>

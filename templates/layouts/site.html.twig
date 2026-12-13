@@ -1,0 +1,24 @@
+{#
+    Gabarit des pages refaites avec la bibliothèque de composants (lot 3).
+    Il charge la bibliothèque au lieu de l'ancien style, et pose l'en-tête et le pied de l'univers.
+    Les pages remplissent le bloc « contenu » avec des blocs pleine largeur (<twig:Bloc:…>).
+#}
+{% extends 'base.html.twig' %}
+
+{% block importmap %}{{ importmap('bibliotheque') }}{% endblock %}
+
+{% block entete %}
+    {% if block('univers') == 'enfants' %}
+        <twig:Enfant:Entete :courante="app.request.attributes.get('_route')" />
+    {% else %}
+        <twig:Adulte:Entete :courante="app.request.attributes.get('_route')" :connecte="app.user is not null" :confort="reglages_confort.actif" />
+    {% endif %}
+{% endblock %}
+
+{% block principal %}
+    {% set messages = include('partials/_messages.html.twig') %}
+    {% if messages|trim %}<div class="bloc bloc--serre"><div class="bloc__contenu">{{ messages }}</div></div>{% endif %}
+    {% block contenu %}{% endblock %}
+{% endblock %}
+
+{% block pied %}<twig:Adulte:Pied />{% endblock %}

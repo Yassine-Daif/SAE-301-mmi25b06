@@ -1,0 +1,24 @@
+{# <twig:Bloc:Adulte:Formats />  Les trois formats d'atelier (planche accueil) : photo, étiquette, texte et lien vers les dates du format. #}
+{% props titre = 'Trois façons de cuisiner', surtitre = 'Nos formats', fond = null %}
+<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu">
+        <div class="bloc__entete"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre><twig:Base:Lien :href="path('app_ateliers')" fleche>Tous les ateliers</twig:Base:Lien></div>
+        <div class="bloc__grille bloc-formats">
+            {% for f in [
+                {public: 'enfant_6_11', etiquette: '6 à 11 ans · 1 h 30', titre: 'Apprentis', texte: 'Les enfants cuisinent seuls avec un pâtissier. Les parents reviennent pour la dégustation.', photo: 'ph-fondant-framboise'},
+                {public: 'duo_4_5', etiquette: 'Dès 4 ans · en duo', titre: 'Duo parent enfant', texte: 'Un moment à deux, du tablier jusqu\'à la verrine. Chacun a son rôle.', photo: 'ph-verrines-fraise'},
+                {public: 'adulte', etiquette: 'Entre grands · 3 h', titre: 'Cours adulte', texte: 'Pâte sablée, crème légère, fruits de saison. On apprend le geste juste.', photo: 'ph-tarte-pommes'},
+            ] %}
+                <a class="bloc-format" href="{{ path('app_ateliers', {public: f.public}) }}">
+                    <img src="{{ asset('images/cz/' ~ f.photo ~ '.jpg') }}" alt="" width="600" height="400" loading="lazy">
+                    <span class="bloc-format__corps">
+                        <twig:Adulte:Etiquette ton="{{ loop.index == 3 ? 'neutre' : 'accent' }}">{{ f.etiquette }}</twig:Adulte:Etiquette>
+                        <span class="bloc-format__titre">{{ f.titre }}</span>
+                        <span class="bloc-format__texte">{{ f.texte }}</span>
+                        <span class="bloc-format__lien">Voir les dates <twig:Base:Icone nom="fleche-droite" /></span>
+                    </span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
