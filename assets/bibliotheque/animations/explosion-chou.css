@@ -1,0 +1,5 @@
+/* anim-explosion-chou : au clic, une gerbe de petits choux à la crème jaillit, tourne et retombe avec la pesanteur. */
+.anim-explosion { position: relative; display: inline-block; }
+.anim-explosion__morceau { position: fixed; left: 0; top: 0; z-index: var(--z-dialogue); pointer-events: none; will-change: transform; }
+.anim-explosion__chou { width: var(--t); aspect-ratio: 1.15; border: 2px solid var(--cz-chocolat-noir); border-radius: 50% 50% 42% 42%; background: radial-gradient(circle at 50% 85%, var(--cz-blanc-creme) 0 32%, transparent 33%), radial-gradient(circle at 35% 30%, #F2C27A, var(--cz-pate-doree)); }
+.anim-explosion__carre { width: var(--t); height: calc(var(--t) * .8); border: 2px solid #2B170D; border-radius: 3px; background: linear-gradient(135deg, var(--cz-chocolat-lait) 0 50%, var(--cz-chocolat-noir) 50%); box-shadow: inset 2px 2px 0 rgb(255 255 255 / .18); }

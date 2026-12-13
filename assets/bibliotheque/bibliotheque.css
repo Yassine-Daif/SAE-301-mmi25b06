@@ -56,3 +56,14 @@
 @import url("./enfants/profil.css");
 @import url("./enfants/code-parent.css");
 @import url("./enfants/entete.css");
+@import url("./animations/toque-vivante.css");
+@import url("./animations/lettres-pate.css");
+@import url("./animations/titre-fond.css");
+@import url("./animations/bouton-nappage.css");
+@import url("./animations/bouton-glace.css");
+@import url("./animations/bouton-eclaboussure.css");
+@import url("./animations/champ-tentacule.css");
+@import url("./animations/explosion-chou.css");
+@import url("./animations/vague.css");
+@import url("./animations/nappage-coule.css");
+@import url("./animations/note.css");

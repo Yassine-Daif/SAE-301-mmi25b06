@@ -1,0 +1,14 @@
+/* anim-bouton-nappage : au survol, un nappage chocolat descend sur le bouton crème, avec un bord en vagues douces. */
+.anim-nappage { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: var(--f-cible); padding: var(--e-3) var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); color: var(--r-texte); box-shadow: var(--f-ombre); font: 700 var(--t-m) / 1.2 var(--t-police-texte); text-decoration: none; cursor: pointer; transition: color var(--m-normal) var(--m-sortie) .05s; }
+.anim-nappage::before {
+    content: ""; position: absolute; z-index: -1; inset: -2px -2px auto;
+    height: calc(100% + 14px);
+    background: var(--cz-chocolat-lait);
+    -webkit-mask: radial-gradient(9px at 50% calc(100% - 9px), #000 98%, #0000) 0 0 / 18px 100%, linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat;
+    mask: radial-gradient(9px at 50% calc(100% - 9px), #000 98%, #0000) 0 0 / 18px 100%, linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat;
+    translate: 0 -105%;
+    transition: translate var(--m-lent) var(--m-sortie);
+}
+.anim-nappage:hover, .anim-nappage:focus-visible { color: var(--cz-blanc-creme); }
+.anim-nappage:hover::before, .anim-nappage:focus-visible::before { translate: 0 0; }
+.anim-nappage:active { translate: 3px 3px; box-shadow: none; }

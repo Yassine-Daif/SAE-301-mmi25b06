@@ -1,0 +1,15 @@
+/* anim-note : noter de 1 à 5 avec des choux. Les choux se remplissent de crème au survol ; le choisi saute. Vrais boutons radio. */
+.anim-note { margin: 0; padding: 0; border: 0; }
+.anim-note legend { margin-bottom: var(--e-2); padding: 0; font-weight: 700; }
+.anim-note__choix { display: inline-flex; flex-direction: row-reverse; gap: var(--e-1); }
+.anim-note input { position: absolute; opacity: 0; }
+.anim-note label { cursor: pointer; padding: 2px; }
+.anim-note__chou { display: block; width: 40px; aspect-ratio: 1.15; border: var(--f-contour); border-radius: 50% 50% 42% 42%; background: var(--cz-blanc-creme); transition: background var(--m-rapide), transform var(--m-normal) var(--m-ressort); }
+.anim-note label:hover .anim-note__chou, .anim-note label:hover ~ label .anim-note__chou, .anim-note input:checked ~ label .anim-note__chou { background: radial-gradient(circle at 50% 85%, var(--cz-blanc-creme) 0 30%, transparent 31%), var(--cz-pate-doree); }
+.anim-note label:hover .anim-note__chou { transform: translateY(-4px) rotate(-6deg); }
+.anim-note input:checked + label .anim-note__chou { animation: anim-note-saute .6s var(--m-ressort); }
+.anim-note input:focus-visible + label .anim-note__chou { outline: 3px solid var(--r-focus); outline-offset: 3px; }
+.anim-note-moyenne { display: inline-flex; align-items: center; gap: var(--e-2); font-weight: 700; }
+.anim-note-moyenne__choux { position: relative; display: inline-block; width: calc(5 * 24px); height: 22px; background: radial-gradient(ellipse 10px 9px at 12px 50%, var(--cz-creme) 98%, transparent) 0 0 / 24px 100%; }
+.anim-note-moyenne__choux::after { content: ""; position: absolute; inset: 0; width: calc(var(--note) / 5 * 100%); background: radial-gradient(ellipse 10px 9px at 12px 50%, var(--cz-pate-doree) 98%, transparent) 0 0 / 24px 100%; }
+@keyframes anim-note-saute { 40% { transform: translateY(-10px) scale(1.15); } }

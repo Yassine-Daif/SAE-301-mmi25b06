@@ -1,0 +1,10 @@
+{# <twig:Anim:ChampTentacule etiquette="Ton prénom" nom="prenom" />  Même gabarit que b-champ ; le bras de la mascotte sort du bord de la saisie au focus. #}
+{% props etiquette, nom, type = 'text', aide = null, requis = false %}
+<div class="b-champ anim-tentacule">
+    <label class="b-champ__etiquette" for="champ-{{ nom }}">{{ etiquette }}{% if not requis %} <span class="b-champ__requis">(facultatif)</span>{% endif %}</label>
+    <div class="anim-tentacule__zone">
+        <span class="anim-tentacule__bras" aria-hidden="true">{{ source('components/Anim/svg/tentacule-crochet.svg') }}</span>
+        <input id="champ-{{ nom }}" name="{{ nom }}" type="{{ type }}" class="b-champ__saisie"{{ requis ? ' required' }}{% if aide %} aria-describedby="champ-{{ nom }}-aide"{% endif %}>
+    </div>
+    {% if aide %}<span class="b-champ__aide" id="champ-{{ nom }}-aide">{{ aide }}</span>{% endif %}
+</div>

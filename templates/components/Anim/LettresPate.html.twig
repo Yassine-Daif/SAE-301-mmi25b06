@@ -1,0 +1,7 @@
+{# <twig:Anim:LettresPate texte="Bravo Léna !" balise="h1" />  Le texte entier reste lisible par les lecteurs d'écran (aria-label). #}
+{% props texte, balise = 'h1' %}
+<{{ balise }} class="anim-lettres" aria-label="{{ texte }}">
+    {%- for l in texte|split('') -%}
+        {%- if l == ' ' %}<span class="anim-lettres__espace" aria-hidden="true"></span>{% else %}<span class="anim-lettres__lettre" style="--i: {{ loop.index0 }}" aria-hidden="true">{{ l }}</span>{% endif -%}
+    {%- endfor -%}
+</{{ balise }}>

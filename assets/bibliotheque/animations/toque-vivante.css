@@ -1,0 +1,27 @@
+/* anim-toque-vivante : la mascotte respire, cligne des yeux et agite ses six bras, chacun à son rythme. Humeurs : joyeuse, curieuse, endormie. */
+.anim-toque { display: inline-block; width: var(--anim-toque-taille, 160px); }
+.anim-toque svg { width: 100%; height: auto; overflow: visible; }
+.anim-toque :is(.t1, .t2, .t3, .t4, .t5, .t6, .eyes, .mouth, .visage, .toque, .star, .apstar) { transform-box: fill-box; }
+.anim-toque .czlogo-g { transform-box: fill-box; transform-origin: 50% 100%; animation: anim-toque-souffle 3.6s ease-in-out infinite; }
+.anim-toque .eyes { transform-origin: 50% 50%; animation: anim-toque-cligne 4.8s steps(1) infinite; }
+.anim-toque :is(.t1, .t2, .t3, .t4, .t5, .t6) { transform-origin: 50% 0; animation: anim-toque-bras 2.6s ease-in-out infinite; }
+.anim-toque .t2 { animation-duration: 3.1s; animation-delay: -.4s; }
+.anim-toque .t3 { animation-duration: 2.3s; animation-delay: -1.1s; }
+.anim-toque .t4 { animation-duration: 2.9s; animation-delay: -.7s; }
+.anim-toque .t5 { animation-duration: 3.4s; animation-delay: -1.6s; }
+.anim-toque .t6 { animation-duration: 2.5s; animation-delay: -.2s; }
+.anim-toque :is(.star, .apstar) { transform-origin: 50% 50%; animation: anim-toque-etoile 2.2s ease-in-out infinite; }
+.anim-toque :is(.s2) { animation-delay: -.6s; }
+.anim-toque :is(.s3) { animation-delay: -1.2s; }
+.anim-toque :is(.s4) { animation-delay: -1.7s; }
+.anim-toque:hover :is(.t1, .t2, .t3, .t4, .t5, .t6) { animation-duration: .7s; }
+.anim-toque--curieuse .visage { animation: anim-toque-penche 2.8s ease-in-out infinite; transform-origin: 50% 50%; }
+.anim-toque--endormie .czlogo-g { animation-duration: 6s; }
+.anim-toque--endormie .eyes { animation: none; transform: scaleY(.15); transform-origin: 50% 50%; }
+.anim-toque--endormie :is(.t1, .t2, .t3, .t4, .t5, .t6) { animation-duration: 6s; }
+.anim-toque--endormie :is(.star, .apstar) { animation: none; opacity: .3; }
+@keyframes anim-toque-souffle { 50% { transform: scale(1.03, .97) translateY(2px); } }
+@keyframes anim-toque-cligne { 0%, 92%, 100% { transform: none; } 94% { transform: scaleY(.1); } }
+@keyframes anim-toque-bras { 50% { transform: rotate(calc(9deg * var(--m-amplitude))); } }
+@keyframes anim-toque-etoile { 50% { transform: scale(.6) rotate(40deg); opacity: .6; } }
+@keyframes anim-toque-penche { 50% { transform: rotate(-8deg) translateX(-3px); } }

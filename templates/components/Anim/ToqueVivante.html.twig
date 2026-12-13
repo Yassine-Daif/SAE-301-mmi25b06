@@ -1,0 +1,3 @@
+{# <twig:Anim:ToqueVivante humeur="joyeuse|curieuse|endormie" taille="160px" />  La mascotte en SVG intégré, pour que le CSS anime ses bras et ses yeux. #}
+{% props humeur = 'joyeuse', taille = null %}
+<span class="anim-toque anim-toque--{{ humeur }}"{% if taille %} style="--anim-toque-taille: {{ taille }}"{% endif %} aria-hidden="true">{{ source('components/Anim/svg/toque-vivante.svg') }}</span>

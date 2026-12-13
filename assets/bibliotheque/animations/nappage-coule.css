@@ -1,0 +1,5 @@
+/* anim-nappage-coule : séparation de sections enfants. Un nappage doré dont les coulures s'allongent quand la section entre à l'écran. */
+.anim-coule { position: relative; display: block; height: 18px; background: var(--anim-coule-couleur, var(--cz-pate-doree)); border-top: var(--f-contour); }
+.anim-coule__goutte { position: absolute; top: 100%; left: var(--x); width: var(--l); height: 6px; margin-top: -1px; border: var(--f-contour); border-top: 0; border-radius: 0 0 99px 99px; background: inherit; transition: height 1.6s var(--m-ressort); transition-delay: var(--r); }
+.anim-coule.est-visible .anim-coule__goutte { height: var(--h); }
+@media (prefers-reduced-motion: reduce) { .anim-coule__goutte { height: var(--h); transition: none; } }
