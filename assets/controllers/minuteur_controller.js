@@ -1,47 +1,61 @@
 import { Controller } from '@hotwired/stimulus';
 
-/* Minuteur d'une étape de recette : lancer / mettre en pause, petite vibration à la fin (si la tablette le permet). */
+/* Minuteur donut : le donut se vide (variable CSS --e-minuteur-reste), une annonce et une fête à la fin. */
 export default class extends Controller {
-    static targets = ['affichage', 'bouton'];
     static values = { secondes: Number };
+    static targets = ['donut', 'temps', 'bouton', 'annonce'];
 
     connect() {
         this.reste = this.secondesValue;
+        this.afficher();
     }
 
     disconnect() {
-        clearInterval(this.intervalle);
+        clearInterval(this.minuterie);
     }
 
     basculer() {
-        if (this.intervalle) {
-            clearInterval(this.intervalle);
-            this.intervalle = null;
-            this.boutonTarget.textContent = 'Reprendre';
+        if (this.minuterie) {
+            this.arreter('Reprendre');
             return;
         }
-        if (this.reste <= 0) {
-            this.reste = this.secondesValue;
-        }
-        this.boutonTarget.textContent = 'Pause';
-        this.intervalle = setInterval(() => this.tic(), 1000);
+        if (this.reste <= 0) this.remettre();
+        this.libelle('Pause');
+        this.fin = Date.now() + this.reste * 1000;
+        this.minuterie = setInterval(() => this.avancer(), 250);
     }
 
-    tic() {
-        this.reste--;
+    remettre() {
+        this.arreter('Lancer');
+        this.reste = this.secondesValue;
+        this.element.classList.remove('e-minuteur--fini');
         this.afficher();
-        if (this.reste <= 0) {
-            clearInterval(this.intervalle);
-            this.intervalle = null;
-            this.affichageTarget.textContent = "C'est prêt !";
-            this.boutonTarget.textContent = 'Recommencer';
-            navigator.vibrate?.([300, 100, 300]);
+    }
+
+    avancer() {
+        this.reste = Math.max(0, Math.ceil((this.fin - Date.now()) / 1000));
+        this.afficher();
+        if (this.reste === 0) {
+            this.arreter('Lancer');
+            this.element.classList.add('e-minuteur--fini');
+            this.annonceTarget.textContent = "C'est l'heure !";
         }
+    }
+
+    arreter(libelle) {
+        clearInterval(this.minuterie);
+        this.minuterie = null;
+        this.libelle(libelle);
+    }
+
+    libelle(texte) {
+        (this.boutonTarget.querySelector('span') ?? this.boutonTarget).textContent = texte;
     }
 
     afficher() {
         const m = Math.floor(this.reste / 60);
         const s = String(this.reste % 60).padStart(2, '0');
-        this.affichageTarget.textContent = `${m}:${s}`;
+        this.tempsTarget.textContent = `${m}:${s}`;
+        this.donutTarget.style.setProperty('--e-minuteur-reste', this.reste / this.secondesValue);
     }
 }

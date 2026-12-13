@@ -1,0 +1,11 @@
+{# <twig:Enfant:CarteRecette titre="…" href="…" photo="…" :difficulte="1" duree="20 min" duo /> #}
+{% props titre, href, photo, difficulte = 1, duree = null, duo = false, titreNiveau = 'h3' %}
+<article class="e-carte-recette">
+    {% if duo %}<span class="e-carte-recette__duo">À deux</span>{% endif %}
+    <twig:Enfant:CadrePhoto :image="photo" />
+    <{{ titreNiveau }} class="e-carte-recette__titre"><a href="{{ href }}">{{ titre }}</a></{{ titreNiveau }}>
+    <div class="e-carte-recette__infos">
+        <twig:Enfant:Etoiles :note="difficulte" />
+        {% if duree %}<span class="e-carte-recette__duree"><twig:Base:Icone nom="horloge" /> {{ duree }}</span>{% endif %}
+    </div>
+</article>

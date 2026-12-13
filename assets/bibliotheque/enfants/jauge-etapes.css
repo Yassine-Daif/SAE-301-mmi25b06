@@ -1,0 +1,8 @@
+/* e-jauge-etapes : progression dans la recette. Un chou par étape ; les choux faits sont dorés, le chou courant sautille. */
+.e-jauge { display: grid; gap: var(--e-2); }
+.e-jauge__texte { font: var(--t-graisse-titre) var(--t-m) / 1 var(--t-police-titre); }
+.e-jauge__choux { display: flex; align-items: center; gap: var(--e-1); margin: 0; padding: 0; list-style: none; }
+.e-jauge__choux li { flex: 1; max-width: 72px; height: 22px; border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); }
+.e-jauge__choux .e-jauge__fait { background: var(--cz-pate-doree); }
+.e-jauge__choux .e-jauge__courant { background: var(--cz-citron); animation: e-jauge-sautille 1.4s var(--m-ressort) infinite; }
+@keyframes e-jauge-sautille { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(calc(-5px * var(--m-amplitude))) scaleX(1.06); } }

@@ -1,0 +1,20 @@
+/* e-choix-fouet : « On cuisine à deux » ou « Je me débrouille ». Deux grandes portes, le fouet tourne au survol. */
+.e-fouet { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.e-fouet__porte {
+    display: grid; justify-items: center; gap: var(--e-3);
+    padding: var(--e-6) var(--e-5);
+    border: var(--f-contour); border-radius: var(--f-rayon-l);
+    background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir);
+    box-shadow: var(--f-ombre-forte); text-align: center; cursor: pointer;
+    font: inherit;
+    transition: transform var(--m-normal) var(--m-ressort), background var(--m-rapide);
+}
+.e-fouet__porte:hover { transform: translateY(-6px); }
+.e-fouet__porte:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--r-contour); }
+.e-fouet__porte--duo { background: var(--cz-pate-doree); }
+.e-fouet__porte--seul { background: var(--cz-citron); }
+.e-fouet__icone { display: grid; place-items: center; width: 96px; aspect-ratio: 1; border: var(--f-contour); border-radius: 50%; background: var(--cz-blanc-creme); }
+.e-fouet__icone .b-icone { --b-icone-taille: 56px; stroke-width: 2; transition: transform var(--m-lent) var(--m-ressort); }
+.e-fouet__porte:hover .e-fouet__icone .b-icone { transform: rotate(calc(200deg * var(--m-amplitude))); }
+.e-fouet__titre { font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
+.e-fouet__texte { font-size: var(--t-s); }

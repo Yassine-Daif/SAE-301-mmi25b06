@@ -1,0 +1,6 @@
+{# <twig:Enfant:CadrePhoto image="…" alt="" legende="Léna" sens="gauche|droite" ton="dore|citron" ratio="1" /> #}
+{% props image, alt = '', legende = null, sens = 'gauche', ton = 'dore', ratio = null %}
+<figure class="e-cadre{{ sens == 'droite' ? ' e-cadre--droite' }}{{ ton == 'citron' ? ' e-cadre--citron' }}"{% if ratio %} style="--e-cadre-ratio: {{ ratio }}"{% endif %}>
+    <img src="{{ image }}" alt="{{ alt }}" width="600" height="450" loading="lazy" decoding="async">
+    {% if legende %}<figcaption class="e-cadre__legende">{{ legende }}</figcaption>{% endif %}
+</figure>

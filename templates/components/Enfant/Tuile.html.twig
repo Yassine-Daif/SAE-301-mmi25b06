@@ -1,0 +1,8 @@
+{# <twig:Enfant:Tuile href="…" titre="Mes badges" sousTitre="3 gagnés" image="…" ton="clair|dore|citron|pate" pastille="Nouveau" /> #}
+{% props href, titre, image = null, sousTitre = null, ton = 'clair', pastille = null %}
+<a class="e-tuile{{ ton != 'clair' ? ' e-tuile--' ~ ton }}" href="{{ href }}">
+    {% if pastille %}<span class="e-tuile__pastille">{{ pastille }}</span>{% endif %}
+    {% if image %}<img src="{{ image }}" alt="" width="96" height="96">{% endif %}
+    <span class="e-tuile__titre">{{ titre }}</span>
+    {% if sousTitre %}<span class="e-tuile__sous-titre">{{ sousTitre }}</span>{% endif %}
+</a>

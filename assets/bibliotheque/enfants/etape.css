@@ -1,0 +1,10 @@
+/* e-etape : une consigne de recette. Gros numéro, texte en grand, image, bouton Écouter, aide d'un adulte. */
+.e-etape { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-6); align-items: center; }
+.e-etape__texte { display: grid; gap: var(--e-4); justify-items: start; }
+.e-etape__numero { display: grid; place-items: center; width: 72px; height: 72px; border: var(--f-contour); border-radius: 50%; background: var(--cz-citron); box-shadow: var(--f-ombre); font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); rotate: -6deg; }
+.e-etape__consigne { margin: 0; font: 600 var(--t-2xl) / 1.25 var(--t-police-titre); text-wrap: balance; }
+.e-etape__ligne { display: flex; align-items: center; gap: var(--e-4); }
+.e-etape__adulte { display: flex; align-items: center; gap: var(--e-3); margin: 0; padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); font-size: var(--t-m); font-weight: 700; }
+.e-etape__adulte .b-icone { --b-icone-taille: 1.6em; color: var(--r-erreur); stroke-width: 2.4; }
+.e-etape__navigation { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3); }
+@media (max-width: 760px) { .e-etape { grid-template-columns: 1fr; } .e-etape .e-cadre { order: -1; } }

@@ -1,0 +1,5 @@
+{# <twig:Enfant:Etoiles :note="2" :sur="3" libelle="Difficulté" anime grand /> #}
+{% props note = 0, sur = 3, libelle = 'Difficulté', anime = false, grand = false %}
+<span class="e-etoiles{{ anime ? ' e-etoiles--anime' }}{{ grand ? ' e-etoiles--grand' }}" role="img" aria-label="{{ libelle }} : {{ note }} étoile{{ note > 1 ? 's' }} sur {{ sur }}">
+    {% for i in 1..sur %}<span class="{{ i <= note ? 'e-etoiles__pleine' : 'e-etoiles__vide' }}"><twig:Base:Icone nom="etoile" /></span>{% endfor %}
+</span>

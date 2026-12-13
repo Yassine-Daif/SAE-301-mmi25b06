@@ -1,0 +1,12 @@
+/* e-profil : « Qui es-tu, petit chef ? ». Gros avatars ronds, le prénom dessous ; l'avatar sautille au survol. */
+.e-profils { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-6); margin: 0; padding: 0; list-style: none; }
+.e-profil { display: grid; justify-items: center; gap: var(--e-3); padding: 0; border: 0; background: none; color: var(--cz-chocolat-noir); font: inherit; text-decoration: none; cursor: pointer; }
+.e-profil__avatar { display: grid; place-items: center; width: 140px; aspect-ratio: 1; overflow: hidden; border: var(--f-contour); border-radius: 50%; background: var(--e-profil-fond, var(--cz-citron)); box-shadow: var(--f-ombre-forte); font: var(--t-graisse-titre) 64px / 1 var(--t-police-titre); transition: transform var(--m-normal) var(--m-ressort); }
+.e-profil__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.e-profil:nth-child(3n + 2) { --e-profil-fond: var(--cz-pate-doree); }
+.e-profil:nth-child(3n + 3) { --e-profil-fond: var(--cz-pate); }
+.e-profil:hover .e-profil__avatar { transform: translateY(-10px) rotate(-5deg); }
+.e-profil:focus-visible { outline: none; }
+.e-profil:focus-visible .e-profil__avatar { outline: 5px solid var(--r-focus); outline-offset: 5px; }
+.e-profil__prenom { font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
+.e-profil__age { font-size: var(--t-s); color: var(--cz-chocolat-lait); }

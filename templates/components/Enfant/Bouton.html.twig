@@ -1,0 +1,6 @@
+{# <twig:Enfant:Bouton href="…" ton="dore|clair|citron" plein icone="fleche-droite">C'est parti !</twig:Enfant:Bouton>  Sans href : <button>. #}
+{% props href = null, ton = 'dore', plein = false, icone = null, type = 'submit', desactive = false %}
+{% set classes = 'e-bouton' ~ (ton != 'dore' ? ' e-bouton--' ~ ton) ~ (plein ? ' e-bouton--plein') %}
+{% if href and not desactive %}<a href="{{ href }}" {{ attributes.defaults({class: classes}) }}>{% else %}<button type="{{ type }}" {{ attributes.defaults({class: classes}) }}{{ desactive ? ' disabled' }}>{% endif -%}
+    <span>{% block content %}{% endblock %}</span>{% if icone %}<twig:Base:Icone :nom="icone" />{% endif %}
+{%- if href and not desactive %}</a>{% else %}</button>{% endif %}

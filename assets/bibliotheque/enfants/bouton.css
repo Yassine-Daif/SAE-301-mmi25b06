@@ -1,0 +1,36 @@
+/* e-bouton : gros bouton doré (cible 64 px), ombre franche, rebond au clic. Variante « écouter » ronde. */
+.e-bouton {
+    --e-bouton-fond: var(--cz-pate-doree);
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--e-3);
+    min-height: var(--f-cible);
+    padding: var(--e-3) var(--e-6);
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-m);
+    background: var(--e-bouton-fond);
+    color: var(--cz-chocolat-noir);
+    box-shadow: var(--f-ombre);
+    font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--m-rapide) var(--m-ressort), box-shadow var(--m-rapide);
+}
+.e-bouton:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: var(--f-ombre-forte); }
+.e-bouton:active { transform: translate(4px, 4px) scale(.98); box-shadow: 0 0 0 var(--r-contour); }
+.e-bouton--clair { --e-bouton-fond: var(--cz-blanc-creme); }
+.e-bouton--citron { --e-bouton-fond: var(--cz-citron); }
+.e-bouton--plein { display: flex; width: 100%; }
+.e-bouton:disabled, .e-bouton[aria-disabled="true"] { --e-bouton-fond: var(--cz-burlywood); color: var(--cz-chocolat-lait); box-shadow: none; transform: none; cursor: not-allowed; }
+.e-bouton .b-icone { --b-icone-taille: 1.3em; stroke-width: 2.4; }
+.e-ecouter {
+    display: inline-grid; place-items: center;
+    width: var(--f-cible); height: var(--f-cible);
+    border: var(--f-contour); border-radius: 50%;
+    background: var(--cz-citron); color: var(--cz-chocolat-noir);
+    box-shadow: var(--f-ombre); cursor: pointer;
+    transition: transform var(--m-rapide) var(--m-ressort);
+}
+.e-ecouter:hover { transform: scale(1.08) rotate(-6deg); }
+.e-ecouter:active { transform: scale(.92); }
+.e-ecouter .b-icone { --b-icone-taille: 1.6em; stroke-width: 2.4; }
+.e-ecouter[aria-pressed="true"] { background: var(--cz-pate-doree); animation: e-ecouter-onde 1s ease-out infinite; }
+@keyframes e-ecouter-onde { 0% { box-shadow: var(--f-ombre), 0 0 0 0 rgb(255 216 77 / .7); } 100% { box-shadow: var(--f-ombre), 0 0 0 18px rgb(255 216 77 / 0); } }
