@@ -255,7 +255,8 @@ final class ReservationController extends AbstractController
             ? \sprintf('Vous êtes inscrit en liste d\'attente (%de). Si une place se libère, vous recevrez un e-mail et aurez 2 heures pour confirmer.', $reservation->getPositionAttente())
             : 'Réservation confirmée ! Un e-mail récapitulatif vous a été envoyé.');
 
-        return $this->redirectToRoute('app_reservation_detail', ['numero' => $reservation->getNumero()]);
+        // « nouvelle » déclenche le tampon « Réservé » sur la page de détail, une seule fois, juste après le paiement.
+        return $this->redirectToRoute('app_reservation_detail', ['numero' => $reservation->getNumero()] + ($listeAttente ? [] : ['nouvelle' => 1]));
     }
 
     /** Relit le formulaire de l'étape 1 et le transforme en brouillon (formules + participants). */

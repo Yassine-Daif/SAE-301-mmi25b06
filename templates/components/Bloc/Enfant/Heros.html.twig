@@ -14,7 +14,7 @@
         <div class="e-heros__texte">
             <h1 class="e-heros__titre" data-heros-toque-target="titre">{{ titre }}</h1>
             {% if texte %}<p class="b-chapeau">{{ texte }}</p>{% endif %}
-            {% if bouton %}<twig:Enfant:Bouton :href="bouton.href" icone="fleche-droite">{{ bouton.texte }}</twig:Enfant:Bouton>{% endif %}
+            {% if bouton %}<twig:Enfant:Bouton :href="bouton.href" icone="fleche-droite" nappage>{{ bouton.texte }}</twig:Enfant:Bouton>{% endif %}
             <p class="e-heros__astuce"><span aria-hidden="true">★</span> Clique sur la toque, ou donne-lui une pâtisserie !</p>
         </div>
         <div class="e-heros__scene" data-heros-toque-target="scene">

@@ -9,7 +9,7 @@
             <p>{{ recette.resume }}</p>
             <p>{{ recette.dureeMinutes|duree }} · pour {{ recette.portions }} · {{ recette.etapes|length }} étapes</p>
             {% if recette.sucreEnMoins %}<p class="etiquette">{{ recette.sucreEnMoins }} % de sucre en moins</p>{% endif %}
-            <a class="bouton bouton-large" href="{{ path('app_enfants_recette_etape', {slug: recette.slug, n: 1}) }}">C'est parti !</a>
+            <twig:Enfant:Bouton :href="path('app_enfants_recette_etape', {slug: recette.slug, n: 1})" icone="fleche-droite" nappage>C'est parti !</twig:Enfant:Bouton>
         </div>
         <div class="panneau e-courses" data-controller="liste-courses">
             <h2>Prépare tes ingrédients</h2>

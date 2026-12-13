@@ -1,0 +1,37 @@
+{#
+    <twig:Bloc:Adulte:Presentoir surtitre="La vitrine" titre="Ce qu'on fait à l'atelier" />
+    Carrousel présentoir (labo vol. 3 de Lilian) : douze pâtisseries en anneau. On le fait tourner en glissant,
+    avec les flèches ou au clavier ; la pâtisserie de devant sautille et donne son nom. Sans JavaScript, la liste reste lisible.
+#}
+{% props surtitre = 'La vitrine', titre = 'Ce qu\'on fait à l\'atelier' %}
+{% set patisseries = [
+    ['eclair', 'L\'éclair chocolat', 'Crème légère, un quart de sucre en moins'],
+    ['chou', 'Le chou à la crème', 'Pâte à choux et chantilly vanille'],
+    ['tartelette', 'La tartelette aux fruits', 'Sablé, crème et fruits de saison'],
+    ['macaron-rose', 'Le macaron framboise', 'Coque framboise, ganache blanche'],
+    ['cookie', 'Le cookie', 'Pépites de chocolat noir, sucre complet'],
+    ['madeleine', 'La madeleine', 'Miel de Champagne et zeste de citron'],
+    ['croissant', 'Le croissant', 'Pur beurre, le goûter du dimanche'],
+    ['cupcake', 'Le cupcake', 'Crème fouettée et framboise'],
+    ['gateau', 'Le fraisier chocolat', 'Biscuit, crème et coulis de fraise'],
+    ['cannele', 'Le cannelé', 'Caramélisé dehors, fondant dedans'],
+    ['tarte-citron', 'La tarte citron', 'Meringue toastée, citron de saison'],
+    ['millefeuille', 'Le mille-feuille', 'Feuilletage et crème vanille'],
+] %}
+<section class="bloc">
+    <div class="bloc__contenu">
+        <div class="bloc__entete bloc__entete--centre"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre></div>
+        <div class="a-presentoir" data-controller="presentoir" tabindex="0" role="group" aria-roledescription="carrousel" aria-label="Présentoir de pâtisseries : flèches gauche et droite pour tourner"
+            data-action="keydown->presentoir#clavier pointerdown->presentoir#saisir pointermove->presentoir#glisser pointerup->presentoir#lacher pointercancel->presentoir#lacher pointerenter->presentoir#survol pointerleave->presentoir#quitter">
+            <ul class="a-presentoir__anneau" data-presentoir-target="anneau">
+                {% for p in patisseries %}
+                    <li data-presentoir-target="piece" data-nom="{{ p[1] }}" data-texte="{{ p[2] }}"><img src="{{ asset('images/cz/p-' ~ p[0] ~ '.svg') }}" alt="{{ p[1] }}" width="150" height="150"></li>
+                {% endfor %}
+            </ul>
+            <svg class="a-presentoir__plat" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="400" cy="58" rx="390" ry="44"/><ellipse class="filet" cx="400" cy="52" rx="330" ry="30"/></svg>
+            <p class="a-presentoir__info" aria-live="polite"><strong data-presentoir-target="nom"></strong><span data-presentoir-target="texte"></span></p>
+            <button type="button" class="a-presentoir__fleche a-presentoir__fleche--g" data-action="presentoir#precedent" aria-label="Pâtisserie précédente">‹</button>
+            <button type="button" class="a-presentoir__fleche a-presentoir__fleche--d" data-action="presentoir#suivant" aria-label="Pâtisserie suivante">›</button>
+        </div>
+    </div>
+</section>

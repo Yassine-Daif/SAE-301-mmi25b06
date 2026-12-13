@@ -140,7 +140,7 @@ final class ParcoursTest extends WebTestCase
 
         $this->entrerDansLaZone($theo->getId());
         $this->client->request('GET', '/enfants/recettes/'.$recette->getSlug().'/etape/'.$nbEtapes);
-        $this->client->submitForm('J\'ai fini ! 🎉');
+        $this->client->submitForm('J\'ai fini !');
         $this->client->followRedirect();
         self::assertSelectorTextContains('h1', 'Bravo '.$theo->getPrenom());
         if ($recette->getBadge()) {

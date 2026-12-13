@@ -1,6 +1,8 @@
-{# <twig:Enfant:Bouton href="…" ton="dore|clair|citron" plein icone="fleche-droite">C'est parti !</twig:Enfant:Bouton>  Sans href : <button>. #}
-{% props href = null, ton = 'dore', plein = false, icone = null, type = 'submit', desactive = false %}
-{% set classes = 'e-bouton' ~ (ton != 'dore' ? ' e-bouton--' ~ ton) ~ (plein ? ' e-bouton--plein') %}
-{% if href and not desactive %}<a href="{{ href }}" {{ attributes.defaults({class: classes}) }}>{% else %}<button type="{{ type }}" {{ attributes.defaults({class: classes}) }}{{ desactive ? ' disabled' }}>{% endif -%}
+{# <twig:Enfant:Bouton href="…" ton="dore|clair|citron" plein nappage icone="fleche-droite">C'est parti !</twig:Enfant:Bouton>  Sans href : <button>. #}
+{% props href = null, ton = 'dore', plein = false, icone = null, type = 'submit', desactive = false, nappage = false %}
+{% set classes = 'e-bouton' ~ (ton != 'dore' ? ' e-bouton--' ~ ton) ~ (plein ? ' e-bouton--plein') ~ (nappage ? ' e-bouton--nappage') %}
+{# nappage : le chocolat coule du haut au survol et éclabousse au clic (pièce « Boutons nappage » de Lilian). Réservé au bouton principal d'une page. #}
+{% set extra = nappage ? {class: classes, 'data-controller': 'bouton-nappage', 'data-action': 'pointerenter->bouton-nappage#couler pointerleave->bouton-nappage#secher focus->bouton-nappage#couler blur->bouton-nappage#secher click->bouton-nappage#eclabousser'} : {class: classes} %}
+{% if href and not desactive %}<a href="{{ href }}" {{ attributes.defaults(extra) }}>{% else %}<button type="{{ type }}" {{ attributes.defaults(extra) }}{{ desactive ? ' disabled' }}>{% endif -%}
     <span>{% block content %}{% endblock %}</span>{% if icone %}<twig:Base:Icone :nom="icone" />{% endif %}
 {%- if href and not desactive %}</a>{% else %}</button>{% endif %}

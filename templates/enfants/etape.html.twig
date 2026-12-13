@@ -42,7 +42,7 @@
         {% else %}
             <form method="post" action="{{ path('app_enfants_recette_bravo', {slug: recette.slug}) }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
-                <button type="submit">J'ai fini ! 🎉</button>
+                <twig:Enfant:Bouton nappage>J'ai fini !</twig:Enfant:Bouton>
             </form>
         {% endif %}
     </nav>

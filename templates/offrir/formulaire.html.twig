@@ -31,7 +31,11 @@
         {{ form_row(form.destinataire) }}
         {{ form_row(form.message, {attr: {placeholder: 'Pour mon petit chef préféré. Bisous, Mamie.'}}) }}
         {{ _self.tuiles(form.envoi) }}
-        {{ form_row(form.emailDestinataire) }}
+        {# Champ à tentacule (labo vol. 3 de Lilian) : la tentacule Crochet sort pendant la saisie et salue quand l'adresse est valide. #}
+        <div class="champ-tentacule" data-controller="champ-tentacule" data-action="input->champ-tentacule#verifier focusin->champ-tentacule#verifier focusout->champ-tentacule#verifier">
+            <span class="champ-tentacule__clip" aria-hidden="true"><img src="{{ asset('images/cz/t-crochet.svg') }}" alt="" width="58" height="120"></span>
+            {{ form_row(form.emailDestinataire) }}
+        </div>
         <button type="submit" class="bouton-large">Continuer vers le paiement</button>
     {{ form_end(form) }}
         <aside class="colonne-collante pile" aria-label="Aperçu de la carte">

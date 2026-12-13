@@ -22,7 +22,7 @@
                 </ul>
             </nav>
             <nav aria-label="Quand">
-                <ul class="page-onglets page-onglets--petits">
+                <ul class="page-onglets page-onglets--petits" data-controller="pastilles">
                     <li><a href="{{ path('app_ateliers', {public: filtres.public}|filter(v => v)) }}" {{ not filtres.quand ? 'aria-current="page"' }}>Tous les jours</a></li>
                     {% for valeur, libelle in quands %}
                         <li><a href="{{ path('app_ateliers', {public: filtres.public, quand: valeur}|filter(v => v)) }}" {{ filtres.quand == valeur ? 'aria-current="page"' }}>{{ libelle }}</a></li>

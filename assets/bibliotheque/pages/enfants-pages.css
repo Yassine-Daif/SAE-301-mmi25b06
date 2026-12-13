@@ -65,3 +65,55 @@
 .e-pas__tentacule .coeur { fill: var(--cz-pate); stroke: none; }
 .e-pas__tentacule .est-faite circle:first-child { fill: var(--cz-citron); }
 .e-pas__tentacule .est-faite .coeur { fill: var(--cz-chocolat-noir); }
+
+/* Pastilles filtres : la couleur se répand depuis le point de clic. */
+[data-controller~="pastilles"] a { position: relative; isolation: isolate; overflow: hidden; }
+[data-controller~="pastilles"] a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--r-action); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path .5s var(--m-sortie); }
+[data-controller~="pastilles"] a.est-choisie::before { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+[data-controller~="pastilles"] a.est-choisie { color: var(--r-action-texte); }
+
+/* Bouton nappage */
+.e-bouton--nappage { position: relative; overflow: hidden; }
+.e-bouton--nappage > span, .e-bouton--nappage > .b-icone { position: relative; z-index: 2; }
+.e-bouton__nappage { position: absolute; left: -3px; right: -3px; top: -3px; z-index: 1; height: 60px; overflow: visible; pointer-events: none; fill: var(--cz-chocolat-lait); }
+.e-bouton__onde { position: absolute; z-index: 1; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: rgb(255 251 240 / .45); pointer-events: none; }
+.e-bouton--nappage:hover > span, .e-bouton--nappage:focus-visible > span { color: var(--cz-blanc-creme); transition: color .3s .1s; }
+
+/* Champ à tentacule (page Offrir) */
+.champ-tentacule { position: relative; }
+.champ-tentacule__clip { position: absolute; right: 24px; bottom: calc(100% - 30px); width: 58px; height: 130px; overflow: hidden; pointer-events: none; }
+.champ-tentacule__clip img { position: absolute; left: 0; bottom: 0; width: 58px; height: auto; transform-origin: 50% 100%; transform: translateY(100%); transition: transform .7s var(--m-ressort); }
+.champ-tentacule.est-saisie .champ-tentacule__clip img { transform: translateY(62%) rotate(-4deg); }
+.champ-tentacule.est-valide .champ-tentacule__clip img { transform: translateY(30%); animation: champ-tentacule-salut .6s ease-in-out .3s infinite alternate; }
+@keyframes champ-tentacule-salut { from { rotate: -8deg; } to { rotate: 9deg; } }
+
+/* Lettres en pâte (Qui sommes-nous) */
+.lettres-pate__lettre { display: inline-block; cursor: grab; transform-origin: 50% 60%; touch-action: none; user-select: none; }
+.lettres-pate__lettre.est-prise { cursor: grabbing; color: var(--cz-pate-doree); }
+
+/* Tampon « Réservé » (détail d'une réservation) */
+.tampon-reserve { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); margin: var(--e-4) 0; padding: var(--e-4) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.tampon-reserve p { margin: 0; }
+.tampon-reserve strong { display: inline-block; min-width: 1.5em; font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); text-align: center; }
+.tampon-reserve__tampon { padding: 6px 16px; border: 4px solid #2f6b2a; border-radius: 10px; color: #2f6b2a; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); text-transform: uppercase; letter-spacing: .08em; rotate: -8deg; }
+
+/* Présentoir (accueil) */
+.a-presentoir { position: relative; min-height: 420px; overflow: hidden; border: var(--f-contour); border-radius: var(--f-rayon-l); background: radial-gradient(120% 80% at 50% 100%, var(--cz-creme), var(--cz-creme-claire) 70%); box-shadow: var(--f-ombre-forte); touch-action: pan-y; cursor: grab; }
+.a-presentoir:focus-visible { outline: 3px solid var(--cz-pate-doree); outline-offset: 4px; }
+.a-presentoir__anneau { margin: 0; padding: 0; list-style: none; }
+.a-presentoir.est-anime .a-presentoir__anneau { position: absolute; inset: 0 auto 0 50%; width: 0; }
+.a-presentoir.est-anime li { position: absolute; left: 0; top: 0; width: 150px; height: 150px; transform-origin: 50% 100%; }
+.a-presentoir:not(.est-anime) .a-presentoir__anneau { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); padding: var(--e-5); }
+.a-presentoir:not(.est-anime) li { width: 90px; }
+.a-presentoir img { width: 100%; height: 100%; filter: drop-shadow(5px 5px 0 var(--cz-pate-doree)); pointer-events: none; }
+.a-presentoir__plat { position: absolute; left: 8%; bottom: 96px; width: 84%; height: 100px; pointer-events: none; }
+.a-presentoir__plat ellipse { fill: var(--cz-blanc-creme); stroke: var(--cz-chocolat-noir); stroke-width: 3; }
+.a-presentoir__plat .filet { fill: none; stroke: var(--cz-creme); stroke-dasharray: 10 8; }
+.a-presentoir__info { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; padding: 0 80px; text-align: center; pointer-events: none; }
+.a-presentoir__info strong { font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
+.a-presentoir__info span { font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-presentoir__fleche { position: absolute; bottom: 22px; z-index: 60; display: grid; place-items: center; width: 48px; height: 48px; padding-bottom: 4px; border: 3px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme); box-shadow: 3px 3px 0 var(--cz-chocolat-noir); font: var(--t-graisse-titre) 26px / 1 var(--t-police-titre); cursor: pointer; }
+.a-presentoir__fleche:active { transform: translate(3px, 3px); box-shadow: none; }
+.a-presentoir__fleche--g { left: 18px; } .a-presentoir__fleche--d { right: 18px; }
+.a-presentoir:not(.est-anime) .a-presentoir__plat, .a-presentoir:not(.est-anime) .a-presentoir__fleche { display: none; }
+@media (max-width: 560px) { .a-presentoir { min-height: 360px; } .a-presentoir.est-anime li { width: 104px; height: 104px; } .a-presentoir__plat { bottom: 84px; } }
