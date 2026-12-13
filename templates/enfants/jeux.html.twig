@@ -5,5 +5,12 @@
 {% block contenu %}
     <h1 class="visuellement-cache">Les jeux de Chou'zy</h1>
     {# Le jeu est pensé en 1600 × 900 (16/9) et se met lui-même à l'échelle du cadre. #}
-    <iframe class="cadre-jeu" src="{{ asset('jeux/shouzy-games/index.html') }}" title="Shou'zy Games, les mini-jeux de Chou'zy" allow="fullscreen; autoplay"></iframe>
+    {# Chargement au favicon (labo vol. 3 de Lilian) : la toque se remplit de chocolat pendant que le jeu charge. #}
+    <div class="e-jeu" data-controller="chargement-toque" data-chargement-toque-svg-value="{{ asset('images/cz/favicon-silhouette.svg') }}">
+        <div class="e-chargement" data-chargement-toque-target="ecran" role="status">
+            <canvas width="200" height="200" data-chargement-toque-target="toile" aria-hidden="true"></canvas>
+            <p><span data-chargement-toque-target="pourcent">0 %</span><span class="visuellement-cache"> du jeu chargé</span></p>
+        </div>
+        <iframe class="cadre-jeu" src="{{ asset('jeux/shouzy-games/index.html') }}" title="Shou'zy Games, les mini-jeux de Chou'zy" allow="fullscreen; autoplay" data-chargement-toque-target="jeu" data-action="load->chargement-toque#fini"></iframe>
+    </div>
 {% endblock %}

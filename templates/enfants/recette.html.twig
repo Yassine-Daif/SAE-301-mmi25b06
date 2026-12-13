@@ -11,9 +11,20 @@
             {% if recette.sucreEnMoins %}<p class="etiquette">{{ recette.sucreEnMoins }} % de sucre en moins</p>{% endif %}
             <a class="bouton bouton-large" href="{{ path('app_enfants_recette_etape', {slug: recette.slug, n: 1}) }}">C'est parti !</a>
         </div>
-        <div class="panneau">
+        <div class="panneau e-courses" data-controller="liste-courses">
             <h2>Prépare tes ingrédients</h2>
-            <ul>{% for i in recette.listeIngredients %}<li>{{ i }}</li>{% endfor %}</ul>
+            {# Liste de courses (labo vol. 1 de Lilian) : coche qui se dessine, rature en vague, barre qui se remplit ; tout coché, la toque arrive. #}
+            <p class="e-courses__avancement"><span data-liste-courses-target="compte">0 sur {{ recette.listeIngredients|length }}</span><span class="e-courses__barre"><span data-liste-courses-target="barre"></span></span></p>
+            <ul class="e-courses__liste" role="list">
+                {% for i in recette.listeIngredients %}
+                    <li><label>
+                        <input type="checkbox" data-action="liste-courses#cocher">
+                        <span class="e-courses__case" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span>
+                        <span class="e-courses__texte">{{ i }}<svg aria-hidden="true" preserveAspectRatio="none"><path/></svg></span>
+                    </label></li>
+                {% endfor %}
+            </ul>
+            <p class="e-courses__pret" data-liste-courses-target="pret" aria-live="polite"><strong>Tout est prêt !</strong><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="70" height="58"></p>
             {% if mode == 'duo' %}<p><strong>Avec ton grand :</strong> lisez la liste ensemble.</p>{% endif %}
         </div>
     </div>

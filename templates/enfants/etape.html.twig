@@ -4,10 +4,18 @@
 
 {% block contenu %}
     {% set texte = mode == 'duo' and etape.texteDuo ? etape.texteDuo : etape.texte %}
-    <p>{{ recette.titre }} · Étape {{ n }} sur {{ total }}</p>
-    <div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="{{ n }}" aria-label="Avancement de la recette"><span style="width: {{ (n / total * 100)|round }}%"></span></div>
+    {# Pas à pas (labo vol. 1 de Lilian) : la barre est une tentacule, chaque étape allume une ventouse ; la fiche arrive comme une carte qu'on passe. #}
+    <div class="e-pas" data-controller="pas-a-pas" data-pas-a-pas-n-value="{{ n }}" data-pas-a-pas-total-value="{{ total }}">
+        <p class="e-pas__libelle"><span>{{ recette.titre }}</span><span>Étape {{ n }} sur {{ total }}</span></p>
+        <svg class="e-pas__tentacule" viewBox="0 0 600 84" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total }}" aria-valuenow="{{ n }}" aria-label="Avancement de la recette" data-pas-a-pas-target="barre">
+            <path class="fond" d="M26 50 C 110 16, 190 76, 290 46 S 470 20, 548 42"/>
+            <path class="bout" d="M548 42 c 30 9, 44 -8, 36 -22 c -6 -11, -22 -9, -21 2"/>
+            <path class="rempli" d="M26 50 C 110 16, 190 76, 290 46 S 470 20, 548 42" data-pas-a-pas-target="rempli"/>
+            <g data-pas-a-pas-target="ventouses"></g>
+        </svg>
+    </div>
 
-    <div class="etape-enfant" style="margin-top:1.5rem" data-controller="lecture">
+    <div class="etape-enfant e-pas__fiche" style="margin-top:1.5rem" data-controller="lecture">
         <div class="pile">
             {% if etape.aideAdulte %}<p class="message message-warning"><span aria-hidden="true">✋</span> Demande à un grand de t'aider.</p>{% endif %}
             <p class="texte-etape" data-lecture-target="texte" style="font-size:1.4em">{{ texte }}</p>
@@ -18,10 +26,7 @@
             <img class="vignette vignette-illustration vignette-etape" src="{{ illustration(recette.titre) }}" alt="" width="600" height="450">
             {% if etape.listeIngredients %}<ul>{% for i in etape.listeIngredients %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
             {% if etape.minuteurSecondes %}
-                <div class="panneau centre" data-controller="minuteur" data-minuteur-secondes-value="{{ etape.minuteurSecondes }}">
-                    <p class="minuteur" data-minuteur-target="affichage" aria-live="polite">{{ '%d:%02d'|format(etape.minuteurSecondes // 60, etape.minuteurSecondes % 60) }}</p>
-                    <button type="button" data-action="minuteur#basculer" data-minuteur-target="bouton">Lancer le minuteur</button>
-                </div>
+                <twig:Enfant:Minuteur :secondes="etape.minuteurSecondes" />
             {% endif %}
         </div>
     </div>

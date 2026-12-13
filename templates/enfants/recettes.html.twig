@@ -4,15 +4,23 @@
 
 {% block contenu %}
     <h1>Choisis ta recette</h1>
-    <div class="grille">
+    {# Cartes recette (labo vol. 1 de Lilian) : la carte s'incline vers la souris, le cadre tourne, une tentacule sort de derrière. #}
+    <ul class="e-recettes" role="list">
         {% for recette in recettes %}
             {% set faite = profil_enfant and recette.id in profil_enfant.recettesTerminees|map(r => r.recette.id) %}
-            <a class="carte pile" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}">
-                <span class="cadre-tartelette"><img src="{{ photo(recette) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
-                <strong>{{ recette.titre }}</strong>
-                <span>{{ recette.dureeMinutes|duree }} · <span aria-hidden="true">{% for i in 1..recette.difficulte %}⭐{% endfor %}</span><span class="visuellement-cache"> difficulté {{ recette.difficulte }} sur 3</span></span>
-                {% if faite %}<span class="etiquette">Déjà faite ✓</span>{% endif %}
-            </a>
+            <li class="e-recettes__case">
+                <img class="e-carte-recette__tentacule" src="{{ asset('images/cz/t-coin.svg') }}" alt="" aria-hidden="true">
+                <a class="e-carte-recette" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser">
+                    <span class="e-carte-recette__photo"><img src="{{ photo(recette) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
+                    <strong class="e-carte-recette__titre">{{ recette.titre }}</strong>
+                    <span class="e-carte-recette__infos">
+                        <span>{{ recette.dureeMinutes|duree }}</span>
+                        <span>{{ ['Facile', 'Moyen', 'Défi'][recette.difficulte - 1] ?? 'Facile' }}</span>
+                        {% if faite %}<span class="est-faite">Déjà faite</span>{% endif %}
+                    </span>
+                    <span class="e-carte-recette__lien">Voir la recette <span aria-hidden="true">→</span></span>
+                </a>
+            </li>
         {% endfor %}
-    </div>
+    </ul>
 {% endblock %}

@@ -1,0 +1,67 @@
+/* Pages enfants : pièces du labo de Lilian adaptées aux couleurs de la DA (chocolat, pâte, citron au lieu du rose et du framboise). */
+
+/* Chargement au favicon (page Jeux) */
+.e-jeu { position: relative; }
+.e-chargement { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: var(--e-3); border-radius: var(--f-rayon-l); background: var(--cz-fond); transition: opacity .6s, scale .6s var(--m-ressort); }
+.e-chargement canvas { width: 200px; height: 200px; }
+.e-chargement p { margin: 0; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
+.e-chargement.est-fini { opacity: 0; scale: 1.08; pointer-events: none; }
+
+/* Cartes recette */
+.e-recettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--e-7) var(--e-5); margin: var(--e-5) 0 0; padding: 0 0 var(--e-5); list-style: none; }
+.e-recettes__case { position: relative; z-index: 0; }
+.e-recettes__case:hover, .e-recettes__case:focus-within { z-index: 2; }
+.e-carte-recette { --rx: 0deg; --ry: 0deg; position: relative; z-index: 1; display: grid; gap: var(--e-2); height: 100%; padding: var(--e-4) var(--e-4) var(--e-5); border: 3px solid var(--cz-chocolat-noir); border-radius: 26px; background: var(--cz-creme); box-shadow: 6px 6px 0 var(--cz-chocolat-noir); color: var(--r-texte); text-decoration: none; transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s var(--m-ressort), translate .3s var(--m-ressort); }
+.e-carte-recette:hover { translate: 0 -4px; transition: transform .08s linear, translate .3s var(--m-ressort); }
+.e-carte-recette__tentacule { position: absolute; right: -96px; bottom: 18%; z-index: 0; width: 170px; opacity: 0; transform: translateX(-50px) rotate(-10deg); transform-origin: 0 20%; transition: transform .7s var(--m-ressort), opacity .25s; pointer-events: none; }
+.e-recettes__case:hover .e-carte-recette__tentacule, .e-recettes__case:focus-within .e-carte-recette__tentacule { opacity: 1; transform: none; }
+.e-carte-recette__photo { position: relative; display: block; aspect-ratio: 1; margin: 0 var(--e-2) var(--e-2); }
+.e-carte-recette__photo::before { content: ""; position: absolute; inset: -6px; border: 4px dashed var(--cz-pate-doree); border-radius: 50%; transition: rotate 1.2s var(--m-sortie); }
+.e-carte-recette:hover .e-carte-recette__photo::before { rotate: 150deg; }
+.e-carte-recette__photo img { width: 100%; height: 100%; border: 3px solid var(--cz-chocolat-noir); border-radius: 50%; object-fit: cover; transition: scale .7s var(--m-ressort), rotate .7s var(--m-ressort); }
+.e-carte-recette:hover .e-carte-recette__photo img { scale: 1.06; rotate: -4deg; }
+.e-carte-recette__titre { font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
+.e-carte-recette__infos { display: flex; flex-wrap: wrap; gap: 6px; }
+.e-carte-recette__infos span { padding: 5px 10px; border: 1.5px solid var(--cz-chocolat-noir); border-radius: 99px; background: var(--cz-blanc-creme); font-size: var(--t-s); font-weight: 700; }
+.e-carte-recette__infos span:first-child { background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); }
+.e-carte-recette__infos .est-faite { background: var(--cz-citron); }
+.e-carte-recette__lien { font-weight: 700; }
+.e-carte-recette__lien span { display: inline-block; transition: translate .4s var(--m-ressort); }
+.e-carte-recette:hover .e-carte-recette__lien span { translate: 6px 0; }
+
+/* Liste de courses */
+.e-courses__avancement { display: flex; align-items: center; gap: var(--e-3); font-weight: 700; }
+.e-courses__barre { flex: 1; height: 14px; overflow: hidden; border: 2px solid var(--cz-chocolat-noir); border-radius: 99px; background: var(--cz-blanc-creme); }
+.e-courses__barre span { display: block; width: 0; height: 100%; background: repeating-linear-gradient(-45deg, var(--cz-chocolat-lait) 0 8px, var(--cz-pate-doree) 8px 16px); transition: width .45s var(--m-ressort); }
+.e-courses__liste { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.e-courses__liste label { position: relative; display: flex; align-items: center; gap: var(--e-3); min-height: 46px; padding: 6px 10px; border-radius: 14px; cursor: pointer; }
+.e-courses__liste label:hover { background: var(--cz-creme); }
+.e-courses__liste input { position: absolute; opacity: 0; pointer-events: none; }
+.e-courses__case { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border: 2.5px solid var(--cz-chocolat-noir); border-radius: 9px; background: var(--cz-blanc-creme); transition: background .25s, transform .45s var(--m-ressort); }
+.e-courses__case svg { width: 18px; height: 18px; fill: none; stroke: var(--cz-blanc-creme); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.e-courses__case path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .35s var(--m-sortie) .1s; }
+.e-courses__liste input:checked + .e-courses__case { background: var(--cz-chocolat-lait); transform: rotate(-8deg) scale(1.08); }
+.e-courses__liste input:checked + .e-courses__case path { stroke-dashoffset: 0; }
+.e-courses__liste input:focus-visible + .e-courses__case { outline: 3px solid var(--cz-pate-doree); outline-offset: 3px; }
+.e-courses__texte { position: relative; transition: color .3s; }
+.e-courses__texte svg { position: absolute; left: -2px; top: 50%; width: calc(100% + 4px); height: 10px; margin-top: -5px; overflow: visible; }
+.e-courses__texte path { fill: none; stroke: var(--cz-chocolat-lait); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: var(--longueur, 400); stroke-dashoffset: var(--longueur, 400); transition: stroke-dashoffset .45s var(--m-sortie); }
+.e-courses__liste input:checked ~ .e-courses__texte { color: var(--r-texte-doux); }
+.e-courses__liste input:checked ~ .e-courses__texte path { stroke-dashoffset: 0; }
+.e-courses__pret { display: flex; align-items: center; justify-content: center; gap: var(--e-3); margin: var(--e-3) 0 0; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); opacity: 0; transform: translateY(12px) scale(.8); transition: opacity .3s, transform .5s var(--m-ressort); }
+.e-courses__pret strong { padding: 6px 14px; border: 2.5px solid var(--cz-chocolat-noir); border-radius: 12px; background: var(--cz-citron); box-shadow: 3px 3px 0 var(--cz-chocolat-noir); rotate: -4deg; }
+.e-courses__pret.est-visible { opacity: 1; transform: none; }
+
+/* Pas à pas */
+.e-pas { display: grid; gap: var(--e-2); }
+.e-pas__libelle { display: flex; justify-content: space-between; gap: var(--e-3); margin: 0; font-weight: 700; }
+.e-pas__tentacule { width: 100%; height: auto; max-height: 84px; overflow: visible; }
+.e-pas__tentacule path { fill: none; stroke-linecap: round; }
+.e-pas__tentacule .fond { stroke: var(--cz-pate); stroke-width: 28; }
+.e-pas__tentacule .bout { stroke: var(--cz-pate); stroke-width: 13; }
+.e-pas__tentacule .rempli { stroke: var(--cz-chocolat-lait); stroke-width: 28; }
+.e-pas__tentacule g g { transform-box: fill-box; transform-origin: center; }
+.e-pas__tentacule circle { fill: var(--cz-blanc-creme); stroke: var(--cz-chocolat-noir); stroke-width: 3; }
+.e-pas__tentacule .coeur { fill: var(--cz-pate); stroke: none; }
+.e-pas__tentacule .est-faite circle:first-child { fill: var(--cz-citron); }
+.e-pas__tentacule .est-faite .coeur { fill: var(--cz-chocolat-noir); }
