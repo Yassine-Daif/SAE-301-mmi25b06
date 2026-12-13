@@ -8,11 +8,6 @@
 {% block description %}Cours de pâtisserie pour adultes à Troyes : éclairs, tartes, entremets avec moins de sucre. 3 heures, 8 personnes au plus, la fiche recette à emporter.{% endblock %}
 {% block image_partage %}images/cz/ph-eclairs.jpg{% endblock %}
 
-{% macro nappe(haut, bas, gouttes = false) %}
-    <div class="nappe" aria-hidden="true" data-controller="nappe" data-nappe-haut-value="var(--cz-{{ haut }})"
-         data-nappe-bas-value="var(--cz-{{ bas }})"{% if gouttes %} data-nappe-gouttes-value="true"{% endif %}></div>
-{% endmacro %}
-
 {% block principal %}
     <section class="section section-fond" aria-labelledby="titre-grands">
         <div class="conteneur">
@@ -20,7 +15,7 @@
             <div class="heros">
                 <div>
                     <span class="surtitre">Cours adultes · Troyes</span>
-                    <h1 id="titre-grands" data-controller="titre">Les classiques de la pâtisserie, avec moins de sucre.</h1>
+                    <h1 id="titre-grands">Les classiques de la pâtisserie, avec moins de sucre.</h1>
                     <p>Éclairs, tartes, entremets. En trois heures, vous apprenez le bon geste et vous repartez avec la recette pour la refaire chez vous.</p>
                     <div class="actions">
                         <a class="bouton" href="#titre-prochains">Voir les prochains cours</a>
@@ -38,8 +33,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('fond', 'creme') }}
     <section class="section section-creme" aria-labelledby="titre-prochains">
         <div class="conteneur">
             <div class="entete-section">
@@ -70,8 +63,6 @@
             {% endif %}
         </div>
     </section>
-
-    {{ _self.nappe('creme', 'fond') }}
     <section class="section section-fond" aria-labelledby="titre-facon">
         <div class="conteneur">
             <span class="surtitre">Notre façon de faire</span>
@@ -97,8 +88,6 @@
             </a>
         </div>
     </section>
-
-    {{ _self.nappe('fond', 'chocolat-lait', true) }}
     <section class="section section-choc" aria-labelledby="titre-offrir">
         <div class="conteneur deux-colonnes" style="align-items: center">
             <div>
@@ -113,8 +102,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('chocolat-lait', 'fond') }}
     <section class="section section-fond" aria-labelledby="titre-tous">
         <div class="conteneur">
             <div class="entete-section">

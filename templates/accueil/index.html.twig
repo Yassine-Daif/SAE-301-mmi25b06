@@ -23,11 +23,6 @@
     </script>
 {% endblock %}
 
-{% macro nappe(haut, bas, gouttes = false) %}
-    <div class="nappe" aria-hidden="true" data-controller="nappe" data-nappe-haut-value="var(--cz-{{ haut }})"
-         data-nappe-bas-value="var(--cz-{{ bas }})"{% if gouttes %} data-nappe-gouttes-value="true"{% endif %}></div>
-{% endmacro %}
-
 {% block principal %}
     <section class="section section-fond" aria-labelledby="titre-accueil">
         <div class="conteneur">
@@ -42,7 +37,7 @@
             <div class="heros">
                 <div>
                     <span class="surtitre">Atelier de pâtisserie healthy · Troyes</span>
-                    <h1 id="titre-accueil" data-controller="titre">Qui cuisine aujourd'hui ?</h1>
+                    <h1 id="titre-accueil">Qui cuisine aujourd'hui ?</h1>
                     <p>Des goûters et des desserts moins sucrés, aussi bons, qu'on refait à la maison. En atelier, en famille ou entre grands.</p>
                     <div class="actions">
                         {% if app.user and app.user.profils|length > 1 %}
@@ -62,8 +57,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('fond', 'burlywood') }}
     <section class="section section-burly" aria-labelledby="titre-portes">
         <div class="conteneur">
             <div class="centre"><span class="surtitre">Aujourd'hui, tu as envie de…</span><h2 id="titre-portes">Choisis ta porte</h2></div>
@@ -83,8 +76,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('burlywood', 'fond') }}
     <section class="section section-fond" aria-labelledby="titre-etapes">
         <div class="conteneur">
             <div class="centre"><span class="surtitre">Comment ça marche</span><h2 id="titre-etapes">Trois étapes, zéro stress</h2></div>
@@ -121,8 +112,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('fond', 'chocolat-lait', true) }}
     <section class="section section-choc" aria-labelledby="titre-etoiles">
         <div class="conteneur heros">
             <div>
@@ -140,8 +129,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('chocolat-lait', 'creme') }}
     <section class="section section-creme" aria-labelledby="titre-saison">
         <div class="conteneur saison">
             <div class="cadre-tartelette"><img src="{{ asset('images/cz/ph-entremets-caramel.jpg') }}" alt="Entremets au caramel" loading="lazy"></div>
@@ -153,8 +140,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('creme', 'fond') }}
     <section class="section section-fond" aria-labelledby="titre-prochains">
         <div class="conteneur">
             {% if prochains %}

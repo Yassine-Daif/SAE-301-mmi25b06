@@ -6,10 +6,6 @@
 
 {% block title %}Zone enfants{% endblock %}
 
-{% macro nappe(haut, bas) %}
-    <div class="nappe" aria-hidden="true" data-controller="nappe" data-nappe-haut-value="var(--cz-{{ haut }})" data-nappe-bas-value="var(--cz-{{ bas }})"></div>
-{% endmacro %}
-
 {% block principal %}
     {% set etoiles = profil_enfant ? profil_enfant.badgesObtenus|length : 0 %}
     <section class="section section-burly" aria-labelledby="titre-enfants">
@@ -21,7 +17,7 @@
                     {{ include('partials/_logo.html.twig') }}
                 </div>
                 <div>
-                    <h1 id="titre-enfants" data-controller="titre">Salut, {{ profil_enfant ? profil_enfant.prenom : 'petit chef' }} !</h1>
+                    <h1 id="titre-enfants">Salut, {{ profil_enfant ? profil_enfant.prenom : 'petit chef' }} !</h1>
                     <p>Ici, on fait des desserts moins sucrés et c'est toi qui cuisines. Choisis ta recette, gagne des étoiles et refais-la à la maison.</p>
                     <p>Tu es en mode <strong>{{ mode }}</strong>{{ mode == 'duo' ? ' : on cuisine avec un grand' }}.</p>
                     <a class="bouton bouton-enfant" href="{{ path('app_enfants_recettes') }}">Je choisis ma recette</a>
@@ -29,8 +25,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('burlywood', 'fond') }}
     <section class="section section-fond" aria-labelledby="titre-carte">
         <div class="conteneur">
             <a class="carte carte-etoiles-enfant" href="{{ path('app_enfants_badges') }}">
@@ -63,8 +57,6 @@
             {% endif %}
         </div>
     </section>
-
-    {{ _self.nappe('fond', 'pate-doree') }}
     <section class="section section-doree" aria-labelledby="titre-coins">
         <div class="conteneur">
             <h2 id="titre-coins" class="centre">Et aussi…</h2>
@@ -75,8 +67,6 @@
             </div>
         </div>
     </section>
-
-    {{ _self.nappe('pate-doree', 'fond') }}
     <section class="section section-fond">
         <div class="conteneur">
             <a class="carte carte-mise-en-avant cta-parents" href="{{ path('app_enfants_ateliers') }}">
