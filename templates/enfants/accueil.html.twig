@@ -9,11 +9,10 @@
 {% block title %}Zone enfants{% endblock %}
 
 {% block contenu %}
-    <twig:Bloc:Enfant:Accueil :titre="'Salut, ' ~ (profil_enfant ? profil_enfant.prenom : 'petit chef') ~ ' !'"
+    <twig:Bloc:Enfant:Heros :titre="'Salut, ' ~ (profil_enfant ? profil_enfant.prenom : 'petit chef') ~ ' !'"
         texte="Ici, on fait des desserts moins sucrés et c'est toi qui cuisines. Choisis ton atelier, gagne des étoiles et refais ta recette à la maison."
         :bouton="{texte: 'Je choisis ma recette', href: path('app_enfants_recettes')}" />
-    <twig:Bloc:Vague haut="burly" bas="fond" />
-    <twig:Bloc:Enfant:CarteEtoiles :gagnees="min(profil_enfant ? profil_enfant.badgesObtenus|length : 0, 4)" :objectif="4" />
+        <twig:Bloc:Enfant:CarteEtoiles :gagnees="min(profil_enfant ? profil_enfant.badgesObtenus|length : 0, 4)" :objectif="4" />
     <twig:Bloc:Enfant:ChoisisDessert titre="Choisis ton dessert !" :nombre="3" />
     <twig:Bloc:Vague haut="fond" bas="doree" />
     <twig:Bloc:Adulte:TroisPoints univers="enfants" fond="doree" titre="Comment ça se passe ?" :points="[
