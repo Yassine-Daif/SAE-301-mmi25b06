@@ -1,0 +1,59 @@
+{% extends 'constructeur/_cadre.html.twig' %}
+{% block titre %}{{ page.titre }}{% endblock %}
+{% block corps %}
+<div class="cst-editeur" data-controller="constructeur"
+     data-constructeur-blocs-value="{{ page.blocs|json_encode }}"
+     data-constructeur-champs-value="{{ champs|json_encode }}"
+     data-constructeur-catalogue-value="{{ blocs|map(b => {code: b.code, nom: b.nom})|json_encode }}"
+     data-constructeur-images-value="{{ images|map(i => {chemin: i, url: asset(i)})|json_encode }}">
+
+    <form class="cst-panneau" method="post" action="{{ path('app_constructeur_enregistrer', {id: page.id}) }}" data-constructeur-target="formulaire" data-action="input->constructeur#surSaisie change->constructeur#surSaisie">
+        <details class="cst-section" open>
+            <summary>Réglages de la page</summary>
+            <twig:Base:Champ nom="titre" etiquette="Titre" :valeur="page.titre" requis />
+            <twig:Base:Champ nom="slug" etiquette="Adresse : /pages/…" :valeur="page.slug" requis />
+            <label class="cst-champ"><span>Univers</span><select name="univers" class="b-champ__saisie">{% for nom, v in constant('App\\Entity\\Page::UNIVERS') %}<option value="{{ v }}"{{ page.univers == v ? ' selected' }}>{{ nom }}</option>{% endfor %}</select></label>
+            <label class="cst-case"><input type="checkbox" name="publiee" value="1"{{ page.publiee ? ' checked' }}> Publiée (visible par tout le monde)</label>
+        </details>
+
+        <section class="cst-section" aria-labelledby="cst-blocs-titre">
+            <h2 id="cst-blocs-titre" class="cst-section__titre">Blocs de la page</h2>
+            <ol class="cst-blocs" data-constructeur-target="liste"></ol>
+            <div class="cst-ajout">
+                <label class="cst-champ"><span>Ajouter un bloc</span>
+                    <select class="b-champ__saisie" data-constructeur-target="choixBloc">
+                        <optgroup label="Adultes">{% for b in blocs|filter(b => b.code starts with 'bloc-a-') %}<option value="{{ b.code }}">{{ b.nom }}</option>{% endfor %}</optgroup>
+                        <optgroup label="Enfants">{% for b in blocs|filter(b => b.code starts with 'bloc-e-') %}<option value="{{ b.code }}">{{ b.nom }}</option>{% endfor %}</optgroup>
+                    </select>
+                </label>
+                <twig:Adulte:Bouton type="button" icone="plus" iconeAvant variante="secondaire" data-action="constructeur#ajouter">Ajouter</twig:Adulte:Bouton>
+            </div>
+        </section>
+
+        <input type="hidden" name="blocs" data-constructeur-target="donnees">
+        <input type="hidden" name="_token" value="{{ csrf_token('constructeur') }}">
+        <div class="cst-actions">
+            <twig:Adulte:Bouton icone="coche" iconeAvant>Enregistrer</twig:Adulte:Bouton>
+            {% if page.publiee %}<twig:Base:Lien :href="path('app_page_construite', {slug: page.slug})" fleche>Voir en ligne</twig:Base:Lien>{% endif %}
+        </div>
+    </form>
+
+    <section class="cst-apercu" aria-label="Aperçu">
+        <div class="cst-apercu__outils">
+            <span>Aperçu en direct</span>
+            <div class="cst-largeurs" role="group" aria-label="Largeur de l'aperçu">
+                {% for l, nom in {'375': 'Mobile', '768': 'Tablette', '': 'Ordinateur'} %}<button type="button" data-action="constructeur#largeur" data-largeur="{{ l }}" aria-pressed="{{ l == '' ? 'true' : 'false' }}">{{ nom }}</button>{% endfor %}
+            </div>
+        </div>
+        <div class="cst-apercu__scene"><iframe name="cst-apercu" title="Aperçu de la page" data-constructeur-target="cadre"></iframe></div>
+        <form method="post" action="{{ path('app_constructeur_apercu', {id: page.id}) }}" target="cst-apercu" data-constructeur-target="formApercu" hidden>
+            <input type="hidden" name="blocs"><input type="hidden" name="univers">
+        </form>
+    </section>
+
+    <form method="post" action="{{ path('app_constructeur_supprimer', {id: page.id}) }}" class="cst-supprimer" onsubmit="return confirm('Supprimer définitivement cette page ?')">
+        <input type="hidden" name="_token" value="{{ csrf_token('constructeur') }}">
+        <button class="b-lien">Supprimer la page</button>
+    </form>
+</div>
+{% endblock %}

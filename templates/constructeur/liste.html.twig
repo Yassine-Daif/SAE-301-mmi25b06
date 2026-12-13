@@ -1,0 +1,34 @@
+{% extends 'constructeur/_cadre.html.twig' %}
+{% block titre %}Pages{% endblock %}
+{% block corps %}
+<main class="cst-liste">
+    <twig:Base:Titre niveau="1" taille="2" surtitre="Constructeur">Les pages</twig:Base:Titre>
+    <p class="b-chapeau">Chaque page est une pile de blocs de la bibliothèque. Une page publiée est en ligne à l'adresse /pages/son-adresse.</p>
+
+    {% if pages %}
+        <twig:Adulte:Tableau :colonnes="['Page', 'Univers', 'Blocs', 'État', 'Modifiée', '']">
+            {% for p in pages %}
+                <tr>
+                    <td data-titre="Page"><strong>{{ p.titre }}</strong><br><span class="b-texte-doux">/pages/{{ p.slug }}</span></td>
+                    <td data-titre="Univers">{{ p.univers|capitalize }}</td>
+                    <td data-titre="Blocs">{{ p.blocs|length }}</td>
+                    <td data-titre="État"><twig:Adulte:Etiquette :ton="p.publiee ? 'bio' : 'neutre'">{{ p.publiee ? 'En ligne' : 'Brouillon' }}</twig:Adulte:Etiquette></td>
+                    <td data-titre="Modifiée">{{ p.modifieeLe|date('d/m/Y H:i') }}</td>
+                    <td><twig:Adulte:Bouton :href="path('app_constructeur_editer', {id: p.id})" petit variante="secondaire">Construire</twig:Adulte:Bouton></td>
+                </tr>
+            {% endfor %}
+        </twig:Adulte:Tableau>
+    {% else %}
+        <p class="bloc__vide">Aucune page pour l'instant. Créez la première ci-dessous.</p>
+    {% endif %}
+
+    <form class="cst-nouvelle" method="post" action="{{ path('app_constructeur_nouvelle') }}" data-controller="constructeur-slug">
+        <twig:Base:Titre niveau="2" taille="4">Nouvelle page</twig:Base:Titre>
+        <twig:Base:Champ nom="titre" etiquette="Titre" requis data-action="input->constructeur-slug#remplir" data-constructeur-slug-target="titre" />
+        <twig:Base:Champ nom="slug" etiquette="Adresse" aide="Minuscules, chiffres et tirets : « atelier-noel »." requis data-constructeur-slug-target="slug" />
+        <label class="cst-champ"><span>Univers</span><select name="univers" class="b-champ__saisie"><option value="adultes">Adultes</option><option value="enfants">Enfants</option></select></label>
+        <input type="hidden" name="_token" value="{{ csrf_token('constructeur') }}">
+        <twig:Adulte:Bouton icone="plus" iconeAvant>Créer la page</twig:Adulte:Bouton>
+    </form>
+</main>
+{% endblock %}

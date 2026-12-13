@@ -86,6 +86,9 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(UtilisateurCrudController::class, 'Clients', 'fa fa-users');
         yield MenuItem::linkTo(PartenaireCrudController::class, 'Partenaires', 'fa fa-handshake');
 
+        yield MenuItem::section('Site');
+        yield MenuItem::linkToRoute('Constructeur de pages', 'fa fa-layer-group', 'app_constructeur');
+
         yield MenuItem::section();
         yield MenuItem::linkToRoute('Voir le site', 'fa fa-arrow-up-right-from-square', 'app_accueil');
     }

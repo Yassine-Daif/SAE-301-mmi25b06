@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\PageRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
+
+/**
+ * Page faite avec le constructeur : une liste ordonnée de blocs de la bibliothèque.
+ * Chaque bloc est rangé ainsi : ['code' => 'bloc-a-heros', 'reglages' => ['titre' => '…', …]].
+ */
+#[ORM\Entity(repositoryClass: PageRepository::class)]
+#[UniqueEntity(fields: ['slug'])]
+class Page
+{
+    public const UNIVERS = ['Adultes' => 'adultes', 'Enfants' => 'enfants'];
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 120)]
+    #[Assert\NotBlank]
+    private ?string $titre = null;
+
+    #[ORM\Column(length: 120, unique: true)]
+    #[Assert\NotBlank]
+    #[Assert\Regex('/^[a-z0-9]+(-[a-z0-9]+)*$/', message: 'Lettres minuscules, chiffres et tirets seulement.')]
+    private ?string $slug = null;
+
+    #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: self::UNIVERS)]
+    private string $univers = 'adultes';
+
+    /** @var list<array{code: string, reglages: array<string, mixed>}> */
+    #[ORM\Column(type: Types::JSON)]
+    private array $blocs = [];
+
+    #[ORM\Column]
+    private bool $publiee = false;
+
+    #[ORM\Column]
+    private \DateTimeImmutable $modifieeLe;
+
+    public function __construct()
+    {
+        $this->modifieeLe = new \DateTimeImmutable();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getTitre(): ?string
+    {
+        return $this->titre;
+    }
+
+    public function setTitre(string $titre): static
+    {
+        $this->titre = $titre;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getUnivers(): string
+    {
+        return $this->univers;
+    }
+
+    public function setUnivers(string $univers): static
+    {
+        $this->univers = $univers;
+
+        return $this;
+    }
+
+    /** @return list<array{code: string, reglages: array<string, mixed>}> */
+    public function getBlocs(): array
+    {
+        return $this->blocs;
+    }
+
+    /** @param list<array{code: string, reglages: array<string, mixed>}> $blocs */
+    public function setBlocs(array $blocs): static
+    {
+        $this->blocs = $blocs;
+        $this->modifieeLe = new \DateTimeImmutable();
+
+        return $this;
+    }
+
+    public function isPubliee(): bool
+    {
+        return $this->publiee;
+    }
+
+    public function setPubliee(bool $publiee): static
+    {
+        $this->publiee = $publiee;
+
+        return $this;
+    }
+
+    public function getModifieeLe(): \DateTimeImmutable
+    {
+        return $this->modifieeLe;
+    }
+
+    public function __toString(): string
+    {
+        return (string) $this->titre;
+    }
+}

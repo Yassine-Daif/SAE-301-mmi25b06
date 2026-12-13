@@ -1,0 +1,29 @@
+{#
+    Une page faite avec le constructeur : en-tête de l'univers, les blocs dans l'ordre, pied de page.
+    Sert aussi à l'aperçu du constructeur (apercu = true : pas d'indexation, liens neutralisés côté constructeur).
+#}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if apercu|default(false) or not page.publiee %}<meta name="robots" content="noindex">{% endif %}
+    <title>{{ page.titre }} · Chou'zy</title>
+    {{ importmap('bibliotheque') }}
+</head>
+<body data-univers="{{ page.univers }}">
+    {% if page.univers == 'enfants' %}
+        <twig:Enfant:Entete />
+    {% else %}
+        <twig:Adulte:Entete :connecte="app.user is not null" />
+    {% endif %}
+    <main id="contenu">
+        {% for bloc in blocs %}
+            {{ component(bloc.composant, bloc.props) }}
+        {% else %}
+            <p class="bloc__vide" style="margin: var(--e-8) auto; max-width: 600px">Cette page n'a pas encore de bloc.</p>
+        {% endfor %}
+    </main>
+    <twig:Adulte:Pied />
+</body>
+</html>
