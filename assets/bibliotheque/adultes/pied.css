@@ -1,14 +1,27 @@
-/* a-pied : pied de page sombre (chocolat), quatre colonnes qui passent à une seule sur téléphone. */
-.a-pied { margin-top: var(--e-9); background: var(--cz-chocolat-noir); color: var(--cz-creme); font-size: var(--t-s); }
-.a-pied__grille { display: grid; gap: var(--e-6); grid-template-columns: 1.4fr repeat(3, 1fr); max-width: var(--largeur-max); margin: 0 auto; padding: var(--e-8) var(--e-5) var(--e-6); }
+/* a-pied : pied de page chocolat. La « mer de chocolat » est la double vague des blocs, avec des pâtisseries qui flottent dessus. */
+.a-pied { margin-top: var(--e-8); color: var(--cz-creme); font-size: var(--t-s); }
+.a-pied__mer { position: relative; height: 72px; }
+.a-pied__mer::before, .a-pied__mer::after {
+    content: ""; position: absolute; inset: 0; background: var(--cz-chocolat-noir);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C30 10 50 10 80 26 S130 44 160 28 S210 8 240 30 V56 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 240px 100%;
+    animation: a-pied-houle 14s linear infinite;
+}
+.a-pied__mer::before { opacity: .45; translate: 0 -14px; animation-direction: reverse; }
+.a-pied__mer img { position: absolute; z-index: 1; left: calc(6% + var(--i) * 14.5%); top: 6px; width: 36px; height: 36px; animation: a-pied-flotte 3.2s ease-in-out calc(var(--i) * -.45s) infinite alternate; }
+@keyframes a-pied-houle { to { mask-position: 240px 0; } }
+@keyframes a-pied-flotte { from { translate: 0 -3px; rotate: -6deg; } to { translate: 0 5px; rotate: 6deg; } }
+.a-pied__grille, .a-pied__bas { background: var(--cz-chocolat-noir); }
+.a-pied__grille { display: grid; gap: var(--e-6); grid-template-columns: 1.5fr repeat(3, 1fr); padding: var(--e-6) max(var(--e-5), (100% - var(--largeur-max)) / 2) var(--e-7); }
 .a-pied .b-logo { color: var(--cz-blanc-creme); }
-.a-pied .b-logo__slogan { color: var(--cz-burlywood); }
-.a-pied__adresse { margin: var(--e-4) 0 0; font-style: normal; line-height: 1.7; }
-.a-pied h2 { margin: 0 0 var(--e-3); font: 700 var(--t-xs) / 1.2 var(--t-police-texte); letter-spacing: .12em; text-transform: uppercase; color: var(--cz-burlywood); }
+.a-pied__marque p { max-width: 30ch; margin: var(--e-3) 0; }
+.a-pied address { font-style: normal; line-height: 1.7; color: var(--cz-burlywood); }
+.a-pied h2 { margin: 0 0 var(--e-3); font: var(--t-graisse-titre) var(--t-m) / 1.2 var(--t-police-titre); color: var(--cz-citron); }
 .a-pied ul { display: grid; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
 .a-pied a { color: var(--cz-blanc-creme); text-decoration: none; }
 .a-pied a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .a-pied :focus-visible { outline-color: var(--cz-citron); }
-.a-pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3); max-width: var(--largeur-max); margin: 0 auto; padding: var(--e-4) var(--e-5); border-top: 1px solid rgb(238 215 177 / .25); color: var(--cz-burlywood); }
+.a-pied__bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-3) max(var(--e-5), (100% - var(--largeur-max)) / 2); border-top: 1px solid rgb(238 215 177 / .2); color: var(--cz-burlywood); }
 @media (max-width: 900px) { .a-pied__grille { grid-template-columns: 1fr 1fr; } .a-pied__marque { grid-column: 1 / -1; } }
-@media (max-width: 480px) { .a-pied__grille { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .a-pied__grille { grid-template-columns: 1fr; } .a-pied__mer img:nth-child(n+5) { display: none; } .a-pied__mer img { left: calc(8% + var(--i) * 24%); } }
+@media (prefers-reduced-motion: reduce) { .a-pied__mer::before, .a-pied__mer::after, .a-pied__mer img { animation: none; } }
+body.confort .a-pied__mer::before, body.confort .a-pied__mer::after, body.confort .a-pied__mer img { animation: none; }

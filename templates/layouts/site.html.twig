@@ -12,7 +12,7 @@
         <twig:Enfant:Entete :courante="app.request.attributes.get('_route')" :mode="mode ?? 'duo'"
             :prenom="profil_enfant ?? false ? profil_enfant.prenom : null" :etoiles="profil_enfant ?? false ? profil_enfant.badgesObtenus|length : null" />
     {% else %}
-        <twig:Adulte:Entete :courante="app.request.attributes.get('_route')" :connecte="app.user is not null" :confort="reglages_confort.actif" />
+        <twig:Adulte:Entete :courante="app.request.attributes.get('_route')" :panier="panier_nombre()" :connecte="app.user is not null" :confort="reglages_confort.actif" />
     {% endif %}
 {% endblock %}
 

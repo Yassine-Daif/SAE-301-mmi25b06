@@ -1,20 +1,20 @@
 {#
-    <twig:Enfant:Entete prenom="Léna" courante="app_enfants_recettes" mode="duo|apprenti" :etoiles="12" />
+    <twig:Enfant:Entete prenom="Léna" courante="app_enfants_recettes" mode="duo|apprenti" />
     Les onglets pointent vers les vraies routes ; le choix du mode envoie le formulaire app_enfants_mode.
 #}
 {% props prenom = null, courante = null, mode = 'duo', etoiles = null %}
+{# Trois onglets, comme dans les maquettes 02. Le labo de jeux range sous « Défis », la demande d'atelier sous « Recettes ». #}
+{% set rubrique = {app_enfants_jeux: 'app_enfants_defi', app_enfants_defi_reussi: 'app_enfants_defi', app_enfants_ateliers: 'app_enfants_recettes', app_enfants_demander: 'app_enfants_recettes', app_enfants_recette: 'app_enfants_recettes', app_enfants_recette_etape: 'app_enfants_recettes', app_enfants_recette_bravo: 'app_enfants_recettes'}[courante ?? ''] ?? courante %}
 {% set onglets = [
     {route: 'app_enfants_recettes', texte: 'Recettes', icone: 'fouet'},
     {route: 'app_enfants_badges', texte: 'Mes badges', icone: 'etoile'},
-    {route: 'app_enfants_defi', texte: 'Défi', icone: 'cadeau'},
-    {route: 'app_enfants_jeux', texte: 'Jeux', icone: 'plus'},
-    {route: 'app_enfants_ateliers', texte: 'Ateliers', icone: 'calendrier'},
+    {route: 'app_enfants_defi', texte: 'Défis', icone: 'cadeau'},
 ] %}
 <header class="e-entete">
     <div class="e-entete__barre">
         <a class="e-entete__salut" href="{{ path('app_enfants') }}"><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="64" height="64"><span>{{ prenom ? 'Salut ' ~ prenom ~ ' !' : 'Salut, petit chef !' }}</span></a>
         <div class="e-entete__nav">
-            <twig:Enfant:Onglets etiquette="Zone enfants" :onglets="onglets|map(o => o|merge({href: path(o.route), courant: o.route == courante}))" />
+            <twig:Enfant:Onglets etiquette="Zone enfants" :onglets="onglets|map(o => o|merge({href: path(o.route), courant: o.route == rubrique}))" />
         </div>
         <div class="e-entete__droite">
             <form class="e-mode" method="post" action="{{ path('app_enfants_mode') }}" aria-label="Comment je cuisine">
@@ -23,8 +23,7 @@
                 <button name="mode" value="duo" aria-pressed="{{ mode == 'duo' ? 'true' : 'false' }}">À deux</button>
                 <button name="mode" value="apprenti" aria-pressed="{{ mode == 'apprenti' ? 'true' : 'false' }}">Tout seul</button>
             </form>
-            {% if etoiles is not null %}<span class="e-entete__etoiles"><twig:Base:Icone nom="etoile" />{{ etoiles }}<span class="b-cache"> étoiles</span></span>{% endif %}
-            <a class="e-entete__parents" href="{{ path('app_enfants_quitter') }}"><twig:Base:Icone nom="utilisateur" /><span>Parents</span></a>
+            <a class="e-entete__parents" href="{{ path('app_enfants_quitter') }}"><svg class="b-icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Parents</span></a>
         </div>
     </div>
 </header>

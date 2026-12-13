@@ -44,6 +44,12 @@ final class PagesController extends AbstractController
         return $this->render('pages/qui_sommes_nous.html.twig');
     }
 
+    #[Route('/questions-frequentes', name: 'app_faq')]
+    public function questionsFrequentes(): Response
+    {
+        return $this->render('pages/questions_frequentes.html.twig');
+    }
+
     #[Route('/contact', name: 'app_contact')]
     public function contact(): Response
     {
