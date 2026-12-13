@@ -4,11 +4,11 @@
 .bloc-porte:hover { transform: translateY(calc(-6px * (var(--m-amplitude) + .3))); }
 .bloc-porte > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform var(--m-lent) var(--m-sortie); }
 .bloc-porte:hover > img { transform: scale(1.05); }
-.bloc-porte::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 10%, var(--bloc-porte-voile) 58%); }
+.bloc-porte::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 30%, var(--bloc-porte-voile) 75%); }
 .bloc-porte__titre { font: var(--t-graisse-titre) var(--t-3xl) / 1 var(--t-police-titre); }
 .bloc-porte__texte { max-width: 36ch; }
 .bloc-porte__appel { display: inline-flex; align-items: center; gap: var(--e-2); justify-self: start; padding: var(--e-2) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--r-action); color: var(--r-action-texte); font-weight: 700; }
 .bloc-porte--enfants { --bloc-porte-voile: var(--cz-citron); isolation: isolate; }
-.bloc-porte--enfants .bloc-porte__titre { rotate: -2deg; }
+.bloc-porte--enfants .bloc-porte__titre { font-size: var(--t-4xl); rotate: -2deg; }
 .bloc-porte--adultes { --bloc-porte-voile: var(--cz-blanc-creme); isolation: isolate; }
 @media (max-width: 760px) { .bloc-portes { grid-template-columns: 1fr; } .bloc-porte { min-height: 300px; } }

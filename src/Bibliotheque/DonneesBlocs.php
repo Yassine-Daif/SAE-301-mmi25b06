@@ -2,8 +2,6 @@
 
 namespace App\Bibliotheque;
 
-use App\Entity\Activite;
-use App\Entity\Creneau;
 use App\Repository\ActiviteRepository;
 use App\Repository\CreneauRepository;
 use App\Repository\ProduitRepository;
@@ -19,7 +17,6 @@ final class DonneesBlocs
 {
     public const SOURCES = [
         'prochains_cours' => 'Prochains créneaux ouverts',
-        'prochains_cours_adultes' => 'Prochains cours adultes (un créneau par cours)',
         'ateliers' => 'Ateliers du catalogue',
         'ateliers_adultes' => 'Ateliers adultes',
         'recettes' => 'Recettes (adultes)',
@@ -41,7 +38,6 @@ final class DonneesBlocs
     {
         $liste = match ($source) {
             'prochains_cours' => $this->creneaux->findProchains($nombre),
-            'prochains_cours_adultes' => $this->prochainsAdultes(),
             'ateliers' => $this->activites->findCatalogue(),
             'ateliers_adultes' => $this->activites->findCatalogue('adulte'),
             'recettes' => $this->recettes->findVisibles(false),
@@ -51,21 +47,6 @@ final class DonneesBlocs
         };
 
         return \array_slice($liste, 0, $nombre);
-    }
-
-    /** Un créneau par cours adulte : le prochain où il reste de la place, sur quatre mois. @return list<Creneau> */
-    private function prochainsAdultes(): array
-    {
-        $prochains = [];
-        $maintenant = new \DateTimeImmutable();
-        foreach ($this->creneaux->findEntre($maintenant, $maintenant->modify('+4 months'), Activite::PUBLIC_ADULTE) as $creneau) {
-            $id = $creneau->getActivite()->getId();
-            if (!isset($prochains[$id]) && $creneau->isReservable() && !$creneau->isComplet()) {
-                $prochains[$id] = $creneau;
-            }
-        }
-
-        return array_values($prochains);
     }
 
     /** « sam. 19 déc. · 10 h » ou « sam. 19 déc. · 10 h 30 », sans dépendre de l'extension intl. */
