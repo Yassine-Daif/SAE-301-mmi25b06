@@ -27,7 +27,7 @@
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
-    <body class="{% block body_class %}{% endblock %}{{ reglages_confort.actif ? ' confort' }}{{ reglages_confort.contraste ? ' contraste' }}"
+    <body data-univers="{% block univers %}adultes{% endblock %}" class="{% block body_class %}{% endblock %}{{ reglages_confort.actif ? ' confort' }}{{ reglages_confort.contraste ? ' contraste' }}"
           {% if reglages_confort.actif %}style="--echelle-confort: {{ reglages_confort.taille / 100 }}"{% endif %}>
         <a class="lien-evitement" href="#contenu">Aller au contenu</a>
         {% block entete %}{% endblock %}

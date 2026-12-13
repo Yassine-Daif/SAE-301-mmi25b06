@@ -5,10 +5,10 @@ et 60 tests automatiques passent. Rien n'est en ligne.
 
 ## À faire pour la version finale
 
-- **Suivre l'audit (`AUDIT.md`).** Les bugs visuels, le SEO de base et les pages manquantes sont
-  corrigés. Restent : convertir les photos en WebP ou AVIF, faire un audit RGAA complet,
-  compléter les mentions légales (SIRET, hébergeur), et les composants de Lilian pas encore
-  utilisés (carrousel présentoir, champ à tentacule, tablette à gratter, FAQ à tentacule).
+- **Construire la bibliothèque** (`BIBLIOTHEQUE.md`) : éléments de base, composants adultes et
+  enfants, animations reprises des concepts de Lilian, blocs, puis le constructeur de pages
+  (labo et back-office). Restent aussi : photos en WebP ou AVIF, audit RGAA, mentions légales
+  à compléter.
 - **Images.** Sans image envoyée depuis le back-office, les pages prennent une photo de la DA
   choisie d'après le titre (fonction Twig `photo()`), ou une pâtisserie dessinée pour les
   produits (`illustration()`). Les vraies photos s'ajoutent depuis le back-office et sont
