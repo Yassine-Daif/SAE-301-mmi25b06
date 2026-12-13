@@ -1,7 +1,0 @@
-/* anim-champ-tentacule : quand le champ prend le focus, un bras de la mascotte sort de derrière la saisie et salue ; il repart quand on quitte le champ. */
-.anim-tentacule__zone { position: relative; margin-top: 40px; }
-.anim-tentacule__bras { position: absolute; right: 24px; bottom: 50%; z-index: 0; width: 34px; pointer-events: none; transform-origin: 50% 100%; translate: 0 60%; opacity: 0; transition: translate var(--m-lent) var(--m-ressort), opacity var(--m-rapide); }
-.anim-tentacule__bras svg { display: block; width: 100%; height: auto; }
-.anim-tentacule:focus-within .anim-tentacule__bras { translate: 0 -10%; opacity: 1; animation: anim-tentacule-salue 1.6s ease-in-out .4s infinite; }
-.anim-tentacule .b-champ__saisie { position: relative; z-index: 1; }
-@keyframes anim-tentacule-salue { 50% { rotate: calc(-14deg * var(--m-amplitude)); } }

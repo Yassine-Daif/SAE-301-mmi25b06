@@ -24,7 +24,6 @@ final class SchemaBlocs
             'boutons' => ['type' => 'lignes', 'libelle' => 'Boutons (texte | lien)', 'parties' => ['texte', 'href'], 'defaut' => "Voir les cours | /creneaux\nOffrir un atelier | /offrir"],
             'chiffres' => ['type' => 'lignes', 'libelle' => 'Chiffres clés (valeur | légende)', 'parties' => ['valeur', 'libelle'], 'defaut' => "−30 % | de sucre en moyenne\n8 | personnes par cours"],
             'photo' => ['type' => 'image', 'libelle' => 'Photo', 'defaut' => 'images/cz/ph-entremets-pecan.jpg'],
-            'titreFond' => ['type' => 'case', 'libelle' => 'Titre animé (trait qui se dessine)', 'defaut' => true],
             'fond' => ['defaut' => 'creme'] + self::FOND,
         ],
         'bloc-a-prochains-cours' => [
@@ -47,7 +46,6 @@ final class SchemaBlocs
             'boutonLien' => ['type' => 'lien', 'libelle' => 'Lien du bouton', 'defaut' => '/ateliers'],
             'photo' => ['type' => 'image', 'libelle' => 'Photo', 'defaut' => 'images/cz/ph-famille.jpg'],
             'inverse' => ['type' => 'case', 'libelle' => 'Photo à droite', 'defaut' => false],
-            'tentacule' => ['type' => 'case', 'libelle' => 'Photo à tentacule', 'defaut' => false],
             'fond' => self::FOND,
         ],
         'bloc-a-bandeau-chocolat' => [
@@ -82,7 +80,6 @@ final class SchemaBlocs
         'bloc-a-faq' => [
             'titre' => ['type' => 'texte', 'libelle' => 'Titre', 'defaut' => 'Questions fréquentes'],
             'questions' => ['type' => 'lignes', 'libelle' => 'Questions (question | réponse)', 'parties' => ['question', 'reponse'], 'defaut' => 'Faut-il savoir cuisiner ? | Non, les cours débutants partent de zéro.'],
-            'tentacule' => ['type' => 'case', 'libelle' => 'Version à tentacule', 'defaut' => false],
             'fond' => self::FOND,
         ],
         'bloc-a-portes' => [

@@ -1,5 +1,0 @@
-/* anim-mer : une mer de chocolat en pied de page. La surface gonfle et retombe lentement, des bulles de crème remontent. */
-.anim-mer { position: relative; display: block; height: var(--anim-mer-hauteur, 120px); overflow: hidden; color: var(--cz-chocolat-noir); }
-.anim-mer svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
-.anim-mer__bulle { position: absolute; bottom: -12px; left: var(--x); width: var(--t); height: var(--t); border-radius: 50%; background: rgb(238 215 177 / .5); animation: anim-mer-bulle var(--d) ease-in infinite; animation-delay: var(--r); }
-@keyframes anim-mer-bulle { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(calc(-1 * var(--anim-mer-hauteur, 120px) * .55)) translateX(8px); opacity: 0; } }

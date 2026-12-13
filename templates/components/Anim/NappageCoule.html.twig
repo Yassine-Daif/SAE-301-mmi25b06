@@ -1,6 +1,0 @@
-{# <twig:Anim:NappageCoule couleur="var(--cz-citron)" />  Les coulures s'allongent quand le séparateur entre à l'écran. #}
-{% props couleur = null %}
-{% set gouttes = [[6, 14, 26, 0], [19, 10, 44, 0.2], [33, 16, 30, 0.1], [48, 12, 58, 0.35], [61, 18, 34, 0.15], [77, 11, 48, 0.3], [90, 15, 24, 0.05]] %}
-<div class="anim-coule" data-controller="visible"{% if couleur %} style="--anim-coule-couleur: {{ couleur }}"{% endif %} aria-hidden="true">
-    {% for g in gouttes %}<span class="anim-coule__goutte" style="--x: {{ g[0] }}%; --l: {{ g[1] }}px; --h: {{ g[2] }}px; --r: {{ g[3] }}s"></span>{% endfor %}
-</div>

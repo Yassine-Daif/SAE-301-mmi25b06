@@ -1,6 +1,0 @@
-/* anim-vague : une seule vague de séparation, crème sur chocolat, qui dérive très lentement. Elle s'arrête si l'appareil demande moins d'animations. */
-.anim-vague { display: block; width: 100%; height: var(--anim-vague-hauteur, 48px); color: var(--anim-vague-couleur, var(--cz-chocolat-lait)); overflow: hidden; }
-.anim-vague svg { display: block; width: 200%; height: 100%; animation: anim-vague-derive 18s linear infinite; }
-.anim-vague--inverse svg { animation-direction: reverse; }
-@keyframes anim-vague-derive { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .anim-vague svg { animation: none; } }

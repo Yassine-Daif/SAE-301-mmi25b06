@@ -34,15 +34,6 @@
 
     <div class="lb-corps">
         <nav class="lb-sommaire" aria-label="Composants">
-            <h2>Même rôle, plusieurs looks</h2>
-            {% for cle, groupe in groupes %}
-                <p class="lb-sommaire__groupe"><a href="#groupe-{{ cle }}">{{ groupe.titre }}</a></p>
-                <ul>
-                    {% for c in groupe.composants %}
-                        <li><a href="#{{ c.code }}"{{ c.code in selection.choisis ? ' class="est-choisi"' }} data-lien-code="{{ c.code }}"><span>{{ c.nom }}</span><span class="lb-statut lb-statut--{{ c.statut }}" title="{{ statuts[c.statut] }}"></span></a></li>
-                    {% endfor %}
-                </ul>
-            {% endfor %}
             {% for niveau, composants in niveaux %}
                 <h2>{{ nomsNiveaux[niveau] }}</h2>
                 <ul>
@@ -66,16 +57,6 @@
                 <p>Chaque composant n'utilise que les tokens de la DA. Les éléments de base suivent l'univers choisi en haut ; les composants adultes et enfants restent dans leur univers.
                         Cochez « Je l'utilise » sur chaque composant que vous voulez dans les pages, ajoutez une remarque si besoin, puis enregistrez : la sélection sert à faire la V1 des pages.</p>
             </section>
-            <h2 class="lb-niveau" id="meme-role">Même rôle, plusieurs looks</h2>
-            <p class="lb-groupes__intro">Ces composants font la même chose avec un look différent. Gardez-en un par groupe (ou plusieurs, avec une remarque qui dit où les utiliser).</p>
-            {% for cle, groupe in groupes %}
-                <section class="lb-groupe" id="groupe-{{ cle }}" aria-labelledby="groupe-{{ cle }}-titre">
-                    <h3 class="lb-groupe__titre" id="groupe-{{ cle }}-titre">{{ groupe.titre }} <small>{{ groupe.composants|length }} versions</small></h3>
-                    {% for c in groupe.composants %}
-                        {{ include('labo/bibliotheque/_fiche.html.twig') }}
-                    {% endfor %}
-                </section>
-            {% endfor %}
             {% for niveau, composants in niveaux %}
                 <h2 class="lb-niveau">{{ nomsNiveaux[niveau] }}</h2>
                 {% for c in composants %}

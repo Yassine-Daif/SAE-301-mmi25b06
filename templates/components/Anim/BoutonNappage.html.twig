@@ -1,3 +1,0 @@
-{# <twig:Anim:BoutonNappage href="…">Réserver</twig:Anim:BoutonNappage>  Sans href : <button>. #}
-{% props href = null %}
-{% if href %}<a class="anim-nappage" href="{{ href }}">{% else %}<button class="anim-nappage" {{ attributes }}>{% endif %}{% block content %}{% endblock %}{% if href %}</a>{% else %}</button>{% endif %}

@@ -1,7 +1,0 @@
-/* anim-bouton-glace : bouton enfant recouvert d'un glaçage brillant ; un reflet passe toutes les 4 s, il tremblote au survol comme un glaçage frais. */
-.anim-glace { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: var(--f-cible); padding: var(--e-3) var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-rond); background: linear-gradient(180deg, #F5C77E 0 45%, var(--cz-pate-doree) 45%); color: var(--cz-chocolat-noir); box-shadow: var(--f-ombre), inset 0 -6px 0 rgb(67 38 23 / .15); font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); text-decoration: none; cursor: pointer; }
-.anim-glace::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 251 240 / .75) 45%, transparent 55%); translate: -120% 0; animation: anim-glace-reflet 4s ease-in-out infinite; }
-.anim-glace:hover { animation: anim-glace-tremble .5s ease-out; }
-.anim-glace:active { translate: 4px 4px; box-shadow: inset 0 -3px 0 rgb(67 38 23 / .15); }
-@keyframes anim-glace-reflet { 0%, 60% { translate: -120% 0; } 85%, 100% { translate: 120% 0; } }
-@keyframes anim-glace-tremble { 20% { transform: scale(1.06, .94); } 40% { transform: scale(.96, 1.04); } 60% { transform: scale(1.02, .98); } }

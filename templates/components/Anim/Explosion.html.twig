@@ -1,7 +1,0 @@
-{#
-    <twig:Anim:Explosion type="chou|chocolat">bouton ou contenu</twig:Anim:Explosion>
-    Un clic dans la zone lance la gerbe depuis le point cliqué (contrôleur « explosion »).
-    chou : choux ronds qui tournent et retombent ; chocolat : carrés qui partent en étoile et fondent.
-#}
-{% props type = 'chou', nombre = 18 %}
-<span class="anim-explosion" data-controller="explosion" data-explosion-type-value="{{ type }}" data-explosion-nombre-value="{{ nombre }}" data-action="click->explosion#lancer">{% block content %}{% endblock %}</span>

@@ -1,5 +1,0 @@
-{# <twig:Anim:Vague couleur="var(--cz-chocolat-lait)" hauteur="48px" inverse />  La vague prend la couleur de la section du dessous. #}
-{% props couleur = null, hauteur = null, inverse = false %}
-<span class="anim-vague{{ inverse ? ' anim-vague--inverse' }}" style="{{ couleur ? '--anim-vague-couleur: ' ~ couleur ~ ';' }}{{ hauteur ? '--anim-vague-hauteur: ' ~ hauteur ~ ';' }}" aria-hidden="true">
-    <svg viewBox="0 0 1200 48" preserveAspectRatio="none"><path fill="currentColor" d="M0 24 C50 8 100 8 150 24 S250 40 300 24 S400 8 450 24 S550 40 600 24 S700 8 750 24 S850 40 900 24 S1000 8 1050 24 S1150 40 1200 24 V48 H0Z"/></svg>
-</span>

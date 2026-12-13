@@ -1,9 +1,0 @@
-{# <twig:Anim:RubanNappage :textes="['Moins de sucre', 'Fait main à Troyes', 'Ateliers dès 4 ans']" duree="28s" />  Le texte est doublé pour une boucle sans saut ; la copie est cachée aux lecteurs d'écran. #}
-{% props textes = [], duree = null %}
-<div class="anim-ruban"{% if duree %} style="--anim-ruban-duree: {{ duree }}"{% endif %} tabindex="0" aria-label="{{ textes|join(', ') }}">
-    <div class="anim-ruban__fenetre">
-        <div class="anim-ruban__piste">
-            {% for copie in 1..2 %}<div class="anim-ruban__texte" aria-hidden="true">{% for t in textes %}<span>{{ t }}</span>{% endfor %}{% for t in textes %}<span>{{ t }}</span>{% endfor %}</div>{% endfor %}
-        </div>
-    </div>
-</div>

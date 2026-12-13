@@ -1,7 +1,0 @@
-/* anim-titre-fond : sous un grand titre adulte, trois gouttes de chocolat coulent lentement puis s'arrêtent. Une seule fois, sobre. */
-.anim-fond { position: relative; display: inline-block; padding-bottom: .5em; }
-.anim-fond__titre { margin: 0; font: var(--t-graisse-titre) clamp(var(--t-2xl), 5vw, var(--t-4xl)) / 1.05 var(--t-police-titre); color: var(--r-texte); }
-.anim-fond__nappe { position: absolute; left: 0; right: 0; bottom: .35em; height: .22em; border-radius: var(--f-rayon-rond); background: var(--cz-chocolat-lait); transform-origin: 0 50%; animation: anim-fond-nappe 1s var(--m-sortie) both; }
-.anim-fond__goutte { position: absolute; top: 50%; left: var(--x); width: var(--l, 10px); height: 0; border-radius: 0 0 99px 99px; background: inherit; animation: anim-fond-coule var(--d, 2.4s) var(--m-sortie) forwards; animation-delay: calc(1s + var(--r, 0s)); }
-@keyframes anim-fond-nappe { from { transform: scaleX(0); } }
-@keyframes anim-fond-coule { to { height: calc(var(--h, 28px) * (var(--m-amplitude) + .5)); } }

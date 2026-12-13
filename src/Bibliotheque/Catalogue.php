@@ -10,26 +10,8 @@ namespace App\Bibliotheque;
  */
 final class Catalogue
 {
-    public const NIVEAUX = ['base' => 'Éléments de base', 'adultes' => 'Composants adultes', 'enfants' => 'Composants enfants', 'animations' => 'Animations', 'blocs' => 'Blocs'];
+    public const NIVEAUX = ['base' => 'Éléments de base', 'adultes' => 'Composants adultes', 'enfants' => 'Composants enfants', 'blocs' => 'Blocs'];
 
-    /**
-     * Composants qui ont le même rôle avec un look différent : la bibliothèque les montre côte à côte
-     * pour que l'équipe garde une seule version. Les versions adultes et enfants d'un même composant
-     * (bouton, carte recette, en-tête) ne sont pas en concurrence : elles n'y figurent pas.
-     */
-    public const GROUPES = [
-        'places' => ['titre' => 'Places restantes', 'codes' => ['a-places', 'anim-verrine-places', 'anim-creneau-reserve']],
-        'faq' => ['titre' => 'Questions fréquentes', 'codes' => ['a-faq', 'anim-faq-tentacule']],
-        'bouton' => ['titre' => 'Bouton (adultes)', 'codes' => ['a-bouton', 'anim-bouton-nappage', 'anim-bouton-glace', 'anim-bouton-eclaboussure']],
-        'titre' => ['titre' => 'Titre animé', 'codes' => ['anim-lettres-pate', 'anim-titre-fond']],
-        'champ' => ['titre' => 'Champ de saisie', 'codes' => ['b-champ', 'anim-champ-tentacule']],
-        'photo' => ['titre' => 'Photo décorée', 'codes' => ['e-cadre-photo', 'anim-photo-tentacule']],
-        'progression' => ['titre' => 'Progression dans une recette', 'codes' => ['e-jauge-etapes', 'anim-jauge-pate', 'anim-tour']],
-        'produits' => ['titre' => 'Montrer les produits', 'codes' => ['a-carte-produit', 'anim-presentoir']],
-        'decor' => ['titre' => 'Décor au-dessus du pied de page', 'codes' => ['anim-vague', 'anim-nappage-coule', 'anim-mer', 'anim-riviere']],
-        'explosion' => ['titre' => 'Explosion au clic', 'codes' => ['anim-explosion-chou', 'anim-explosion-chocolat']],
-        'transition' => ['titre' => 'Passage d\'une page à l\'autre', 'codes' => ['anim-transition-glacee', 'anim-encre']],
-    ];
 
     public const STATUTS = ['a-faire' => 'À faire', 'a-valider' => 'À valider', 'valide' => 'Validé'];
 
@@ -196,84 +178,6 @@ final class Catalogue
         'e-entete' => ['nom' => 'En-tête enfants', 'niveau' => 'enfants', 'composant' => 'Enfant:Entete', 'statut' => 'a-valider',
             'role' => '« Salut Léna ! » avec la mascotte, gros onglets, « À deux / Tout seul », étoiles gagnées, accès Parents. Sous 1200 px, les onglets passent sur une ligne qui défile.',
             'reglages' => ['prenom' => 'prénom', 'courante' => 'route de la page', 'mode' => 'duo, apprenti', 'etoiles' => 'nombre d\'étoiles']],
-        'anim-toque-vivante' => ['nom' => 'Toque vivante', 'niveau' => 'animations', 'composant' => 'Anim:ToqueVivante', 'statut' => 'a-valider',
-            'role' => 'Concepts « Toque vivante », « Humeurs de la toque », « Toque aux six bras » (vol. 3) et « Chef aux huit bras » (vol. 2). La mascotte respire, cligne des yeux, chaque bras bouge à son rythme. Univers : les deux.',
-            'reglages' => ['humeur' => 'joyeuse, curieuse, endormie', 'taille' => 'largeur']],
-        'anim-lettres-pate' => ['nom' => 'Lettres en pâte', 'niveau' => 'animations', 'composant' => 'Anim:LettresPate', 'statut' => 'a-valider',
-            'role' => 'Concept « Lettres en pâte » (vol. 2 et 3). Les lettres tombent, s\'écrasent et reprennent leur forme ; au survol, une lettre tremble comme une gelée. Univers : enfants.',
-            'reglages' => ['texte' => 'titre', 'balise' => 'h1, h2…']],
-        'anim-titre-fond' => ['nom' => 'Titre qui fond', 'niveau' => 'animations', 'composant' => 'Anim:TitreFond', 'statut' => 'a-valider',
-            'role' => 'Concept « Titre qui fond » (vol. 2), en version sobre : un trait de chocolat sous le titre, trois gouttes coulent une fois puis s\'arrêtent. Univers : adultes.',
-            'reglages' => ['contenu' => 'le titre', 'balise' => 'h1, h2…']],
-        'anim-bouton-nappage' => ['nom' => 'Bouton nappage', 'niveau' => 'animations', 'composant' => 'Anim:BoutonNappage', 'statut' => 'a-valider',
-            'role' => 'Concept « Boutons nappage » (vol. 3). Au survol, un nappage chocolat à bord ondulé descend sur le bouton crème. Univers : adultes.',
-            'reglages' => ['href' => 'lien ; sinon bouton']],
-        'anim-bouton-glace' => ['nom' => 'Bouton glacé', 'niveau' => 'animations', 'composant' => 'Anim:BoutonGlace', 'statut' => 'a-valider',
-            'role' => 'Concept « Boutons glacés » (vol. 1). Glaçage doré brillant, un reflet passe toutes les 4 s, il tremblote au survol. Univers : enfants.',
-            'reglages' => ['href' => 'lien ; sinon bouton']],
-        'anim-bouton-eclaboussure' => ['nom' => 'Bouton éclaboussure', 'niveau' => 'animations', 'composant' => 'Anim:BoutonEclaboussure', 'statut' => 'a-valider',
-            'role' => 'Concept « Boutons éclaboussure » (vol. 2). Au clic, des gouttes de pâte jaillissent autour du bouton et retombent. Univers : enfants.',
-            'reglages' => ['contenu' => 'texte du bouton']],
-        'anim-champ-tentacule' => ['nom' => 'Champ à tentacule', 'niveau' => 'animations', 'composant' => 'Anim:ChampTentacule', 'statut' => 'a-valider',
-            'role' => 'Concept « Champ à tentacule » (vol. 3). Quand on clique dans le champ, un bras de la mascotte sort du bord et salue. Univers : les deux.',
-            'reglages' => ['etiquette, nom' => 'comme b-champ', 'type, aide, requis' => 'comme b-champ']],
-        'anim-explosion-chou' => ['nom' => 'Explosion de choux', 'niveau' => 'animations', 'composant' => 'Anim:Explosion', 'statut' => 'a-valider',
-            'role' => 'Concept « Explosion de chou » (vol. 3). Au clic, des petits choux à la crème jaillissent, tournent et retombent. Univers : enfants (Bravo, badge gagné).',
-            'reglages' => ['type' => 'chou', 'nombre' => 'nombre de choux']],
-        'anim-explosion-chocolat' => ['nom' => 'Explosion de chocolat', 'niveau' => 'animations', 'composant' => 'Anim:Explosion', 'statut' => 'a-valider',
-            'role' => 'Concept « Explosion de chocolat » (vol. 2). Au clic, des carrés de chocolat partent en étoile, ralentissent et fondent. Univers : enfants.',
-            'reglages' => ['type' => 'chocolat', 'nombre' => 'nombre de carrés']],
-        'anim-vague' => ['nom' => 'Vague simple', 'niveau' => 'animations', 'composant' => 'Anim:Vague', 'statut' => 'a-valider',
-            'role' => 'Concept « Vague simple » (vol. 3, séparateurs). Une seule vague qui dérive très lentement entre deux sections. Univers : adultes.',
-            'reglages' => ['couleur' => 'couleur de la section du dessous', 'hauteur' => 'hauteur', 'inverse' => 'dérive dans l\'autre sens']],
-        'anim-nappage-coule' => ['nom' => 'Nappage qui coule', 'niveau' => 'animations', 'composant' => 'Anim:NappageCoule', 'statut' => 'a-valider',
-            'role' => 'Concept « Nappages qui coulent » (vol. 1). Séparateur doré dont les coulures s\'allongent quand il entre à l\'écran. Univers : enfants.',
-            'reglages' => ['couleur' => 'couleur du nappage']],
-        'anim-note' => ['nom' => 'Note en choux', 'niveau' => 'animations', 'composant' => 'Anim:Note', 'statut' => 'a-valider',
-            'role' => 'Concepts « Note en choux » (vol. 3) et « Note en donuts » (vol. 2). Noter de 1 à 5 : les choux se remplissent de crème au survol, le choisi saute. Version « moyenne » pour afficher une note. Univers : les deux.',
-            'reglages' => ['nom, legende' => 'champ', 'valeur' => 'note choisie ou moyenne', 'lecture' => 'affiche la moyenne', 'avis' => 'nombre d\'avis']],
-        'anim-photo-tentacule' => ['nom' => 'Photo à tentacule', 'niveau' => 'animations', 'composant' => 'Anim:PhotoTentacule', 'statut' => 'a-valider',
-            'role' => 'Concept « Photo à tentacule » (vol. 3). Un bras s\'enroule autour du coin d\'une photo quand elle arrive à l\'écran, puis se balance doucement. Univers : adultes.',
-            'reglages' => ['image, alt' => 'photo', 'gauche' => 'bras à gauche', 'ratio' => '16 / 9 par défaut']],
-        'anim-presentoir' => ['nom' => 'Présentoir', 'niveau' => 'animations', 'composant' => 'Anim:Presentoir', 'statut' => 'a-valider',
-            'role' => 'Concept « Carrousel présentoir » (vol. 2 et 3). Les produits posés sur une étagère défilent par cran ; celui du centre se soulève. Flèches et défilement tactile. Univers : adultes.',
-            'reglages' => ['articles' => 'liste de {nom, image, href, detail}', 'etiquette' => 'nom du carrousel']],
-        'anim-tablette-gratter' => ['nom' => 'Tablette à gratter', 'niveau' => 'animations', 'composant' => 'Anim:TabletteGratter', 'statut' => 'a-valider',
-            'role' => 'Concept « Tablette à gratter » (vol. 2 et 3). On gratte la tablette de chocolat au doigt ou à la souris ; à moitié grattée, la surprise apparaît. Bouton « Tout découvrir » pour le clavier. Univers : enfants.',
-            'reglages' => ['image' => 'illustration de la surprise', 'contenu' => 'texte de la surprise']],
-        'anim-verrine-places' => ['nom' => 'Verrine des places', 'niveau' => 'animations', 'composant' => 'Anim:VerrinePlaces', 'statut' => 'a-valider',
-            'role' => 'Concept « Verrine des places » (vol. 3). La verrine se remplit d\'une couche par place prise ; complète, une framboise se pose dessus. Le texte donne toujours le nombre. Univers : adultes (alternative à a-places).',
-            'reglages' => ['restantes, total' => 'places']],
-        'anim-jauge-pate' => ['nom' => 'Pot de pâte à tartiner', 'niveau' => 'animations', 'composant' => 'Anim:JaugePate', 'statut' => 'a-valider',
-            'role' => 'Concept « Jauge pâte à tartiner » (vol. 2). Le pot se remplit jusqu\'au pourcentage, la surface ondule. Univers : enfants.',
-            'reglages' => ['valeur' => '0 à 100', 'texte' => 'légende']],
-        'anim-ruban-nappage' => ['nom' => 'Ruban de nappage', 'niveau' => 'animations', 'composant' => 'Anim:RubanNappage', 'statut' => 'a-valider',
-            'role' => 'Concepts « Ruban de nappage » (vol. 3) et « Texte sur nappage » (vol. 2). Bandeau chocolat à coulures, le texte défile et s\'arrête au survol. Univers : adultes.',
-            'reglages' => ['textes' => 'liste de phrases', 'duree' => 'durée d\'un tour']],
-        'anim-tour' => ['nom' => 'Tour de pâtisseries', 'niveau' => 'animations', 'composant' => 'Anim:Tour', 'statut' => 'a-valider',
-            'role' => 'Concepts « Tour de pâtisseries » (vol. 3) et « Tour de donuts » (vol. 2). Une pâtisserie par étape faite ; la dernière tombe et rebondit. Univers : enfants.',
-            'reglages' => ['faites' => 'étapes faites', 'total' => 'étapes en tout']],
-        'anim-creneau-reserve' => ['nom' => 'Créneau qui se réserve', 'niveau' => 'animations', 'composant' => 'Anim:CreneauReserve', 'statut' => 'a-valider',
-            'role' => 'Concept « Créneaux qui se réservent » (vol. 3). Au clic, une place se remplit, le compteur descend, la coche se dessine. Dans un formulaire, il part après l\'animation. Univers : adultes.',
-            'reglages' => ['restantes, total' => 'places']],
-        'anim-faq-tentacule' => ['nom' => 'FAQ à tentacule', 'niveau' => 'animations', 'composant' => 'Anim:FaqTentacule', 'statut' => 'a-valider',
-            'role' => 'Concepts « FAQ à tentacule » (vol. 3) et « Questions à tentacule » (vol. 2). À l\'ouverture, un bras descend le long de la réponse. Univers : adultes (alternative à a-faq).',
-            'reglages' => ['questions' => 'liste de {question, reponse}']],
-        'anim-mer' => ['nom' => 'Mer de chocolat', 'niveau' => 'animations', 'composant' => 'Anim:Mer', 'statut' => 'a-valider',
-            'role' => 'Concept « Mer de chocolat » (vol. 3). Deux couches de chocolat gonflent et retombent lentement, des bulles de crème remontent. Au-dessus d\'un pied de page. Univers : les deux.',
-            'reglages' => ['hauteur' => '120px par défaut']],
-        'anim-riviere' => ['nom' => 'Rivière de chocolat', 'niveau' => 'animations', 'composant' => 'Anim:Riviere', 'statut' => 'a-valider',
-            'role' => 'Concept « Rivière de chocolat » (vol. 2). Une rivière qui serpente, des filets clairs coulent dans le courant. Univers : les deux. L\'équipe choisit entre la mer et la rivière.',
-            'reglages' => ['hauteur' => '90px par défaut']],
-        'anim-transition-glacee' => ['nom' => 'Transition glacée', 'niveau' => 'animations', 'composant' => 'Anim:TransitionGlacee', 'statut' => 'a-valider',
-            'role' => 'Concept « Transition glacée » (vol. 2). Un rideau de glaçage descend au clic sur un lien data-glacage, puis remonte sur la page suivante. Univers : les deux.',
-            'reglages' => ['couleur' => 'couleur du glaçage', 'data-glacage' => 'à mettre sur les liens concernés']],
-        'anim-encre' => ['nom' => 'Encre de poulpe', 'niveau' => 'animations', 'composant' => 'Anim:Encre', 'statut' => 'a-valider',
-            'role' => 'Concept « Encre de poulpe » (vol. 2). Le bouton d\'entrée dans la zone enfants lâche une encre chocolat qui couvre l\'écran depuis le clic, puis ouvre la page. Univers : enfants.',
-            'reglages' => ['href' => 'page à ouvrir', 'naviguer' => 'false pour la démo']],
-        'anim-portions' => ['nom' => 'Pour combien ?', 'niveau' => 'animations', 'composant' => 'Anim:Portions', 'statut' => 'a-valider',
-            'role' => 'Concept « Pour combien ? » (vol. 1). Les boutons − et + changent le nombre de parts ; chaque quantité se recalcule et saute. Univers : adultes (fiche recette).',
-            'reglages' => ['parts' => 'parts de la recette', 'ingredients' => 'liste de {nom, quantite, unite}']],
         'bloc-a-heros' => ['nom' => 'Héros', 'niveau' => 'blocs', 'composant' => 'Bloc:Adulte:Heros', 'statut' => 'a-valider',
             'role' => 'Haut de page adultes : surtitre, grand titre (avec ou sans « titre sur fond »), texte, deux boutons, chiffres clés, photo.',
             'reglages' => ['titre, surtitre, texte' => 'textes', 'boutons' => 'liste de {texte, href}', 'chiffres' => 'liste de {valeur, libelle}', 'photo' => 'image', 'fond' => 'creme ou pate', 'titreFond' => 'titre animé']],
@@ -349,20 +253,4 @@ final class Catalogue
         return $this->tous()[$code] ?? null;
     }
 
-    /** @return array<string, array{titre: string, composants: list<array<string, mixed>>}> les groupes avec leurs fiches */
-    public function groupes(): array
-    {
-        return array_map(fn (array $g) => ['titre' => $g['titre'], 'composants' => array_values(array_filter(array_map($this->trouver(...), $g['codes'])))], self::GROUPES);
-    }
-
-    /** @return array<string, list<array<string, mixed>>> comme parNiveau(), sans les composants déjà montrés dans un groupe */
-    public function parNiveauHorsGroupes(): array
-    {
-        $groupes = array_merge(...array_column(self::GROUPES, 'codes'));
-
-        return array_filter(array_map(
-            static fn (array $composants) => array_values(array_filter($composants, static fn (array $c) => !\in_array($c['code'], $groupes, true))),
-            $this->parNiveau(),
-        ));
-    }
 }

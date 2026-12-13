@@ -1,8 +1,8 @@
 {# <twig:Bloc:Adulte:BandeauPhoto photo="…" titre="…" texte="…" :bouton="{texte: '…', href: '…'}" inverse tentacule /> #}
-{% props photo, titre, surtitre = null, texte = null, bouton = null, inverse = false, tentacule = false, fond = null %}
+{% props photo, titre, surtitre = null, texte = null, bouton = null, inverse = false, fond = null %}
 <section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
     <div class="bloc__contenu bloc-bandeau{{ inverse ? ' bloc-bandeau--inverse' }}">
-        <div class="bloc-bandeau__media">{% if tentacule %}<twig:Anim:PhotoTentacule :image="photo" ratio="4 / 3" :gauche="inverse" />{% else %}<img src="{{ photo }}" alt="" width="800" height="600" loading="lazy">{% endif %}</div>
+        <div class="bloc-bandeau__media"><img src="{{ photo }}" alt="" width="800" height="600" loading="lazy"></div>
         <div class="bloc-bandeau__texte">
             <twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre>
             {% if texte %}<p class="b-paragraphe">{{ texte }}</p>{% endif %}

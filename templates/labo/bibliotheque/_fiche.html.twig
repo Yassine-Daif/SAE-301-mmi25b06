@@ -1,23 +1,23 @@
 {# Fiche d'un composant : aperçu, case « Je l'utilise », réglages et remarque. #}
+{% set url = c.volume is defined ? path('app_labo_bibliotheque_lilian', {volume: c.volume, piece: c.piece}) : path('app_labo_bibliotheque_apercu', {code: c.code}) %}
 <article class="lb-fiche" id="{{ c.code }}">
     <header class="lb-fiche__entete">
         <div>
             <h3>{{ c.nom }}</h3>
-            <p class="lb-fiche__code"><code>{{ c.code }}</code> · <code>&lt;twig:{{ c.composant }}&gt;</code></p>
+            <p class="lb-fiche__code"><code>{{ c.code }}</code>{% if c.composant %} · <code>&lt;twig:{{ c.composant }}&gt;</code>{% endif %}</p>
         </div>
         <label class="lb-choix"><input type="checkbox" name="choisis[]" value="{{ c.code }}"{{ c.code in selection.choisis ? ' checked' }}> Je l'utilise</label>
     </header>
     <p class="lb-fiche__role">{{ c.role }}</p>
     <div class="lb-cadre" data-labo-bibliotheque-target="cadre">
         <iframe title="Aperçu : {{ c.nom }}" loading="lazy" data-code="{{ c.code }}"
-                data-src="{{ path('app_labo_bibliotheque_apercu', {code: c.code}) }}"
-                src="{{ path('app_labo_bibliotheque_apercu', {code: c.code}) }}"></iframe>
+                data-src="{{ url }}" src="{{ url }}"></iframe>
     </div>
-    <details class="lb-reglages">
+    {% if c.reglages %}<details class="lb-reglages">
         <summary>Réglages</summary>
         <dl>{% for cle, description in c.reglages %}<dt><code>{{ cle }}</code></dt><dd>{{ description }}</dd>{% endfor %}</dl>
-    </details>
+    </details>{% endif %}
     <label class="lb-note"><span>Remarque pour l'intégration (facultatif)</span>
         <textarea name="notes[{{ c.code }}]" rows="2" placeholder="Ex. : seulement sur l'accueil, en plus petit…">{{ selection.notes[c.code] ?? '' }}</textarea></label>
-    <a class="b-lien b-petit" href="{{ path('app_labo_bibliotheque_apercu', {code: c.code}) }}" target="_blank" rel="noopener">Ouvrir seul</a>
+    <a class="b-lien b-petit" href="{{ url }}" target="_blank" rel="noopener">Ouvrir seul</a>
 </article>

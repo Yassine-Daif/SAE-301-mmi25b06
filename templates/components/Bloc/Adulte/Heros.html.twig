@@ -2,12 +2,12 @@
     <twig:Bloc:Adulte:Heros surtitre="…" titre="…" texte="…" :boutons="[{texte: 'Réserver', href: '…'}, {texte: '…', href: '…'}]"
         :chiffres="[{valeur: '1 200', libelle: 'gâteaux réalisés'}]" photo="…" fond="creme" titreFond />
 #}
-{% props titre, surtitre = null, texte = null, boutons = [], chiffres = [], photo = null, fond = null, titreFond = false %}
+{% props titre, surtitre = null, texte = null, boutons = [], chiffres = [], photo = null, fond = null %}
 <section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
     <div class="bloc__contenu bloc-heros__grille">
         <div>
             {% if surtitre %}<span class="b-surtitre">{{ surtitre }}</span>{% endif %}
-            {% if titreFond %}<twig:Anim:TitreFond>{{ titre }}</twig:Anim:TitreFond>{% else %}<h1 class="b-titre b-titre--1">{{ titre }}</h1>{% endif %}
+            <h1 class="b-titre b-titre--1">{{ titre }}</h1>
             {% if texte %}<p class="b-chapeau">{{ texte }}</p>{% endif %}
             {% if boutons %}<div class="bloc-heros__boutons">{% for b in boutons %}<twig:Adulte:Bouton :href="b.href" :variante="loop.first ? 'principal' : 'secondaire'" :icone="loop.first ? 'fleche-droite' : null">{{ b.texte }}</twig:Adulte:Bouton>{% endfor %}</div>{% endif %}
             {% if chiffres %}<ul class="bloc-heros__chiffres">{% for c in chiffres %}<li><strong>{{ c.valeur }}</strong><span>{{ c.libelle }}</span></li>{% endfor %}</ul>{% endif %}

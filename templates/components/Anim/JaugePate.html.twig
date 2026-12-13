@@ -1,7 +1,0 @@
-{# <twig:Anim:JaugePate :valeur="60" texte="3 recettes sur 5" /> #}
-{% props valeur = 0, texte = null %}
-<div class="anim-pot" data-controller="visible" style="--valeur: {{ valeur }}" role="img" aria-label="{{ texte ?? valeur ~ ' %' }}">
-    <span class="anim-pot__couvercle"></span>
-    <span class="anim-pot__verre"><span class="anim-pot__pate"></span><span class="anim-pot__etiquette">{{ valeur }} %</span></span>
-    {% if texte %}<span class="anim-pot__texte" aria-hidden="true">{{ texte }}</span>{% endif %}
-</div>

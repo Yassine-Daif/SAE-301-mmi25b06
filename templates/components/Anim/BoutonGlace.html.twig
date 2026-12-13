@@ -1,3 +1,0 @@
-{# <twig:Anim:BoutonGlace href="…">C'est parti !</twig:Anim:BoutonGlace> #}
-{% props href = null %}
-{% if href %}<a class="anim-glace" href="{{ href }}">{% else %}<button class="anim-glace" {{ attributes }}>{% endif %}{% block content %}{% endblock %}{% if href %}</a>{% else %}</button>{% endif %}

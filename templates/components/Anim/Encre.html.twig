@@ -1,6 +1,0 @@
-{#
-    <twig:Anim:Encre href="/enfants">Entrer chez les petits chefs</twig:Anim:Encre>
-    Le clic lâche l'encre depuis le point cliqué, puis ouvre le lien. naviguer=false : démonstration, l'encre se retire.
-#}
-{% props href, naviguer = true %}
-<a class="e-bouton" href="{{ href }}" data-controller="encre" data-encre-naviguer-value="{{ naviguer ? 'true' : 'false' }}" data-action="encre#lacher">{% block content %}{% endblock %}</a>

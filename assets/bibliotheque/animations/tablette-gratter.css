@@ -1,9 +1,0 @@
-/* anim-tablette-gratter : une tablette de chocolat à gratter du doigt ou à la souris pour découvrir une surprise. Un bouton découvre tout d'un coup. */
-.anim-gratter { display: inline-grid; justify-items: center; gap: var(--e-3); }
-.anim-gratter__zone { position: relative; width: min(320px, 85vw); aspect-ratio: 4 / 3; border: var(--f-contour); border-radius: var(--f-rayon-m); overflow: hidden; background: var(--cz-citron); box-shadow: var(--f-ombre-forte); }
-.anim-gratter__surprise { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--e-2); padding: var(--e-4); text-align: center; font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
-.anim-gratter__surprise img { width: 90px; }
-.anim-gratter canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s ease-out; }
-.anim-gratter.est-gratte canvas { opacity: 0; pointer-events: none; }
-.anim-gratter.est-gratte .anim-gratter__surprise { animation: anim-gratter-joie .7s var(--m-ressort); }
-@keyframes anim-gratter-joie { 40% { transform: scale(1.12) rotate(-3deg); } }

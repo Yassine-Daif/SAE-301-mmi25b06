@@ -1,7 +1,0 @@
-{# <twig:Anim:VerrinePlaces :restantes="2" :total="8" />  La verrine se remplit des places prises ; pleine, une framboise se pose dessus. #}
-{% props restantes, total = 8 %}
-{% set prises = total - restantes %}
-<span class="anim-verrine{{ restantes <= 0 ? ' anim-verrine--complet' : (restantes <= 2 ? ' anim-verrine--peu') }}" data-controller="visible" style="--prises: {{ prises }}; --total: {{ total }}; --couche: {{ (76 / total)|round(1) }}px">
-    <span class="anim-verrine__verre" aria-hidden="true"><span class="anim-verrine__remplissage"></span><span class="anim-verrine__fruit"></span></span>
-    <span class="anim-verrine__texte">{% if restantes <= 0 %}Complet{% elseif restantes <= 2 %}Plus que {{ restantes }} place{{ restantes > 1 ? 's' }}{% else %}{{ restantes }} places sur {{ total }}{% endif %}</span>
-</span>

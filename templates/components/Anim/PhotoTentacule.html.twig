@@ -1,6 +1,0 @@
-{# <twig:Anim:PhotoTentacule image="…" alt="…" gauche ratio="16 / 9" />  Le bras arrive quand la photo entre à l'écran, puis se balance. #}
-{% props image, alt = '', gauche = false, ratio = null %}
-<figure class="anim-photo-tentacule{{ gauche ? ' anim-photo-tentacule--gauche' }}" data-controller="visible"{% if ratio %} style="--anim-photo-ratio: {{ ratio }}"{% endif %}>
-    <img src="{{ image }}" alt="{{ alt }}" width="1200" height="675" loading="lazy" decoding="async">
-    <span class="anim-photo-tentacule__bras" aria-hidden="true">{{ source('components/Anim/svg/tentacule-coin.svg') }}</span>
-</figure>
