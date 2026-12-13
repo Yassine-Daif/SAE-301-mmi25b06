@@ -37,6 +37,44 @@ export default class extends Controller {
         this.listeTarget.children[cible]?.querySelector(sens < 0 ? '[data-role="monter"]' : '[data-role="descendre"]')?.focus();
     }
 
+    /* Glisser-déposer : on prend un bloc par sa poignée et on le lâche sur un autre ; ↑ et ↓ restent pour le clavier. */
+    glisserDe(index, e) {
+        this.glisse = index;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', String(index));
+        requestAnimationFrame(() => this.listeTarget.children[index]?.classList.add('est-glisse'));
+    }
+
+    survoler(index, e) {
+        if (this.glisse === undefined) return;
+        e.preventDefault();
+        const item = this.listeTarget.children[index];
+        const apres = e.clientY > item.getBoundingClientRect().top + item.offsetHeight / 2;
+        this.listeTarget.querySelectorAll('.cst-bloc').forEach((li) => li.classList.remove('cible-avant', 'cible-apres'));
+        if (index !== this.glisse) item.classList.add(apres ? 'cible-apres' : 'cible-avant');
+        this.cible = apres ? index + 1 : index;
+    }
+
+    lacher(e) {
+        e.preventDefault();
+        const de = this.glisse;
+        let vers = this.cible ?? de;
+        this.finGlisse();
+        if (de === undefined || vers === de || vers === de + 1) return;
+        const [bloc] = this.blocs.splice(de, 1);
+        if (vers > de) vers -= 1;
+        this.blocs.splice(vers, 0, bloc);
+        if (this.ouvert === de) this.ouvert = vers;
+        this.dessiner();
+        this.rafraichir(0);
+    }
+
+    finGlisse() {
+        this.glisse = undefined;
+        this.cible = undefined;
+        this.listeTarget.querySelectorAll('.cst-bloc').forEach((li) => li.classList.remove('est-glisse', 'cible-avant', 'cible-apres'));
+    }
+
     retirer(index) {
         if (!confirm(`Retirer le bloc « ${this.noms[this.blocs[index].code]} » ?`)) return;
         this.blocs.splice(index, 1);
@@ -88,6 +126,11 @@ export default class extends Controller {
         }
         this.blocs.forEach((bloc, index) => {
             const item = this.el('li', { class: 'cst-bloc', 'data-index': index });
+            item.addEventListener('dragover', (e) => this.survoler(index, e));
+            item.addEventListener('drop', (e) => this.lacher(e));
+            const poignee = this.el('span', { class: 'cst-bloc__poignee', draggable: 'true', title: 'Glisser pour déplacer', 'aria-hidden': 'true' }, '⠿');
+            poignee.addEventListener('dragstart', (e) => { e.dataTransfer.setDragImage(item, 20, 20); this.glisserDe(index, e); });
+            poignee.addEventListener('dragend', () => this.finGlisse());
             const details = this.el('details', index === this.ouvert ? { open: '' } : {});
             details.addEventListener('toggle', () => { if (details.open) this.ouvert = index; });
             details.append(this.el('summary', {}, this.el('span', { class: 'cst-bloc__numero' }, String(index + 1)), this.noms[bloc.code] ?? bloc.code));
@@ -104,7 +147,7 @@ export default class extends Controller {
                 b.addEventListener('click', action);
                 outils.append(b);
             });
-            item.append(details, outils);
+            item.append(poignee, details, outils);
             liste.append(item);
         });
     }

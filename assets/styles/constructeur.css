@@ -21,7 +21,13 @@
 .cst-section > summary, .cst-section__titre { margin: 0; font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); cursor: pointer; }
 .cst-blocs { display: grid; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
 .cst-blocs__vide { padding: var(--e-4); border: 2px dashed var(--r-contour); border-radius: var(--f-rayon-m); color: var(--r-texte-doux); font-size: var(--t-s); }
-.cst-bloc { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); }
+.cst-bloc { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); }
+.cst-bloc__poignee { display: grid; place-items: center; width: 26px; min-height: 44px; color: var(--r-texte-doux); font-size: 18px; cursor: grab; user-select: none; }
+.cst-bloc__poignee:active { cursor: grabbing; }
+.cst-bloc.est-glisse { opacity: .4; }
+.cst-bloc.cible-avant::before, .cst-bloc.cible-apres::after { content: ""; position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--r-action); }
+.cst-bloc.cible-avant::before { top: -6px; }
+.cst-bloc.cible-apres::after { bottom: -6px; }
 .cst-bloc summary { display: flex; align-items: center; gap: var(--e-2); min-height: 44px; padding: var(--e-2) var(--e-3); font-weight: 700; cursor: pointer; }
 .cst-bloc__numero { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--cz-pate-doree); font-size: 12px; }
 .cst-bloc__champs { display: grid; gap: var(--e-3); padding: 0 var(--e-3) var(--e-4); }
