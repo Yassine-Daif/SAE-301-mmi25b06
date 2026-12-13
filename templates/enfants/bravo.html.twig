@@ -4,7 +4,10 @@
 
 {% block contenu %}
     <div class="centre pile">
-        <h1>Bravo{{ profil_enfant ? ' ' ~ profil_enfant.prenom }} ! 🎉</h1>
+        <button type="button" class="toque-vivante toque-vivante--bravo" data-controller="toque-vivante" data-toque-vivante-svg-value="{{ asset('images/cz/logo-vivant.svg') }}" data-toque-vivante-humeur-value="gourmand" data-action="toque-vivante#sauter" aria-label="La toque Chou'zy est fière de toi">
+            <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+        </button>
+        <h1>Bravo{{ profil_enfant ? ' ' ~ profil_enfant.prenom }} !</h1>
         <p>Tu as réussi : {{ recette.titre }}.</p>
         {% if gagnes %}
             <h2>Nouveau badge !</h2>

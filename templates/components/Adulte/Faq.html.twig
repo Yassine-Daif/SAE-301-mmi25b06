@@ -1,10 +1,16 @@
-{# <twig:Adulte:Faq :questions="[{question: '…', reponse: '…'}]" :ouverte="1" />  ouverte : numéro de la question ouverte au départ. #}
+{# <twig:Adulte:Faq :questions="[{question: '…', reponse: '…'}]" :ouverte="1" />  ouverte : numéro de la question ouverte au départ.
+   FAQ à tentacule (labo vol. 3 de Lilian) : une tentacule se déroule le long de la réponse ouverte. Une seule réponse ouverte à la fois (attribut name des <details>). #}
 {% props questions = [], ouverte = null %}
-<div class="a-faq">
+{% set patisseries = ['chou', 'macaron-citron', 'eclair', 'cupcake', 'tartelette', 'macaron-rose'] %}
+{% set groupe = 'faq-' ~ random() %}
+<div class="a-faq" data-controller="faq-tentacule">
     {% for q in questions %}
-        <details{{ loop.index == ouverte ? ' open' }}>
-            <summary>{{ q.question }}<twig:Base:Icone nom="plus" /></summary>
-            <div class="a-faq__reponse"><p class="b-paragraphe">{{ q.reponse }}</p></div>
+        <details name="{{ groupe }}"{{ loop.index == ouverte ? ' open' }} data-faq-tentacule-target="question">
+            <summary><img src="{{ asset('images/cz/p-' ~ patisseries[loop.index0 % patisseries|length] ~ '.svg') }}" alt="" width="40" height="40">{{ q.question }}</summary>
+            <div class="a-faq__reponse">
+                <svg class="a-faq__tentacule" aria-hidden="true"><path class="corps"/><path class="ventouses"/></svg>
+                <p class="b-paragraphe">{{ q.reponse }}</p>
+            </div>
         </details>
     {% endfor %}
 </div>

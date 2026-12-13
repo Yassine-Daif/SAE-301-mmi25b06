@@ -162,4 +162,5 @@
     .menu-compte a:hover { background: var(--cz-creme); }
     .menu-compte a[aria-current="page"] { background: var(--r-action); color: var(--r-action-texte); }
     .menu-compte .liste-simple > li { border: 0; padding: 0; }
+    .toque-vivante { border: 0; box-shadow: none; background: none; }
 }

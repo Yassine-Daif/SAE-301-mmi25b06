@@ -6,16 +6,9 @@ import { Controller } from '@hotwired/stimulus';
  * et saute au clic, pâtisseries en orbite qu'on glisse dans la bouche de la toque.
  * Tout s'arrête si l'utilisateur demande moins d'animations ; le contenu reste lisible sans JavaScript.
  */
-const RM = matchMedia('(prefers-reduced-motion: reduce)');
-const RESSORT = 'cubic-bezier(.34, 1.56, .64, 1)';
+import { RM, RESSORT, inlinerToque, humeur, sauter, cligner } from '../bibliotheque/outils/toque.js';
+
 const MIETTES = ['#EAA951', '#5B2C19', '#E5C89C', '#FFD84D', '#432617'];
-// Yeux, bouche et langue de la toque, dans le repère du logo (tracés de Lilian).
-const HUMEURS = {
-  ravi: { eyes: ['M154.375 125L172.375 135L154.375 145M238.375 125L220.375 135L238.375 145', 'none'], mouth: ['M176.375 157C176.375 185 216.375 185 216.375 157H176.375Z', '#432617'], tongue: ['M185.375 172C189.375 168 203.375 168 207.375 172C203.375 178 189.375 178 185.375 172Z', 1], cheek: 1 },
-  curieux: { eyes: ['M156 135a7.5 9 0 1 0 15 0a7.5 9 0 1 0 -15 0ZM221 135a7.5 9 0 1 0 15 0a7.5 9 0 1 0 -15 0Z', '#432617'], mouth: ['M187 167a9.5 10 0 1 0 19 0a9.5 10 0 1 0 -19 0Z', '#432617'], tongue: ['M190 172C193 170 200 170 203 172C200 176 193 176 190 172Z', 0], cheek: .8 },
-  gourmand: { eyes: ['M152 140Q163 122 174 140M218 140Q229 122 240 140', 'none'], mouth: ['M172 155C172 194 220 194 220 155H172Z', '#432617'], tongue: ['M199 176C202 192 221 192 219 174C215 167 202 167 199 176Z', 1], cheek: 1.2 },
-  dodo: { eyes: ['M152 133Q163 145 174 133M218 133Q229 145 240 133', 'none'], mouth: ['M186 167Q196 174 206 167', 'none'], tongue: ['M190 172C193 170 200 170 203 172C200 176 193 176 190 172Z', 0], cheek: 1.15 }
-};
 
 export default class extends Controller {
     static targets = ['toque', 'bulle', 'orbite', 'titre', 'nappe', 'scene'];
@@ -24,7 +17,13 @@ export default class extends Controller {
     async connect() {
         this.tx = this.ty = this.cx = this.cy = this.t = 0;
         this.decouperTitre();
-        await this.inlinerToque();
+        await inlinerToque(this.toqueTarget, this.toqueTarget.dataset.svg);
+        // Humeurs (pièce « Les humeurs de la toque ») : curieuse au survol, endormie après 12 s sans rien faire.
+        this.toqueTarget.addEventListener('pointerenter', () => { this.reveiller(); humeur(this.toqueTarget, 'curieux'); });
+        this.toqueTarget.addEventListener('pointerleave', () => humeur(this.toqueTarget, 'ravi'));
+        this.actif = true;
+        cligner(this.toqueTarget, () => this.actif);
+        this.reveiller();
         this.creerOrbite();
         this.creerNappe();
         this.surBouge = (e) => {
@@ -42,21 +41,18 @@ export default class extends Controller {
     }
 
     disconnect() {
+        this.actif = false;
+        clearTimeout(this.sommeil);
         cancelAnimationFrame(this.raf);
         this.observateur?.disconnect();
         this.element.removeEventListener('pointermove', this.surBouge);
         this.element.removeEventListener('pointerleave', this.surSort);
     }
 
-    /* Le SVG du logo est chargé puis inséré dans la page, pour animer ses yeux, sa bouche et ses tentacules. */
-    async inlinerToque() {
-        try {
-            const reponse = await fetch(this.toqueTarget.dataset.svg);
-            const svg = (await reponse.text()).replace(/^[\s\S]*?<svg/, '<svg').replace(/ width="\d+" height="\d+"/, ' role="presentation"');
-            this.toqueTarget.innerHTML = svg;
-        } catch {
-            // L'image de départ reste en place.
-        }
+    reveiller() {
+        clearTimeout(this.sommeil);
+        if (this.toqueTarget.dataset.humeur === 'dodo') humeur(this.toqueTarget, 'ravi');
+        this.sommeil = setTimeout(() => humeur(this.toqueTarget, 'dodo'), 12000);
     }
 
     decouperTitre() {
@@ -88,9 +84,9 @@ export default class extends Controller {
 
     sauter() {
         const toque = this.toqueTarget;
-        toque.classList.remove('est-saut');
-        void toque.offsetWidth;
-        toque.classList.add('est-saut');
+        this.reveiller();
+        humeur(toque, 'ravi');
+        sauter(toque);
         const r = toque.getBoundingClientRect();
         this.miettes(r.left + r.width / 2, r.top + r.height * .3, 22, ['#FFD84D', '#EAA951', '#FFD84D']);
         this.dire(this.hasard(this.phrasesValue));
@@ -106,20 +102,6 @@ export default class extends Controller {
             { transform: 'translateY(-6px) scale(1) rotate(-5deg)', opacity: 1, offset: .82 },
             { transform: 'translateY(-14px) scale(.9) rotate(-5deg)', opacity: 0 },
         ], { duration: 2200, easing: 'ease-out', fill: 'forwards' });
-    }
-
-    async humeur(nom) {
-        const h = HUMEURS[nom];
-        const [yeux, bouche, langue] = ['.eyes', '.mouth', '.tongue'].map((s) => this.toqueTarget.querySelector(s));
-        if (!h || !yeux) return;
-        const fermer = [yeux, bouche, langue].map((p) => p.animate([{ transform: 'none' }, { transform: 'scale(1,.08)' }], { duration: 110, easing: 'ease-in', fill: 'forwards' }));
-        await fermer[0].finished;
-        yeux.setAttribute('d', h.eyes[0]); yeux.setAttribute('fill', h.eyes[1]);
-        bouche.setAttribute('d', h.mouth[0]); bouche.setAttribute('fill', h.mouth[1]);
-        langue.setAttribute('d', h.tongue[0]); langue.style.opacity = h.tongue[1];
-        this.toqueTarget.querySelectorAll('.cheek').forEach((c) => { c.style.scale = h.cheek; });
-        fermer.forEach((a) => a.cancel());
-        [yeux, bouche, langue].forEach((p, i) => p.animate([{ transform: 'scale(1,.08)' }, { transform: 'none' }], { duration: 520, delay: i * 40, easing: RESSORT }));
     }
 
     /* Pâtisseries en orbite autour de la toque ; on peut en glisser une dans sa bouche. */
@@ -153,26 +135,20 @@ export default class extends Controller {
 
     async manger(p, mx, my) {
         p.mangee = true;
-        await this.humeur('gourmand');
+        await humeur(this.toqueTarget, 'gourmand');
         await p.img.animate([{ transform: `translate(${p.x}px,${p.y}px)` }, { transform: `translate(${mx - p.w / 2}px,${my - p.w / 2}px) scale(.2)`, opacity: .3 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).finished;
         p.img.style.opacity = 0;
         const h = this.element.getBoundingClientRect();
         this.miettes(h.left + mx, h.top + my, 20, MIETTES);
-        this.sauterSeul();
+        sauter(this.toqueTarget);
         this.dire(this.hasard(['Miam !', 'Trop bon !', 'Slurp !']));
         await this.attendre(1400);
-        this.humeur('ravi');
+        humeur(this.toqueTarget, 'ravi');
         await this.attendre(1200);
         p.img.getAnimations().forEach((a) => a.cancel());
         p.mangee = false; p.img.style.opacity = ''; p.vx = p.vy = 0;
         const c = this.centre(); p.x = c.x; p.y = c.y;
         p.img.animate([{ scale: 0 }, { scale: 1 }], { duration: 600, easing: RESSORT });
-    }
-
-    sauterSeul() {
-        this.toqueTarget.classList.remove('est-saut');
-        void this.toqueTarget.offsetWidth;
-        this.toqueTarget.classList.add('est-saut');
     }
 
     centre() {
@@ -214,8 +190,8 @@ export default class extends Controller {
             q.avant = s;
         }
         n.chemins[2].setAttribute('d', dd);
-        n.chutes = n.chutes.filter((f) => { f.vy += 900 * dt; f.y += f.vy * dt; return f.y < n.H + 20; });
-        n.chemins[3].innerHTML = n.chutes.map((f) => `<ellipse cx="${f.x}" cy="${f.y.toFixed(1)}" rx="${f.r.toFixed(1)}" ry="${(f.r * (1 + Math.min(.6, f.vy / 900))).toFixed(1)}"/>`).join('');
+        n.chutes = n.chutes.filter((f) => { f.vy += 900 * dt; f.y += f.vy * dt; return f.y < n.H + 320; });
+        n.chemins[3].innerHTML = n.chutes.map((f) => `<ellipse cx="${f.x}" cy="${f.y.toFixed(1)}" rx="${f.r.toFixed(1)}" ry="${(f.r * (1 + Math.min(.6, f.vy / 900))).toFixed(1)}" opacity="${Math.max(0, Math.min(1, 1 - (f.y - n.H) / 300)).toFixed(2)}"/>`).join('');
     }
 
     demarrer() {
