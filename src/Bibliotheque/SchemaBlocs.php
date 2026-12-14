@@ -4,6 +4,8 @@ namespace App\Bibliotheque;
 
 use Symfony\Component\Asset\Packages;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 
 /**
  * Les réglages que le constructeur propose pour chaque bloc, et leur traduction en props du composant.
@@ -17,7 +19,15 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  */
 final class SchemaBlocs
 {
-    private const FOND = ['type' => 'choix', 'libelle' => 'Fond', 'options' => ['' => 'Transparent', 'creme' => 'Crème', 'pate' => 'Pâte'], 'defaut' => ''];
+    private const FOND = ['type' => 'choix', 'libelle' => 'Fond', 'options' => ['' => 'Transparent', 'creme' => 'Crème', 'creme-claire' => 'Crème claire', 'pate' => 'Pâte', 'burly' => 'Biscuit'], 'defaut' => ''];
+    private const FONDS_VAGUE = ['fond' => 'Fond de page', 'creme' => 'Crème', 'pate' => 'Pâte', 'burly' => 'Biscuit', 'doree' => 'Dorée', 'chocolat' => 'Chocolat', 'nuit' => 'Nuit'];
+
+    /** Blocs dont le composant n'est pas (encore) fiché dans le catalogue de la bibliothèque. */
+    private const COMPOSANTS = [
+        'bloc-heros-lilian' => ['Bloc:Enfant:Heros', 'Héros animé (poulpe de Lilian)'],
+        'bloc-a-formats' => ['Bloc:Adulte:Formats', 'Les trois formats'],
+        'bloc-vague' => ['Bloc:Vague', 'Vague de nappage'],
+    ];
 
     public const CONTENEURS = ['groupe', 'colonnes'];
     private const PROFONDEUR_MAX = 4;
@@ -28,6 +38,7 @@ final class SchemaBlocs
     private const NOMS = [
         'titre' => ['Titre', 'Texte'],
         'paragraphe' => ['Paragraphe', 'Texte'],
+        'texte' => ['Texte avec liens', 'Texte'],
         'liste' => ['Liste', 'Texte'],
         'bouton' => ['Bouton', 'Texte'],
         'image' => ['Image', 'Média'],
@@ -40,7 +51,12 @@ final class SchemaBlocs
     private const ELEMENTS = [
         'titre' => [
             'texte' => ['type' => 'texte', 'libelle' => 'Texte', 'defaut' => 'Un titre'],
-            'niveau' => ['type' => 'choix', 'libelle' => 'Niveau', 'options' => ['h2' => 'Titre de section (h2)', 'h3' => 'Sous-titre (h3)', 'h1' => 'Titre de la page (h1)'], 'defaut' => 'h2'],
+            'niveau' => ['type' => 'choix', 'libelle' => 'Niveau', 'options' => ['h2' => 'Titre de section (h2)', 'h3' => 'Sous-titre (h3)', 'h1' => 'Titre de la page (h1)', 'surtitre' => 'Surtitre (petit, au-dessus d\'un titre)'], 'defaut' => 'h2'],
+            'pate' => ['type' => 'case', 'libelle' => 'Lettres en pâte (on peut les attraper)', 'defaut' => false],
+            'alignement' => self::ALIGNEMENT,
+        ],
+        'texte' => [
+            'html' => ['type' => 'html', 'libelle' => 'Texte (HTML simple : p, ul, li, a, strong, em, br)', 'defaut' => '<p>Votre texte, avec un <a href="/contact">lien</a> si besoin.</p>'],
             'alignement' => self::ALIGNEMENT,
         ],
         'paragraphe' => [
@@ -61,10 +77,12 @@ final class SchemaBlocs
             'alt' => ['type' => 'texte', 'libelle' => 'Description pour les lecteurs d\'écran (vide si décorative)', 'defaut' => ''],
             'legende' => ['type' => 'texte', 'libelle' => 'Légende', 'defaut' => ''],
             'largeur' => ['type' => 'choix', 'libelle' => 'Largeur', 'options' => ['contenu' => 'Largeur du texte', 'large' => 'Large'], 'defaut' => 'contenu'],
+            'forme' => ['type' => 'choix', 'libelle' => 'Forme', 'options' => ['' => 'Rectangle arrondi', 'tartelette' => 'Cadre tartelette'], 'defaut' => ''],
         ],
         'groupe' => [
             'fond' => ['type' => 'choix', 'libelle' => 'Fond', 'options' => ['' => 'Transparent', 'creme' => 'Crème', 'pate' => 'Pâte', 'chocolat' => 'Chocolat'], 'defaut' => ''],
-            'marge' => ['type' => 'choix', 'libelle' => 'Espace autour', 'options' => ['petit' => 'Petit', 'moyen' => 'Moyen', 'grand' => 'Grand'], 'defaut' => 'moyen'],
+            'marge' => ['type' => 'choix', 'libelle' => 'Espace autour', 'options' => ['aucun' => 'Aucun', 'petit' => 'Petit', 'moyen' => 'Moyen', 'grand' => 'Grand'], 'defaut' => 'moyen'],
+            'cadre' => ['type' => 'choix', 'libelle' => 'Présentation', 'options' => ['' => 'Simple', 'carte' => 'Carte', 'etape' => 'Carte numérotée'], 'defaut' => ''],
         ],
         'colonnes' => [
             'nombre' => ['type' => 'choix', 'libelle' => 'Nombre de colonnes', 'options' => ['2' => '2 colonnes', '3' => '3 colonnes'], 'defaut' => '2'],
@@ -77,6 +95,22 @@ final class SchemaBlocs
     ];
 
     private const BLOCS = [
+        'bloc-heros-lilian' => [
+            'surtitre' => ['type' => 'texte', 'libelle' => 'Badge', 'defaut' => 'Atelier de pâtisserie healthy · Troyes'],
+            'titre' => ['type' => 'texte', 'libelle' => 'Titre (ses lettres sautent)', 'defaut' => 'Moins de sucre, autant de plaisir.'],
+            'texte' => ['type' => 'long', 'libelle' => 'Texte', 'defaut' => 'Des ateliers de pâtisserie healthy et bio pour les enfants, les familles et les adultes, à Troyes.'],
+            'boutons' => ['type' => 'lignes', 'libelle' => 'Boutons (texte | lien)', 'parties' => ['texte', 'href'], 'defaut' => "Réserver un atelier | /ateliers\nOffrir un atelier | /offrir"],
+            'phrases' => ['type' => 'lignes', 'libelle' => 'Bulles du poulpe (une par ligne)', 'parties' => ['texte'], 'defaut' => "Moins sucré, aussi bon !\nBio et local !"],
+        ],
+        'bloc-a-formats' => [
+            'surtitre' => ['type' => 'texte', 'libelle' => 'Surtitre', 'defaut' => 'Nos formats'],
+            'titre' => ['type' => 'texte', 'libelle' => 'Titre', 'defaut' => 'Trois façons de cuisiner'],
+            'fond' => self::FOND,
+        ],
+        'bloc-vague' => [
+            'haut' => ['type' => 'choix', 'libelle' => 'Couleur au-dessus', 'options' => self::FONDS_VAGUE, 'defaut' => 'fond'],
+            'bas' => ['type' => 'choix', 'libelle' => 'Couleur en dessous', 'options' => self::FONDS_VAGUE, 'defaut' => 'creme'],
+        ],
         'bloc-a-heros' => [
             'surtitre' => ['type' => 'texte', 'libelle' => 'Surtitre', 'defaut' => 'Atelier de pâtisserie healthy à Troyes'],
             'titre' => ['type' => 'texte', 'libelle' => 'Titre', 'defaut' => 'Moins de sucre, autant de gourmandise'],
@@ -90,6 +124,7 @@ final class SchemaBlocs
             'surtitre' => ['type' => 'texte', 'libelle' => 'Surtitre', 'defaut' => 'Calendrier'],
             'titre' => ['type' => 'texte', 'libelle' => 'Titre', 'defaut' => 'Les prochains cours'],
             'nombre' => ['type' => 'nombre', 'libelle' => 'Nombre de cours', 'defaut' => 3],
+            'lignes' => ['type' => 'case', 'libelle' => 'En lignes (avec les places restantes)', 'defaut' => false],
             'fond' => self::FOND,
         ],
         'bloc-a-trois-points' => [
@@ -140,13 +175,13 @@ final class SchemaBlocs
         'bloc-a-faq' => [
             'titre' => ['type' => 'texte', 'libelle' => 'Titre', 'defaut' => 'Questions fréquentes'],
             'questions' => ['type' => 'lignes', 'libelle' => 'Questions (question | réponse)', 'parties' => ['question', 'reponse'], 'defaut' => 'Faut-il savoir cuisiner ? | Non, les cours débutants partent de zéro.'],
+            'niveau' => ['type' => 'choix', 'libelle' => 'Niveau du titre', 'options' => ['2' => 'Titre de section (h2)', '1' => 'Titre de la page (h1)'], 'defaut' => '2'],
             'fond' => self::FOND,
         ],
         'bloc-a-portes' => [
-            'titreEnfants' => ['type' => 'texte', 'libelle' => 'Porte enfants : titre', 'defaut' => 'Les petits chefs'],
-            'texteEnfants' => ['type' => 'texte', 'libelle' => 'Porte enfants : texte', 'defaut' => 'Recettes en images, défis, badges et ateliers dès 4 ans.'],
-            'titreAdultes' => ['type' => 'texte', 'libelle' => 'Porte adultes : titre', 'defaut' => 'Entre grands'],
-            'texteAdultes' => ['type' => 'texte', 'libelle' => 'Porte adultes : texte', 'defaut' => 'Cours de pâtisserie healthy, ateliers en duo et cartes cadeaux.'],
+            'surtitre' => ['type' => 'texte', 'libelle' => 'Surtitre', 'defaut' => 'Bake it healthy & easy · Atelier de pâtisserie healthy à Troyes'],
+            'titre' => ['type' => 'texte', 'libelle' => 'Titre', 'defaut' => 'Qui cuisine aujourd\'hui ?'],
+            'fond' => ['defaut' => 'burly'] + self::FOND,
         ],
         'bloc-e-accueil' => [
             'titre' => ['type' => 'texte', 'libelle' => 'Titre', 'defaut' => 'Salut, petit chef !'],
@@ -172,6 +207,8 @@ final class SchemaBlocs
         ],
     ];
 
+    private ?HtmlSanitizer $nettoyeur = null;
+
     public function __construct(
         private readonly Catalogue $catalogue,
         private readonly Packages $packages,
@@ -188,7 +225,7 @@ final class SchemaBlocs
 
     public function nom(string $code): string
     {
-        return self::NOMS[$code][0] ?? $this->catalogue->trouver($code)['nom'] ?? $code;
+        return self::NOMS[$code][0] ?? self::COMPOSANTS[$code][1] ?? $this->catalogue->trouver($code)['nom'] ?? $code;
     }
 
     /** @return list<array{code: string, nom: string, groupe: string}> ce que la colonne « Ajouter » propose, groupé */
@@ -199,8 +236,8 @@ final class SchemaBlocs
             $palette[] = ['code' => $code, 'nom' => $nom, 'groupe' => $groupe];
         }
         foreach (array_keys(self::BLOCS) as $code) {
-            if (null !== $fiche = $this->catalogue->trouver($code)) {
-                $palette[] = ['code' => $code, 'nom' => $fiche['nom'], 'groupe' => str_starts_with($code, 'bloc-e-') ? 'Blocs enfants' : 'Blocs adultes'];
+            if (null !== $this->composant($code)) {
+                $palette[] = ['code' => $code, 'nom' => $this->nom($code), 'groupe' => str_starts_with($code, 'bloc-e-') ? 'Blocs enfants' : 'Blocs adultes'];
             }
         }
 
@@ -267,7 +304,7 @@ final class SchemaBlocs
             $code = $noeud['code'] ?? '';
             $composant = null;
             if (isset(self::BLOCS[$code])) {
-                $composant = $this->catalogue->trouver($code)['composant'] ?? null;
+                $composant = $this->composant($code);
                 if (null === $composant) {
                     continue;
                 }
@@ -285,6 +322,11 @@ final class SchemaBlocs
         }
 
         return $rendu;
+    }
+
+    private function composant(string $code): ?string
+    {
+        return self::COMPOSANTS[$code][0] ?? $this->catalogue->trouver($code)['composant'] ?? null;
     }
 
     /** @param list<array<string, mixed>> $noeuds */
@@ -311,6 +353,7 @@ final class SchemaBlocs
                 'image' => '' === $valeur ? null : $this->packages->getUrl((string) $valeur),
                 'choix' => \array_key_exists((string) $valeur, $champ['options']) ? ((string) $valeur ?: null) : null,
                 'lignes' => $this->lignes((string) $valeur, $champ['parties']),
+                'html' => '' === trim((string) $valeur) ? null : $this->nettoyeur()->sanitize((string) $valeur),
                 // Un lien reste interne, en https, une ancre ou un e-mail : pas de « javascript: ».
                 'lien' => preg_match('~^(/|#|https://|mailto:)~', trim((string) $valeur)) ? trim((string) $valeur) : null,
                 default => '' === trim((string) $valeur) ? null : (string) $valeur,
@@ -323,7 +366,22 @@ final class SchemaBlocs
             unset($props['boutonTexte'], $props['boutonLien']);
         }
 
+        // Le héros de Lilian attend ses bulles comme une simple liste de phrases.
+        if ('bloc-heros-lilian' === $code) {
+            $props['phrases'] = array_column($props['phrases'] ?? [], 'texte') ?: null;
+        }
+
         return array_filter($props, static fn ($v) => null !== $v);
+    }
+
+    /** Texte riche : quelques balises, des liens internes, https, tel: et mailto: seulement. */
+    private function nettoyeur(): HtmlSanitizer
+    {
+        return $this->nettoyeur ??= new HtmlSanitizer((new HtmlSanitizerConfig())
+            ->allowElement('p')->allowElement('br')->allowElement('strong')->allowElement('b')->allowElement('em')
+            ->allowElement('ul')->allowElement('ol')->allowElement('li')->allowElement('h2')->allowElement('h3')
+            ->allowElement('a', ['href'])->allowElement('span', ['class'])
+            ->allowLinkSchemes(['https', 'tel', 'mailto'])->allowRelativeLinks());
     }
 
     /**

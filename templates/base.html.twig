@@ -34,7 +34,7 @@
         {% block entete %}{% endblock %}
         <main id="contenu">
             {# Une page du constructeur peut refaire cette page : ses blocs, avec le contenu d'origine là où elle le place. #}
-            {% set cz_page = page_du_site() %}
+            {% set cz_page = sans_constructeur ?? false ? null : page_du_site() %}
             {% if cz_page %}
                 {% if cz_page.edition %}<div data-czc-zone="racine">{% endif %}
                 {{ include('constructeur/_arbre.html.twig', {noeuds: cz_page.noeuds, edition: cz_page.edition, contenu: block('principal')}) }}

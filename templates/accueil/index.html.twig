@@ -23,12 +23,17 @@
     </script>
 {% endblock %}
 
-{% block contenu %}
+{# Le message de retour reste hors du contenu : il s'affiche aussi quand le constructeur refait cette page. #}
+{% block entete %}
+    {{ parent() }}
     {% if porte == 'enfants' %}
         <div class="bloc bloc--serre retour-porte"><div class="bloc__contenu">
             <twig:Base:Message type="info">Re-bonjour, petit chef ! Ta cuisine t'attend. <a href="{{ path('app_enfants') }}">Retourner en cuisine</a></twig:Base:Message>
         </div></div>
     {% endif %}
+{% endblock %}
+
+{% block contenu %}
     <twig:Bloc:Vague haut="fond" bas="burly" />
     <twig:Bloc:Adulte:Portes />
     <twig:Bloc:Vague haut="burly" bas="fond" />

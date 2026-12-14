@@ -322,7 +322,7 @@ export default class extends Controller {
                     ligne.append(Object.assign(document.createElement('span'), { className: 'cze-calque__plier' }));
                 }
                 const nom = Object.assign(document.createElement('span'), { className: 'cze-calque__nom', textContent: this.nomsValue[n.code] ?? n.code });
-                const resume = Object.assign(document.createElement('small'), { textContent: texteCourt(n.reglages.titre ?? n.reglages.texte ?? '') });
+                const resume = Object.assign(document.createElement('small'), { textContent: texteCourt(n.reglages.titre ?? n.reglages.texte ?? n.reglages.html ?? '') });
                 ligne.append(nom, resume);
                 ligne.addEventListener('click', () => this.choisir(n.id));
                 ligne.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.choisir(n.id, 'reglages'); });

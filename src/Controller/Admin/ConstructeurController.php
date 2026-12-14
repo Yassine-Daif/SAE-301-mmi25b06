@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Bibliotheque\PagesDecoupees;
 use App\Bibliotheque\SchemaBlocs;
 use App\Entity\Page;
 use App\Repository\PageRepository;
@@ -23,6 +24,7 @@ final class ConstructeurController extends AbstractController
     public function __construct(
         private readonly PageRepository $pages,
         private readonly SchemaBlocs $schema,
+        private readonly PagesDecoupees $decoupees,
         private readonly EntityManagerInterface $em,
         private readonly ValidatorInterface $validator,
     ) {
@@ -44,7 +46,10 @@ final class ConstructeurController extends AbstractController
         return $this->render('constructeur/liste.html.twig', ['refaites' => $refaites, 'nouvelles' => $nouvelles]);
     }
 
-    /** Ouvre une page du site dans l'éditeur. La première fois, elle devient une page en brouillon qui contient son contenu actuel. */
+    /**
+     * Ouvre une page du site dans l'éditeur. La première fois, elle devient un brouillon : une page fixe arrive
+     * découpée en blocs (PagesDecoupees), une page qui calcule son contenu arrive avec un nœud « contenu ».
+     */
     #[Route('/site/{route}', name: 'app_constructeur_site', requirements: ['route' => 'app_[a-z_]+'], methods: ['POST'])]
     public function site(string $route, Request $request): Response
     {
@@ -59,7 +64,7 @@ final class ConstructeurController extends AbstractController
                 ->setSlug('site-'.strtr(substr($route, 4), '_', '-'))
                 ->setUnivers('app_enfants' === $route ? 'enfants' : 'adultes')
                 ->setRefait($route)
-                ->setBlocs([['id' => 'contenu', 'code' => 'contenu', 'reglages' => []]]);
+                ->setBlocs($this->decoupees->arbre($route) ?? [['id' => 'contenu', 'code' => 'contenu', 'reglages' => []]]);
             $this->em->persist($page);
             $this->em->flush();
         }

@@ -94,6 +94,42 @@ final class ConstructeurTest extends WebTestCase
         self::assertSelectorTextContains('main .cz-colonnes--2', 'Une colonne');
     }
 
+    /** Chaque page fixe arrive découpée en blocs, et publiée telle quelle elle garde ses textes. */
+    public function testLesPagesFixesArriventDecoupeesEnBlocs(): void
+    {
+        $pages = [
+            'app_accueil' => ['/', 'Trois étapes, zéro stress'],
+            'app_entre_grands' => ['/entre-grands', 'Moins de sucre, autant de plaisir.'],
+            'app_qui_sommes_nous' => ['/qui-sommes-nous', 'Bio et local'],
+            'app_contact' => ['/contact', '03 25 00 00 00'],
+            'app_faq' => ['/questions-frequentes', 'On repart avec quoi ?'],
+            'app_accessibilite' => ['/accessibilite', 'Signaler un problème'],
+            'app_mentions_legales' => ['/mentions-legales', 'Projet universitaire'],
+            'app_confidentialite' => ['/confidentialite', 'Durée de conservation'],
+        ];
+        $em = self::getContainer()->get('doctrine')->getManager();
+        $em->createQuery('DELETE FROM '.Page::class)->execute();
+        $this->client->loginUser(self::utilisateur('gerant@chouzy.fr'));
+        $crawler = $this->client->request('GET', '/admin/constructeur');
+        $depot = $em->getRepository(Page::class);
+        foreach ($pages as $route => [$adresse, $texte]) {
+            $this->client->submit($crawler->filter('form[action="/admin/constructeur/site/'.$route.'"]')->form());
+            $page = $depot->findOneBy(['refait' => $route]);
+            self::assertNotContains('contenu', array_column($page->getBlocs(), 'code'), $route.' est découpée');
+            $page->setPubliee(true);
+            $em->flush();
+        }
+
+        $this->client->getCookieJar()->clear();
+        foreach ($pages as $route => [$adresse, $texte]) {
+            $this->client->request('GET', $adresse);
+            self::assertResponseIsSuccessful($route);
+            self::assertSelectorExists('main .cz-el, main .bloc', $route.' est faite de blocs');
+            self::assertAnySelectorTextContains('main', $texte, $route);
+        }
+        self::assertSelectorNotExists('main a[href^="javascript"]');
+    }
+
     public function testPageEnBrouillonInvisibleDuPublic(): void
     {
         $em = self::getContainer()->get('doctrine')->getManager();

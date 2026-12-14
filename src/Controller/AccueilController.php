@@ -29,7 +29,8 @@ final class AccueilController extends AbstractController
     {
         // Maquette 05 « Accueil confort » : en mode confort, l'accueil n'a que trois grandes actions.
         if ($confort->reglages($request)['actif']) {
-            return $this->render('confort/accueil.html.twig', ['conseille' => $creneaux->findProchainsConfort(1)[0] ?? null]);
+            // Le constructeur ne remplace pas cet accueil : en mode confort, il garde ses trois grandes actions.
+            return $this->render('confort/accueil.html.twig', ['conseille' => $creneaux->findProchainsConfort(1)[0] ?? null, 'sans_constructeur' => true]);
         }
 
         return $this->render('accueil/index.html.twig', [

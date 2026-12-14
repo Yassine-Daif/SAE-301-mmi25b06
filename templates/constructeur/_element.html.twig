@@ -5,7 +5,7 @@
     <div class="czc-contenu" data-czc-contenu>{{ contenu|default('')|raw }}</div>
 {% elseif n.code == 'groupe' or n.code == 'colonnes' %}
     {% set grille = n.code == 'colonnes' ? 'cz-colonnes cz-colonnes--' ~ p.nombre|default('2') ~ (p.centrer|default(false) ? ' cz-colonnes--centre') : 'cz-groupe__dedans' %}
-    <section class="cz-groupe cz-groupe--{{ p.marge|default('moyen') }}{{ p.fond is defined ? ' cz-groupe--' ~ p.fond }}">
+    <section class="cz-groupe cz-groupe--{{ p.marge|default('moyen') }}{{ p.fond is defined ? ' cz-groupe--' ~ p.fond }}{{ p.cadre is defined ? ' cz-groupe--' ~ p.cadre }}">
         <div class="{{ grille }}"{% if edition %} data-czc-zone="{{ n.id }}"{% endif %}>
             {{ include('constructeur/_arbre.html.twig', {noeuds: n.enfants}) }}
             {% if edition and n.enfants is empty %}<p class="czc-vide">+ Ajouter un bloc ici</p>{% endif %}
@@ -13,7 +13,14 @@
     </section>
 {% elseif n.code == 'titre' %}
     {% set h = p.niveau|default('h2') %}
-    <div class="cz-el{{ align }}"><{{ h }} class="cz-el__titre cz-el__titre--{{ h }}">{{ p.texte|default('') }}</{{ h }}></div>
+    {% set pate = p.pate|default(false) ? ' class="lettres-pate" data-controller="lettres-pate"' : '' %}
+    {% if h == 'surtitre' %}
+        <div class="cz-el{{ align }}"><p class="cz-el__surtitre">{{ p.texte|default('') }}</p></div>
+    {% else %}
+        <div class="cz-el{{ align }}"><{{ h }} class="cz-el__titre cz-el__titre--{{ h }}"><span{{ pate|raw }}>{{ p.texte|default('') }}</span></{{ h }}></div>
+    {% endif %}
+{% elseif n.code == 'texte' %}
+    <div class="cz-el cz-el--riche{{ align }}">{{ p.html|default('')|raw }}</div>
 {% elseif n.code == 'paragraphe' %}
     <div class="cz-el{{ align }}"><p class="cz-el__texte">{{ p.texte|default('')|nl2br }}</p></div>
 {% elseif n.code == 'liste' %}
@@ -22,7 +29,7 @@
     <div class="cz-el{{ align }}">{% if p.texte is defined %}<twig:Adulte:Bouton :href="p.lien|default('#')" :variante="p.variante|default('principal')">{{ p.texte }}</twig:Adulte:Bouton>{% endif %}</div>
 {% elseif n.code == 'image' %}
     {% if p.image is defined %}
-        <figure class="cz-el cz-el--image cz-el--{{ p.largeur|default('contenu') }}">
+        <figure class="cz-el cz-el--image cz-el--{{ p.largeur|default('contenu') }}{{ p.forme is defined ? ' cz-el--' ~ p.forme }}">
             <img src="{{ p.image }}" alt="{{ p.alt|default('') }}" loading="lazy">
             {% if p.legende is defined %}<figcaption>{{ p.legende }}</figcaption>{% endif %}
         </figure>

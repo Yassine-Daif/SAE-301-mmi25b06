@@ -29,3 +29,20 @@
     .cz-colonnes--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cz-colonnes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.cz-el__surtitre { margin: 0 0 var(--e-2); color: var(--r-texte-doux); font: 700 var(--t-s) / 1.2 var(--t-police-texte); letter-spacing: .08em; text-transform: uppercase; }
+.cz-el__surtitre + * .cz-el__titre, .cz-el:has(.cz-el__surtitre) + .cz-el .cz-el__titre { margin-top: 0; }
+.cz-el--riche > :first-child { margin-top: 0; }
+.cz-el--riche > :last-child { margin-bottom: 0; }
+.cz-el--riche :is(p, ul, ol) { margin: 0 0 var(--e-3); text-wrap: pretty; }
+.cz-el--riche li + li { margin-top: var(--e-2); }
+.cz-el--riche .a-completer { padding: 0 .3em; border-radius: 4px; background: var(--cz-citron); }
+.cz-el--tartelette img { aspect-ratio: 1; object-fit: cover; border: 4px solid var(--cz-chocolat-noir); border-radius: 50%; box-shadow: 0 0 0 10px var(--cz-pate-doree), 0 0 0 13px var(--cz-chocolat-noir); }
+.cz-groupe--aucun { padding-block: 0; }
+.cz-groupe--carte, .cz-groupe--etape { height: 100%; padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); box-shadow: var(--f-ombre); }
+.cz-groupe--carte .cz-el, .cz-groupe--etape .cz-el { width: auto; margin-bottom: var(--e-2); }
+.cz-groupe--carte .cz-el__titre, .cz-groupe--etape .cz-el__titre { margin-top: 0; }
+.cz-colonnes { counter-reset: etape; }
+.cz-groupe--etape { counter-increment: etape; }
+.cz-groupe--etape::before { content: counter(etape); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: var(--e-3); border: var(--f-contour); border-radius: 50%; background: var(--cz-citron); color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); }
+.cz-colonnes > .czc-noeud > .cz-groupe, .cz-colonnes > .cz-groupe { height: 100%; }
