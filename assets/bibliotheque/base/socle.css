@@ -7,6 +7,9 @@ body {
     font: 400 var(--t-m) / var(--t-interligne) var(--t-police-texte);
     -webkit-font-smoothing: antialiased;
 }
+/* Pied de page en bas de l'écran, même quand la page est courte : le contenu prend la hauteur qui reste. */
+body:has(> #contenu) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+body:has(> #contenu) > #contenu { flex: 1 0 auto; }
 img, svg { display: block; max-width: 100%; }
 :focus-visible { outline: 3px solid var(--r-focus); outline-offset: 3px; }
 .b-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
