@@ -5,6 +5,28 @@
 #}
 {% extends 'layouts/site.html.twig' %}
 
+{# Une ligne de créneau. « principal » : le bouton plein du créneau choisi, sinon un bouton discret. #}
+{% macro ligne(creneau, principal) %}
+    <li class="page-creneau{{ creneau.complet ? ' page-creneau--complet' }}{{ principal ? ' page-creneau--choisi' }}">
+        {% if principal %}<span class="page-creneau__choisi"><twig:Base:Icone nom="coche" /> Le créneau que vous avez choisi</span>{% endif %}
+        <strong>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM · H'h'mm", locale: 'fr')|capitalize }} à {{ creneau.fin|format_datetime(pattern: "H'h'mm", locale: 'fr') }}</strong>
+        <twig:Adulte:Places :restantes="creneau.placesRestantes" :total="creneau.capacite" :attente="creneau.complet" />
+        {% if not creneau.reservable %}
+            <span class="page-fiche__note">Réservations closes.</span>
+        {% elseif creneau.complet %}
+            {% if creneau.listeAttenteOuverte %}
+                <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: creneau.id})" variante="secondaire" petit>Rejoindre la liste d'attente</twig:Adulte:Bouton>
+            {% else %}
+                <span class="page-fiche__note">Liste d'attente pleine.</span>
+            {% endif %}
+        {% elseif principal %}
+            <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: creneau.id})" icone="fleche-droite" plein>Réserver ce créneau</twig:Adulte:Bouton>
+        {% else %}
+            <twig:Adulte:Bouton :href="path('app_atelier', {slug: creneau.activite.slug, creneau: creneau.id, _fragment: 'reserver'})" variante="secondaire" petit>Choisir cette date</twig:Adulte:Bouton>
+        {% endif %}
+    </li>
+{% endmacro %}
+
 {% block title %}{{ activite.titre }}{% endblock %}
 {% block description %}{{ activite.accroche }}{% endblock %}
 
@@ -53,35 +75,30 @@
                     {% if activite.recette %}<twig:Base:Lien :href="path('app_recette', {slug: activite.recette.slug})" fleche>Voir la recette : {{ activite.recette.titre }}</twig:Base:Lien>{% endif %}
                 </article>
 
-                <aside class="page-fiche__panneau" aria-labelledby="titre-reserver">
+                <aside class="page-fiche__panneau" id="reserver" aria-labelledby="titre-reserver">
                     {% for tarif in activite.tarifsActifs %}
                         <p class="page-fiche__prix"><twig:Adulte:Prix :centimes="tarif.prix" :grand="loop.first" /> <span>{{ tarif.libelle }}</span>{% if tarif.critere %}<br><small>{{ tarif.critere }}</small>{% endif %}</p>
                     {% endfor %}
                     {% if fratrie and activite.tarifsActifs|filter(t => t.nbEnfants > 0)|length %}
                         <p class="page-fiche__note">{{ fratrie.libelle }} : <strong>{{ fratrie.valeurLibelle }}</strong>, appliqué automatiquement.</p>
                     {% endif %}
-                    <h2 id="titre-reserver" class="b-titre b-titre--4">Choisissez un créneau</h2>
+
+                    <h2 id="titre-reserver" class="b-titre b-titre--4">{{ choisi ? 'Votre créneau' : 'Choisissez un créneau' }}</h2>
                     {% if creneaux is empty %}
                         <p>Pas de date pour l'instant. Revenez bientôt ou appelez-nous au 03 25 00 00 00.</p>
+                    {% elseif choisi %}
+                        <ul class="page-creneaux">{{ _self.ligne(choisi, true) }}</ul>
+                        {% set autres = creneaux|filter(c => c.id != choisi.id) %}
+                        {% if autres is not empty %}
+                            <details class="page-creneaux__autres">
+                                <summary>Choisir une autre date ({{ autres|length }})</summary>
+                                <ul class="page-creneaux">{% for creneau in autres|slice(0, 4) %}{{ _self.ligne(creneau, false) }}{% endfor %}</ul>
+                            </details>
+                        {% endif %}
                     {% else %}
+                        <p class="page-fiche__note">Choisissez la date qui vous convient : vous indiquerez ensuite les participants.</p>
                         <ul class="page-creneaux">
-                            {% for creneau in creneaux|slice(0, 4) %}
-                                <li class="page-creneau{{ creneau.complet ? ' page-creneau--complet' }}">
-                                    <strong>{{ creneau.debut|format_datetime(pattern: "EEE d MMM · H'h'mm", locale: 'fr')|capitalize }} à {{ creneau.fin|format_datetime(pattern: "H'h'mm", locale: 'fr') }}</strong>
-                                    <twig:Adulte:Places :restantes="creneau.placesRestantes" :total="creneau.capacite" :attente="creneau.complet" />
-                                    {% if not creneau.reservable %}
-                                        <span class="page-fiche__note">Réservations closes.</span>
-                                    {% elseif creneau.complet %}
-                                        {% if creneau.listeAttenteOuverte %}
-                                            <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: creneau.id})" variante="secondaire" petit>Rejoindre la liste d'attente</twig:Adulte:Bouton>
-                                        {% else %}
-                                            <span class="page-fiche__note">Liste d'attente pleine.</span>
-                                        {% endif %}
-                                    {% else %}
-                                        <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: creneau.id})" icone="fleche-droite" plein>Réserver ce créneau</twig:Adulte:Bouton>
-                                    {% endif %}
-                                </li>
-                            {% endfor %}
+                            {% for creneau in creneaux|slice(0, 4) %}{{ _self.ligne(creneau, creneaux|length == 1) }}{% endfor %}
                         </ul>
                         {% if creneaux|length > 4 %}<twig:Base:Lien :href="path('app_creneaux', {public: activite.public})" fleche>Voir toutes les dates</twig:Base:Lien>{% endif %}
                     {% endif %}

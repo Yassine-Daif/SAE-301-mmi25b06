@@ -66,7 +66,7 @@
         <twig:Base:Champ etiquette="Allergies ou remarques" nom="remarques" id="remarques" type="textarea" :valeur="brouillon.remarques" placeholder="Ex : allergie aux noix" rows="3" />
 
         <div class="reservation__actions">
-            <twig:Adulte:Bouton :href="path('app_atelier', {slug: creneau.activite.slug})" variante="secondaire">Retour</twig:Adulte:Bouton>
+            <twig:Adulte:Bouton :href="path('app_atelier', {slug: creneau.activite.slug, creneau: creneau.id, _fragment: 'reserver'})" variante="secondaire">Retour</twig:Adulte:Bouton>
             <twig:Adulte:Bouton icone="fleche-droite" iconeAvant>Continuer</twig:Adulte:Bouton>
         </div>
     </form>

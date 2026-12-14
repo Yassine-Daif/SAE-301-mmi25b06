@@ -48,7 +48,7 @@
                         <h3>Apprenez-la en atelier</h3>
                         {% if creneau %}
                             <p>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM · H'h'mm", locale: 'fr')|capitalize }}{% if creneau.activite.prixMin %} · {{ creneau.activite.prixMin|prix }}{% endif %}</p>
-                            <twig:Adulte:Bouton :href="path('app_atelier', {slug: creneau.activite.slug})" plein>Voir le cours</twig:Adulte:Bouton>
+                            <twig:Adulte:Bouton :href="path('app_atelier', {slug: creneau.activite.slug, creneau: creneau.id, _fragment: 'reserver'})" plein>Voir le cours</twig:Adulte:Bouton>
                         {% else %}
                             <p>Pas de date pour le moment.</p>
                             <twig:Adulte:Bouton :href="path('app_ateliers')" variante="secondaire" plein>Voir les ateliers</twig:Adulte:Bouton>

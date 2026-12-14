@@ -18,8 +18,10 @@
                 <aside class="reservation__resume" aria-labelledby="resume-titre">
                     <h2 id="resume-titre">Votre réservation</h2>
                     <img src="{{ photo(a) }}" alt="" width="640" height="300">
-                    <p class="reservation__atelier"><a href="{{ path('app_atelier', {slug: a.slug}) }}">{{ a.titre }}</a></p>
+                    {% set retour = path('app_atelier', {slug: a.slug, creneau: creneau.id, _fragment: 'reserver'}) %}
+                    <p class="reservation__atelier"><a href="{{ retour }}">{{ a.titre }}</a></p>
                     <p class="reservation__quand">{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM", locale: 'fr')|capitalize }} · {{ creneau.debut|date('G \\h i')|replace({' 00': ''}) }} à {{ creneau.fin|date('G \\h i')|replace({' 00': ''}) }}</p>
+                    <p class="reservation__changer"><a href="{{ retour }}">Changer de date</a></p>
                     {% if devis is defined %}
                         <ul class="reservation__lignes">
                             {% for ligne in devis.lignes %}<li><span>{{ ligne.quantite }} × {{ ligne.tarif.libelle }}</span><span>{{ ligne.sousTotal|prix }}</span></li>{% endfor %}
