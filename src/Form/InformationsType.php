@@ -20,13 +20,13 @@ final class InformationsType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('prenom', TextType::class, ['label' => 'Prénom'])
-            ->add('nom', TextType::class, ['label' => 'Nom'])
-            ->add('email', EmailType::class, ['label' => 'E-mail'])
-            ->add('telephone', TelType::class, ['label' => 'Téléphone', 'required' => false])
+            ->add('prenom', TextType::class, ['label' => 'Prénom', 'attr' => ['autocomplete' => 'given-name']])
+            ->add('nom', TextType::class, ['label' => 'Nom', 'attr' => ['autocomplete' => 'family-name']])
+            ->add('email', EmailType::class, ['label' => 'E-mail', 'help' => 'Cette adresse est utilisée pour vos confirmations et nos échanges.', 'attr' => ['autocomplete' => 'email']])
+            ->add('telephone', TelType::class, ['label' => 'Téléphone', 'required' => false, 'help' => 'Format recommandé : 06 00 00 00 00', 'attr' => ['autocomplete' => 'tel', 'placeholder' => '06 00 00 00 00']])
             ->add('codeParentNouveau', PasswordType::class, [
                 'label' => 'Nouveau code parent (4 chiffres)',
-                'help' => 'Il faut le saisir pour quitter la zone enfants. Laissez vide pour ne pas le changer.',
+                'help' => 'Laissez ce champ vide si vous ne souhaitez pas modifier le code actuel.',
                 'mapped' => false,
                 'required' => false,
                 'attr' => ['inputmode' => 'numeric', 'maxlength' => 4, 'autocomplete' => 'off'],
@@ -36,16 +36,17 @@ final class InformationsType extends AbstractType
                 'type' => PasswordType::class,
                 'mapped' => false,
                 'required' => false,
-                'first_options' => ['label' => 'Nouveau mot de passe (facultatif)', 'attr' => ['autocomplete' => 'new-password']],
-                'second_options' => ['label' => 'Confirmer le nouveau mot de passe', 'attr' => ['autocomplete' => 'new-password']],
-                'invalid_message' => 'Les deux mots de passe ne sont pas identiques.',
-                'constraints' => [new Assert\Length(min: 10, max: 4096)],
+                'first_options' => ['label' => 'Nouveau mot de passe', 'attr' => ['autocomplete' => 'new-password', 'placeholder' => 'Votre nouveau mot de passe']],
+                'second_options' => ['label' => 'Confirmer le nouveau mot de passe', 'attr' => ['autocomplete' => 'new-password', 'placeholder' => 'Répétez votre nouveau mot de passe']],
+                'invalid_message' => 'Les mots de passe ne correspondent pas.',
+                'constraints' => RegleMotDePasse::contraintes(),
             ])
             // Toute modification demande le mot de passe actuel (protège un compte resté ouvert sur la tablette).
             ->add('motDePasseActuel', PasswordType::class, [
-                'label' => 'Mot de passe actuel, pour confirmer',
+                'label' => 'Mot de passe actuel',
+                'help' => 'Nécessaire pour confirmer toute modification.',
                 'mapped' => false,
-                'attr' => ['autocomplete' => 'current-password'],
+                'attr' => ['autocomplete' => 'current-password', 'placeholder' => 'Votre mot de passe actuel'],
                 'constraints' => [new UserPassword(message: 'Mot de passe actuel incorrect.')],
             ]);
     }

@@ -59,6 +59,10 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?\DateTimeImmutable $dateInscription = null;
 
+    /** Dernier enregistrement de la page « Mes informations ». */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $informationsModifieesLe = null;
+
     /** @var Collection<int, Profil> */
     #[ORM\OneToMany(targetEntity: Profil::class, mappedBy: 'utilisateur', cascade: ['persist'], orphanRemoval: true)]
     #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
@@ -256,5 +260,17 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
         $data["\0".self::class."\0password"] = hash('crc32c', (string) $this->password);
 
         return $data;
+    }
+
+    public function getInformationsModifieesLe(): ?\DateTimeImmutable
+    {
+        return $this->informationsModifieesLe;
+    }
+
+    public function setInformationsModifieesLe(?\DateTimeImmutable $informationsModifieesLe): static
+    {
+        $this->informationsModifieesLe = $informationsModifieesLe;
+
+        return $this;
     }
 }
