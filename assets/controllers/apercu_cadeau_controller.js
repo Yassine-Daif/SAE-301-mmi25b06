@@ -21,7 +21,14 @@ export default class extends Controller {
 
     maj() {
         const formule = this.coche('tarif');
-        const libre = this.champ('montantLibre')?.value.trim();
+        // Montant libre : des chiffres seulement, 500 € au plus (le serveur vérifie aussi de 10 à 500 €).
+        const champLibre = this.champ('montantLibre');
+        if (champLibre) {
+            const propre = champLibre.value.replace(/\D/g, '').slice(0, 3);
+            const borne = propre && Number(propre) > 500 ? '500' : propre;
+            if (borne !== champLibre.value) champLibre.value = borne;
+        }
+        const libre = champLibre?.value.trim();
         const montant = formule?.dataset.prix || (libre ? `${libre} €` : '– – €');
         const prenom = this.champ('destinataire')?.value.trim() ?? '';
         const message = this.champ('message')?.value ?? '';
