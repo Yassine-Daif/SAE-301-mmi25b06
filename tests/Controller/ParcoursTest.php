@@ -171,12 +171,10 @@ final class ParcoursTest extends WebTestCase
 
     public function testEntreeEnfantsSansDemanderLAge(): void
     {
-        $crawler = $this->client->request('GET', '/enfants');
-        self::assertSelectorTextContains('.portes-fouet', 'On cuisine à deux');
-        self::assertStringNotContainsString(' ans', $crawler->filter('.portes-fouet')->text());
-
-        $this->client->submit($crawler->selectButton('On cuisine à deux')->form());
-        $this->client->followRedirect();
+        // Sans profil enfant, on entre tout de suite en mode « À deux », sans écran de choix.
+        $this->client->request('GET', '/enfants');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists('.portes-fouet');
         self::assertSelectorTextContains('.e-mode [aria-pressed="true"]', 'À deux');
 
         // L'enfant passe en « tout seul » sans quitter la page où il est.

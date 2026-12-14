@@ -1,7 +1,6 @@
 {#
     Entrée de la zone enfants. On ne demande pas l'âge : la mascotte demande qui tient le fouet.
-    « On cuisine à deux » ouvre le mode duo (un grand lit et aide), « Je me débrouille » le mode apprenti.
-    Les cartes parlent avec une grande image : un enfant qui ne lit pas encore choisit celle des deux mains.
+    Cet écran ne s'affiche que s'il y a plusieurs enfants sur le compte : chacun choisit son prénom.
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -16,19 +15,10 @@
             </div>
             <form method="post" action="{{ path('app_enfants_entrer') }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
-                {% if enfants %}
-                    <h1 class="b-titre b-titre--2 e-choisir__titre">Qui es-tu, petit chef ?</h1>
-                    <twig:Enfant:Profils :profils="enfants|map(e => {id: e.id, prenom: e.prenom})" />
-                    <p class="e-choisir__ou">Ou bien :</p>
-                {% else %}
-                    <h1 class="b-cache">Comment tu cuisines ?</h1>
-                {% endif %}
-                <div class="portes-fouet"><twig:Enfant:ChoixFouet /></div>
+                <h1 class="b-titre b-titre--2 e-choisir__titre">Qui es-tu, petit chef ?</h1>
+                <twig:Enfant:Profils :profils="enfants|map(e => {id: e.id, prenom: e.prenom})" />
             </form>
-            <p class="e-choisir__aide">Tu pourras changer à tout moment avec le bouton « À deux / Tout seul ».</p>
-            {% if not app.user %}
-                <p class="e-choisir__aide">Sans compte, tes étoiles ne sont pas gardées. <a href="{{ path('app_connexion') }}">Un parent peut se connecter</a>.</p>
-            {% elseif not app.user.codeParent %}
+            {% if not app.user.codeParent %}
                 <p class="e-choisir__aide">Parent : choisissez un code parent dans votre espace pour verrouiller la zone enfants.</p>
             {% endif %}
         </div>

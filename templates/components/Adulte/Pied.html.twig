@@ -1,9 +1,12 @@
-{# <twig:Adulte:Pied /> : pied de page commun (maquettes 01 et 04). Une mer de chocolat avec des pâtisseries, puis quatre colonnes. #}
+{# <twig:Adulte:Pied /> : pied de page commun (maquettes 01 et 04). La mer de chocolat de Lilian, puis quatre colonnes. #}
 <footer class="a-pied">
-    <div class="a-pied__mer" aria-hidden="true">
-        {% for p in ['p-croissant', 'p-cookie', 'p-cupcake', 'p-eclair', 'p-macaron-rose', 'p-cookie', 'p-croissant'] %}
-            <img src="{{ asset('images/cz/' ~ p ~ '.svg') }}" alt="" width="40" height="40" style="--i: {{ loop.index0 }}">
-        {% endfor %}
+    {# Mer de chocolat du labo vol. 3 de Lilian : on la remue au pointeur, un clic éclabousse ou fait plonger un gâteau. #}
+    <div class="lz" aria-hidden="true">
+        <div class="mer"><div class="sea" id="sea">
+            <canvas class="back"></canvas>
+            <img class="rise" id="rise" src="{{ asset('images/cz/t-crochet.svg') }}" alt="">
+            <canvas class="front"></canvas>
+        </div></div>
     </div>
     <div class="a-pied__grille">
         <div class="a-pied__marque">

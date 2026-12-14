@@ -23,6 +23,7 @@
         {% block donnees_structurees %}{% endblock %}
         <link rel="preload" href="{{ asset('fonts/baloo-2-latin-800.woff2') }}" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="{{ asset('fonts/dm-sans-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="{{ asset('lilian/lilian.css') }}">
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
@@ -40,5 +41,9 @@
             {% endblock %}
         </main>
         {% block pied %}{% endblock %}
+        {# Héros et mer de chocolat du labo de Lilian : ses deux scripts d'origine, chargés tels quels (assets/lilian/). #}
+        <script>window.CZ_IMAGES = {{ ({logo: asset('images/cz/logo-vivant.svg')}|merge(['eclair', 'macaron-rose', 'chou', 'tartelette', 'croissant', 'cupcake', 'macaron-citron', 'cannele', 'madeleine', 'donut', 'macaron-choco']|reduce((m, n) => m|merge({(n): asset('images/cz/p-' ~ n ~ '.svg')}), {})))|json_encode|raw }};</script>
+        <script src="{{ asset('lilian/h8-base.js') }}"></script>
+        <script src="{{ asset('lilian/cz-base.js') }}"></script>
     </body>
 </html>

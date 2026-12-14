@@ -1,15 +1,5 @@
-/* a-pied : pied de page chocolat. La « mer de chocolat » est la double vague des blocs, avec des pâtisseries qui flottent dessus. */
+/* a-pied : pied de page chocolat, sous la mer de chocolat de Lilian (assets/lilian/lilian.css). */
 .a-pied { margin-top: var(--e-8); color: var(--cz-creme); font-size: var(--t-s); }
-.a-pied__mer { position: relative; height: 72px; }
-.a-pied__mer::before, .a-pied__mer::after {
-    content: ""; position: absolute; inset: 0; background: var(--cz-chocolat-noir);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C30 10 50 10 80 26 S130 44 160 28 S210 8 240 30 V56 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 240px 100%;
-    animation: a-pied-houle 14s linear infinite;
-}
-.a-pied__mer::before { opacity: .45; translate: 0 -14px; animation-direction: reverse; }
-.a-pied__mer img { position: absolute; z-index: 1; left: calc(6% + var(--i) * 14.5%); top: 6px; width: 36px; height: 36px; animation: a-pied-flotte 3.2s ease-in-out calc(var(--i) * -.45s) infinite alternate; }
-@keyframes a-pied-houle { to { mask-position: 240px 0; } }
-@keyframes a-pied-flotte { from { translate: 0 -3px; rotate: -6deg; } to { translate: 0 5px; rotate: 6deg; } }
 .a-pied__grille, .a-pied__bas { background: var(--cz-chocolat-noir); }
 .a-pied__grille { display: grid; gap: var(--e-6); grid-template-columns: 1.5fr repeat(3, 1fr); padding: var(--e-6) max(var(--e-5), (100% - var(--largeur-max)) / 2) var(--e-7); }
 .a-pied .b-logo { color: var(--cz-blanc-creme); }
@@ -25,3 +15,7 @@
 @media (max-width: 480px) { .a-pied__grille { grid-template-columns: 1fr; } .a-pied__mer img:nth-child(n+5) { display: none; } .a-pied__mer img { left: calc(8% + var(--i) * 24%); } }
 @media (prefers-reduced-motion: reduce) { .a-pied__mer::before, .a-pied__mer::after, .a-pied__mer img { animation: none; } }
 body.confort .a-pied__mer::before, body.confort .a-pied__mer::after, body.confort .a-pied__mer img { animation: none; }
+
+/* La mer se pose sur le fond de la page, puis le chocolat continue sous les colonnes. */
+.a-pied .lz .sea { background: var(--r-fond); }
+.a-pied .lz .mer { background-color: transparent; }
