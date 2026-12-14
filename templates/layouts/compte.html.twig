@@ -4,13 +4,21 @@
 #}
 {% extends 'layouts/site.html.twig' %}
 
+{# Les messages passent dans la colonne de la page (au-dessus de son contenu), pas au-dessus de toute la zone. #}
+{% block principal %}{{ block('contenu') }}{% endblock %}
+
 {% block contenu %}
     {% set route = app.request.attributes.get('_route') %}
     <twig:Bloc:Vague haut="fond" bas="burly" />
     <div class="bloc bloc--burly">
         <div class="bloc__contenu compte">
             <twig:Adulte:MenuCompte :courante="route starts with 'app_reservation' ? 'app_compte_reservations' : route" :demandes="demandes is defined ? demandes|length : 0" />
-            <div class="compte__page">{% block compte %}{% endblock %}</div>
+            <div class="compte__page">
+                {% for type, messages in app.flashes %}{% for message in messages %}
+                    <twig:Base:Message :type="{success: 'succes', warning: 'alerte', error: 'erreur'}[type] ?? 'info'" fermable class="message-{{ type }}">{{ message }}</twig:Base:Message>
+                {% endfor %}{% endfor %}
+                {% block compte %}{% endblock %}
+            </div>
         </div>
     </div>
     <twig:Bloc:Vague haut="burly" bas="fond" />

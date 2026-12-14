@@ -27,10 +27,10 @@ final class InscriptionType extends AbstractType
             ->add('motDePasse', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'mapped' => false,
-                'first_options' => ['label' => 'Mot de passe', 'help' => '10 caractères minimum.', 'attr' => ['autocomplete' => 'new-password']],
+                'first_options' => ['label' => 'Mot de passe', 'help' => '10 caractères minimum, avec une majuscule et un chiffre.', 'attr' => ['autocomplete' => 'new-password']],
                 'second_options' => ['label' => 'Confirmer le mot de passe', 'attr' => ['autocomplete' => 'new-password']],
                 'invalid_message' => 'Les deux mots de passe ne sont pas identiques.',
-                'constraints' => [new Assert\NotBlank(), new Assert\Length(min: 10, max: 4096)],
+                'constraints' => [new Assert\NotBlank(), ...RegleMotDePasse::contraintes()],
             ])
             ->add('modeConfort', CheckboxType::class, [
                 'label' => 'Je préfère un affichage plus grand (mode confort)',
