@@ -2,7 +2,6 @@
 
 namespace App\Controller\Admin;
 
-use App\Bibliotheque\Catalogue;
 use App\Bibliotheque\SchemaBlocs;
 use App\Entity\Page;
 use App\Repository\PageRepository;
@@ -14,7 +13,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
- * Constructeur de pages : l'équipe empile des blocs de la bibliothèque, règle leurs textes et voit l'aperçu en direct.
+ * Constructeur de pages : l'équipe modifie toutes les pages du site, ou en crée, dans un éditeur de blocs
+ * qui montre la vraie page dans un cadre (templates/constructeur/editer.html.twig, constructeur_controller.js).
  * Sous /admin, donc réservé aux administrateurs (security.yaml).
  */
 #[Route('/admin/constructeur')]
@@ -23,7 +23,6 @@ final class ConstructeurController extends AbstractController
     public function __construct(
         private readonly PageRepository $pages,
         private readonly SchemaBlocs $schema,
-        private readonly Catalogue $catalogue,
         private readonly EntityManagerInterface $em,
         private readonly ValidatorInterface $validator,
     ) {
@@ -32,9 +31,40 @@ final class ConstructeurController extends AbstractController
     #[Route('', name: 'app_constructeur', methods: ['GET'])]
     public function liste(): Response
     {
-        return $this->render('constructeur/liste.html.twig', [
-            'pages' => $this->pages->findBy([], ['modifieeLe' => 'DESC']),
-        ]);
+        $refaites = [];
+        $nouvelles = [];
+        foreach ($this->pages->findBy([], ['modifieeLe' => 'DESC']) as $page) {
+            if (null !== $page->getRefait()) {
+                $refaites[$page->getRefait()] ??= $page;
+            } else {
+                $nouvelles[] = $page;
+            }
+        }
+
+        return $this->render('constructeur/liste.html.twig', ['refaites' => $refaites, 'nouvelles' => $nouvelles]);
+    }
+
+    /** Ouvre une page du site dans l'éditeur. La première fois, elle devient une page en brouillon qui contient son contenu actuel. */
+    #[Route('/site/{route}', name: 'app_constructeur_site', requirements: ['route' => 'app_[a-z_]+'], methods: ['POST'])]
+    public function site(string $route, Request $request): Response
+    {
+        $this->verifierJeton($request);
+        if (!isset(Page::PAGES_DU_SITE[$route])) {
+            throw $this->createNotFoundException();
+        }
+        $page = $this->pages->findOneBy(['refait' => $route]);
+        if (null === $page) {
+            $page = (new Page())
+                ->setTitre(Page::PAGES_DU_SITE[$route])
+                ->setSlug('site-'.strtr(substr($route, 4), '_', '-'))
+                ->setUnivers('app_enfants' === $route ? 'enfants' : 'adultes')
+                ->setRefait($route)
+                ->setBlocs([['id' => 'contenu', 'code' => 'contenu', 'reglages' => []]]);
+            $this->em->persist($page);
+            $this->em->flush();
+        }
+
+        return $this->redirectToRoute('app_constructeur_editer', ['id' => $page->getId()]);
     }
 
     #[Route('/nouvelle', name: 'app_constructeur_nouvelle', methods: ['POST'])]
@@ -44,8 +74,7 @@ final class ConstructeurController extends AbstractController
         $page = (new Page())
             ->setTitre(trim($request->request->getString('titre')))
             ->setSlug(trim($request->request->getString('slug')))
-            ->setUnivers($request->request->getString('univers', 'adultes'))
-            ->setRefait($request->request->getString('refait'));
+            ->setUnivers($request->request->getString('univers', 'adultes'));
         $erreurs = $this->validator->validate($page);
         if (\count($erreurs) > 0) {
             $this->addFlash('erreur', $erreurs[0]->getPropertyPath().' : '.$erreurs[0]->getMessage());
@@ -61,16 +90,21 @@ final class ConstructeurController extends AbstractController
     #[Route('/{id}', name: 'app_constructeur_editer', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function editer(Page $page): Response
     {
-        $blocs = array_filter($this->catalogue->parNiveau()['blocs'] ?? [], fn (array $b) => isset($this->schema->champs()[$b['code']]));
+        $adresse = $page->getRefait() ? $this->generateUrl($page->getRefait()) : $this->generateUrl('app_page_construite', ['slug' => $page->getSlug()]);
 
         return $this->render('constructeur/editer.html.twig', [
             'page' => $page,
-            'blocs' => array_values($blocs),
+            'adresse' => $adresse,
+            'cadre' => $adresse.'?constructeur='.$page->getId(),
+            'palette' => $this->schema->palette(),
             'champs' => $this->schema->champs(),
+            'noms' => array_column($this->schema->palette(), 'nom', 'code'),
+            'conteneurs' => SchemaBlocs::CONTENEURS,
             'images' => $this->schema->images(),
         ]);
     }
 
+    /** L'éditeur envoie la page entière ; il attend du JSON. Un formulaire classique (sans JavaScript) est redirigé. */
     #[Route('/{id}', name: 'app_constructeur_enregistrer', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function enregistrer(Page $page, Request $request): Response
     {
@@ -78,30 +112,33 @@ final class ConstructeurController extends AbstractController
         $page->setTitre(trim($request->request->getString('titre')))
             ->setSlug(trim($request->request->getString('slug')))
             ->setUnivers($request->request->getString('univers', 'adultes'))
-            ->setRefait($request->request->getString('refait'))
             ->setPubliee($request->request->getBoolean('publiee'))
-            ->setBlocs($this->lireBlocs($request));
+            ->setBlocs($this->schema->nettoyer(json_decode($request->request->getString('blocs', '[]'), true)));
         $erreurs = $this->validator->validate($page);
-        if (\count($erreurs) > 0) {
-            $this->addFlash('erreur', $erreurs[0]->getPropertyPath().' : '.$erreurs[0]->getMessage());
-        } else {
+        $message = \count($erreurs) > 0 ? $erreurs[0]->getPropertyPath().' : '.$erreurs[0]->getMessage() : null;
+        if (null === $message) {
             $this->em->flush();
-            $this->addFlash('succes', 'Page enregistrée.');
+        } else {
+            $this->em->refresh($page);
         }
+        if ('json' === $request->getPreferredFormat()) {
+            return $this->json(['ok' => null === $message, 'message' => $message ?? ($page->isPubliee() ? 'Enregistré et publié.' : 'Brouillon enregistré.')], null === $message ? 200 : 422);
+        }
+        $this->addFlash(null === $message ? 'succes' : 'erreur', $message ?? 'Page enregistrée.');
 
         return $this->redirectToRoute('app_constructeur_editer', ['id' => $page->getId()]);
     }
 
-    /** Aperçu des blocs pas encore enregistrés : le formulaire de l'éditeur poste ici, dans le cadre d'aperçu. */
-    #[Route('/{id}/apercu', name: 'app_constructeur_apercu', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function apercu(Page $page, Request $request): Response
+    /** Les blocs pas encore enregistrés, rendus avec leurs repères d'édition : l'éditeur les pose dans son cadre. */
+    #[Route('/{id}/fragment', name: 'app_constructeur_fragment', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function fragment(Page $page, Request $request): Response
     {
-        $copie = (clone $page)->setUnivers($request->request->getString('univers', $page->getUnivers()));
+        $this->verifierJeton($request);
 
-        return $this->render('pages_construites/rendu.html.twig', [
-            'page' => $copie,
-            'blocs' => $this->schema->pourRendu($this->lireBlocs($request)),
-            'apercu' => true,
+        return $this->render('constructeur/_arbre.html.twig', [
+            'noeuds' => $this->schema->pourRendu($this->schema->nettoyer(json_decode($request->request->getString('blocs', '[]'), true))),
+            'edition' => true,
+            'contenu' => null,
         ]);
     }
 
@@ -111,27 +148,9 @@ final class ConstructeurController extends AbstractController
         $this->verifierJeton($request);
         $this->em->remove($page);
         $this->em->flush();
-        $this->addFlash('succes', 'Page supprimée.');
+        $this->addFlash('succes', null !== $page->getRefait() ? 'La page du site est revenue à sa version d\'origine.' : 'Page supprimée.');
 
         return $this->redirectToRoute('app_constructeur');
-    }
-
-    /** @return list<array{code: string, reglages: array<string, mixed>}> seulement les blocs et réglages connus */
-    private function lireBlocs(Request $request): array
-    {
-        $donnees = json_decode($request->request->getString('blocs', '[]'), true);
-        $champs = $this->schema->champs();
-        $blocs = [];
-        foreach (\is_array($donnees) ? $donnees : [] as $bloc) {
-            $code = \is_array($bloc) ? (string) ($bloc['code'] ?? '') : '';
-            if (!isset($champs[$code])) {
-                continue;
-            }
-            $reglages = \is_array($bloc['reglages'] ?? null) ? array_intersect_key($bloc['reglages'], $champs[$code]) : [];
-            $blocs[] = ['code' => $code, 'reglages' => array_map(static fn ($v) => \is_scalar($v) ? $v : '', $reglages)];
-        }
-
-        return $blocs;
     }
 
     private function verifierJeton(Request $request): void

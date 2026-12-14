@@ -33,12 +33,20 @@
         <a class="lien-evitement" href="#contenu">Aller au contenu</a>
         {% block entete %}{% endblock %}
         <main id="contenu">
-            {% block principal %}
-                <div class="conteneur">
-                    {{ include('partials/_messages.html.twig') }}
-                    {% block contenu %}{% endblock %}
-                </div>
-            {% endblock %}
+            {# Une page du constructeur peut refaire cette page : ses blocs, avec le contenu d'origine là où elle le place. #}
+            {% set cz_page = page_du_site() %}
+            {% if cz_page %}
+                {% if cz_page.edition %}<div data-czc-zone="racine">{% endif %}
+                {{ include('constructeur/_arbre.html.twig', {noeuds: cz_page.noeuds, edition: cz_page.edition, contenu: block('principal')}) }}
+                {% if cz_page.edition %}</div>{% if not cz_page.avec_contenu %}<div hidden><div class="czc-contenu" data-czc-contenu>{{ block('principal') }}</div></div>{% endif %}{% endif %}
+            {% else %}
+                {% block principal %}
+                    <div class="conteneur">
+                        {{ include('partials/_messages.html.twig') }}
+                        {% block contenu %}{% endblock %}
+                    </div>
+                {% endblock %}
+            {% endif %}
         </main>
         {% block pied %}{% endblock %}
         {# Héros et mer de chocolat du labo de Lilian : ses deux scripts d'origine, chargés tels quels (assets/lilian/). #}

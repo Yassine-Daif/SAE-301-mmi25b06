@@ -2,32 +2,51 @@
 {% block titre %}Pages{% endblock %}
 {% block corps %}
 <main class="cst-liste">
-    <twig:Base:Titre niveau="1" taille="2" surtitre="Constructeur">Les pages</twig:Base:Titre>
-    <p class="b-chapeau">Chaque page est une pile de blocs de la bibliothèque. Une page publiée est en ligne à l'adresse /pages/son-adresse.</p>
+    <twig:Base:Titre niveau="1" taille="2" surtitre="Constructeur">Les pages du site</twig:Base:Titre>
+    <p class="b-chapeau">Ouvrez une page pour la modifier dans l'éditeur : la vraie page s'affiche, vous ajoutez, déplacez et réglez ses blocs. Tant qu'une page n'est pas publiée, le site garde sa version d'origine.</p>
 
-    {% if pages %}
-        <twig:Adulte:Tableau :colonnes="['Page', 'Univers', 'Blocs', 'État', 'Modifiée', '']">
-            {% for p in pages %}
-                <tr>
-                    <td data-titre="Page"><strong>{{ p.titre }}</strong><br><span class="b-texte-doux">/pages/{{ p.slug }}</span></td>
-                    <td data-titre="Univers">{{ p.univers|capitalize }}</td>
-                    <td data-titre="Blocs">{{ p.blocs|length }}</td>
-                    <td data-titre="État"><twig:Adulte:Etiquette :ton="p.publiee ? 'bio' : 'neutre'">{{ p.publiee ? 'En ligne' : 'Brouillon' }}</twig:Adulte:Etiquette></td>
-                    <td data-titre="Modifiée">{{ p.modifieeLe|date('d/m/Y H:i') }}</td>
-                    <td><twig:Adulte:Bouton :href="path('app_constructeur_editer', {id: p.id})" petit variante="secondaire">Construire</twig:Adulte:Bouton></td>
-                </tr>
+    <h2 class="cst-sous-titre">Pages du site</h2>
+    <ul class="cst-cartes">
+        {% for route, nom in constant('App\\Entity\\Page::PAGES_DU_SITE') %}
+            {% set p = refaites[route] ?? null %}
+            <li class="cst-carte">
+                <div>
+                    <strong>{{ nom }}</strong>
+                    <span class="b-texte-doux">{{ path(route) }}</span>
+                </div>
+                <twig:Adulte:Etiquette :ton="p and p.publiee ? 'bio' : 'neutre'">{{ not p ? 'Version d\'origine' : (p.publiee ? 'Modifiée, en ligne' : 'Brouillon') }}</twig:Adulte:Etiquette>
+                {% if p %}
+                    <twig:Adulte:Bouton :href="path('app_constructeur_editer', {id: p.id})" petit>Modifier</twig:Adulte:Bouton>
+                {% else %}
+                    <form method="post" action="{{ path('app_constructeur_site', {route: route}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('constructeur') }}">
+                        <twig:Adulte:Bouton petit variante="secondaire">Modifier</twig:Adulte:Bouton>
+                    </form>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h2 class="cst-sous-titre">Pages nouvelles</h2>
+    {% if nouvelles %}
+        <ul class="cst-cartes">
+            {% for p in nouvelles %}
+                <li class="cst-carte">
+                    <div><strong>{{ p.titre }}</strong><span class="b-texte-doux">/pages/{{ p.slug }}</span></div>
+                    <twig:Adulte:Etiquette :ton="p.publiee ? 'bio' : 'neutre'">{{ p.publiee ? 'En ligne' : 'Brouillon' }}</twig:Adulte:Etiquette>
+                    <twig:Adulte:Bouton :href="path('app_constructeur_editer', {id: p.id})" petit>Modifier</twig:Adulte:Bouton>
+                </li>
             {% endfor %}
-        </twig:Adulte:Tableau>
+        </ul>
     {% else %}
-        <p class="bloc__vide">Aucune page pour l'instant. Créez la première ci-dessous.</p>
+        <p class="b-texte-doux">Aucune page nouvelle pour l'instant.</p>
     {% endif %}
 
     <form class="cst-nouvelle" method="post" action="{{ path('app_constructeur_nouvelle') }}" data-controller="constructeur-slug">
-        <twig:Base:Titre niveau="2" taille="4">Nouvelle page</twig:Base:Titre>
+        <twig:Base:Titre niveau="2" taille="4">Créer une page</twig:Base:Titre>
         <twig:Base:Champ nom="titre" etiquette="Titre" requis data-action="input->constructeur-slug#remplir" data-constructeur-slug-target="titre" />
-        <twig:Base:Champ nom="slug" etiquette="Adresse" aide="Minuscules, chiffres et tirets : « atelier-noel »." requis data-constructeur-slug-target="slug" />
+        <twig:Base:Champ nom="slug" etiquette="Adresse : /pages/…" aide="Minuscules, chiffres et tirets : « atelier-noel »." requis data-constructeur-slug-target="slug" />
         <label class="cst-champ"><span>Univers</span><select name="univers" class="b-champ__saisie"><option value="adultes">Adultes</option><option value="enfants">Enfants</option></select></label>
-        <label class="cst-champ"><span>Page du site refaite (facultatif)</span><select name="refait" class="b-champ__saisie"><option value="">Aucune, page nouvelle</option>{% for route, nom in constant('App\\Entity\\Page::PAGES_DU_SITE') %}<option value="{{ route }}">{{ nom }}</option>{% endfor %}</select></label>
         <input type="hidden" name="_token" value="{{ csrf_token('constructeur') }}">
         <twig:Adulte:Bouton icone="plus" iconeAvant>Créer la page</twig:Adulte:Bouton>
     </form>

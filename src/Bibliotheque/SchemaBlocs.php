@@ -11,10 +11,70 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * Types de champ : texte, long (zone de texte), html, nombre, lien (adresse comme « /ateliers »),
  * image (photo de assets/images/cz), choix (liste fermée), case (oui/non),
  * lignes (une ligne par élément, les parties séparées par « | », dans l'ordre de « parties »).
+ *
+ * Une page est un arbre : [{id, code, reglages, enfants?}]. Seuls les conteneurs (groupe, colonnes) ont des enfants.
+ * Le nœud « contenu » affiche le contenu que le site calcule pour la page refaite (catalogue, créneaux…).
  */
 final class SchemaBlocs
 {
     private const FOND = ['type' => 'choix', 'libelle' => 'Fond', 'options' => ['' => 'Transparent', 'creme' => 'Crème', 'pate' => 'Pâte'], 'defaut' => ''];
+
+    public const CONTENEURS = ['groupe', 'colonnes'];
+    private const PROFONDEUR_MAX = 4;
+    private const NOEUDS_MAX = 300;
+    private const ALIGNEMENT = ['type' => 'choix', 'libelle' => 'Alignement', 'options' => ['gauche' => 'À gauche', 'centre' => 'Centré'], 'defaut' => 'gauche'];
+
+    /** Les éléments simples et les conteneurs, avec leur nom et leur groupe dans la colonne « Ajouter ». */
+    private const NOMS = [
+        'titre' => ['Titre', 'Texte'],
+        'paragraphe' => ['Paragraphe', 'Texte'],
+        'liste' => ['Liste', 'Texte'],
+        'bouton' => ['Bouton', 'Texte'],
+        'image' => ['Image', 'Média'],
+        'groupe' => ['Groupe', 'Mise en page'],
+        'colonnes' => ['Colonnes', 'Mise en page'],
+        'espace' => ['Espace', 'Mise en page'],
+        'contenu' => ['Contenu de la page', 'Mise en page'],
+    ];
+
+    private const ELEMENTS = [
+        'titre' => [
+            'texte' => ['type' => 'texte', 'libelle' => 'Texte', 'defaut' => 'Un titre'],
+            'niveau' => ['type' => 'choix', 'libelle' => 'Niveau', 'options' => ['h2' => 'Titre de section (h2)', 'h3' => 'Sous-titre (h3)', 'h1' => 'Titre de la page (h1)'], 'defaut' => 'h2'],
+            'alignement' => self::ALIGNEMENT,
+        ],
+        'paragraphe' => [
+            'texte' => ['type' => 'long', 'libelle' => 'Texte', 'defaut' => 'Écrivez votre texte ici.'],
+            'alignement' => self::ALIGNEMENT,
+        ],
+        'liste' => [
+            'elements' => ['type' => 'lignes', 'libelle' => 'Éléments (un par ligne)', 'parties' => ['texte'], 'defaut' => "Premier point\nDeuxième point"],
+        ],
+        'bouton' => [
+            'texte' => ['type' => 'texte', 'libelle' => 'Texte', 'defaut' => 'Réserver un atelier'],
+            'lien' => ['type' => 'lien', 'libelle' => 'Lien', 'defaut' => '/creneaux'],
+            'variante' => ['type' => 'choix', 'libelle' => 'Style', 'options' => ['principal' => 'Plein', 'secondaire' => 'Contour'], 'defaut' => 'principal'],
+            'alignement' => self::ALIGNEMENT,
+        ],
+        'image' => [
+            'image' => ['type' => 'image', 'libelle' => 'Image', 'defaut' => 'images/cz/ph-famille.jpg'],
+            'alt' => ['type' => 'texte', 'libelle' => 'Description pour les lecteurs d\'écran (vide si décorative)', 'defaut' => ''],
+            'legende' => ['type' => 'texte', 'libelle' => 'Légende', 'defaut' => ''],
+            'largeur' => ['type' => 'choix', 'libelle' => 'Largeur', 'options' => ['contenu' => 'Largeur du texte', 'large' => 'Large'], 'defaut' => 'contenu'],
+        ],
+        'groupe' => [
+            'fond' => ['type' => 'choix', 'libelle' => 'Fond', 'options' => ['' => 'Transparent', 'creme' => 'Crème', 'pate' => 'Pâte', 'chocolat' => 'Chocolat'], 'defaut' => ''],
+            'marge' => ['type' => 'choix', 'libelle' => 'Espace autour', 'options' => ['petit' => 'Petit', 'moyen' => 'Moyen', 'grand' => 'Grand'], 'defaut' => 'moyen'],
+        ],
+        'colonnes' => [
+            'nombre' => ['type' => 'choix', 'libelle' => 'Nombre de colonnes', 'options' => ['2' => '2 colonnes', '3' => '3 colonnes'], 'defaut' => '2'],
+            'centrer' => ['type' => 'case', 'libelle' => 'Centrer verticalement', 'defaut' => false],
+        ],
+        'espace' => [
+            'hauteur' => ['type' => 'choix', 'libelle' => 'Hauteur', 'options' => ['petit' => 'Petite', 'moyen' => 'Moyenne', 'grand' => 'Grande'], 'defaut' => 'moyen'],
+        ],
+        'contenu' => [],
+    ];
 
     private const BLOCS = [
         'bloc-a-heros' => [
@@ -123,13 +183,64 @@ final class SchemaBlocs
     /** @return array<string, array<string, array<string, mixed>>> les champs de chaque bloc, par code */
     public function champs(): array
     {
-        return self::BLOCS;
+        return self::ELEMENTS + self::BLOCS;
+    }
+
+    public function nom(string $code): string
+    {
+        return self::NOMS[$code][0] ?? $this->catalogue->trouver($code)['nom'] ?? $code;
+    }
+
+    /** @return list<array{code: string, nom: string, groupe: string}> ce que la colonne « Ajouter » propose, groupé */
+    public function palette(): array
+    {
+        $palette = [];
+        foreach (self::NOMS as $code => [$nom, $groupe]) {
+            $palette[] = ['code' => $code, 'nom' => $nom, 'groupe' => $groupe];
+        }
+        foreach (array_keys(self::BLOCS) as $code) {
+            if (null !== $fiche = $this->catalogue->trouver($code)) {
+                $palette[] = ['code' => $code, 'nom' => $fiche['nom'], 'groupe' => str_starts_with($code, 'bloc-e-') ? 'Blocs enfants' : 'Blocs adultes'];
+            }
+        }
+
+        return $palette;
+    }
+
+    /**
+     * Garde seulement les nœuds, réglages et enfants connus : les données viennent du navigateur.
+     *
+     * @return list<array{id: string, code: string, reglages: array<string, scalar>, enfants?: list<array<string, mixed>>}>
+     */
+    public function nettoyer(mixed $noeuds, int $profondeur = 0, int &$compte = 0): array
+    {
+        $champs = $this->champs();
+        $propres = [];
+        foreach (\is_array($noeuds) ? $noeuds : [] as $noeud) {
+            $code = \is_array($noeud) ? (string) ($noeud['code'] ?? '') : '';
+            if (!isset($champs[$code]) || ++$compte > self::NOEUDS_MAX) {
+                continue;
+            }
+            $id = (string) ($noeud['id'] ?? '');
+            $reglages = \is_array($noeud['reglages'] ?? null) ? array_intersect_key($noeud['reglages'], $champs[$code]) : [];
+            $propre = [
+                'id' => preg_match('/^[a-z0-9]{1,20}$/', $id) ? $id : 'n'.bin2hex(random_bytes(4)),
+                'code' => $code,
+                'reglages' => array_map(static fn ($v) => \is_scalar($v) ? $v : '', $reglages),
+            ];
+            if (\in_array($code, self::CONTENEURS, true)) {
+                $propre['enfants'] = $profondeur < self::PROFONDEUR_MAX ? $this->nettoyer($noeud['enfants'] ?? [], $profondeur + 1, $compte) : [];
+            }
+            $propres[] = $propre;
+        }
+
+        return $propres;
     }
 
     /** @return array<string, mixed> les réglages par défaut d'un bloc qu'on vient d'ajouter */
     public function defauts(string $code): array
     {
-        return array_map(static fn (array $champ) => $champ['defaut'], self::BLOCS[$code] ?? []);
+        return array_map(static fn (array $champ) => $champ['defaut'], $this->champs()[$code] ?? []);
     }
 
     /** @return list<string> chemins logiques des photos (« images/cz/ph-… »), pour les champs image */
@@ -142,33 +253,57 @@ final class SchemaBlocs
     }
 
     /**
-     * Les blocs d'une page, prêts pour component() : nom du composant et props.
-     * Un bloc inconnu (supprimé de la bibliothèque depuis) est ignoré, pour qu'une vieille page s'affiche quand même.
+     * L'arbre d'une page, prêt pour l'affichage : chaque bloc de la bibliothèque devient un composant et ses props.
+     * Un nœud inconnu (bloc supprimé de la bibliothèque depuis) est ignoré, pour qu'une vieille page s'affiche quand même.
      *
-     * @param list<array{code: string, reglages?: array<string, mixed>}> $blocs
+     * @param list<array{id?: string, code: string, reglages?: array<string, mixed>, enfants?: list<array<string, mixed>>}> $noeuds
      *
-     * @return list<array{composant: string, props: array<string, mixed>}>
+     * @return list<array{id: string, code: string, nom: string, composant: ?string, props: array<string, mixed>, enfants: list<array<string, mixed>>}>
      */
-    public function pourRendu(array $blocs): array
+    public function pourRendu(array $noeuds): array
     {
         $rendu = [];
-        foreach ($blocs as $bloc) {
-            $code = $bloc['code'] ?? '';
-            $fiche = $this->catalogue->trouver($code);
-            if (null === $fiche || !isset(self::BLOCS[$code])) {
+        foreach ($noeuds as $noeud) {
+            $code = $noeud['code'] ?? '';
+            $composant = null;
+            if (isset(self::BLOCS[$code])) {
+                $composant = $this->catalogue->trouver($code)['composant'] ?? null;
+                if (null === $composant) {
+                    continue;
+                }
+            } elseif (!isset(self::ELEMENTS[$code])) {
                 continue;
             }
-            $rendu[] = ['composant' => $fiche['composant'], 'props' => $this->props($code, $bloc['reglages'] ?? [])];
+            $rendu[] = [
+                'id' => (string) ($noeud['id'] ?? ''),
+                'code' => $code,
+                'nom' => $this->nom($code),
+                'composant' => $composant,
+                'props' => $this->props($code, $noeud['reglages'] ?? []),
+                'enfants' => \in_array($code, self::CONTENEURS, true) ? $this->pourRendu($noeud['enfants'] ?? []) : [],
+            ];
         }
 
         return $rendu;
+    }
+
+    /** @param list<array<string, mixed>> $noeuds */
+    public function contientContenu(array $noeuds): bool
+    {
+        foreach ($noeuds as $noeud) {
+            if ('contenu' === ($noeud['code'] ?? '') || $this->contientContenu($noeud['enfants'] ?? [])) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** @param array<string, mixed> $reglages */
     private function props(string $code, array $reglages): array
     {
         $props = [];
-        foreach (self::BLOCS[$code] as $nom => $champ) {
+        foreach ($this->champs()[$code] as $nom => $champ) {
             $valeur = $reglages[$nom] ?? $champ['defaut'];
             $props[$nom] = match ($champ['type']) {
                 'case' => (bool) $valeur,
@@ -176,6 +311,8 @@ final class SchemaBlocs
                 'image' => '' === $valeur ? null : $this->packages->getUrl((string) $valeur),
                 'choix' => \array_key_exists((string) $valeur, $champ['options']) ? ((string) $valeur ?: null) : null,
                 'lignes' => $this->lignes((string) $valeur, $champ['parties']),
+                // Un lien reste interne, en https, une ancre ou un e-mail : pas de « javascript: ».
+                'lien' => preg_match('~^(/|#|https://|mailto:)~', trim((string) $valeur)) ? trim((string) $valeur) : null,
                 default => '' === trim((string) $valeur) ? null : (string) $valeur,
             };
         }
