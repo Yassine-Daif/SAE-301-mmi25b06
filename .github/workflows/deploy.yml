@@ -1,0 +1,28 @@
+# Met le site en ligne sur le VPS après chaque fusion dans main (voir deploy/vps.sh).
+name: Mise en ligne
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mise-en-ligne
+  cancel-in-progress: false
+
+jobs:
+  vps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Lancer la mise à jour sur le VPS
+        env:
+          CLE: ${{ secrets.VPS_SSH_KEY }}
+          HOTES: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/deploiement
+          chmod 600 ~/.ssh/deploiement
+          printf '%s\n' "$HOTES" > ~/.ssh/known_hosts
+          # La clé ne peut lancer que ~/bin/deploy-sae301.sh sur le VPS : la commande envoyée est ignorée.
+          ssh -i ~/.ssh/deploiement mmi25b06@mmi25b06.mmi-troyes.fr mise-a-jour
