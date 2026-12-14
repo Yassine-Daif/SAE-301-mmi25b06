@@ -59,24 +59,25 @@
 .semaine__point--e611 { background: var(--c-e611); }
 .semaine__point--fam { background: var(--c-fam); }
 .semaine__point--conf { background: var(--c-conf); }
-.semaine__grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
-.semaine__jour { display: flex; flex-direction: column; gap: 10px; min-height: 430px; padding: 12px 10px 14px; border: 2px dashed transparent; border-radius: 20px; background: rgb(241 226 200 / .55); }
+.semaine__grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+/* Blocs compacts : aucune limite de créneaux par jour, une journée chargée (6 ou 7) doit rester lisible. */
+.semaine__jour { display: flex; flex-direction: column; gap: 6px; min-height: 320px; padding: 10px 8px 12px; border: 2px dashed transparent; border-radius: 20px; background: rgb(241 226 200 / .55); }
 .semaine__jour--libre { border: 3px solid var(--cz-chocolat-noir); background: var(--cz-blanc-creme); }
-.semaine__jour h2 { display: grid; justify-items: start; gap: 6px; margin: 0; padding: 2px 6px 6px; font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); }
+.semaine__jour h2 { display: grid; justify-items: start; gap: 4px; margin: 0; padding: 2px 4px 4px; font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); }
 .semaine__jour h2 small { padding: 3px 7px; border: 2px solid var(--cz-chocolat-noir); border-radius: 12px; background: var(--cz-citron); color: var(--cz-chocolat-lait); font: 700 12px var(--t-police-texte); }
 .semaine__rien { margin: 0; padding: 0 6px; color: var(--r-texte-doux); font-style: italic; }
-.creneau { position: relative; display: grid; gap: 2px; padding: 12px 12px 12px 18px; overflow: hidden; border: 2.5px solid var(--cz-chocolat-noir); border-radius: 14px; background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); text-decoration: none; transition: translate .35s var(--m-ressort), box-shadow .25s, opacity .3s, filter .3s, scale .3s; }
-.creneau::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7px; border-right: 2px solid var(--cz-chocolat-noir); background: var(--c); }
+.creneau { position: relative; display: grid; gap: 1px; padding: 7px 8px 7px 14px; overflow: hidden; border: 2px solid var(--cz-chocolat-noir); border-radius: 10px; background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); text-decoration: none; transition: translate .35s var(--m-ressort), box-shadow .25s, opacity .3s, filter .3s, scale .3s; }
+.creneau::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; border-right: 1.5px solid var(--cz-chocolat-noir); background: var(--c); }
 .creneau[href]:hover { translate: -1px -3px; box-shadow: 4px 5px 0 var(--cz-chocolat-noir); }
 .creneau:focus-visible { outline: 3px solid var(--r-focus); outline-offset: 2px; }
-.creneau__heure { padding-top: 2px; font: var(--t-graisse-titre) 17px / 1 var(--t-police-titre); }
-.creneau strong { font-size: var(--t-s); line-height: 1.2; }
-.creneau__public { color: var(--r-texte-doux); font-size: 13px; }
-.creneau__places { margin-top: 4px; font-size: 13px; font-weight: 700; }
+.creneau__heure { font: var(--t-graisse-titre) 14px / 1.1 var(--t-police-titre); }
+.creneau strong { font-size: 14px; line-height: 1.15; }
+.creneau__public { color: var(--r-texte-doux); font-size: 12px; line-height: 1.2; }
+.creneau__places { margin-top: 2px; font-size: 12px; font-weight: 700; }
 .creneau--complet { border-style: dashed; background: transparent; }
 .creneau--complet .creneau__places { color: #b0124e; }
 .creneau.est-pale { opacity: .22; filter: grayscale(1); scale: .97; pointer-events: none; }
-.creneau__etoile { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); stroke-width: 2; stroke-linejoin: round; opacity: 0; scale: 0; transition: scale .45s var(--m-ressort), opacity .2s; }
+.creneau__etoile { position: absolute; top: 6px; right: 6px; width: 15px; height: 15px; fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); stroke-width: 2; stroke-linejoin: round; opacity: 0; scale: 0; transition: scale .45s var(--m-ressort), opacity .2s; }
 .creneau.est-prefere .creneau__etoile { opacity: 1; scale: 1; }
 .semaine__legende { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
 .semaine__legende > span { display: inline-flex; align-items: center; gap: var(--e-2); }
