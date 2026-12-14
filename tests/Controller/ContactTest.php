@@ -23,7 +23,7 @@ final class ContactTest extends WebTestCase
     private function envoyer(array $champs): void
     {
         $crawler = $this->client->request('GET', '/contact');
-        $form = $crawler->selectButton('Envoyer le message')->form();
+        $form = $crawler->selectButton('Envoyer ma demande')->form();
         $this->client->submit($form, $champs);
     }
 
@@ -34,6 +34,7 @@ final class ContactTest extends WebTestCase
             'contact[email]' => 'ines@exemple.fr',
             'contact[sujet]' => 'groupe',
             'contact[message]' => 'Bonjour, organisez-vous des ateliers pour une classe de CE2 ?',
+            'contact[consentement]' => true,
         ]);
         self::assertResponseRedirects('/contact');
         $this->client->followRedirect();
@@ -67,6 +68,8 @@ final class ContactTest extends WebTestCase
         $this->envoyer(['contact[nom]' => '', 'contact[email]' => 'pas-un-email', 'contact[message]' => 'court']);
         self::assertResponseStatusCodeSame(422);
         self::assertSelectorTextContains('body', 'Indiquez votre nom.');
+        self::assertSelectorTextContains('body', 'Choisissez le sujet de votre demande.');
+        self::assertSelectorTextContains('body', 'Cochez la case pour que nous puissions vous répondre.');
         self::assertSame($avant, self::em()->getRepository(MessageContact::class)->count([]));
     }
 
@@ -77,6 +80,8 @@ final class ContactTest extends WebTestCase
             'contact[nom]' => 'Robot',
             'contact[email]' => 'robot@exemple.fr',
             'contact[message]' => 'Achetez mes produits, offre incroyable.',
+            'contact[sujet]' => 'autre',
+            'contact[consentement]' => true,
             'contact[site]' => 'https://spam.example',
         ]);
         self::assertResponseStatusCodeSame(422);
