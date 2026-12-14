@@ -1,5 +1,5 @@
 /* a-pied : pied de page chocolat, sous la mer de chocolat de Lilian (assets/lilian/lilian.css). */
-.a-pied { margin-top: var(--e-8); color: var(--cz-creme); font-size: var(--t-s); }
+.a-pied { margin-top: 0; color: var(--cz-creme); font-size: var(--t-s); }
 .a-pied__grille, .a-pied__bas { background: var(--cz-chocolat-noir); }
 .a-pied__grille { display: grid; gap: var(--e-6); grid-template-columns: 1.5fr repeat(3, 1fr); padding: var(--e-6) max(var(--e-5), (100% - var(--largeur-max)) / 2) var(--e-7); }
 .a-pied .b-logo { color: var(--cz-blanc-creme); }
@@ -17,5 +17,6 @@
 body.confort .a-pied__mer::before, body.confort .a-pied__mer::after, body.confort .a-pied__mer img { animation: none; }
 
 /* La mer se pose sur le fond de la page, puis le chocolat continue sous les colonnes. */
-.a-pied .lz .sea { background: var(--r-fond); }
+.a-pied .lz .sea { height: 400px; background: var(--r-fond); }
+@media (max-width: 700px) { .a-pied .lz .sea { height: 360px; } }
 .a-pied .lz .mer { background-color: transparent; }
