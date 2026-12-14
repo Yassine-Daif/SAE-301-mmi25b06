@@ -346,3 +346,50 @@
 .offrir__selection-prix { white-space: nowrap; }
 @media (max-width: 1000px) { .offrir { grid-template-columns: minmax(0, 1fr); } .offrir__cote { position: static; } }
 @media (max-width: 560px) { .offrir__tuiles { grid-template-columns: 1fr; } .offrir__formulaire { padding: var(--e-4); } .offrir__etapes { flex-wrap: wrap; gap: 0 var(--e-3); border-radius: var(--f-rayon-m); } .offrir__etapes li + li::before { display: none; } }
+
+/* Ajouter un membre de la famille (maquette) : infos et type à gauche, avatars et aperçu à droite. */
+.membre__tete h1 { margin: 0 0 var(--e-1); }
+.membre__tete p { margin: 0 0 var(--e-4); font-weight: 600; }
+.membre { display: grid; gap: var(--e-5) !important; padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.membre__colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6); }
+.membre__colonne { display: grid; gap: var(--e-4); align-content: start; }
+.membre__colonne + .membre__colonne { padding-left: var(--e-5); border-left: 1px solid var(--cz-pate); }
+.membre__rubrique { display: flex; align-items: center; gap: var(--e-3); margin: 0; padding: var(--e-2) var(--e-4); border-radius: var(--f-rayon-m); background: var(--cz-creme); font: var(--t-graisse-titre) var(--t-m) / 1.3 var(--t-police-titre); }
+.membre__champ { display: grid; gap: var(--e-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.membre__champ > label, .membre__types legend { font-weight: 700; }
+.membre__types legend { margin-bottom: var(--e-2); padding: 0; }
+.membre__etoile { color: #A11A1A; }
+.membre__etoile[hidden] { display: none; }
+.formulaire-cz .membre__type { position: relative; display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); border: 2px solid var(--cz-pate); border-radius: var(--f-rayon-m); background: var(--cz-creme); font-weight: 400; cursor: pointer; }
+.membre__type + .membre__type { margin-top: var(--e-2); }
+.membre__type input, .membre__avatar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.membre__visage { flex: none; font-size: 2.2rem; line-height: 1; }
+.membre__type-texte { display: grid; gap: 2px; font-size: var(--t-s); }
+.membre__type-texte strong { font: var(--t-graisse-titre) var(--t-m) / 1.2 var(--t-police-titre); }
+.membre__coche { position: absolute; display: none; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); --b-icone-taille: 16px; }
+.membre__type .membre__coche { top: 50%; right: var(--e-3); transform: translateY(-50%); }
+.membre__type:has(input:checked) { border-color: var(--cz-chocolat-noir); background: #FCE7A8; box-shadow: 0 4px 0 var(--cz-chocolat-noir); }
+.membre__type:has(input:checked) .membre__type-texte { padding-right: 34px; }
+.membre__type:has(input:checked) .membre__coche, .membre__avatar:has(input:checked) .membre__coche { display: grid; }
+.membre__type:has(input:focus-visible), .membre__avatar:has(input:focus-visible) { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
+.membre__avatars { margin: 0; padding: 0; border: 0; }
+.membre__avatars legend { width: 100%; margin-bottom: var(--e-4); }
+.membre__grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-3); }
+.formulaire-cz .membre__avatar { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--cz-pate); border-radius: var(--f-rayon-m); background: var(--cz-creme); font-size: 2.2rem; cursor: pointer; }
+.membre__avatar:hover { border-color: var(--cz-pate-doree); }
+.membre__avatar .membre__coche { top: -8px; right: -8px; }
+.membre__avatar:has(input:checked) { border-color: var(--cz-chocolat-noir); background: #FCE7A8; box-shadow: 0 4px 0 var(--cz-chocolat-noir); }
+.membre__apercu { display: flex; align-items: center; gap: var(--e-5); padding: var(--e-5); border: 2px solid var(--cz-pate); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); }
+.membre__apercu-avatar { padding-right: var(--e-5); border-right: 1px solid var(--cz-pate); font-size: 3.5rem; line-height: 1; }
+.membre__apercu-texte { display: grid; gap: var(--e-2); justify-items: start; min-width: 0; }
+.membre__apercu-texte strong { overflow-wrap: anywhere; font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
+.membre__badge { padding: 2px var(--e-3); border-radius: var(--f-rayon-rond); background: #FCE7A8; font-size: var(--t-s); font-weight: 700; }
+.membre__badge[hidden] { display: none; }
+.membre__age { display: inline-flex; justify-self: start; align-items: center; gap: var(--e-2); margin: var(--e-1) 0 0; padding: var(--e-2) var(--e-4); border-radius: var(--f-rayon-rond); background: #DCEBD5; color: #1F4D1B; font-weight: 700; }
+.membre__age[hidden] { display: none; }
+.membre__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--e-3); padding-top: var(--e-4); border-top: 1px solid var(--cz-pate); }
+@media (max-width: 800px) {
+    .membre__colonnes { grid-template-columns: minmax(0, 1fr); }
+    .membre__colonne + .membre__colonne { padding-left: 0; border-left: 0; }
+    .membre { padding: var(--e-4); }
+}
