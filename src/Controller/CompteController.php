@@ -76,7 +76,7 @@ final class CompteController extends AbstractController
         if ($profil && $profil->getUtilisateur() !== $this->getUser()) {
             throw $this->createNotFoundException();
         }
-        $profil ??= new Profil();
+        $profil ??= (new Profil())->setAvatar(ProfilType::AVATARS[0]);
         $form = $this->createForm(ProfilType::class, $profil);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
@@ -220,8 +220,9 @@ final class CompteController extends AbstractController
             if ($code = $form->get('codeParentNouveau')->getData()) {
                 $utilisateur->setCodeParent($hasher->hashPassword($utilisateur, $code));
             }
+            $utilisateur->setInformationsModifieesLe(new \DateTimeImmutable());
             $this->em->flush();
-            $this->addFlash('success', 'Vos informations sont enregistrées.');
+            $this->addFlash('success', 'Vos informations ont bien été enregistrées.');
 
             return $this->redirectToRoute('app_compte_informations');
         }

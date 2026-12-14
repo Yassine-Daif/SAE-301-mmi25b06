@@ -1,15 +1,83 @@
 {% extends 'layouts/compte.html.twig' %}
 
-{% block title %}{{ profil.id ? 'Modifier ' ~ profil.prenom : 'Ajouter un profil' }}{% endblock %}
+{% block title %}{{ profil.id ? 'Modifier ' ~ profil.prenom : 'Ajouter un membre de la famille' }}{% endblock %}
 
 {% block compte %}
-    <h1 class="b-titre b-titre--2">{{ profil.id ? 'Modifier le profil de ' ~ profil.prenom : 'Ajouter un membre de la famille' }}</h1>
-    {{ form_start(form, {attr: {class: 'formulaire-cz compte__carte', novalidate: 'novalidate'}}) }}
+    {% set types = {
+        enfant: {visage: '🧒', texte: 'Pour les enfants participant aux ateliers adaptés à leur âge.'},
+        adulte: {visage: '👩', texte: 'Pour les participants adultes.'},
+        confort: {visage: '👵', texte: 'Pour bénéficier d\'un rythme et d\'un accompagnement adaptés.'},
+    } %}
+    <header class="membre__tete">
+        <h1 class="b-titre b-titre--2">{{ profil.id ? 'Modifier le profil de ' ~ profil.prenom : 'Ajouter un membre de la famille' }}</h1>
+        <p>Créez un profil pour retrouver facilement les ateliers adaptés à chaque membre de votre famille.</p>
+    </header>
+
+    {{ form_start(form, {attr: {class: 'formulaire-cz membre', novalidate: 'novalidate', 'data-controller': 'apercu-membre', 'data-action': 'input->apercu-membre#maj change->apercu-membre#maj'}}) }}
         {{ form_errors(form) }}
-        {{ form_row(form.prenom) }}
-        {{ form_row(form.type) }}
-        {{ form_row(form.dateNaissance) }}
-        <div class="choix-pilules">{{ form_row(form.avatar) }}</div>
-        <twig:Adulte:Bouton>Enregistrer</twig:Adulte:Bouton>
+        <div class="membre__colonnes">
+            <div class="membre__colonne">
+                <h2 class="membre__rubrique"><twig:Base:Icone nom="personnes" /> Informations du membre</h2>
+
+                <div class="membre__champ">
+                    {{ form_label(form.prenom, null, {label_html: true, label: 'Prénom <span class="membre__etoile" aria-hidden="true">*</span>'}) }}
+                    {{ form_widget(form.prenom, {attr: {'data-apercu-membre-target': 'prenom'}}) }}
+                    {{ form_help(form.prenom) }}
+                    {{ form_errors(form.prenom) }}
+                </div>
+
+                <fieldset class="membre__champ membre__types">
+                    <legend>Type de profil <span class="membre__etoile" aria-hidden="true">*</span></legend>
+                    {% for choix in form.type %}
+                        {% set t = types[choix.vars.value] ?? {visage: '🙂', texte: ''} %}
+                        <label class="membre__type" for="{{ choix.vars.id }}">
+                            {{ form_widget(choix, {attr: {'data-apercu-membre-target': 'type', 'data-libelle': choix.vars.label}}) }}
+                            <span class="membre__visage" aria-hidden="true">{{ t.visage }}</span>
+                            <span class="membre__type-texte"><strong>{{ choix.vars.label }}</strong><span>{{ t.texte }}</span></span>
+                            <span class="membre__coche" aria-hidden="true"><twig:Base:Icone nom="coche" /></span>
+                        </label>
+                    {% endfor %}
+                    {{ form_errors(form.type) }}
+                </fieldset>
+
+                <div class="membre__champ">
+                    {{ form_label(form.dateNaissance, null, {label_html: true, label: 'Date de naissance <span class="membre__etoile" data-apercu-membre-target="etoileDate" aria-hidden="true">*</span>'}) }}
+                    {{ form_widget(form.dateNaissance, {attr: {'data-apercu-membre-target': 'date', max: 'now'|date('Y-m-d')}}) }}
+                    {{ form_help(form.dateNaissance) }}
+                    {{ form_errors(form.dateNaissance) }}
+                    <p class="membre__age" data-apercu-membre-target="age" aria-live="polite" hidden><twig:Base:Icone nom="coche" /> <span></span></p>
+                </div>
+            </div>
+
+            <div class="membre__colonne">
+                <fieldset class="membre__avatars">
+                    <legend class="membre__rubrique"><twig:Base:Icone nom="tableau" /> Choisissez son avatar</legend>
+                    <div class="membre__grille">
+                        {% for choix in form.avatar %}
+                            <label class="membre__avatar" for="{{ choix.vars.id }}">
+                                {{ form_widget(choix, {attr: {'data-apercu-membre-target': 'avatar'}}) }}
+                                <span>{{ choix.vars.label }}</span>
+                                <span class="membre__coche" aria-hidden="true"><twig:Base:Icone nom="coche" /></span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.avatar) }}
+                </fieldset>
+
+                <h2 class="membre__rubrique"><twig:Base:Icone nom="apercu" /> Aperçu du profil</h2>
+                <div class="membre__apercu" aria-hidden="true">
+                    <span class="membre__apercu-avatar" data-apercu-membre-target="apercuAvatar">{{ profil.avatar ?? '🙂' }}</span>
+                    <span class="membre__apercu-texte">
+                        <strong data-apercu-membre-target="apercuPrenom">{{ profil.prenom ?: 'Prénom' }}</strong>
+                        <span class="membre__badge" data-apercu-membre-target="apercuType"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="membre__actions">
+            <twig:Adulte:Bouton href="{{ path('app_compte') }}" variante="secondaire">Annuler</twig:Adulte:Bouton>
+            <twig:Adulte:Bouton>{{ profil.id ? 'Enregistrer' : 'Ajouter ce membre' }}</twig:Adulte:Bouton>
+        </div>
     {{ form_end(form) }}
 {% endblock %}
