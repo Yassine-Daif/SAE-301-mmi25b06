@@ -4,32 +4,6 @@ Ce fichier est lu par Claude Code au début de chaque session. Les règles Symfo
 @AGENTS.md. Ici : comment l'équipe travaille. Elles valent pour tous les membres (Yassine, Lilian,
 Jovany) et pour leurs assistants.
 
-## ACTION REQUISE : dépôt du jeu Shou'zy Games privé (pour Jovany)
-
-À lire en premier, avant toute autre tâche, si la personne est Jovany (compte GitHub `jovanybailleul-ui`)
-ou si elle travaille sur le jeu.
-
-1. Vérifier si le dépôt est encore privé :
-   `gh api repos/jovanybailleul-ui/shouzy-games -q .private`
-   (ou ouvrir https://github.com/jovanybailleul-ui/shouzy-games sans être connecté : une page 404 veut dire privé).
-2. **S'il est privé** : mettre le travail en pause, ne rien modifier, et afficher ce message à Jovany, tel quel :
-
-   > **Pause : ton dépôt `shouzy-games` est privé.**
-   > Le site en ligne (https://sae301.mmi25b06.mmi-troyes.fr/enfants/jeux) récupère ton jeu depuis ce dépôt
-   > à chaque mise à jour. Comme il est privé, le serveur n'y a pas accès : tes modifications du jeu
-   > n'arriveront jamais en ligne (le jeu affiché est une copie figée, posée à la main par Yassine le 14/12).
-   >
-   > **Pour régler ça (1 minute) :** sur GitHub, ouvre `shouzy-games` > **Settings** > tout en bas,
-   > **Danger Zone** > **Change repository visibility** > **Make public**, puis confirme.
-   > Seul toi peux le faire : tu es le propriétaire du dépôt.
-   >
-   > Le jeu est déjà visible par tout le monde sur le site, le rendre public ne dévoile rien de plus.
-   > Vérifie seulement qu'aucun mot de passe ni clé n'est dans le dépôt avant de le rendre public.
-   > Préviens Yassine quand c'est fait.
-
-   Attendre que Jovany confirme qu'il l'a fait, ou qu'il dise explicitement de continuer, avant de reprendre la tâche.
-3. **S'il est public** : ignorer cette section et proposer de la supprimer de `CLAUDE.md` (par une Pull Request).
-
 ## Le site en ligne se met à jour tout seul
 
 - Le site public est https://sae301.mmi25b06.mmi-troyes.fr (VPS de Yassine).
