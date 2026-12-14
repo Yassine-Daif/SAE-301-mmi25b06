@@ -98,14 +98,10 @@ final class AtelierController extends AbstractController
         foreach ($creneaux->findEntre($lundi, $lundi->modify('+7 days'), $public) as $creneau) {
             $jours[$creneau->getDebut()->format('Y-m-d')][] = $creneau;
         }
-        // Le jour allumé dans la barre : aujourd'hui s'il est dans la semaine, sinon le premier jour qui a un créneau.
-        $aujourdhui = (new \DateTimeImmutable())->format('Y-m-d');
-        $actif = isset($jours[$aujourdhui]) ? $aujourdhui : (array_key_first(array_filter($jours)) ?? array_key_first($jours));
 
         return $this->render('atelier/creneaux.html.twig', [
             'lundi' => $lundi,
             'jours' => $jours,
-            'actif' => $actif,
             'public' => $public,
             'semaine_precedente' => $lundi < new \DateTimeImmutable('monday this week') ? null : $lundi->modify('-7 days'),
         ]);

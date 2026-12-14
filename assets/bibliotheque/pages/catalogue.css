@@ -1,4 +1,4 @@
-/* Catalogue des ateliers (maquette V1) et créneaux de la semaine (maquette V2). */
+/* Catalogue des ateliers (maquette V1) et créneaux de la semaine (maquette V1). */
 .catalogue { display: grid; grid-template-columns: 250px 1fr; gap: var(--e-6); align-items: start; }
 .catalogue__filtres { position: sticky; top: var(--e-4); display: grid; gap: var(--e-4); padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); }
 .catalogue__filtres-titre { margin: 0; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
@@ -35,53 +35,58 @@
 .cat-carte__quand { margin: 0; font-size: var(--t-s); color: var(--r-texte-doux); }
 .cat-carte__quand::first-letter { text-transform: uppercase; }
 .cat-carte__pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); margin-top: auto; padding-top: var(--e-2); }
-.cat-carte__plein, .cr-ligne__plein { color: #b0124e; font-weight: 700; }
+.cat-carte__plein { color: #b0124e; font-weight: 700; }
 .catalogue__vide { padding: var(--e-5); border: 2px dashed var(--cz-chocolat-noir); border-radius: var(--f-rayon-l); text-align: center; }
 ::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
-.creneaux { display: grid; gap: var(--e-5); max-width: 1000px; }
-.creneaux__entete { display: flex; align-items: flex-end; gap: var(--e-4); }
-.creneaux__entete > div { flex: 1; }
-.creneaux__entete .b-titre { margin: 0; }
-.creneaux__semaines { display: flex; gap: var(--e-2); }
-.creneaux__jours { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
-.creneaux__pilule { position: absolute; top: 0; left: 0; z-index: 0; opacity: 0; border-radius: var(--f-rayon-l); background: var(--cz-chocolat-noir); box-shadow: var(--f-ombre); transition: translate .35s cubic-bezier(.2, .8, .2, 1), width .35s; pointer-events: none; }
-.creneaux__jour { position: relative; z-index: 1; display: grid; justify-items: center; gap: 2px; padding: var(--e-3) var(--e-2); border: var(--f-contour); border-radius: var(--f-rayon-l); color: var(--cz-chocolat-noir); text-decoration: none; transition: color .2s; }
-.creneaux__jour span:first-child { font-size: var(--t-xs); }
-.creneaux__jour strong { font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
-.creneaux__points { min-height: 1em; line-height: 1; letter-spacing: 2px; }
-.creneaux__jour[aria-current] { color: var(--cz-blanc-creme); }
-.creneaux__jour[aria-disabled] { opacity: .5; cursor: default; }
-.creneaux__jour:not([aria-current]):not([aria-disabled]):hover { background: var(--cz-blanc-creme); }
-.creneaux__jour:focus-visible { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
-.creneaux__jour-liste { display: grid; gap: var(--e-3); scroll-margin-top: var(--e-6); }
-.creneaux__titre-jour { margin: var(--e-3) 0 0; font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
-.cr-ligne { display: grid; grid-template-columns: 5em 1fr auto 6em auto; align-items: center; gap: var(--e-4); padding: var(--e-3) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); }
-.cr-ligne--complet { border-style: dashed; background: transparent; box-shadow: none; }
-.cr-ligne__heure { display: grid; margin: 0; }
-.cr-ligne__heure strong { font-size: var(--t-l); }
-.cr-ligne__heure span, .cr-ligne__atelier p { font-size: var(--t-xs); color: var(--r-texte-doux); }
-.cr-ligne__atelier h3 { margin: 0; font: var(--t-graisse-titre) var(--t-l) / 1.15 var(--t-police-titre); }
-.cr-ligne__atelier h3 a { color: inherit; text-decoration: none; }
-.cr-ligne__atelier h3 a:hover { text-decoration: underline; }
-.cr-ligne__atelier p { display: flex; align-items: center; gap: var(--e-2); margin: 2px 0 0; }
-.cr-ligne__point { width: 10px; height: 10px; border: 1.5px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-pate-doree); }
-.cr-ligne__point--duo_4_5 { background: #e48bb0; }
-.cr-ligne__point--famille { background: var(--cz-citron); }
-.cr-ligne__point--adulte { background: var(--cz-chocolat-noir); }
-.cr-ligne__point--confort { background: #8fbf8a; }
-.cr-ligne__prix { margin: 0; text-align: right; }
-.cr-ligne__clos { color: var(--r-texte-doux); }
-.creneaux__vide { padding: var(--e-5); border: 2px dashed var(--cz-chocolat-noir); border-radius: var(--f-rayon-l); text-align: center; }
+/* Créneaux V1 : la semaine en sept colonnes, un bloc par créneau, liseré à la couleur du public. */
+.semaine { --c-e45: #fc8cbe; --c-e611: #eaa951; --c-fam: #ffd84d; --c-adu: #906f4e; --c-conf: #deb887; display: grid; gap: var(--e-5); }
+.semaine__entete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-4); }
+.semaine__entete .b-titre { margin: 0; }
+.semaine__nav { display: flex; align-items: center; gap: var(--e-4); }
+.semaine__nav strong { min-width: 15ch; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); text-align: center; }
+.rond--inactif { opacity: .35; }
+.semaine__barre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); }
+.semaine__puce, .semaine__favoris { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 46px; padding: 0 18px; border: 2.5px solid var(--cz-chocolat-noir); border-radius: 26px; background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font: 700 var(--t-s) var(--t-police-texte); text-decoration: none; cursor: pointer; transition: background .25s, color .25s, translate .3s var(--m-ressort); }
+.semaine__puce:hover, .semaine__favoris:hover { translate: 0 -2px; }
+.semaine__puce[aria-pressed="true"], .semaine__favoris[aria-pressed="true"] { background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); box-shadow: 3px 3px 0 var(--cz-chocolat-noir); }
+.semaine__favoris { margin-left: auto; }
+.semaine__favoris[hidden] { display: none; }
+.semaine__point { flex: none; width: 12px; height: 12px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--c-adu); }
+.semaine__point--e45 { background: var(--c-e45); }
+.semaine__point--e611 { background: var(--c-e611); }
+.semaine__point--fam { background: var(--c-fam); }
+.semaine__point--conf { background: var(--c-conf); }
+.semaine__grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
+.semaine__jour { display: flex; flex-direction: column; gap: 10px; min-height: 430px; padding: 12px 10px 14px; border: 2px dashed transparent; border-radius: 20px; background: rgb(241 226 200 / .55); }
+.semaine__jour--libre { border: 3px solid var(--cz-chocolat-noir); background: var(--cz-blanc-creme); }
+.semaine__jour h2 { display: grid; justify-items: start; gap: 6px; margin: 0; padding: 2px 6px 6px; font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); }
+.semaine__jour h2 small { padding: 3px 7px; border: 2px solid var(--cz-chocolat-noir); border-radius: 12px; background: var(--cz-citron); color: var(--cz-chocolat-lait); font: 700 12px var(--t-police-texte); }
+.semaine__rien { margin: 0; padding: 0 6px; color: var(--r-texte-doux); font-style: italic; }
+.creneau { position: relative; display: grid; gap: 2px; padding: 12px 12px 12px 18px; overflow: hidden; border: 2.5px solid var(--cz-chocolat-noir); border-radius: 14px; background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); text-decoration: none; transition: translate .35s var(--m-ressort), box-shadow .25s, opacity .3s, filter .3s, scale .3s; }
+.creneau::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7px; border-right: 2px solid var(--cz-chocolat-noir); background: var(--c); }
+.creneau[href]:hover { translate: -1px -3px; box-shadow: 4px 5px 0 var(--cz-chocolat-noir); }
+.creneau:focus-visible { outline: 3px solid var(--r-focus); outline-offset: 2px; }
+.creneau__heure { padding-top: 2px; font: var(--t-graisse-titre) 17px / 1 var(--t-police-titre); }
+.creneau strong { font-size: var(--t-s); line-height: 1.2; }
+.creneau__public { color: var(--r-texte-doux); font-size: 13px; }
+.creneau__places { margin-top: 4px; font-size: 13px; font-weight: 700; }
+.creneau--complet { border-style: dashed; background: transparent; }
+.creneau--complet .creneau__places { color: #b0124e; }
+.creneau.est-pale { opacity: .22; filter: grayscale(1); scale: .97; pointer-events: none; }
+.creneau__etoile { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); stroke-width: 2; stroke-linejoin: round; opacity: 0; scale: 0; transition: scale .45s var(--m-ressort), opacity .2s; }
+.creneau.est-prefere .creneau__etoile { opacity: 1; scale: 1; }
+.semaine__legende { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
+.semaine__legende > span { display: inline-flex; align-items: center; gap: var(--e-2); }
+.semaine__legende [hidden] { display: none; }
 
 @media (max-width: 900px) {
     .catalogue { grid-template-columns: 1fr; }
     .catalogue__filtres { position: static; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .catalogue__filtres-titre, .catalogue__filtres-pied { grid-column: 1 / -1; }
-    .cr-ligne { grid-template-columns: 4.5em 1fr; }
-    .cr-ligne__places, .cr-ligne__prix { grid-column: 2; text-align: left; }
-    .cr-ligne > .a-bouton, .cr-ligne__clos { grid-column: 1 / -1; justify-self: stretch; }
-    .creneaux__jours { gap: var(--e-1); }
-    .creneaux__jour { padding: var(--e-2) 0; }
+    /* Sur un petit écran, les sept jours défilent de côté, un jour et demi visible pour montrer qu'il y a une suite. */
+    .semaine__grille { grid-template-columns: repeat(7, minmax(190px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--e-2); }
+    .semaine__jour { min-height: 0; scroll-snap-align: start; }
+    .semaine__favoris { margin-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .creneaux__pilule, .cat-carte { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .creneau, .creneau__etoile, .semaine__puce, .cat-carte { transition: none; } }
