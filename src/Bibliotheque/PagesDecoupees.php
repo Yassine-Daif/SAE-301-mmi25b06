@@ -115,7 +115,7 @@ final class PagesDecoupees
             $this->titre('Contact et accès', 'h1'),
             $this->n('paragraphe', ['texte' => 'Une question sur un atelier, une réservation ou un anniversaire ? Appelez-nous ou passez à l\'atelier.', 'alignement' => 'gauche']),
             $this->n('colonnes', ['nombre' => '3'], [
-                $this->carte('Téléphone', '<p><a href="tel:+33325000000">03 25 00 00 00</a></p><p>Du mardi au samedi, de 10 h à 18 h.</p>'),
+                $this->carte('Téléphone', '<p><a href="tel:+33325000000">03 25 00 00 00</a></p><p>Du mardi au samedi, de 10 h à 18 h. Les ateliers ont lieu de 9 h 30 à 21 h 30, fermé le dimanche et le lundi.</p>'),
                 $this->carte('Adresse', '<p>12 rue de la Pâtisserie<br>10000 Troyes</p><p>Parking à 100 m. Bus : arrêt Hôtel de ville.</p>'),
                 $this->carte('Accès', '<p>L\'atelier est de plain-pied. Les plans de travail se règlent en hauteur.</p><p>Le <a href="'.$this->url('app_confort').'">mode confort</a> agrandit le site.</p>'),
             ]),

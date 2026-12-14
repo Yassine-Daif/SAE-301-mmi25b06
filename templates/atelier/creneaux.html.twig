@@ -1,5 +1,5 @@
 {#
-    Créneaux de la semaine (maquette « Créneaux V1 ») : la semaine en sept colonnes, un bloc par créneau,
+    Créneaux de la semaine (maquette « Créneaux V1 ») : la semaine en cinq colonnes (du mardi au samedi, l'atelier est fermé le dimanche et le lundi), un bloc par créneau,
     coloré selon le public. Les puces filtrent (les autres créneaux pâlissent), un double clic met un créneau
     dans « Mes créneaux préférés » (gardés dans le navigateur). Mercredi et samedi, jours sans école, sont mis en avant.
     Sans JavaScript, les puces sont des liens qui filtrent la semaine côté serveur.
@@ -9,7 +9,8 @@
 {% block title %}Créneaux de la semaine{% endblock %}
 {% block description %}Les créneaux d'ateliers de pâtisserie de la semaine chez Chou'zy à Troyes : horaires, publics et places restantes.{% endblock %}
 
-{% set dimanche = lundi|date_modify('+6 days') %}
+{% set mardi = lundi|date_modify('+1 day') %}
+{% set samedi = lundi|date_modify('+5 days') %}
 {% set couleurs = {duo_4_5: 'e45', enfant_6_11: 'e611', famille: 'fam', adulte: 'adu', confort: 'conf'} %}
 {% set puces = {duo_4_5: 'Enfants 4 et 5 ans', enfant_6_11: 'Enfants 6 à 11 ans', famille: 'Famille', adulte: 'Adultes', confort: 'Mode confort'} %}
 {% block contenu %}
@@ -26,7 +27,7 @@
                     {% else %}
                         <span class="rond rond--inactif" aria-hidden="true"><twig:Base:Icone nom="fleche-gauche" /></span>
                     {% endif %}
-                    <strong aria-live="polite">Du {{ lundi|format_datetime(pattern: 'd', locale: 'fr') }}{{ lundi|date('m') != dimanche|date('m') ? ' ' ~ lundi|format_datetime(pattern: 'MMMM', locale: 'fr') }} au {{ dimanche|format_datetime(pattern: 'd MMMM', locale: 'fr') }}</strong>
+                    <strong aria-live="polite">Du {{ mardi|format_datetime(pattern: 'd', locale: 'fr') }}{{ mardi|date('m') != samedi|date('m') ? ' ' ~ mardi|format_datetime(pattern: 'MMMM', locale: 'fr') }} au {{ samedi|format_datetime(pattern: 'd MMMM', locale: 'fr') }}</strong>
                     <a class="rond" href="{{ path('app_creneaux', {semaine: lundi|date_modify('+7 days')|date('Y-m-d'), public: public}|filter(v => v)) }}"><twig:Base:Icone nom="fleche-droite" /><span class="b-cache">Semaine suivante</span></a>
                 </nav>
             </div>
@@ -59,7 +60,7 @@
                                 <span class="creneau__places">{{ c.complet ? (c.listeAttenteOuverte ? 'Complet · liste d\'attente' : 'Complet') : c.placesRestantes ~ ' place' ~ (c.placesRestantes > 1 ? 's') }}</span>
                             </a>
                         {% else %}
-                            <p class="semaine__rien">Pas d'atelier</p>
+                            <p class="semaine__rien">{{ date in feries ? 'Fermé, jour férié' : 'Pas d\'atelier' }}</p>
                         {% endfor %}
                     </section>
                 {% endfor %}
@@ -67,6 +68,7 @@
 
             <p class="semaine__legende">
                 {% for valeur, nom in puces|filter((n, v) => v != 'confort') %}<span><span class="semaine__point semaine__point--{{ couleurs[valeur] }}" aria-hidden="true"></span>{{ valeur == 'duo_4_5' ? 'Enfants 4 et 5 ans en duo' : nom }}</span>{% endfor %}
+                <span>Fermé le dimanche et le lundi</span>
                 <span data-semaine-target="aide" hidden>Double-cliquez un créneau pour l'ajouter à vos préférés ★</span>
             </p>
         </div>

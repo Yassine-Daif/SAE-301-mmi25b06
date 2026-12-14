@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\CreneauRepository;
+use App\Validator\CreneauCoherent;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -20,6 +21,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_creneau_debut', fields: ['debut'])]
 #[Assert\Expression('this.getFin() > this.getDebut()', message: 'La fin doit être après le début.')]
 #[Assert\Expression('this.getCapacite() >= this.getPlacesPrises()', message: 'La capacité ne peut pas être plus petite que les places déjà réservées.')]
+#[CreneauCoherent]
 class Creneau
 {
     public const STATUT_OUVERT = 'ouvert';

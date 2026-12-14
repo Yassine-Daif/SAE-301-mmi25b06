@@ -8,6 +8,7 @@ use App\Repository\ActiviteRepository;
 use App\Repository\CreneauRepository;
 use App\Repository\ReductionRepository;
 use App\Repository\TarifRepository;
+use App\Validator\CreneauCoherentValidator;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -92,16 +93,18 @@ final class AtelierController extends AbstractController
         $public = $this->filtre($request, 'public', Activite::PUBLICS);
 
         $jours = [];
-        for ($i = 0; $i < 7; ++$i) {
+        // L'atelier est ouvert du mardi au samedi : la semaine affichée a cinq colonnes.
+        for ($i = 1; $i <= 5; ++$i) {
             $jours[$lundi->modify("+$i days")->format('Y-m-d')] = [];
         }
-        foreach ($creneaux->findEntre($lundi, $lundi->modify('+7 days'), $public) as $creneau) {
+        foreach ($creneaux->findEntre($lundi->modify('+1 day'), $lundi->modify('+6 days'), $public) as $creneau) {
             $jours[$creneau->getDebut()->format('Y-m-d')][] = $creneau;
         }
 
         return $this->render('atelier/creneaux.html.twig', [
             'lundi' => $lundi,
             'jours' => $jours,
+            'feries' => array_values(array_filter(array_keys($jours), static fn (string $jour) => CreneauCoherentValidator::estFerie(new \DateTimeImmutable($jour)))),
             'public' => $public,
             'semaine_precedente' => $lundi < new \DateTimeImmutable('monday this week') ? null : $lundi->modify('-7 days'),
         ]);

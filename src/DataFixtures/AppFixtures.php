@@ -9,6 +9,7 @@ use App\Entity\CarteCadeau;
 use App\Entity\Categorie;
 use App\Entity\Commande;
 use App\Entity\Creneau;
+use App\Validator\CreneauCoherentValidator;
 use App\Entity\Defi;
 use App\Entity\DemandeEnfant;
 use App\Entity\EtapeRecette;
@@ -400,12 +401,18 @@ class AppFixtures extends Fixture
         }
         $samedi = $mercredi->modify('+3 days');
 
-        // Créneaux d'aujourd'hui, pour le tableau de bord et l'appel du jour.
-        $duoDuJour = $this->creneau('duo', $aujourdhui, '10:00', 12, 6);
-        $cookiesDuJour = $this->creneau('cookies', $aujourdhui, '14:00', 8, 8);
-        $this->reserver($duoDuJour, 'sophie', ['duo_4_5' => 1], [['Théo', true, 5], ['Sophie', false, null]]);
-        $this->remplir($duoDuJour, 'duo_4_5', 4);
-        $this->remplir($cookiesDuJour, 'enfant', 6);
+        // Créneaux d'aujourd'hui, pour le tableau de bord et l'appel du jour. L'atelier est fermé le dimanche et le lundi :
+        // ces jours-là, l'appel du jour est vide. Les heures (10 h et 11 h 30) ne chevauchent aucun créneau de la semaine.
+        $ouvertAujourdhui = (int) $aujourdhui->format('N') >= 2 && (int) $aujourdhui->format('N') <= 6;
+        if ($ouvertAujourdhui) {
+            $duoDuJour = $this->creneau('duo', $aujourdhui, '10:00', 12, 6);
+            $cookiesDuJour = $this->creneau('cookies', $aujourdhui, '11:30', 8, 8);
+            if ($duoDuJour && $cookiesDuJour) {
+                $this->reserver($duoDuJour, 'sophie', ['duo_4_5' => 1], [['Théo', true, 5], ['Sophie', false, null]]);
+                $this->remplir($duoDuJour, 'duo_4_5', 4);
+                $this->remplir($cookiesDuJour, 'enfant', 6);
+            }
+        }
 
         // Trois semaines de créneaux : mercredi, samedi et soirées.
         for ($semaine = 0; $semaine < 3; ++$semaine) {
@@ -414,14 +421,16 @@ class AppFixtures extends Fixture
 
             $c1 = $this->creneau('cookies', $mer, '14:00', 8, 8);
             $c2 = $this->creneau('cookies', $mer, '16:00', 8, 8);
-            $this->creneau('duo', $sam, '10:00', 12, 6);
+            if ($sam != $aujourdhui || !$ouvertAujourdhui) {
+                $this->creneau('duo', $sam, '10:00', 12, 6);
+            }
             $c4 = $this->creneau('tarte', $sam, '16:00', 12, 6);
             $this->creneau('buche', $mer->modify('+1 day'), '19:00', 10, 0);
-            $this->creneau('soiree', $mer->modify('+1 day'), '19:00', 14, 0);
+            $this->creneau('soiree', $mer->modify('-1 day'), '19:00', 14, 0);
             $this->creneau('express', $mer->modify('+2 days'), '18:30', 10, 0);
             $this->creneau('grandsparents', $mer->modify('-1 day'), '15:00', 12, 6);
 
-            if (0 === $semaine) {
+            if (0 === $semaine && $c1 && $c2 && $c4) {
                 // Mercredi 14 h presque complet, mercredi 16 h complet avec une liste d'attente.
                 $this->reserver($c1, 'sophie', ['enfant' => 1], [['Léna', true, 8]], 'Allergie aux noix');
                 $this->remplir($c1, 'enfant', 5);
@@ -430,24 +439,32 @@ class AppFixtures extends Fixture
                 $this->reserver($c2, 'lucas', ['enfant' => 1], [['Mila', true, 8]], null, Reservation::STATUT_LISTE_ATTENTE);
                 $this->reserver($c4, 'emma@exemple.fr', ['famille' => 1], [['Emma', false, null], ['Paul', false, null], ['Jade', true, 7], ['Lou', true, 9]]);
             }
-            if (1 === $semaine) {
+            if (1 === $semaine && $c4) {
                 $this->reserver($c4, 'sophie', ['duo_parent_enfant' => 1], [['Sophie', false, null], ['Léna', true, 8]], null, Reservation::STATUT_SUR_PLACE);
             }
         }
 
-        // Stage pendant les vacances (lundi qui suit la 2e semaine), 3 matinées.
-        $stage = $this->creneau('stage', $mercredi->modify('+12 days'), '09:30', 10, 10);
-        $stage->setFin($stage->getDebut()->modify('+2 days +3 hours'));
-        $this->remplir($stage, 'stage', 4);
+        // Stage pendant les vacances (du mardi au jeudi de la 3e semaine), 3 matinées.
+        $stage = $this->creneau('stage', $mercredi->modify('+13 days'), '09:30', 10, 10);
+        if ($stage) {
+            $stage->setFin($stage->getDebut()->modify('+2 days +3 hours'));
+            $this->remplir($stage, 'stage', 4);
+        }
 
         // Un atelier passé, pour l'historique « Mes réservations ».
         $passe = $this->creneau('cookies', $mercredi->modify('-14 days'), '14:00', 8, 8);
-        $passe->setStatut(Creneau::STATUT_FERME);
-        $this->reserver($passe, 'sophie', ['enfant' => 1], [['Léna', true, 8]]);
+        if ($passe) {
+            $passe->setStatut(Creneau::STATUT_FERME);
+            $this->reserver($passe, 'sophie', ['enfant' => 1], [['Léna', true, 8]]);
+        }
     }
 
-    private function creneau(string $activite, \DateTimeImmutable $jour, string $heure, int $capacite, ?int $enfantsMax): Creneau
+    /** Pas de créneau un jour férié (l'atelier est fermé) : la méthode rend alors null. */
+    private function creneau(string $activite, \DateTimeImmutable $jour, string $heure, int $capacite, ?int $enfantsMax): ?Creneau
     {
+        if (CreneauCoherentValidator::estFerie($jour)) {
+            return null;
+        }
         [$h, $m] = explode(':', $heure);
         $debut = $jour->setTime((int) $h, (int) $m);
         $a = $this->activites[$activite];

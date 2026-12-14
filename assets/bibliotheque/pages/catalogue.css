@@ -40,7 +40,7 @@
 ::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
 /* Créneaux V1 : la semaine en sept colonnes, un bloc par créneau, liseré à la couleur du public. */
-/* Plus large que les autres pages : sept colonnes doivent tenir sans écraser les titres des ateliers. */
+/* Plus large que les autres pages : cinq colonnes doivent tenir sans écraser les titres des ateliers. */
 .bloc__contenu.semaine { max-width: 1480px; }
 .semaine { --c-e45: #fc8cbe; --c-e611: #eaa951; --c-fam: #ffd84d; --c-adu: #906f4e; --c-conf: #deb887; display: grid; gap: var(--e-5); }
 .semaine__entete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-4); }
@@ -59,7 +59,7 @@
 .semaine__point--e611 { background: var(--c-e611); }
 .semaine__point--fam { background: var(--c-fam); }
 .semaine__point--conf { background: var(--c-conf); }
-.semaine__grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.semaine__grille { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 /* Blocs compacts : aucune limite de créneaux par jour, une journée chargée (6 ou 7) doit rester lisible. */
 .semaine__jour { display: flex; flex-direction: column; gap: 6px; min-height: 320px; padding: 10px 8px 12px; border: 2px dashed transparent; border-radius: 20px; background: rgb(241 226 200 / .55); }
 .semaine__jour--libre { border: 3px solid var(--cz-chocolat-noir); background: var(--cz-blanc-creme); }
@@ -88,7 +88,7 @@
     .catalogue__filtres { position: static; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .catalogue__filtres-titre, .catalogue__filtres-pied { grid-column: 1 / -1; }
     /* Sur un petit écran, les sept jours défilent de côté, un jour et demi visible pour montrer qu'il y a une suite. */
-    .semaine__grille { grid-template-columns: repeat(7, minmax(190px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--e-2); }
+    .semaine__grille { grid-template-columns: repeat(5, minmax(190px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--e-2); }
     .semaine__jour { min-height: 0; scroll-snap-align: start; }
     .semaine__favoris { margin-left: 0; }
 }

@@ -19,6 +19,18 @@ class CreneauRepository extends ServiceEntityRepository
     }
 
     /** @return list<Creneau> créneaux (non annulés) entre deux dates, avec activité et réservations */
+    /** Créneaux non annulés qui touchent les mêmes jours que celui-ci (pour vérifier qu'ils ne se chevauchent pas). */
+    public function findAutour(Creneau $creneau): array
+    {
+        return $this->createQueryBuilder('c')
+            ->andWhere('c.debut < :fin AND c.fin > :debut')
+            ->andWhere('c.statut != :annule')
+            ->setParameter('debut', $creneau->getDebut()->setTime(0, 0))
+            ->setParameter('fin', $creneau->getFin()->setTime(23, 59, 59))
+            ->setParameter('annule', Creneau::STATUT_ANNULE)
+            ->getQuery()->getResult();
+    }
+
     public function findEntre(\DateTimeImmutable $debut, \DateTimeImmutable $fin, ?string $public = null): array
     {
         $qb = $this->createQueryBuilder('c')
