@@ -35,7 +35,7 @@
                 <tr><td>{{ ligne.libelle }}</td><td>{{ ligne.quantite }}</td><td>{{ ligne.prixUnitaire|prix }}</td><td>{{ ligne.sousTotal|prix }}</td></tr>
             {% endfor %}
         </tbody>
-        <tfoot><tr><td colspan="3">Total payé</td><td>{{ commande.total|prix }}</td></tr></tfoot>
+        <tfoot><tr><td colspan="3">{{ commande.modePaiement == 'sur_place' and commande.statut in ['a_preparer', 'prete'] ? 'Total à régler au retrait' : 'Total payé' }}</td><td>{{ commande.total|prix }}</td></tr></tfoot>
     </table>
     <p>Retrait en atelier. Document établi pour un usage personnel ; ce n'est pas une facture.</p>
     <p class="actions"><button type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button></p>

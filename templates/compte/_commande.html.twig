@@ -9,7 +9,7 @@
 
 {% macro explication(commande) %}
     {{ {
-        a_preparer: 'Votre commande a été payée et sera bientôt préparée.',
+        a_preparer: commande.modePaiement == 'sur_place' ? 'Vous la réglerez à l\'atelier, au retrait.' : 'Votre commande a été payée et sera bientôt préparée.',
         prete: 'Elle vous attend à l\'atelier, 12 rue de la Pâtisserie.',
         annulee: 'Cette commande a été annulée.',
     }[commande.statut] ?? '' }}

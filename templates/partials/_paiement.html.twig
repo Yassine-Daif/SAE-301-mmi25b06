@@ -1,13 +1,13 @@
 {#
     Formulaire de paiement simulé (PaiementType), partagé par la commande, la réservation et la carte cadeau.
-    Variables : form, bouton (texte du bouton, avec le montant exact).
+    Variables : form, bouton (texte du bouton, avec le montant exact), boutonSurPlace (texte quand on paie sur place).
 #}
 <p class="message message-info">Paiement simulé pour la SAE : aucune somme n'est prélevée et aucun numéro de carte n'est enregistré.</p>
-{{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+{{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate', 'data-controller': 'mode-paiement', 'data-action': 'change->mode-paiement#maj', 'data-mode-paiement-payer-value': bouton, 'data-mode-paiement-sur-place-value': boutonSurPlace ?? 'Confirmer, je paierai sur place'}}) }}
     {{ form_errors(form) }}
     {% if form.mode is defined %}{{ form_row(form.mode) }}{% endif %}
     {% if form.numero is defined %}
-    <fieldset>
+    <fieldset data-mode-paiement-target="carte">
         <legend>Carte bancaire</legend>
         {{ form_row(form.titulaire) }}
         {{ form_row(form.numero) }}
@@ -15,9 +15,8 @@
             <div style="flex:1">{{ form_row(form.expiration) }}</div>
             <div style="flex:1">{{ form_row(form.cvc) }}</div>
         </div>
-        <p class="champ-aide">Si vous payez sur place, laissez ces champs vides.</p>
     </fieldset>
     {% endif %}
     {{ form_row(form.conditions) }}
-    <button type="submit" class="bouton-large">{{ bouton }}</button>
+    <button type="submit" class="bouton-large" data-mode-paiement-target="bouton">{{ bouton }}</button>
 {{ form_end(form) }}

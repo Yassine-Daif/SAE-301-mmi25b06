@@ -569,3 +569,9 @@
 /* Piège à robots : hors de l'écran, pas display:none (certains robots l'ignorent alors). */
 .contact__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 900px) { .contact__grille { grid-template-columns: minmax(0, 1fr); } .contact__deco { display: none; } .contact__aide-liens { margin-left: 0; } }
+
+/* Offrir : la tentacule du champ e-mail montait sur la case « À imprimer ». Elle sort dans un espace réservé au-dessus du champ, en plus petit. */
+.offrir__email.champ-tentacule { margin-top: var(--e-6); }
+.offrir__email .champ-tentacule__clip { right: 32px; bottom: calc(100% - 46px); width: 40px; height: 84px; }
+.offrir__email .champ-tentacule__clip img { width: 40px; }
+.formulaire fieldset[hidden] { display: none; }

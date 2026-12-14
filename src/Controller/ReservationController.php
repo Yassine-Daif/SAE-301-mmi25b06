@@ -331,7 +331,11 @@ final class ReservationController extends AbstractController
             $brouillon['carte'] = $carte->getCode();
             $this->addFlash('success', \sprintf('Carte cadeau acceptée : solde de %s.', number_format($carte->getSolde() / 100, 2, ',', ' ').' €'));
         } else {
-            $this->addFlash('error', $carte ? 'Cette carte cadeau est épuisée ou expirée.' : 'Code inconnu. Vérifiez l\'orthographe.');
+            $this->addFlash('error', match (true) {
+                null === $carte => 'Code inconnu. Vérifiez l\'orthographe.',
+                $carte->isARegler() => 'Cette carte cadeau n\'est pas encore réglée : elle sera utilisable après son paiement à l\'atelier.',
+                default => 'Cette carte cadeau est épuisée ou expirée.',
+            });
         }
 
         return $brouillon;

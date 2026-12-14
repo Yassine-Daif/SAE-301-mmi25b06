@@ -10,7 +10,7 @@
                 <th scope="row"><a href="{{ path('app_offrir_carte', {code: carte.code}) }}">{{ carte.code }}</a></th>
                 <td data-titre="Pour">{{ carte.destinataire }}</td>
                 <td data-titre="Offert">{{ carte.libelle }} · {{ carte.montantInitial|prix }}</td>
-                <td data-titre="Solde" class="a-tableau__nombre">{{ carte.solde|prix }}</td>
+                <td data-titre="Solde" class="a-tableau__nombre">{{ carte.solde|prix }}{% if carte.aRegler %}<br><span class="a-statut a-statut--alerte">À régler à l'atelier</span>{% endif %}</td>
                 <td data-titre="Valable jusqu'au">{{ carte.dateExpiration|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
             </tr>
         {% else %}

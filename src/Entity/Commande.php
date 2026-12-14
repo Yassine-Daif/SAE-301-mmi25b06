@@ -75,6 +75,10 @@ class Commande
 
     public function getStatutLibelle(): string
     {
+        if (self::STATUT_A_PREPARER === $this->statut && Reservation::PAIEMENT_SUR_PLACE === $this->modePaiement) {
+            return 'À régler au retrait';
+        }
+
         return (string) array_search($this->statut, self::STATUTS, true);
     }
 

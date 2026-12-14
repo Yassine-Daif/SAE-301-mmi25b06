@@ -4,7 +4,7 @@
 {% block title %}Commande {{ commande.numero }}{% endblock %}
 
 {% block compte %}
-    {% set paiement = {carte: 'Carte bancaire', carte_cadeau: 'Carte cadeau', sur_place: 'Sur place'}[commande.modePaiement] ?? commande.modePaiement %}
+    {% set paiement = {carte: 'Carte bancaire', carte_cadeau: 'Carte cadeau', sur_place: 'Sur place, au retrait'}[commande.modePaiement] ?? commande.modePaiement %}
     {% set retrait = {
         a_preparer: 'à partir du ' ~ commande.dateCommande.modify('+2 days')|format_date(pattern: 'd MMMM yyyy', locale: 'fr'),
         prete: 'dès maintenant, aux horaires de l\'atelier',
