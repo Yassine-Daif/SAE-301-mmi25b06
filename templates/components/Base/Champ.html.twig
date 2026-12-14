@@ -3,7 +3,7 @@
     type="textarea" pour une zone de texte. Les attributs en plus vont sur la saisie.
 #}
 {% props etiquette, nom, type = 'text', valeur = null, aide = null, erreur = null, requis = false, desactive = false, id = null %}
-{% set id = id ?? 'champ-' ~ nom %}
+{% set id = id ?? ('champ-' ~ nom) %}
 {% set decrit = [aide ? id ~ '-aide', erreur ? id ~ '-erreur']|filter(v => v)|join(' ') %}
 <div class="b-champ{{ erreur ? ' b-champ--erreur' }}">
     <label class="b-champ__etiquette" for="{{ id }}">{{ etiquette }}{% if not requis %} <span class="b-champ__requis">(facultatif)</span>{% endif %}</label>
