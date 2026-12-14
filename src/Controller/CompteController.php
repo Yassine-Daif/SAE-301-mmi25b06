@@ -75,7 +75,7 @@ final class CompteController extends AbstractController
         if ($profil && $profil->getUtilisateur() !== $this->getUser()) {
             throw $this->createNotFoundException();
         }
-        $profil ??= new Profil();
+        $profil ??= (new Profil())->setAvatar(ProfilType::AVATARS[0]);
         $form = $this->createForm(ProfilType::class, $profil);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
