@@ -49,7 +49,7 @@
                         {% for c in liste %}
                             {% set a = c.activite %}
                             {% set heure = c.debut|date('G \\h i')|replace({' 00': ''}) %}
-                            {% set lien = c.complet ? (c.reservable and c.listeAttenteOuverte ? path('app_reservation_participants', {id: c.id}) : null) : path('app_atelier', {slug: a.slug}) %}
+                            {% set lien = c.complet ? (c.reservable and c.listeAttenteOuverte ? path('app_reservation_participants', {id: c.id}) : null) : path('app_atelier', {slug: a.slug, creneau: c.id, _fragment: 'reserver'}) %}
                             <a class="creneau{{ c.complet ? ' creneau--complet' }}" style="--c: var(--c-{{ couleurs[a.public] ?? 'adu' }})"
                                {% if lien %}href="{{ lien }}"{% else %}aria-disabled="true"{% endif %}
                                data-public="{{ a.public }}" data-cle="{{ c.id }}" data-action="dblclick->semaine#preferer">

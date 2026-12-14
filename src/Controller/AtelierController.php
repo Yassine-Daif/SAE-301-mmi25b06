@@ -64,15 +64,25 @@ final class AtelierController extends AbstractController
     }
 
     #[Route('/ateliers/{slug}', name: 'app_atelier')]
-    public function fiche(#[MapEntity(mapping: ['slug' => 'slug'])] Activite $activite, ReductionRepository $reductions): Response
+    public function fiche(#[MapEntity(mapping: ['slug' => 'slug'])] Activite $activite, ReductionRepository $reductions, Request $request): Response
     {
         if (!$activite->isActif()) {
             throw $this->createNotFoundException();
         }
+        $creneaux = $activite->getCreneauxAVenir();
+        // Arrivée depuis un créneau précis (page Créneaux, accueil, recette) : la fiche met ce créneau en avant.
+        $id = $request->query->getInt('creneau');
+        $choisi = null;
+        foreach ($creneaux as $creneau) {
+            if ($creneau->getId() === $id) {
+                $choisi = $creneau;
+            }
+        }
 
         return $this->render('atelier/fiche.html.twig', [
             'activite' => $activite,
-            'creneaux' => $activite->getCreneauxAVenir(),
+            'creneaux' => $creneaux,
+            'choisi' => $choisi,
             'fratrie' => $reductions->findFratrie(),
         ]);
     }
