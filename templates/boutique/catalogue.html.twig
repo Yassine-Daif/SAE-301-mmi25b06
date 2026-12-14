@@ -49,20 +49,17 @@
     <twig:Bloc:Vague haut="burly" bas="fond" />
     <div class="bloc bloc--fond">
         <div class="bloc__contenu">
-            {# Easter egg (présentoir à donuts du labo vol. 2 de Lilian) : replié par défaut, en bas de la boutique. #}
-            <details class="oeuf-presentoir">
-                <summary><img src="{{ asset('images/cz/p-donut.svg') }}" alt="" width="28" height="28"> Un petit creux ?</summary>
-                <twig:Bloc:Adulte:Presentoir surtitre="Pause gourmande" titre="Le présentoir à donuts" :pieces="[
-                    ['images/cz/donuts/d-01.svg', 'Le donut nature', 'Une pâte levée, un voile de sucre'],
-                    ['images/cz/donuts/d-02.svg', 'Le donut chocolat', 'Glaçage au chocolat noir'],
-                    ['images/cz/donuts/d-03.svg', 'Le donut framboise', 'Glaçage aux framboises écrasées'],
-                    ['images/cz/donuts/d-04.svg', 'Le donut caramel', 'Caramel au beurre salé, juste un filet'],
-                    ['images/cz/donuts/d-05.svg', 'Le donut citron', 'Glaçage au citron de saison'],
-                    ['images/cz/donuts/d-06.svg', 'Le donut vanille', 'Crème vanille, sucre en moins'],
-                    ['images/cz/donuts/d-07.svg', 'Le donut pistache', 'Pistaches concassées'],
-                    ['images/cz/donuts/d-08.svg', 'Le donut du chef', 'La surprise du jour']
-                ]" />
-            </details>
+            {# Présentoir à donuts (labo vol. 2 de Lilian), affiché en bas de la boutique. #}
+            <twig:Bloc:Adulte:Presentoir surtitre="Pause gourmande" titre="Le présentoir à donuts" :pieces="[
+                ['images/cz/donuts/d-01.svg', 'Le donut nature', 'Une pâte levée, un voile de sucre'],
+                ['images/cz/donuts/d-02.svg', 'Le donut chocolat', 'Glaçage au chocolat noir'],
+                ['images/cz/donuts/d-03.svg', 'Le donut framboise', 'Glaçage aux framboises écrasées'],
+                ['images/cz/donuts/d-04.svg', 'Le donut caramel', 'Caramel au beurre salé, juste un filet'],
+                ['images/cz/donuts/d-05.svg', 'Le donut citron', 'Glaçage au citron de saison'],
+                ['images/cz/donuts/d-06.svg', 'Le donut vanille', 'Crème vanille, sucre en moins'],
+                ['images/cz/donuts/d-07.svg', 'Le donut pistache', 'Pistaches concassées'],
+                ['images/cz/donuts/d-08.svg', 'Le donut du chef', 'La surprise du jour']
+            ]" />
         </div>
     </div>
 {% endblock %}

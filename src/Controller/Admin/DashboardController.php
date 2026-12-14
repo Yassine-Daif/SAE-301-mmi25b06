@@ -8,6 +8,7 @@ use App\Entity\Produit;
 use App\Entity\Reservation;
 use App\Repository\CommandeRepository;
 use App\Repository\CreneauRepository;
+use App\Repository\MessageContactRepository;
 use App\Repository\ProduitRepository;
 use App\Repository\ReservationRepository;
 use App\Service\ReservationService;
@@ -33,6 +34,7 @@ class DashboardController extends AbstractDashboardController
         private readonly CommandeRepository $commandes,
         private readonly ProduitRepository $produits,
         private readonly ReservationService $service,
+        private readonly MessageContactRepository $messages,
     ) {
     }
 
@@ -116,6 +118,8 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(DefiCrudController::class, 'Défis', 'fa fa-star');
 
         yield MenuItem::section('Contacts');
+        $nonLus = $this->messages->compterNonLus();
+        yield MenuItem::linkTo(MessageContactCrudController::class, 'Messages', 'fa fa-envelope')->setBadge($nonLus ?: false, 'danger');
         yield MenuItem::linkTo(UtilisateurCrudController::class, 'Clients', 'fa fa-users');
         yield MenuItem::linkTo(PartenaireCrudController::class, 'Partenaires', 'fa fa-handshake');
 

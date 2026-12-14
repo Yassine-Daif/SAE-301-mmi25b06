@@ -123,6 +123,3 @@
 .oeuf { padding: 0; border: 0; background: none; cursor: pointer; opacity: .85; transition: opacity .2s, rotate .3s var(--m-ressort); }
 .oeuf:hover, .oeuf:focus-visible { opacity: 1; rotate: -10deg; }
 .oeuf img { display: block; }
-.oeuf-presentoir { margin-top: var(--e-7); }
-.oeuf-presentoir > summary { display: inline-flex; align-items: center; gap: var(--e-2); font-weight: 700; color: var(--r-texte-doux); cursor: pointer; list-style: none; }
-.oeuf-presentoir > summary::-webkit-details-marker { display: none; }

@@ -1,6 +1,6 @@
 {#
     Défi de la semaine (maquette 02 V1) : une grande photo, le défi en une phrase, l'astuce, puis deux actions.
-    Sous le défi, les deux autres coins de l'onglet « Défis » : le labo du poulpe et les jeux.
+    Sous le défi, le lien vers les jeux.
 #}
 {% extends 'layouts/site.html.twig' %}
 {% block univers %}enfants{% endblock %}
@@ -30,11 +30,10 @@
                 </div>
             {% else %}
                 <h1 class="b-titre b-titre--2">Pas de défi cette semaine</h1>
-                <p class="b-chapeau">Reviens bientôt ! En attendant, essaie le labo du poulpe.</p>
+                <p class="b-chapeau">Reviens bientôt ! En attendant, essaie les jeux.</p>
             {% endif %}
             <h2 class="e-defisemaine__autres">Encore envie de jouer ?</h2>
             <div class="e-defisemaine__tuiles">
-                <twig:Enfant:Tuile :href="path('app_enfants_labo')" titre="Le labo du poulpe" sousTitre="Glisse les ingrédients dans le bol" :image="asset('images/cz/p-cupcake.svg')" ton="citron" />
                 <twig:Enfant:Tuile :href="path('app_enfants_jeux')" titre="Les jeux" sousTitre="Les mini-jeux de Chou'zy" :image="asset('images/cz/p-donut.svg')" ton="pate" />
             </div>
         </div>

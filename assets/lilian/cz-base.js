@@ -201,7 +201,18 @@ $$('.nappe').forEach(el => {
     lp = { x: q.x, y: q.y, t: now };
   });
   el.addEventListener('click', e => { const q = local(e, el); splash(q.x, 14, 1); });
-  floats.forEach(f => f.im.addEventListener('click', e => { e.stopPropagation(); if (f.d < 0) f.d = 0; }));
+  // Ajout Chou'zy (à la place de l'easter egg du pied de page) : un clic fait exploser la pâtisserie en miettes,
+  // puis elle se reforme. scale et opacity se composent avec le transform posé à chaque image par la boucle.
+  floats.forEach(f => f.im.addEventListener('click', e => {
+    e.stopPropagation();
+    if (f.boum) return;
+    const r = f.im.getBoundingClientRect(), q = local(e, el);
+    burst(r.left + r.width / 2, r.top + r.height / 2, 26, { shape: 'crumb', colors: CRUMBS, power: 1.1, spread: 1 });
+    splash(q.x, 10, .8);
+    f.boum = f.im.animate([{ scale: 1, opacity: 1 }, { scale: 1.35, opacity: 0, offset: .18 }, { scale: .3, opacity: 0, offset: .8 }, { scale: 1, opacity: 1 }],
+      { duration: RM.matches ? 600 : 2000, easing: 'ease-out' });
+    f.boum.onfinish = () => { f.boum = null; };
+  }));
   // la tentacule qui sort de la mer
   async function peek() {
     await wait(rnd(3500, 7000));

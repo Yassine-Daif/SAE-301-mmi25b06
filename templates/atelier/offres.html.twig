@@ -123,7 +123,20 @@
                     </ul>
                 </section>
             </div>
-            <p class="offres__faq">Une autre question ? <a href="{{ path('app_faq') }}">Questions fréquentes</a></p>
         </div>
     </div>
+
+    {# Questions fréquentes, juste sous les offres (l'ancienne page /questions-frequentes renvoie ici). #}
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div id="faq" class="offres__faq">
+        <twig:Bloc:Adulte:Faq :niveau="2" fond="burly" :questions="[
+            {question: 'Dès quel âge peut-on venir ?', reponse: 'Dès 4 ans en duo avec un parent, dès 6 ans seul à l\'atelier. Les cours adultes sont ouverts à partir de 12 ans.'},
+            {question: 'Moins sucré, c\'est moins bon ?', reponse: 'Non : les fruits de saison et les épices remplacent une partie du sucre ajouté. Chaque recette indique combien de sucre on enlève.'},
+            {question: 'Mon enfant a une allergie, peut-il participer ?', reponse: 'Les allergènes sont indiqués sur chaque atelier. Signalez l\'allergie dans le champ « Allergies ou remarques » au moment de réserver.'},
+            {question: 'Jusqu\'à quand puis-je annuler ?', reponse: 'L\'annulation est gratuite jusqu\'à 48 heures avant l\'atelier (le délai exact est indiqué sur chaque créneau). Après, vous pouvez reporter une fois sur un autre créneau.'},
+            {question: 'On repart avec quoi ?', reponse: 'Avec son dessert et la recette, pour la refaire à la maison.'}
+        ]" />
+        <div class="bloc bloc--burly bloc--serre"><div class="bloc__contenu"><p>Une autre question ? <a href="{{ path('app_contact') }}">Écrivez-nous ou appelez l'atelier</a>.</p></div></div>
+    </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

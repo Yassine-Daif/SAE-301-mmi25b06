@@ -36,7 +36,7 @@
 .offres__regles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-6); margin-top: var(--e-7); }
 .offres__regles h2 { margin: 0 0 var(--e-3); font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
 .offres__regles ul { display: grid; gap: var(--e-2); margin: 0; padding-left: 1.2em; }
-.offres__faq { margin-top: var(--e-5); }
+.offres__faq { scroll-margin-top: var(--e-6); }
 
 @media (max-width: 1100px) {
     .offres__cartes { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
@@ -287,3 +287,12 @@
 /* Sur téléphone, le menu du compte défile dans sa ligne au lieu d'élargir la page. */
 .compte > * { min-width: 0; }
 @media (max-width: 900px) { .compte > .a-menu-compte { overflow-x: auto; } .resa__texte { min-width: 0; } .resa__statut { display: inline-block; } }
+
+/* Contact : le formulaire à gauche, les autres moyens de nous joindre à droite (une colonne sur mobile). */
+.contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--e-5); align-items: start; margin-bottom: var(--e-6); }
+.contact__infos { display: grid; gap: var(--e-4); }
+.contact__formulaire h2 { margin-bottom: var(--e-2); }
+.contact__formulaire .a-bouton { justify-self: start; }
+/* Piège à robots : hors de l'écran, pas display:none (certains robots l'ignorent alors). */
+.contact__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 800px) { .contact { grid-template-columns: 1fr; } }
