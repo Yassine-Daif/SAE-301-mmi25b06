@@ -27,7 +27,6 @@ final class PagesDecoupees
             'app_accueil' => $this->accueil(),
             'app_entre_grands' => $this->entreGrands(),
             'app_qui_sommes_nous' => $this->quiSommesNous(),
-            'app_contact' => $this->contact(),
             'app_accessibilite' => $this->accessibilite(),
             'app_mentions_legales' => $this->mentionsLegales(),
             'app_confidentialite' => $this->confidentialite(),
@@ -105,21 +104,6 @@ final class PagesDecoupees
                     $this->n('bouton', ['texte' => 'Nous contacter', 'lien' => $this->url('app_contact'), 'variante' => 'secondaire', 'alignement' => 'centre']),
                 ]),
             ]),
-        ];
-    }
-
-    private function contact(): array
-    {
-        return [
-            $this->titre('Contact et accès', 'h1'),
-            $this->n('paragraphe', ['texte' => 'Une question sur un atelier, une réservation ou un anniversaire ? Appelez-nous ou passez à l\'atelier.', 'alignement' => 'gauche']),
-            $this->n('colonnes', ['nombre' => '3'], [
-                $this->carte('Téléphone', '<p><a href="tel:+33325000000">03 25 00 00 00</a></p><p>Du mardi au samedi, de 10 h à 18 h. Les ateliers ont lieu de 9 h 30 à 21 h 30, fermé le dimanche et le lundi.</p>'),
-                $this->carte('Adresse', '<p>12 rue de la Pâtisserie<br>10000 Troyes</p><p>Parking à 100 m. Bus : arrêt Hôtel de ville.</p>'),
-                $this->carte('Accès', '<p>L\'atelier est de plain-pied. Les plans de travail se règlent en hauteur.</p><p>Le <a href="'.$this->url('app_confort').'">mode confort</a> agrandit le site.</p>'),
-            ]),
-            $this->n('espace', ['hauteur' => 'petit']),
-            $this->texte('<p>Pour annuler ou reporter une réservation, passez par <a href="'.$this->url('app_compte_reservations').'">vos réservations</a> : c\'est immédiat.</p>'),
         ];
     }
 

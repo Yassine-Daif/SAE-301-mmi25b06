@@ -41,7 +41,7 @@ final class ConstructeurExtension extends AbstractExtension
         $route = (string) $requete->attributes->get('_route');
         $page = match (true) {
             $edition => $this->pages->find($requete->query->getInt('constructeur')),
-            'app_page_construite' === $route => $this->pages->findOneBy(['slug' => $requete->attributes->get('slug')]),
+            'app_page_construite' === $route => $this->pages->findOneBy(['slug' => $requete->attributes->get('slug'), 'refait' => null]),
             default => $this->pages->findOneBy(['refait' => $route, 'publiee' => true]),
         };
         if (null === $page) {

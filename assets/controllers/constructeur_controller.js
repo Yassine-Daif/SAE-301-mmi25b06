@@ -20,6 +20,7 @@ const STYLE = `
 .czc-barre button { all: unset; box-sizing: border-box; min-width: 30px; padding: 7px 8px; border-radius: 6px; color: #fff; text-align: center; cursor: pointer; }
 .czc-barre button:hover, .czc-barre button:focus-visible { background: #6b3d24; }
 .czc-barre .czc-poignee { cursor: grab; }
+.czc-barre button[hidden] { display: none; }
 .czc-barre .czc-nom { padding: 7px 8px; opacity: .85; }
 .czc-plus { all: unset; display: none; width: 30px; height: 30px; border-radius: 50%; background: #432617; color: #fff; font-size: 22px; line-height: 30px; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.3); transform: translate(-50%, -50%); }
 .czc-plus:hover, .czc-plus:focus-visible { background: #c98a3d; }
@@ -549,8 +550,14 @@ export default class extends Controller {
             const corps = new FormData();
             corps.set('blocs', JSON.stringify(this.arbre));
             corps.set('_token', this.jetonTarget.value);
-            const reponse = await fetch(this.urlFragmentValue, { method: 'POST', body: corps });
-            if (numero === this.numero && reponse.ok) this.poser(await reponse.text());
+            try {
+                const reponse = await fetch(this.urlFragmentValue, { method: 'POST', body: corps });
+                if (numero !== this.numero) return;
+                if (!reponse.ok) throw new Error(String(reponse.status));
+                this.poser(await reponse.text());
+            } catch {
+                if (numero === this.numero) this.dire('Aperçu pas à jour (session expirée ?) : enregistrez, puis rechargez la page.');
+            }
         }, 150);
     }
 
@@ -580,7 +587,10 @@ export default class extends Controller {
         this.doc.querySelectorAll('.czc-noeud.est-choisi').forEach((el) => el.classList.remove('est-choisi'));
         const el = this.choisi && this.doc.querySelector(`[data-czc-id="${this.choisi}"]`);
         el?.classList.add('est-choisi');
-        if (el) this.barre.querySelector('.czc-nom').textContent = el.dataset.czcNom;
+        if (el) {
+            this.barre.querySelector('.czc-nom').textContent = el.dataset.czcNom;
+            this.barre.querySelector('[data-outil="dupliquer"]').hidden = el.dataset.czcCode === 'contenu';
+        }
         this.placerOutils();
     }
 
