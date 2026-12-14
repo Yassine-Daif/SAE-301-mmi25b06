@@ -26,7 +26,7 @@
                     </section>
                     <section class="commande__etape reservation__paiement">
                         <h2><span>3</span> Paiement</h2>
-                        {{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ total|prix}) }}
+                        {{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ total|prix, boutonSurPlace: 'Commander, je paierai au retrait'}) }}
                     </section>
                 </div>
                 <aside class="recap">

@@ -9,7 +9,7 @@
             <twig:FilAriane :liens="{'Offrir': path('app_offrir'), 'Paiement': null}" />
             <h1 class="b-titre b-titre--1">Paiement de la carte cadeau</h1>
             <div class="panier">
-                <section class="commande__etape reservation__paiement">{{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ cadeau.montant|prix}) }}</section>
+                <section class="commande__etape reservation__paiement">{{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ cadeau.montant|prix, boutonSurPlace: 'Réserver la carte, je paierai à l\'atelier'}) }}</section>
                 <aside class="recap">
                     <h2>Pour {{ cadeau.destinataire }}</h2>
                     <dl>
