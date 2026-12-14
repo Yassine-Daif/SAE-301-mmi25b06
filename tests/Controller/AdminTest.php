@@ -27,7 +27,7 @@ final class AdminTest extends WebTestCase
 
     public static function entites(): iterable
     {
-        foreach (['activite', 'creneau', 'tarif', 'reduction', 'reservation', 'produit', 'categorie', 'commande', 'carte-cadeau', 'recette', 'badge', 'defi', 'utilisateur', 'partenaire'] as $e) {
+        foreach (['activite', 'creneau', 'tarif', 'reduction', 'reservation', 'produit', 'categorie', 'commande', 'carte-cadeau', 'recette', 'badge', 'defi', 'utilisateur', 'partenaire', 'message-contact'] as $e) {
             yield $e => [$e];
         }
     }
@@ -43,7 +43,7 @@ final class AdminTest extends WebTestCase
             $this->client->click($lien->link());
             self::assertResponseIsSuccessful("détail ou édition $entite");
         }
-        if (!\in_array($entite, ['reservation', 'commande', 'carte-cadeau', 'utilisateur'], true)) {
+        if (!\in_array($entite, ['reservation', 'commande', 'carte-cadeau', 'utilisateur', 'message-contact'], true)) {
             $this->client->request('GET', "/admin/$entite/new");
             self::assertResponseIsSuccessful("création $entite");
         }

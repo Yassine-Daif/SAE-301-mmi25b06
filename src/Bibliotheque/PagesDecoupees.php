@@ -28,7 +28,6 @@ final class PagesDecoupees
             'app_entre_grands' => $this->entreGrands(),
             'app_qui_sommes_nous' => $this->quiSommesNous(),
             'app_contact' => $this->contact(),
-            'app_faq' => $this->faq(),
             'app_accessibilite' => $this->accessibilite(),
             'app_mentions_legales' => $this->mentionsLegales(),
             'app_confidentialite' => $this->confidentialite(),
@@ -121,20 +120,6 @@ final class PagesDecoupees
             ]),
             $this->n('espace', ['hauteur' => 'petit']),
             $this->texte('<p>Pour annuler ou reporter une réservation, passez par <a href="'.$this->url('app_compte_reservations').'">vos réservations</a> : c\'est immédiat.</p>'),
-        ];
-    }
-
-    private function faq(): array
-    {
-        return [
-            $this->n('bloc-a-faq', ['titre' => 'Questions fréquentes', 'niveau' => '1', 'fond' => '', 'questions' => implode("\n", [
-                'Dès quel âge peut-on venir ? | Dès 4 ans en duo avec un parent, dès 6 ans seul à l\'atelier. Les cours adultes sont ouverts à partir de 12 ans.',
-                'Moins sucré, c\'est moins bon ? | Non : les fruits de saison et les épices remplacent une partie du sucre ajouté. Chaque recette indique combien de sucre on enlève.',
-                'Mon enfant a une allergie, peut-il participer ? | Les allergènes sont indiqués sur chaque atelier. Signalez l\'allergie dans le champ « Allergies ou remarques » au moment de réserver.',
-                'Jusqu\'à quand puis-je annuler ? | L\'annulation est gratuite jusqu\'à 48 heures avant l\'atelier (le délai exact est indiqué sur chaque créneau). Après, vous pouvez reporter une fois sur un autre créneau.',
-                'On repart avec quoi ? | Avec son dessert et la recette, pour la refaire à la maison.',
-            ])]),
-            $this->texte('<p>Une autre question ? <a href="'.$this->url('app_contact').'">Écrivez-nous ou appelez l\'atelier</a>.</p>'),
         ];
     }
 

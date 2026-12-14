@@ -1,0 +1,9 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block contenu %}
+    <p>Bonjour {{ message.nom }},</p>
+    <p>{{ message.reponse|nl2br }}</p>
+    <p>À bientôt à l'atelier,<br>L'équipe Chou'zy</p>
+    <hr>
+    <p style="color:#736048;font-size:14px">Votre message du {{ message.envoyeLe|date('d/m/Y') }} :<br>{{ message.message|nl2br }}</p>
+{% endblock %}

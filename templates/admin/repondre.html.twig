@@ -1,0 +1,22 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Répondre à {{ message.nom }}{% endblock %}
+
+{% block main %}
+    <div class="card mb-4"><div class="card-body">
+        <p class="text-muted mb-2">{{ message.sujetLibelle }} · reçu le {{ message.envoyeLe|date('d/m/Y à H:i') }} · {{ message.email }}</p>
+        <p class="mb-0">{{ message.message|nl2br }}</p>
+    </div></div>
+    {% if message.reponse %}
+        <div class="alert alert-info">Déjà répondu le {{ message.reponduLe|date('d/m/Y à H:i') }} : « {{ message.reponse }} ». Une nouvelle réponse remplacera celle-ci dans l'historique.</div>
+    {% endif %}
+    <form method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('repondre' ~ message.id) }}">
+        <div class="mb-3">
+            <label class="form-label" for="reponse">Votre réponse (envoyée par e-mail à {{ message.email }})</label>
+            <textarea class="form-control{{ erreur ? ' is-invalid' }}" id="reponse" name="reponse" rows="8" required>{{ app.request.payload.get('reponse') }}</textarea>
+            {% if erreur %}<div class="invalid-feedback">{{ erreur }}</div>{% endif %}
+        </div>
+        <twig:ea:Button type="submit" color="primary">Envoyer la réponse</twig:ea:Button>
+    </form>
+{% endblock %}

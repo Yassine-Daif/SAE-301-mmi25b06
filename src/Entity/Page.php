@@ -26,7 +26,6 @@ class Page
         'app_ateliers' => 'Ateliers',
         'app_creneaux' => 'Calendrier',
         'app_offres' => 'Offres et tarifs',
-        'app_faq' => 'Questions fréquentes',
         'app_recettes' => 'Recettes',
         'app_boutique' => 'Boutique',
         'app_offrir' => 'Offrir',

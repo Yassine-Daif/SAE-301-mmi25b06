@@ -19,3 +19,8 @@
 @media (prefers-reduced-motion: reduce) { .toque-vivante * { animation: none !important; } }
 .toque-vivante { padding: 0; border: 0; background: none; cursor: pointer; }
 .toque-vivante--bravo { display: block; width: min(260px, 70%); margin-inline: auto; }
+
+/* Contraste (RGAA 3.2 et 3.3) : le slogan en chocolat foncé (11:1 sur le fond crème) et des étoiles cernées de chocolat,
+   car le jaune citron seul ne ressort pas sur le crème (1,3:1). */
+.lz p.mini-stars { color: var(--noir); font-weight: 700; }
+.lz .mini-stars .st-contour { width: 20px; height: 20px; fill: var(--citron); stroke: var(--noir); stroke-width: 2; stroke-linejoin: round; }

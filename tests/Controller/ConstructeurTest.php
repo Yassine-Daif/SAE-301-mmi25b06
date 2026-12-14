@@ -102,7 +102,6 @@ final class ConstructeurTest extends WebTestCase
             'app_entre_grands' => ['/entre-grands', 'Moins de sucre, autant de plaisir.'],
             'app_qui_sommes_nous' => ['/qui-sommes-nous', 'Bio et local'],
             'app_contact' => ['/contact', '03 25 00 00 00'],
-            'app_faq' => ['/questions-frequentes', 'On repart avec quoi ?'],
             'app_accessibilite' => ['/accessibilite', 'Signaler un problème'],
             'app_mentions_legales' => ['/mentions-legales', 'Projet universitaire'],
             'app_confidentialite' => ['/confidentialite', 'Durée de conservation'],

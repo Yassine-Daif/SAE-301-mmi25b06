@@ -9,6 +9,7 @@ use App\Entity\CarteCadeau;
 use App\Entity\Categorie;
 use App\Entity\Commande;
 use App\Entity\Creneau;
+use App\Entity\MessageContact;
 use App\Validator\CreneauCoherentValidator;
 use App\Entity\Defi;
 use App\Entity\DemandeEnfant;
@@ -76,6 +77,7 @@ class AppFixtures extends Fixture
         $manager->flush();
 
         $this->chargerCreneauxEtReservations();
+        $this->chargerMessages();
         $this->chargerSuiviEnfants();
         $manager->flush();
     }
@@ -457,6 +459,18 @@ class AppFixtures extends Fixture
             $passe->setStatut(Creneau::STATUT_FERME);
             $this->reserver($passe, 'sophie', ['enfant' => 1], [['Léna', true, 8]]);
         }
+    }
+
+    /** Deux messages du formulaire de contact : un à lire, un déjà répondu. */
+    private function chargerMessages(): void
+    {
+        $this->om->persist((new MessageContact())->setNom('Claire Martin')->setEmail('claire@exemple.fr')->setSujet('groupe')
+            ->setMessage("Bonjour, peut-on fêter l'anniversaire de ma fille (8 ans) à l'atelier un samedi, avec 8 enfants ? Merci !")
+            ->setEnvoyeLe(new \DateTimeImmutable('-3 hours')));
+        $this->om->persist((new MessageContact())->setNom('Paul Durand')->setEmail('paul@exemple.fr')->setSujet('reservation')
+            ->setMessage('Bonjour, mon fils est allergique aux fruits à coque. Peut-il faire l\'atelier cookies ?')
+            ->setEnvoyeLe(new \DateTimeImmutable('-2 days'))
+            ->repondre("Bonjour, oui : l'atelier cookies n'utilise pas de fruits à coque. Signalez l'allergie au moment de réserver, l'animatrice sera prévenue."));
     }
 
     /** Pas de créneau un jour férié (l'atelier est fermé) : la méthode rend alors null. */

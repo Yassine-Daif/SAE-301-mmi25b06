@@ -114,11 +114,6 @@
     .badge-non-obtenu { opacity: .45; filter: grayscale(1); }
     .code-parent input { font-size: 2rem; letter-spacing: .5em; text-align: center; max-width: 260px; }
     .minuteur { font-size: 2.5rem; font-variant-numeric: tabular-nums; font-weight: 800; }
-    .labo { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .labo-ingredients { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .labo-ingredient { min-width: 120px; }
-    .labo-bol { border: 4px dashed var(--couleur-bord); border-radius: 50%; aspect-ratio: 1; display: grid; place-items: center; text-align: center; padding: 2rem; }
-    .labo-bol.survol { border-color: var(--couleur-accent); }
     .jauge { height: 32px; border-radius: 16px; background: var(--couleur-fond-doux); overflow: hidden; border: 1px solid var(--couleur-bord); }
     .jauge span { display: block; height: 100%; background: var(--couleur-accent); transition: width .3s; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
