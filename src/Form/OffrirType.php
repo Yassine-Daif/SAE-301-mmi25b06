@@ -26,7 +26,7 @@ final class OffrirType extends AbstractType
                 'label' => '1. Que voulez-vous offrir ?',
                 'class' => Tarif::class,
                 'query_builder' => static fn (EntityRepository $r) => $r->createQueryBuilder('t')->andWhere('t.actif = true')->orderBy('t.ordre'),
-                'choice_label' => static fn (Tarif $t) => $t->getLibelle().' · '.number_format($t->getPrix() / 100, 0, ',', ' ').' €',
+                'choice_label' => static fn (Tarif $t) => $t->getLibelle(),
                 'expanded' => true,
                 'required' => false,
                 'placeholder' => 'Montant libre',
@@ -37,13 +37,14 @@ final class OffrirType extends AbstractType
                 'constraints' => [new Assert\Range(min: 10, max: 500)],
             ])
             ->add('destinataire', TextType::class, [
-                'label' => 'Pour (prénom)',
+                'label' => 'Pour',
                 'constraints' => [new Assert\NotBlank(message: 'Pour qui est ce cadeau ?'), new Assert\Length(max: 80)],
             ])
             ->add('message', TextareaType::class, [
-                'label' => '2. Votre message',
+                'label' => 'Message',
                 'required' => false,
-                'constraints' => [new Assert\Length(max: 500)],
+                'attr' => ['maxlength' => 160, 'rows' => 3],
+                'constraints' => [new Assert\Length(max: 160)],
             ])
             ->add('envoi', ChoiceType::class, [
                 'label' => '3. Comment l\'envoyer ?',
