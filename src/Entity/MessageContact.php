@@ -36,12 +36,13 @@ class MessageContact
     private string $email = '';
 
     #[ORM\Column(length: 20)]
-    #[Assert\Choice(choices: self::SUJETS, message: 'Choisissez un sujet.')]
-    private string $sujet = 'reservation';
+    #[Assert\NotBlank(message: 'Choisissez le sujet de votre demande.')]
+    #[Assert\Choice(choices: self::SUJETS, message: 'Choisissez le sujet de votre demande.')]
+    private string $sujet = '';
 
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank(message: 'Écrivez votre message.')]
-    #[Assert\Length(min: 10, max: 3000, minMessage: 'Votre message est un peu court (10 caractères au moins).', maxMessage: 'Votre message est trop long (3 000 caractères au plus).')]
+    #[Assert\Length(min: 10, max: 1000, minMessage: 'Votre message est un peu court (10 caractères au moins).', maxMessage: 'Votre message est trop long (1 000 caractères au plus).')]
     private string $message = '';
 
     #[ORM\Column]
@@ -67,7 +68,7 @@ class MessageContact
     public function getEmail(): string { return $this->email; }
     public function setEmail(?string $email): static { $this->email = trim((string) $email); return $this; }
     public function getSujet(): string { return $this->sujet; }
-    public function setSujet(string $sujet): static { $this->sujet = $sujet; return $this; }
+    public function setSujet(?string $sujet): static { $this->sujet = (string) $sujet; return $this; }
     public function getSujetLibelle(): string { return (string) array_search($this->sujet, self::SUJETS, true); }
     public function getMessage(): string { return $this->message; }
     public function setMessage(?string $message): static { $this->message = trim((string) $message); return $this; }

@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\MessageContact;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -18,10 +19,15 @@ final class ContactType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nom', TextType::class, ['label' => 'Votre nom', 'attr' => ['autocomplete' => 'name']])
-            ->add('email', EmailType::class, ['label' => 'Votre e-mail', 'help' => 'Pour vous répondre, rien d\'autre.', 'attr' => ['autocomplete' => 'email']])
-            ->add('sujet', ChoiceType::class, ['label' => 'Votre message concerne', 'choices' => MessageContact::SUJETS])
-            ->add('message', TextareaType::class, ['label' => 'Votre message', 'attr' => ['rows' => 7, 'maxlength' => 3000]])
+            ->add('nom', TextType::class, ['label' => 'Votre nom', 'attr' => ['autocomplete' => 'name', 'placeholder' => 'Ex. Camille Dupont']])
+            ->add('email', EmailType::class, ['label' => 'Votre e-mail', 'help' => 'Nous utiliserons cette adresse uniquement pour vous répondre.', 'attr' => ['autocomplete' => 'email', 'placeholder' => 'exemple@email.com']])
+            ->add('sujet', ChoiceType::class, ['label' => 'Votre demande', 'choices' => MessageContact::SUJETS, 'placeholder' => 'Sélectionnez une option'])
+            ->add('message', TextareaType::class, ['label' => 'Votre message', 'attr' => ['rows' => 5, 'maxlength' => 1000, 'placeholder' => 'Expliquez-nous votre demande…']])
+            ->add('consentement', CheckboxType::class, [
+                'mapped' => false,
+                'label' => 'J\'accepte que mes données soient utilisées pour répondre à ma demande.',
+                'constraints' => [new Assert\IsTrue(message: 'Cochez la case pour que nous puissions vous répondre.')],
+            ])
             // Piège à robots : champ caché aux personnes (CSS et aria-hidden). Rempli, le message est ignoré.
             ->add('site', TextType::class, [
                 'mapped' => false,

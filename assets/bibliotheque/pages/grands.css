@@ -280,14 +280,6 @@
 .compte > * { min-width: 0; }
 @media (max-width: 900px) { .compte > .a-menu-compte { overflow-x: auto; } .resa__texte { min-width: 0; } .resa__statut { display: inline-block; } }
 
-/* Contact : le formulaire à gauche, les autres moyens de nous joindre à droite (une colonne sur mobile). */
-.contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--e-5); align-items: start; margin-bottom: var(--e-6); }
-.contact__infos { display: grid; gap: var(--e-4); }
-.contact__formulaire h2 { margin-bottom: var(--e-2); }
-.contact__formulaire .a-bouton { justify-self: start; }
-/* Piège à robots : hors de l'écran, pas display:none (certains robots l'ignorent alors). */
-.contact__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-@media (max-width: 800px) { .contact { grid-template-columns: 1fr; } }
 
 /* Offrir (maquette « Offrir un atelier ») : les trois étapes dans une carte à gauche, l'aperçu et le récapitulatif collants à droite. */
 .offrir { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--e-6); align-items: start; }
@@ -346,3 +338,44 @@
 .offrir__selection-prix { white-space: nowrap; }
 @media (max-width: 1000px) { .offrir { grid-template-columns: minmax(0, 1fr); } .offrir__cote { position: static; } }
 @media (max-width: 560px) { .offrir__tuiles { grid-template-columns: 1fr; } .offrir__formulaire { padding: var(--e-4); } .offrir__etapes { flex-wrap: wrap; gap: 0 var(--e-3); border-radius: var(--f-rayon-m); } .offrir__etapes li + li::before { display: none; } }
+
+/* Contact (maquette « Contact et accès ») : le formulaire à gauche, téléphone, adresse et accès à droite, l'aide rapide en bas. */
+.contact { display: grid; gap: var(--e-5); padding-block: var(--e-5) var(--e-7); }
+.contact__tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e-5); }
+.contact__tete h1 { margin-bottom: var(--e-2); }
+.contact__tete p { margin: 0 0 var(--e-3); }
+.contact__badge { display: inline-flex; align-items: center; gap: var(--e-2); padding: var(--e-2) var(--e-4); border-radius: var(--f-rayon-rond); background: var(--cz-pate); font-size: var(--t-s); font-weight: 700; }
+.contact__deco { flex: none; display: grid; place-items: center; width: 150px; aspect-ratio: 1; border-radius: 50%; background: var(--cz-pate); }
+.contact__deco img { width: 70%; height: auto; }
+.contact__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-5); align-items: start; }
+.contact__formulaire, .contact__carte, .contact__aide { border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre); }
+.contact__formulaire { padding: var(--e-5); }
+.contact__titre-carte { display: flex; gap: var(--e-3); align-items: center; margin-bottom: var(--e-4); }
+.contact__titre-carte h2 { margin: 0; }
+.contact__titre-carte p { margin: 0; font-size: var(--t-s); }
+.contact__pastille { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--cz-pate); --b-icone-taille: 26px; }
+.contact__pastille--grande { width: 60px; height: 60px; --b-icone-taille: 32px; }
+.contact__form { gap: var(--e-4); }
+.contact__champ label span { color: var(--cz-chocolat-lait); }
+.contact__compteur { margin: var(--e-1) 0 0; color: var(--r-texte-doux); font-size: var(--t-xs); }
+/* Plus précis que « .formulaire-cz div:has(> input[type=checkbox]) », qui met la case à droite. */
+.contact .contact__form div.contact__consentement { display: flex; flex-direction: row; justify-content: flex-start; gap: var(--e-3); align-items: flex-start; font-size: var(--t-s); }
+.contact a:not(.a-bouton) { color: inherit; font-weight: 700; }
+.contact__consentement input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--cz-chocolat-noir); }
+.contact__consentement label { display: inline !important; margin: 0 !important; font-weight: 400 !important; }
+.contact__form .a-bouton { justify-self: stretch; }
+.contact__delai { display: flex; justify-content: center; align-items: center; gap: var(--e-2); margin: 0; color: var(--r-texte-doux); font-size: var(--t-xs); }
+.contact__infos { display: grid; gap: var(--e-4); }
+.contact__carte { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-4); padding: var(--e-5); }
+.contact__carte h2 { margin: 0 0 var(--e-2); }
+.contact__carte p { margin: 0 0 var(--e-2); }
+.contact__carte .a-bouton { margin-top: var(--e-2); }
+.contact__tel { font-weight: 700; font-size: var(--t-l); }
+.contact__illustration { position: absolute; right: var(--e-5); top: 50%; width: 64px; height: auto; transform: translateY(-50%) rotate(-8deg); }
+.contact__carte:has(.contact__illustration) > div { padding-right: 76px; }
+.contact__aide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4); padding: var(--e-4) var(--e-5); background: var(--cz-pate); }
+.contact__aide h2 { margin: 0; }
+.contact__aide-liens { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-left: auto; }
+/* Piège à robots : hors de l'écran, pas display:none (certains robots l'ignorent alors). */
+.contact__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 900px) { .contact__grille { grid-template-columns: minmax(0, 1fr); } .contact__deco { display: none; } .contact__aide-liens { margin-left: 0; } }
