@@ -6,6 +6,9 @@
     <twig:Bloc:Vague haut="fond" bas="burly" />
     <div class="bloc bloc--burly">
         <div class="bloc__contenu carte-imprimable">
+            {% if carte.aRegler %}
+                <twig:Base:Message type="alerte" titre="Carte à régler à l'atelier">Payez {{ carte.montantInitial|prix }} sur place (carte, espèces ou chèque). La carte sera utilisable dès le paiement enregistré{{ carte.emailDestinataire ? ' ; nous l\'enverrons alors par e-mail à ' ~ carte.emailDestinataire }}.</twig:Base:Message>
+            {% endif %}
             <div class="carte-imprimable__carte">
                 <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="120" height="99">
                 <p class="carte-imprimable__surtitre">Carte cadeau Chou'zy</p>

@@ -6,14 +6,16 @@
     <twig:Bloc:Vague haut="fond" bas="burly" />
     <div class="bloc bloc--burly">
         <div class="bloc__contenu confirmation-commande">
-            <h1 class="b-titre b-titre--1">Merci, votre commande est payée</h1>
+            {% set surPlace = commande.modePaiement == 'sur_place' %}
+            <h1 class="b-titre b-titre--1">{{ surPlace ? 'Merci, votre commande est enregistrée' : 'Merci, votre commande est payée' }}</h1>
             <p class="b-chapeau">Commande <strong>{{ commande.numero }}</strong>. Un e-mail de confirmation vous a été envoyé.</p>
             <div class="recap">
                 <dl>
                     {% for ligne in commande.lignes %}<div><dt>{{ ligne.libelle }}{{ ligne.quantite > 1 ? ' × ' ~ ligne.quantite }}</dt><dd>{{ ligne.sousTotal|prix }}</dd></div>{% endfor %}
                 </dl>
-                <p class="recap__total"><span>Total payé</span><strong>{{ commande.total|prix }}</strong></p>
+                <p class="recap__total"><span>{{ surPlace ? 'À régler au retrait' : 'Total payé' }}</span><strong>{{ commande.total|prix }}</strong></p>
             </div>
+            {% if surPlace %}<p>Vous paierez sur place, à l'atelier, au moment du retrait (carte, espèces ou chèque).</p>{% endif %}
             <p>Nous préparons votre commande. Vous recevrez un e-mail quand elle sera prête à retirer à l'atelier.</p>
             <div class="confirmation-commande__actions">
                 <twig:Adulte:Bouton :href="path('app_compte_commandes')">Mes commandes</twig:Adulte:Bouton>

@@ -6,6 +6,7 @@ use App\Entity\CarteCadeau;
 use App\Entity\Tarif;
 use App\Entity\Utilisateur;
 use App\Form\OffrirType;
+use App\Entity\Reservation;
 use App\Form\PaiementType;
 use App\Repository\TarifRepository;
 use App\Service\Notificateur;
@@ -58,11 +59,15 @@ final class OffrirController extends AbstractController
         if (!$cadeau) {
             return $this->redirectToRoute('app_offrir');
         }
-        $form = $this->createForm(PaiementType::class, null, ['libelle_conditions' => 'J\'accepte les conditions : carte valable 1 an, non remboursable']);
+        $form = $this->createForm(PaiementType::class, null, [
+            'modes' => ['Carte bancaire (simulée)' => Reservation::PAIEMENT_CARTE, 'Sur place, à l\'atelier (la carte sert une fois réglée)' => Reservation::PAIEMENT_SUR_PLACE],
+            'libelle_conditions' => 'J\'accepte les conditions : carte valable 1 an, non remboursable',
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            if (!$paiement->autoriser($form->get('numero')->getData(), $cadeau['montant'])) {
+            $surPlace = Reservation::PAIEMENT_SUR_PLACE === $form->get('mode')->getData();
+            if (!$surPlace && !$paiement->autoriser((string) $form->get('numero')->getData(), $cadeau['montant'])) {
                 $this->addFlash('error', 'Paiement refusé par la banque (simulation). Essayez une autre carte.');
             } else {
                 /** @var Utilisateur $acheteur */
@@ -73,12 +78,14 @@ final class OffrirController extends AbstractController
                     ->setMontantInitial($cadeau['montant'])->setSolde($cadeau['montant'])
                     ->setDestinataire($cadeau['destinataire'])->setMessage($cadeau['message'])
                     ->setEnvoi($cadeau['envoi'])->setEmailDestinataire($cadeau['email'])
-                    ->setAcheteur($acheteur);
+                    ->setAcheteur($acheteur)
+                    ->setARegler($surPlace);
                 $em->persist($carte);
                 $em->flush();
                 $request->getSession()->remove(self::SESSION);
 
-                if ($carte->getEmailDestinataire()) {
+                // Payée sur place : la personne ne reçoit sa carte qu'une fois le paiement fait à l'atelier.
+                if ($carte->getEmailDestinataire() && !$surPlace) {
                     $notificateur->envoyer($carte->getEmailDestinataire(), $acheteur->getPrenom().' vous offre un atelier Chou\'zy', 'carte_cadeau', ['carte' => $carte]);
                 }
                 $notificateur->envoyer($acheteur->getEmail(), 'Votre carte cadeau '.$carte->getCode(), 'carte_cadeau', ['carte' => $carte]);
