@@ -25,6 +25,9 @@ fi
 echo "== Code"
 git fetch --quiet origin main
 git merge --ff-only origin/main
+# Le jeu Shou'zy Games (Jovany) est un sous-module : public/jeux/shouzy-games. Son dépôt doit être public
+# pour que le VPS le récupère ; sinon la mise à jour continue sans le jeu.
+git submodule update --init --recursive --quiet || echo "Attention : le jeu Shou'zy Games n'a pas pu être récupéré (dépôt privé ?)."
 git log -1 --format='%h %s'
 
 echo "== Dépendances"
