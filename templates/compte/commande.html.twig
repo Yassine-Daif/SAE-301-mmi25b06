@@ -1,14 +1,83 @@
 {% extends 'layouts/compte.html.twig' %}
+{% import 'compte/_commande.html.twig' as cmd %}
 
 {% block title %}Commande {{ commande.numero }}{% endblock %}
 
 {% block compte %}
-    <twig:FilAriane :liens="{'Mes commandes': path('app_compte_commandes'), (commande.numero): null}" />
-    <h1 class="b-titre b-titre--2">Commande {{ commande.numero }}</h1>
-    <p>Passée le {{ commande.dateCommande|format_datetime(pattern: "d MMMM yyyy 'à' H'h'mm", locale: 'fr') }} · <strong>{{ commande.statutLibelle }}</strong></p>
-    <div class="recap recap--statique">
-        <dl>{% for ligne in commande.lignes %}<div><dt>{{ ligne.libelle }}{{ ligne.quantite > 1 ? ' × ' ~ ligne.quantite }}</dt><dd>{{ ligne.sousTotal|prix }}</dd></div>{% endfor %}</dl>
-        <p class="recap__total"><span>Total</span><strong>{{ commande.total|prix }}</strong></p>
-        <p>Retrait à l'atelier, 12 rue de la Pâtisserie, Troyes.</p>
+    {% set paiement = {carte: 'Carte bancaire', carte_cadeau: 'Carte cadeau', sur_place: 'Sur place'}[commande.modePaiement] ?? commande.modePaiement %}
+    {% set retrait = {
+        a_preparer: 'à partir du ' ~ commande.dateCommande.modify('+2 days')|format_date(pattern: 'd MMMM yyyy', locale: 'fr'),
+        prete: 'dès maintenant, aux horaires de l\'atelier',
+        retiree: 'commande retirée',
+    }[commande.statut] ?? null %}
+    <a class="cmd__retour" href="{{ path('app_compte_commandes') }}"><twig:Base:Icone nom="fleche-gauche" /> Retour à mes commandes</a>
+    <h1 class="b-titre b-titre--2 cmd__titre">Détail de la commande {{ commande.numero }}</h1>
+
+    <dl class="cmd__infos">
+        <div><dt><twig:Base:Icone nom="calendrier" /> Date de commande</dt><dd>{{ commande.dateCommande|format_date(pattern: 'd MMMM yyyy', locale: 'fr') }}</dd></div>
+        <div><dt><twig:Base:Icone nom="horloge" /> Statut</dt><dd>{{ cmd.statut(commande) }}</dd></div>
+        <div><dt><twig:Base:Icone nom="carte-bancaire" /> Mode de paiement</dt><dd>{{ paiement }}</dd></div>
+        <div><dt><twig:Base:Icone nom="panier" /> Total</dt><dd class="cmd__gros">{{ commande.total|prix }}</dd></div>
+    </dl>
+    {% set phrase = cmd.explication(commande)|trim %}
+    {% if phrase %}<p class="cmd__phrase">{{ phrase }}</p>{% endif %}
+
+    <div class="cmd__grille">
+        <div class="cmd__gauche">
+            <section class="cmd__carte" aria-labelledby="cmd-articles">
+                <h2 id="cmd-articles">Articles ({{ commande.nbArticles }})</h2>
+                <table class="cmd__articles">
+                    <thead><tr><th scope="col">Article</th><th scope="col">Quantité</th><th scope="col">Prix unitaire</th><th scope="col">Total</th></tr></thead>
+                    <tbody>
+                        {% for ligne in commande.lignes %}
+                            <tr>
+                                <th scope="row">
+                                    <span class="cmd__article">
+                                        {% if ligne.produit %}<img src="{{ photo(ligne.produit) }}" alt="" width="56" height="56" loading="lazy">{% endif %}
+                                        <span><strong>{{ ligne.libelle }}</strong>{% if ligne.produit and ligne.produit.categorie %}<span>{{ ligne.produit.categorie.nom }}</span>{% endif %}</span>
+                                    </span>
+                                </th>
+                                <td data-titre="Quantité">{{ ligne.quantite }}</td>
+                                <td data-titre="Prix unitaire">{{ ligne.prixUnitaire|prix }}</td>
+                                <td data-titre="Total">{{ ligne.sousTotal|prix }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="cmd__carte" id="retrait" aria-labelledby="cmd-retrait">
+                <h2 id="cmd-retrait">Livraison ou retrait</h2>
+                <ul class="cmd__retrait">
+                    <li><twig:Base:Icone nom="lieu" /> Mode choisi : retrait en atelier</li>
+                    <li><twig:Base:Icone nom="boite" /> Atelier de Troyes, 12 rue de la Pâtisserie, 10000 Troyes</li>
+                    {% if retrait %}<li><twig:Base:Icone nom="calendrier" /> {{ commande.statut == 'retiree' ? 'Statut : ' : 'Retrait possible ' }}{{ retrait }}</li>{% endif %}
+                    {% if commande.statut != 'retiree' and commande.statut != 'annulee' %}<li><twig:Base:Icone nom="horloge" /> Du mardi au samedi, de 10 h à 18 h</li>{% endif %}
+                </ul>
+            </section>
+        </div>
+
+        <aside class="cmd__carte cmd__recap" aria-labelledby="cmd-recap">
+            <h2 id="cmd-recap">Récapitulatif</h2>
+            <dl>
+                <div><dt>Sous-total</dt><dd>{{ commande.total|prix }}</dd></div>
+                <div><dt>Retrait en atelier</dt><dd>0 €</dd></div>
+                <div class="cmd__recap-total"><dt>Total</dt><dd>{{ commande.total|prix }}</dd></div>
+            </dl>
+        </aside>
+    </div>
+
+    <div class="cmd__actions">
+        <twig:Adulte:Bouton href="{{ path('app_compte_commandes') }}" variante="secondaire" icone="fleche-gauche" iconeAvant>Retour à mes commandes</twig:Adulte:Bouton>
+        {% if commande.statut != 'annulee' %}
+            <twig:Adulte:Bouton href="{{ path('app_compte_commande_justificatif', {numero: commande.numero}) }}" variante="secondaire" icone="telecharger" iconeAvant target="_blank" rel="noopener">Télécharger le justificatif</twig:Adulte:Bouton>
+        {% endif %}
+        {% if commande.statut in ['retiree', 'annulee'] %}
+            <form method="post" action="{{ path('app_compte_commande_recommander', {numero: commande.numero}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('recommander') }}">
+                <twig:Adulte:Bouton variante="secondaire" icone="recommencer" iconeAvant>Commander à nouveau</twig:Adulte:Bouton>
+            </form>
+        {% endif %}
+        <twig:Adulte:Bouton href="{{ path('app_contact') }}" variante="secondaire" icone="bulle" iconeAvant>Contacter Chou'zy</twig:Adulte:Bouton>
     </div>
 {% endblock %}

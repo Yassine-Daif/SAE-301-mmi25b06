@@ -1,0 +1,16 @@
+{# Pastille de statut d'une commande, et la phrase qui l'explique, communes à la liste et au détail. #}
+{% macro statut(commande) %}
+    {% set variante = {a_preparer: 'paye', prete: 'prete', retiree: 'retiree', annulee: 'annulee'}[commande.statut] ?? 'paye' %}
+    <span class="cmd-statut cmd-statut--{{ variante }}">
+        {% if variante == 'retiree' %}<twig:Base:Icone nom="coche" />{% elseif variante == 'annulee' %}<twig:Base:Icone nom="fermer" />{% endif %}
+        {{ commande.statutLibelle }}
+    </span>
+{% endmacro %}
+
+{% macro explication(commande) %}
+    {{ {
+        a_preparer: 'Votre commande a été payée et sera bientôt préparée.',
+        prete: 'Elle vous attend à l\'atelier, 12 rue de la Pâtisserie.',
+        annulee: 'Cette commande a été annulée.',
+    }[commande.statut] ?? '' }}
+{% endmacro %}

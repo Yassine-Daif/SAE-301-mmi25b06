@@ -371,6 +371,10 @@ class AppFixtures extends Fixture
         $this->commande('CMD-2026-0002', $this->utilisateurs['martine'], Commande::STATUT_PRETE, '-3 days', ['carnet-recettes' => 2]);
         $this->commande('CMD-2026-0003', $this->utilisateurs['lucas'], Commande::STATUT_RETIREE, '-12 days', ['tasse-pause-gouter' => 1, 'tote-bag-chouzy' => 1]);
         $this->commande('CMD-2026-0004', $this->utilisateurs['emma@exemple.fr'], Commande::STATUT_A_PREPARER, '-2 hours', ['tasse-pause-gouter' => 2]);
+        // Sophie a une commande dans chaque état, pour montrer toutes les variantes de Mes commandes.
+        $this->commande('CMD-2026-0005', $this->utilisateurs['sophie'], Commande::STATUT_PRETE, '-5 days', ['carnet-recettes' => 1, 'tote-bag-chouzy' => 2]);
+        $this->commande('CMD-2026-0006', $this->utilisateurs['sophie'], Commande::STATUT_RETIREE, '-20 days', ['tasse-pause-gouter' => 2]);
+        $this->commande('CMD-2026-0007', $this->utilisateurs['sophie'], Commande::STATUT_ANNULEE, '-2 months', ['toque-chouzy' => 1]);
 
         $carte = (new CarteCadeau())->setCode('CHZ-4F7K-2026')->setLibelle('Atelier enfant')->setMontantInitial(4800)->setSolde(4800)
             ->setDestinataire('Sacha')->setMessage('Pour mon petit chef préféré. Bisous, Mamie.')->setAcheteur($this->utilisateurs['martine']);
