@@ -36,9 +36,15 @@
             {# Une page du constructeur peut refaire cette page : ses blocs, avec le contenu d'origine là où elle le place. #}
             {% set cz_page = sans_constructeur ?? false ? null : page_du_site() %}
             {% if cz_page %}
+                {# Le contenu d'origine est rendu une seule fois : le rendre deux fois casse les formulaires et vide les messages. #}
+                {% set cz_contenu = cz_page.avec_contenu or cz_page.edition ? block('principal') : null %}
+                {% if not cz_page.avec_contenu and not cz_page.edition %}
+                    {% set messages = include('partials/_messages.html.twig') %}
+                    {% if messages|trim %}<div class="bloc bloc--serre"><div class="bloc__contenu">{{ messages }}</div></div>{% endif %}
+                {% endif %}
                 {% if cz_page.edition %}<div data-czc-zone="racine">{% endif %}
-                {{ include('constructeur/_arbre.html.twig', {noeuds: cz_page.noeuds, edition: cz_page.edition, contenu: block('principal')}) }}
-                {% if cz_page.edition %}</div>{% if not cz_page.avec_contenu %}<div hidden><div class="czc-contenu" data-czc-contenu>{{ block('principal') }}</div></div>{% endif %}{% endif %}
+                {{ include('constructeur/_arbre.html.twig', {noeuds: cz_page.noeuds, edition: cz_page.edition, contenu: cz_contenu}) }}
+                {% if cz_page.edition %}</div>{% if not cz_page.avec_contenu %}<div hidden><div class="czc-contenu" data-czc-contenu>{{ cz_contenu|raw }}</div></div>{% endif %}{% endif %}
             {% else %}
                 {% block principal %}
                     <div class="conteneur">

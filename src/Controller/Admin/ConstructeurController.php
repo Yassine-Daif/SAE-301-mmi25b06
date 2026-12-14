@@ -80,9 +80,9 @@ final class ConstructeurController extends AbstractController
             ->setTitre(trim($request->request->getString('titre')))
             ->setSlug(trim($request->request->getString('slug')))
             ->setUnivers($request->request->getString('univers', 'adultes'));
-        $erreurs = $this->validator->validate($page);
-        if (\count($erreurs) > 0) {
-            $this->addFlash('erreur', $erreurs[0]->getPropertyPath().' : '.$erreurs[0]->getMessage());
+        $erreur = $this->erreur($page);
+        if (null !== $erreur) {
+            $this->addFlash('erreur', $erreur);
 
             return $this->redirectToRoute('app_constructeur');
         }
@@ -119,8 +119,7 @@ final class ConstructeurController extends AbstractController
             ->setUnivers($request->request->getString('univers', 'adultes'))
             ->setPubliee($request->request->getBoolean('publiee'))
             ->setBlocs($this->schema->nettoyer(json_decode($request->request->getString('blocs', '[]'), true)));
-        $erreurs = $this->validator->validate($page);
-        $message = \count($erreurs) > 0 ? $erreurs[0]->getPropertyPath().' : '.$erreurs[0]->getMessage() : null;
+        $message = $this->erreur($page);
         if (null === $message) {
             $this->em->flush();
         } else {
@@ -156,6 +155,18 @@ final class ConstructeurController extends AbstractController
         $this->addFlash('succes', null !== $page->getRefait() ? 'La page du site est revenue à sa version d\'origine.' : 'Page supprimée.');
 
         return $this->redirectToRoute('app_constructeur');
+    }
+
+    /** La première erreur de la page, avec le nom du champ tel que l'éditeur l'affiche. */
+    private function erreur(Page $page): ?string
+    {
+        $erreurs = $this->validator->validate($page);
+        if (0 === \count($erreurs)) {
+            return null;
+        }
+        $champ = ['titre' => 'Titre', 'slug' => 'Adresse', 'univers' => 'Univers'][$erreurs[0]->getPropertyPath()] ?? 'Page';
+
+        return $champ.' : '.$erreurs[0]->getMessage();
     }
 
     private function verifierJeton(Request $request): void

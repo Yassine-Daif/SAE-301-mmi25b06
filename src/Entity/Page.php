@@ -7,6 +7,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /**
  * Page faite avec le constructeur : une liste ordonnée de blocs de la bibliothèque.
@@ -169,5 +170,14 @@ class Page
     public function __toString(): string
     {
         return (string) $this->titre;
+    }
+
+    /** « site-… » est l'adresse que prend une page du site refaite (ConstructeurController::site). */
+    #[Assert\Callback]
+    public function verifierAdresse(ExecutionContextInterface $contexte): void
+    {
+        if (null === $this->refait && str_starts_with($this->slug, 'site-')) {
+            $contexte->buildViolation('Les adresses qui commencent par « site- » sont réservées aux pages du site.')->atPath('slug')->addViolation();
+        }
     }
 }
