@@ -1,4 +1,4 @@
-/* bloc-portes : accueil commun (maquette 01 V1). Deux portes de même taille : enfants (citron, toque) et grands (crème, photo à tentacule). */
+/* bloc-portes : accueil commun (maquette 01 V1). Deux portes de même taille : enfants (citron, toque) et grands (crème, photo). */
 .bloc-accueil__titre { margin: 0; font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
 .bloc-accueil .b-surtitre { flex-basis: 100%; margin: 0; }
 .bloc-portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6); }
@@ -11,15 +11,12 @@
 .bloc-porte--enfants > :last-child { align-self: center; }
 .bloc-porte__toque { width: 190px; padding: 0; cursor: pointer; }
 .bloc-porte__toque img, .bloc-porte__toque svg { display: block; width: 100%; height: auto; }
-/* Photo à tentacule : au survol de la porte, la tentacule s'accroche au cadre et la photo zoome un peu. */
+/* Au survol de la porte, la photo zoome un peu. */
 .bloc-porte__cadre { position: relative; margin-bottom: var(--e-2); }
 .bloc-porte__photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-m); transition: scale var(--m-lent) var(--m-sortie); }
-.bloc-porte__tentacule { position: absolute; right: -38px; top: -22px; width: 96px; rotate: 25deg; scale: .6; opacity: 0; transform-origin: 80% 10%; transition: rotate var(--m-lent) var(--m-ressort), scale var(--m-lent) var(--m-ressort), opacity var(--m-normal); pointer-events: none; }
 .bloc-porte--grands:hover .bloc-porte__photo, .bloc-porte--grands:focus-within .bloc-porte__photo { scale: 1.03; }
-.bloc-porte--grands:hover .bloc-porte__tentacule, .bloc-porte--grands:focus-within .bloc-porte__tentacule { rotate: 0deg; scale: 1; opacity: 1; }
-@media (hover: none) { .bloc-porte__tentacule { rotate: 0deg; scale: 1; opacity: 1; } }
-@media (max-width: 760px) { .bloc-portes { grid-template-columns: 1fr; } .bloc-porte { padding: var(--e-5); } .bloc-porte__toque { width: 140px; } .bloc-porte__tentacule { right: -12px; } }
-@media (prefers-reduced-motion: reduce) { .bloc-porte__photo, .bloc-porte__tentacule { transition: none; } }
+@media (max-width: 760px) { .bloc-portes { grid-template-columns: 1fr; } .bloc-porte { padding: var(--e-5); } .bloc-porte__toque { width: 140px; } }
+@media (prefers-reduced-motion: reduce) { .bloc-porte__photo { transition: none; } }
 
 /* Profils de la famille (maquette 01 V3) : une tartelette par profil. Au survol, la croûte tourne d'un cran, la tartelette se soulève et la toque apparaît. */
 .profils-famille .b-titre { margin: var(--e-2) 0; }
