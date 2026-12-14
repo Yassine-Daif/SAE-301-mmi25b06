@@ -47,6 +47,20 @@ final class OffrirTest extends WebTestCase
         self::assertSame('Léa', $cadeau['destinataire']);
     }
 
+    public function testMontantLibreBorne(): void
+    {
+        $crawler = $this->client->request('GET', '/offrir');
+        self::assertSame('500', $crawler->filter('[name="offrir[montantLibre]"]')->attr('max'));
+        $this->client->submit($crawler->filter('#offrir')->form([
+            'offrir[tarif]' => '',
+            'offrir[montantLibre]' => 99999999,
+            'offrir[destinataire]' => 'Léa',
+            'offrir[envoi]' => 'imprimer',
+        ]));
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('.offrir__libre', 'Choisissez un montant entre 10 et 500 €.');
+    }
+
     public function testMessageTropLongEtPrenomManquant(): void
     {
         $crawler = $this->client->request('GET', '/offrir');

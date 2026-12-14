@@ -280,14 +280,6 @@
 .compte > * { min-width: 0; }
 @media (max-width: 900px) { .compte > .a-menu-compte { overflow-x: auto; } .resa__texte { min-width: 0; } .resa__statut { display: inline-block; } }
 
-/* Contact : le formulaire à gauche, les autres moyens de nous joindre à droite (une colonne sur mobile). */
-.contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--e-5); align-items: start; margin-bottom: var(--e-6); }
-.contact__infos { display: grid; gap: var(--e-4); }
-.contact__formulaire h2 { margin-bottom: var(--e-2); }
-.contact__formulaire .a-bouton { justify-self: start; }
-/* Piège à robots : hors de l'écran, pas display:none (certains robots l'ignorent alors). */
-.contact__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-@media (max-width: 800px) { .contact { grid-template-columns: 1fr; } }
 
 /* Offrir (maquette « Offrir un atelier ») : les trois étapes dans une carte à gauche, l'aperçu et le récapitulatif collants à droite. */
 .offrir { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--e-6); align-items: start; }
@@ -393,3 +385,90 @@
     .membre__colonne + .membre__colonne { padding-left: 0; border-left: 0; }
     .membre { padding: var(--e-4); }
 }
+/* Mes informations (maquette) : trois cartes (coordonnées, zone enfants, sécurité) avec pastille d'icône. */
+.compte__page > .b-message { margin-bottom: var(--e-4); }
+.infos__tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e-4); margin-bottom: var(--e-4); }
+.infos__tete h1 { margin: 0 0 var(--e-1); }
+.infos__tete p { margin: 0 0 var(--e-2); }
+.infos__date { display: inline-flex; align-items: center; gap: var(--e-2); padding: var(--e-1) var(--e-3); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font-size: var(--t-xs); font-weight: 700; }
+.infos__deco { flex: none; display: flex; align-items: flex-end; }
+.infos__deco img + img { margin-left: -18px; transform: rotate(12deg); }
+.infos { gap: var(--e-5) !important; }
+.infos__carte { display: grid; gap: var(--e-4); padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.infos__titre { display: flex; gap: var(--e-3); align-items: flex-start; }
+.infos__titre h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); margin: 0 0 var(--e-1); font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
+.infos__titre p { margin: 0; font-size: var(--t-s); }
+.infos__pastille { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid var(--cz-pate-doree); border-radius: var(--f-rayon-m); background: var(--cz-creme); --b-icone-taille: 24px; }
+.infos__grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4) var(--e-5); }
+.infos__etoile { color: #A11A1A; }
+.infos__statut { display: inline-flex; align-items: center; gap: var(--e-1); padding: 2px var(--e-3); border-radius: var(--f-rayon-rond); background: var(--cz-pate); font: 700 var(--t-xs) / 1.6 var(--t-police-texte); }
+.infos__statut::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8A5A00; }
+.infos__statut--ok { background: #DCEBD5; }
+.infos__statut--ok::before { background: #2F6B2A; }
+.infos__note { display: flex; gap: var(--e-2); align-items: center; margin: 0; padding: var(--e-3) var(--e-4); border: 1px solid #E8C56A; border-radius: var(--f-rayon-m); background: #FFF3D1; font-size: var(--t-s); }
+.infos__secret { position: relative; }
+.infos__secret input { padding-right: 52px !important; }
+.infos__oeil { position: absolute; top: 50%; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transform: translateY(-50%); }
+.infos__oeil:hover { background: var(--cz-creme); }
+.infos__oeil:focus-visible { outline: 3px solid var(--cz-citron); }
+.infos__oeil [hidden] { display: none; }
+.infos__facultatif { margin-left: var(--e-2); padding: 1px var(--e-2); border-radius: var(--f-rayon-rond); background: var(--cz-pate); font-size: var(--t-xs); font-weight: 600; }
+.infos__securite { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--e-5); }
+.infos__securite-champs { display: grid; gap: var(--e-4); }
+.infos__force { display: flex; align-items: center; gap: var(--e-3); margin-top: var(--e-2); }
+.infos__force[hidden] { display: none; }
+.infos__jauge { flex: 1; height: 8px; border-radius: 4px; background: var(--cz-creme); overflow: hidden; }
+.infos__jauge span { display: block; height: 100%; border-radius: 4px; background: #A11A1A; transition: width .2s, background-color .2s; }
+.infos__force[data-niveau="2"] .infos__jauge span { background: var(--cz-pate-doree); }
+.infos__force[data-niveau="3"] .infos__jauge span, .infos__force[data-niveau="4"] .infos__jauge span { background: #2F6B2A; }
+.infos__niveau { padding: 1px var(--e-3); border-radius: var(--f-rayon-rond); background: var(--cz-pate); font-size: var(--t-xs); font-weight: 700; }
+.infos__different { display: flex; align-items: center; gap: var(--e-1); margin: var(--e-1) 0 0; color: #A11A1A; font-size: var(--t-s); font-weight: 600; }
+.infos__different[hidden] { display: none; }
+.infos__regles { align-self: start; padding-left: var(--e-4); border-left: 1px solid var(--cz-pate); font-size: var(--t-s); }
+.infos__regles p { margin: 0 0 var(--e-2); font-weight: 700; }
+.formulaire-cz .infos__regles ul { display: grid; gap: var(--e-2); margin: 0; padding: 0; list-style: none; color: inherit; font-weight: 400; }
+.infos__regles li { display: flex; align-items: center; gap: var(--e-2); }
+.infos__regles li::before { content: ""; flex: none; width: 16px; height: 16px; border: 2px solid var(--cz-texte-doux); border-radius: 50%; }
+.infos__regles li.est-ok::before { border-color: #2F6B2A; background: #2F6B2A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.infos__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+@media (max-width: 700px) { .infos__grille, .infos__securite { grid-template-columns: minmax(0, 1fr); } .infos__regles { padding-left: 0; border-left: 0; } .infos__deco { display: none; } }
+/* Contact (maquette « Contact et accès ») : le formulaire à gauche, téléphone, adresse et accès à droite, l'aide rapide en bas. */
+.contact { display: grid; gap: var(--e-5); padding-block: var(--e-5) var(--e-7); }
+.contact__tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e-5); }
+.contact__tete h1 { margin-bottom: var(--e-2); }
+.contact__tete p { margin: 0 0 var(--e-3); }
+.contact__badge { display: inline-flex; align-items: center; gap: var(--e-2); padding: var(--e-2) var(--e-4); border-radius: var(--f-rayon-rond); background: var(--cz-pate); font-size: var(--t-s); font-weight: 700; }
+.contact__deco { flex: none; display: grid; place-items: center; width: 150px; aspect-ratio: 1; border-radius: 50%; background: var(--cz-pate); }
+.contact__deco img { width: 70%; height: auto; }
+.contact__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-5); align-items: start; }
+.contact__formulaire, .contact__carte, .contact__aide { border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre); }
+.contact__formulaire { padding: var(--e-5); }
+.contact__titre-carte { display: flex; gap: var(--e-3); align-items: center; margin-bottom: var(--e-4); }
+.contact__titre-carte h2 { margin: 0; }
+.contact__titre-carte p { margin: 0; font-size: var(--t-s); }
+.contact__pastille { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--cz-pate); --b-icone-taille: 26px; }
+.contact__pastille--grande { width: 60px; height: 60px; --b-icone-taille: 32px; }
+.contact__form { gap: var(--e-4); }
+.contact__champ label span { color: var(--cz-chocolat-lait); }
+.contact__compteur { margin: var(--e-1) 0 0; color: var(--r-texte-doux); font-size: var(--t-xs); }
+/* Plus précis que « .formulaire-cz div:has(> input[type=checkbox]) », qui met la case à droite. */
+.contact .contact__form div.contact__consentement { display: flex; flex-direction: row; justify-content: flex-start; gap: var(--e-3); align-items: flex-start; font-size: var(--t-s); }
+.contact a:not(.a-bouton) { color: inherit; font-weight: 700; }
+.contact__consentement input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--cz-chocolat-noir); }
+.contact__consentement label { display: inline !important; margin: 0 !important; font-weight: 400 !important; }
+.contact__form .a-bouton { justify-self: stretch; }
+.contact__delai { display: flex; justify-content: center; align-items: center; gap: var(--e-2); margin: 0; color: var(--r-texte-doux); font-size: var(--t-xs); }
+.contact__infos { display: grid; gap: var(--e-4); }
+.contact__carte { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-4); padding: var(--e-5); }
+.contact__carte h2 { margin: 0 0 var(--e-2); }
+.contact__carte p { margin: 0 0 var(--e-2); }
+.contact__carte .a-bouton { margin-top: var(--e-2); }
+.contact__tel { font-weight: 700; font-size: var(--t-l); }
+.contact__illustration { position: absolute; right: var(--e-5); top: 50%; width: 64px; height: auto; transform: translateY(-50%) rotate(-8deg); }
+.contact__carte:has(.contact__illustration) > div { padding-right: 76px; }
+.contact__aide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4); padding: var(--e-4) var(--e-5); background: var(--cz-pate); }
+.contact__aide h2 { margin: 0; }
+.contact__aide-liens { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-left: auto; }
+/* Piège à robots : hors de l'écran, pas display:none (certains robots l'ignorent alors). */
+.contact__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 900px) { .contact__grille { grid-template-columns: minmax(0, 1fr); } .contact__deco { display: none; } .contact__aide-liens { margin-left: 0; } }
