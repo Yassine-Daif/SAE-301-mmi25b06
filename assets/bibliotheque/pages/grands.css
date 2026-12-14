@@ -189,11 +189,6 @@
 .choix-pilule:has(input:checked) { background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
 .choix-pilule:has(input:focus-visible) { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
 
-/* Offrir : formulaire à gauche, aperçu collant à droite. */
-.offrir { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: var(--e-7); align-items: start; }
-.offrir .b-chapeau { margin-bottom: var(--e-5); }
-.offrir__apercu { position: sticky; top: var(--e-5); display: grid; gap: var(--e-3); padding: var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-pate); box-shadow: var(--f-ombre-forte); }
-.offrir__apercu > p { margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
 
 /* Carte cadeau à imprimer. */
 .carte-imprimable { display: grid; justify-items: center; gap: var(--e-5); }
@@ -205,9 +200,6 @@
 .carte-imprimable__aide { color: var(--r-texte-doux); font-size: var(--t-s); }
 .carte-imprimable__actions { display: flex; gap: var(--e-3); }
 @media print { .a-entete, .a-pied, .carte-imprimable__actions, .bloc-vague { display: none !important; } .carte-imprimable__carte { box-shadow: none; } }
-@media (max-width: 900px) { .offrir { grid-template-columns: 1fr; } .offrir__apercu { position: static; } }
-/* Le champ « montant libre » n'apparaît que si ce choix est coché. */
-.offrir form:not(:has(.choix-pilule input[value=""]:checked)) .offrir__libre { display: none; }
 
 /* Espace parent : menu à gauche, cartes blanches à contour épais. */
 .compte { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--e-6); align-items: start; }
@@ -296,3 +288,61 @@
 /* Piège à robots : hors de l'écran, pas display:none (certains robots l'ignorent alors). */
 .contact__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 800px) { .contact { grid-template-columns: 1fr; } }
+
+/* Offrir (maquette « Offrir un atelier ») : les trois étapes dans une carte à gauche, l'aperçu et le récapitulatif collants à droite. */
+.offrir { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--e-6); align-items: start; }
+.offrir__formulaire { display: grid; gap: var(--e-6); padding: var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre-forte); }
+.offrir__etapes { display: flex; align-items: center; justify-content: center; gap: var(--e-3); margin: calc(-1 * var(--e-3)) 0 0; padding: var(--e-2) var(--e-4); list-style: none; border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); }
+.offrir__etapes li { display: flex; align-items: center; gap: var(--e-3); }
+.offrir__etapes li + li::before { content: ""; width: clamp(24px, 6vw, 72px); height: 2px; background: var(--cz-pate-doree); }
+.offrir__etapes a { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 44px; color: inherit; font-weight: 700; font-size: var(--t-s); text-decoration: none; }
+.offrir__numero { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme); }
+.offrir__etapes a.est-faite .offrir__numero { background: var(--cz-pate-doree); }
+.offrir__etapes a[aria-current] .offrir__numero { background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
+.offrir__section { display: grid; gap: var(--e-3); margin: 0; padding: 0 0 var(--e-6); border: 0; border-bottom: 2px solid var(--cz-pate); scroll-margin-top: var(--e-6); }
+.offrir__section:last-of-type { padding-bottom: 0; border-bottom: 0; }
+.offrir__section legend { float: left; width: 100%; margin: 0; padding: 0; font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
+.offrir__aide { clear: both; margin: 0; color: var(--r-texte-doux); }
+.offrir__tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); }
+.offrir__tuile { position: relative; display: grid !important; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: var(--e-3); min-height: 72px; margin: 0 !important; padding: var(--e-3) var(--e-4); border: 2px solid var(--cz-pate); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); font-weight: 400 !important; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.offrir__tuile:hover { border-color: var(--cz-chocolat-noir); }
+.offrir__tuile input { position: absolute; opacity: 0; pointer-events: none; }
+.offrir__tuile:has(input:focus-visible) { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
+.offrir__tuile:has(input:checked) { border-color: var(--cz-chocolat-noir); background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
+.offrir__icone { --b-icone-taille: 32px; }
+.offrir__texte { display: grid; gap: 2px; }
+.offrir__texte strong { font-size: var(--t-m); line-height: 1.2; }
+.offrir__texte small { color: inherit; font-size: var(--t-xs); line-height: 1.3; }
+.offrir__prix { font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); white-space: nowrap; }
+.offrir__coche { --b-icone-taille: 16px; position: absolute; top: -8px; right: -8px; display: none; padding: 3px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); box-sizing: content-box; }
+.offrir__tuile:has(input:checked) .offrir__coche { display: block; }
+.offrir__tuile:has(input[value=""]) { grid-column: 1; }
+.offrir__tuiles--envoi .offrir__tuile { min-height: 84px; }
+.offrir__compteur { margin: var(--e-1) 0 0; color: var(--r-texte-doux); font-size: var(--t-xs); text-align: right; }
+.offrir__garanties { margin: 0; color: var(--r-texte-doux); font-size: var(--t-xs); }
+/* Le champ « montant libre » n'apparaît que si ce choix est coché. */
+.offrir__formulaire:not(:has(.offrir__tuile input[value=""]:checked)) .offrir__libre { display: none; }
+
+.offrir__cote { position: sticky; top: var(--e-5); display: grid; gap: var(--e-4); }
+.offrir__surtitre { margin: 0 0 calc(-1 * var(--e-2)); font-size: var(--t-s); }
+.offrir-carte { position: relative; display: grid; gap: var(--e-1); padding: var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-creme); box-shadow: var(--f-ombre); overflow: hidden; }
+.offrir-carte p { position: relative; z-index: 1; margin: 0; max-width: 58%; }
+.offrir-carte__haut { display: flex; justify-content: space-between; align-items: baseline; }
+.offrir-carte__haut strong { font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); }
+.offrir-carte__haut span { font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.offrir-carte__sous { font-size: var(--t-xs); }
+.offrir-carte__montant { margin: var(--e-2) 0 !important; font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
+.offrir-carte__pour { font-weight: 700; }
+.offrir-carte__message { min-height: 2.6em; font-size: var(--t-s); font-style: italic; overflow-wrap: anywhere; }
+.offrir-carte__mascotte { position: absolute; right: 8px; top: 44px; width: 38%; height: auto; }
+.offrir-carte__pied { max-width: none !important; margin-top: var(--e-2) !important; font-size: var(--t-xs); }
+.offrir__selection { display: grid; gap: var(--e-3); padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre); }
+.offrir__selection h2 { margin: 0; }
+.offrir__selection dl { display: grid; margin: 0; }
+.offrir__selection dl > div { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--e-3); align-items: center; padding: var(--e-3) 0; border-bottom: 1px solid var(--cz-pate); }
+.offrir__selection dl > div > .b-icone { grid-row: span 2; --b-icone-taille: 24px; }
+.offrir__selection dt { font-size: var(--t-xs); }
+.offrir__selection dd { display: flex; justify-content: space-between; gap: var(--e-2); margin: 0; font-weight: 700; }
+.offrir__selection-prix { white-space: nowrap; }
+@media (max-width: 1000px) { .offrir { grid-template-columns: minmax(0, 1fr); } .offrir__cote { position: static; } }
+@media (max-width: 560px) { .offrir__tuiles { grid-template-columns: 1fr; } .offrir__formulaire { padding: var(--e-4); } .offrir__etapes { flex-wrap: wrap; gap: 0 var(--e-3); border-radius: var(--f-rayon-m); } .offrir__etapes li + li::before { display: none; } }

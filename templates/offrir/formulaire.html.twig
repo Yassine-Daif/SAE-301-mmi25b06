@@ -4,50 +4,118 @@
 
 {% block title %}Offrir un atelier{% endblock %}
 
-{% macro tuiles(champ) %}
-    <fieldset class="choix-pilules">
-        <legend>{{ champ.vars.label }}</legend>
-        {{ form_errors(champ) }}
-        <div>
-            {# Le choix vide (« Montant libre ») passe en dernier, comme sur la maquette. #}
-            {% for choix in champ|filter(c => c.vars.value != '')|merge(champ|filter(c => c.vars.value == '')) %}
-                <label class="choix-pilule">{{ form_widget(choix) }} {{ choix.vars.label }}</label>
-            {% endfor %}
-        </div>
-    </fieldset>
-{% endmacro %}
-
 {% block contenu %}
+    {# Icône et phrase courte de chaque formule, par code de tarif. Une formule ajoutée plus tard prend son critère et l'icône cadeau. #}
+    {% set formules = {
+        enfant: ['cupcake', 'Un atelier adapté aux enfants de 6 à 11 ans.'],
+        duo_4_5: ['toque', 'Un moment complice parent-enfant (4-5 ans).'],
+        duo_parent_enfant: ['personnes', 'Un atelier gourmand à deux, parent et enfant.'],
+        famille: ['personnes', 'Un atelier à vivre en famille.'],
+        adulte: ['toque', 'Un atelier pour les passionnés.'],
+        soiree_expert: ['toque', 'Un atelier technique pour aller plus loin.'],
+        express: ['chronometre', 'Un format court et gourmand.'],
+        confort: ['fauteuil', 'Un atelier en petit comité, tout en douceur.'],
+        grand_parent_enfant: ['lunettes', 'Un atelier intergénérationnel à partager.'],
+        stage: ['calendrier', 'Un atelier sur plusieurs jours, pendant les vacances.'],
+    } %}
+    {% set envois = {email: ['enveloppe', 'Envoi immédiat après le paiement.'], imprimer: ['imprimante', 'Téléchargez et imprimez votre carte cadeau.']} %}
+    {% set choisi = form.tarif.vars.data %}
+    {% set libre = form.montantLibre.vars.value %}
+    {% set montant = choisi ? (choisi.prix / 100)|number_format(0, ',', ' ') ~ ' €' : (libre ? libre ~ ' €' : '– – €') %}
+    {% set prenom = form.destinataire.vars.value %}
+
     <twig:Bloc:Vague haut="fond" bas="burly" />
     <div class="bloc bloc--burly">
         <div class="bloc__contenu">
-            {# Maquette « Offrir un atelier V1 » : le formulaire à gauche, l'aperçu de la carte à droite, mis à jour pendant la saisie. #}
+            {# Maquette « Offrir un atelier » : les trois étapes à gauche, l'aperçu de la carte et le récapitulatif à droite, mis à jour pendant la saisie. #}
+            <h1 class="b-titre b-titre--1">Offrir un atelier</h1>
+            <p class="b-chapeau">La personne choisira elle-même son jour. Valable 1 an.</p>
             <div class="offrir" data-controller="apercu-cadeau">
-                <div>
-                    <h1 class="b-titre b-titre--1">Offrir un atelier</h1>
-                    <p class="b-chapeau">La personne choisira elle-même son jour. Valable 1 an.</p>
-                    {{ form_start(form, {attr: {class: 'formulaire-cz', novalidate: 'novalidate', 'data-action': 'input->apercu-cadeau#maj change->apercu-cadeau#maj'}}) }}
-                        {{ form_errors(form) }}
-                        {{ _self.tuiles(form.tarif) }}
-                        <div class="offrir__libre">{{ form_row(form.montantLibre) }}</div>
-                        <fieldset>
-                            <legend>{{ form.message.vars.label }}</legend>
-                            {{ form_row(form.destinataire) }}
-                            {{ form_row(form.message, {label: 'Message', attr: {placeholder: 'Pour mon petit chef préféré. Bisous, Mamie.'}}) }}
-                        </fieldset>
-                        {{ _self.tuiles(form.envoi) }}
-                        {# Champ à tentacule (labo vol. 3 de Lilian) : la tentacule Crochet sort pendant la saisie et salue quand l'adresse est valide. #}
-                        <div class="champ-tentacule" data-controller="champ-tentacule" data-action="input->champ-tentacule#verifier focusin->champ-tentacule#verifier focusout->champ-tentacule#verifier">
-                            <span class="champ-tentacule__clip" aria-hidden="true"><img src="{{ asset('images/cz/t-crochet.svg') }}" alt="" width="58" height="120"></span>
-                            {{ form_row(form.emailDestinataire) }}
+                {{ form_start(form, {attr: {id: 'offrir', class: 'offrir__formulaire formulaire-cz', novalidate: 'novalidate', 'data-action': 'input->apercu-cadeau#maj change->apercu-cadeau#maj'}}) }}
+                    <ol class="offrir__etapes" aria-label="Étapes">
+                        {% for n, nom in {1: 'Atelier', 2: 'Personnalisation', 3: 'Envoi'} %}
+                            <li><a href="#etape-{{ n }}" data-apercu-cadeau-target="etape"><span class="offrir__numero">{{ n }}</span> {{ nom }}</a></li>
+                        {% endfor %}
+                    </ol>
+                    {{ form_errors(form) }}
+
+                    <fieldset class="offrir__section" id="etape-1">
+                        <legend class="b-titre b-titre--2">1. Choisissez l'atelier à offrir</legend>
+                        <p class="offrir__aide">Sélectionnez la formule qui correspond le mieux à la personne à qui vous souhaitez faire plaisir.</p>
+                        {{ form_errors(form.tarif) }}
+                        <div class="offrir__tuiles">
+                            {# Le choix vide (« Montant libre ») passe en dernier, comme sur la maquette. #}
+                            {% for choix in form.tarif|filter(c => c.vars.value != '')|merge(form.tarif|filter(c => c.vars.value == '')) %}
+                                {% set tarif = form.tarif.vars.choices[choix.vars.name].data ?? null %}
+                                {% set f = tarif ? formules[tarif.code] ?? ['cadeau', tarif.critere] : ['cadeau', 'Laissez la personne choisir son atelier.'] %}
+                                {% set prix = tarif ? (tarif.prix / 100)|number_format(0, ',', ' ') ~ ' €' : '' %}
+                                <label class="offrir__tuile">
+                                    {{ form_widget(choix, {attr: {'data-prix': prix, 'data-libelle': tarif ? tarif.libelle : 'Montant libre'}}) }}
+                                    <twig:Base:Icone :nom="f[0]" class="b-icone offrir__icone" />
+                                    <span class="offrir__texte"><strong>{{ tarif ? tarif.libelle : 'Montant libre' }}</strong><small>{{ f[1] }}</small></span>
+                                    {% if prix %}<span class="offrir__prix">{{ prix }}</span>{% endif %}
+                                    <twig:Base:Icone nom="coche" class="b-icone offrir__coche" />
+                                </label>
+                            {% endfor %}
                         </div>
-                        <twig:Adulte:Bouton icone="fleche-droite">Continuer vers le paiement</twig:Adulte:Bouton>
-                    {{ form_end(form) }}
-                </div>
-                <aside class="offrir__apercu" aria-label="Aperçu de la carte">
-                    <p>Aperçu</p>
-                    <div data-apercu-cadeau-target="carte"><twig:Adulte:CarteCadeau :centimes="4800" :pour="form.destinataire.vars.value ?: 'Sacha'" ton="creme" /></div>
-                    <p>Un atelier de pâtisserie chez Chou'zy, valable un an. Le code arrive après le paiement.</p>
+                        <div class="offrir__libre">{{ form_row(form.montantLibre) }}</div>
+                    </fieldset>
+
+                    <fieldset class="offrir__section" id="etape-2">
+                        <legend class="b-titre b-titre--2">2. Personnalisez votre cadeau</legend>
+                        <p class="offrir__aide">Ajoutez un prénom et un message personnalisé.</p>
+                        {{ form_row(form.destinataire, {attr: {placeholder: 'Prénom du bénéficiaire', autocomplete: 'off'}}) }}
+                        <div>
+                            {{ form_row(form.message, {attr: {placeholder: 'Écrivez votre message…', 'aria-describedby': 'offrir-compteur'}}) }}
+                            <p class="offrir__compteur" id="offrir-compteur"><span data-apercu-cadeau-target="compteur">{{ form.message.vars.value|length }}</span>/160 caractères</p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="offrir__section" id="etape-3">
+                        <legend class="b-titre b-titre--2">3. Choisissez le mode d'envoi</legend>
+                        <p class="offrir__aide">Envoyez la carte par e-mail ou imprimez-la.</p>
+                        {{ form_errors(form.envoi) }}
+                        <div class="offrir__tuiles offrir__tuiles--envoi">
+                            {% for choix in form.envoi %}
+                                {% set e = envois[choix.vars.value] %}
+                                <label class="offrir__tuile">
+                                    {{ form_widget(choix, {attr: {'data-libelle': choix.vars.label}}) }}
+                                    <twig:Base:Icone :nom="e[0]" class="b-icone offrir__icone" />
+                                    <span class="offrir__texte"><strong>{{ choix.vars.label }}</strong><small>{{ e[1] }}</small></span>
+                                    <twig:Base:Icone nom="coche" class="b-icone offrir__coche" />
+                                </label>
+                            {% endfor %}
+                        </div>
+                        {# Champ à tentacule (labo vol. 3 de Lilian) : la tentacule Crochet sort pendant la saisie et salue quand l'adresse est valide. #}
+                        <div class="champ-tentacule offrir__email" data-controller="champ-tentacule" data-action="input->champ-tentacule#verifier focusin->champ-tentacule#verifier focusout->champ-tentacule#verifier">
+                            <span class="champ-tentacule__clip" aria-hidden="true"><img src="{{ asset('images/cz/t-crochet.svg') }}" alt="" width="58" height="120"></span>
+                            {{ form_row(form.emailDestinataire, {attr: {placeholder: 'E-mail du bénéficiaire'}}) }}
+                        </div>
+                    </fieldset>
+                    <p class="offrir__garanties">Paiement sécurisé · Envoi immédiat</p>
+                {{ form_end(form) }}
+
+                <aside class="offrir__cote" aria-label="Aperçu et récapitulatif">
+                    <p class="offrir__surtitre">Aperçu</p>
+                    <div class="offrir-carte" aria-hidden="true">
+                        <div class="offrir-carte__haut"><strong>Chou'zy</strong><span>Carte cadeau</span></div>
+                        <p class="offrir-carte__sous">Un atelier gourmand à partager</p>
+                        <p class="offrir-carte__montant" data-apercu-cadeau-target="montant">{{ montant }}</p>
+                        <p class="offrir-carte__pour">Pour <span data-apercu-cadeau-target="prenom">{{ prenom ?: 'Sacha' }}</span></p>
+                        <p class="offrir-carte__message" data-apercu-cadeau-target="message">{{ form.message.vars.value ?: 'Pour mon petit chef préféré. Bisous, Mamie.' }}</p>
+                        <img class="offrir-carte__mascotte" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="120" height="120">
+                        <p class="offrir-carte__pied">Valable 1 an chez Chou'zy. <strong>Le code arrive après le paiement.</strong></p>
+                    </div>
+
+                    <section class="offrir__selection" aria-labelledby="offrir-selection">
+                        <h2 class="b-titre b-titre--3" id="offrir-selection">Votre sélection</h2>
+                        <dl>
+                            <div><twig:Base:Icone nom="toque" /><dt>Atelier</dt><dd><span data-apercu-cadeau-target="libelle">{{ choisi ? choisi.libelle : 'Montant libre' }}</span> <span class="offrir__selection-prix" data-apercu-cadeau-target="prix">{{ montant }}</span></dd></div>
+                            <div><twig:Base:Icone nom="utilisateur" /><dt>Bénéficiaire</dt><dd data-apercu-cadeau-target="beneficiaire">{{ prenom ?: '–' }}</dd></div>
+                            <div><twig:Base:Icone nom="enveloppe" /><dt>Mode d'envoi</dt><dd data-apercu-cadeau-target="envoi">{{ form.envoi.vars.value == 'imprimer' ? 'À imprimer' : 'Par e-mail' }}</dd></div>
+                        </dl>
+                        <twig:Adulte:Bouton icone="fleche-droite" plein form="offrir">Continuer vers le paiement</twig:Adulte:Bouton>
+                    </section>
                 </aside>
             </div>
         </div>
