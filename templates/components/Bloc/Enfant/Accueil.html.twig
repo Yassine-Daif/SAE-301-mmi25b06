@@ -1,0 +1,12 @@
+{# <twig:Bloc:Enfant:Accueil titre="Salut, petit chef !" texte="…" :bouton="{texte: 'On cuisine !', href: '…'}" /> #}
+{% props titre = 'Salut, petit chef !', texte = 'Aujourd\'hui, on prépare quoi ?', bouton = null %}
+<section class="bloc bloc--burly" data-univers="enfants">
+    <div class="bloc__contenu bloc-e-accueil">
+        <img class="bloc-e-accueil__mascotte" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="160" height="160">
+        <div class="bloc-e-accueil__texte">
+            <h1 class="b-titre b-titre--1">{{ titre }}</h1>
+            <twig:Enfant:Bulle :mascotte="false">{{ texte }}</twig:Enfant:Bulle>
+            {% if bouton %}<twig:Enfant:Bouton :href="bouton.href" icone="fleche-droite">{{ bouton.texte }}</twig:Enfant:Bouton>{% endif %}
+        </div>
+    </div>
+</section>

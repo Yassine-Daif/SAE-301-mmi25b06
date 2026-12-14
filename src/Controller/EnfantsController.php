@@ -45,7 +45,13 @@ final class EnfantsController extends AbstractController
             }
         }
         if (!$this->zone->isActive()) {
-            return $this->render('enfants/choisir.html.twig', ['enfants' => $this->profilsEnfants()]);
+            // On ne demande que le prénom, et seulement s'il y a plusieurs enfants. Le mode « À deux » est celui
+            // par défaut ; l'interrupteur de l'en-tête le change à tout moment.
+            $enfants = $this->profilsEnfants();
+            if (\count($enfants) > 1) {
+                return $this->render('enfants/choisir.html.twig', ['enfants' => $enfants]);
+            }
+            $this->zone->entrer($enfants ? reset($enfants) : null, ZoneEnfants::MODE_DUO);
         }
         $request->getSession()->set(AccueilController::SESSION_PORTE, 'enfants');
 

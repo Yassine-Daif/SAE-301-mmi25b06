@@ -1,0 +1,23 @@
+{# <twig:Bloc:Enfant:CarteEtoiles :gagnees="3" :objectif="4" />
+   Une étoile citron par atelier ; à l'objectif, la carte reçoit le tampon « Diplôme de petit chef ».
+   Repris de la pièce « Étoiles de progression » du labo vol. 3 de Lilian : les étoiles gagnées se remplissent une à une quand la carte arrive à l'écran. #}
+{% props gagnees = 0, objectif = 4, titre = 'Ma carte d\'étoiles' %}
+{% set etoile = 'M27 3L33.8 17.4L49.5 19.3L38 30.1L41 45.6L27 38L13 45.6L16 30.1L4.5 19.3L20.2 17.4Z' %}
+<section class="bloc bloc--serre" data-univers="enfants">
+    <div class="bloc__contenu">
+        <div class="bloc-e-etoiles" data-controller="etoiles">
+            <twig:Base:Titre niveau="2">{{ titre }}</twig:Base:Titre>
+            <ol class="bloc-e-etoiles__cases" aria-label="{{ gagnees }} étoile{{ gagnees > 1 ? 's' }} sur {{ objectif }}">
+                {% for i in 1..objectif %}
+                    <li class="{{ i <= gagnees ? 'est-gagnee' }}" data-etoiles-target="etoile">
+                        <svg viewBox="0 0 54 54" aria-hidden="true"><path d="{{ etoile }}" class="ombre" transform="translate(3 3)"/><path d="{{ etoile }}" class="vide"/><path d="{{ etoile }}" class="pleine"/></svg>
+                    </li>
+                {% endfor %}
+            </ol>
+            <p class="b-paragraphe">{% if gagnees >= objectif %}Bravo, ton diplôme de petit chef est prêt !{% elseif gagnees == 0 %}Aucun atelier pour l'instant. Ta première étoile t'attend !{% else %}Encore {{ objectif - gagnees }} atelier{{ objectif - gagnees > 1 ? 's' }} avant le diplôme !{% endif %}</p>
+            {% if gagnees >= objectif %}
+                <div class="bloc-e-etoiles__diplome" data-etoiles-target="diplome"><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="40" height="33"><strong>Diplôme de petit chef</strong></div>
+            {% endif %}
+        </div>
+    </div>
+</section>

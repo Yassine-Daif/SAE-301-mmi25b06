@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/** Rayon de la boutique (ustensiles, kits, livres…). */
+/** Rayon de la boutique (tenue de chef, cuisine, carnets…). */
 #[ORM\Entity(repositoryClass: CategorieRepository::class)]
 #[UniqueEntity(fields: ['slug'])]
 class Categorie

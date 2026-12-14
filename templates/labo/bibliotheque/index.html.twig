@@ -1,0 +1,69 @@
+{#
+    Bibliothèque de composants Chou'zy (labo, dev seulement).
+    Chaque fiche montre le composant dans un cadre isolé : on choisit la largeur et l'univers en haut.
+#}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Bibliothèque · Labo Chou'zy</title>
+    <link rel="icon" href="{{ asset('images/chouzy/favicon.svg') }}">
+    {{ importmap('bibliotheque') }}
+    <link rel="stylesheet" href="{{ asset('styles/labo-bibliotheque.css') }}">
+</head>
+<body data-univers="adultes" class="lb" data-controller="labo-bibliotheque">
+    <header class="lb-entete">
+        <twig:Base:Logo taille="petit" :href="path('app_labo')" />
+        <span class="lb-entete__titre">Bibliothèque</span>
+        <div class="lb-outils" role="group" aria-label="Réglages de l'aperçu">
+            <div class="lb-segment" role="radiogroup" aria-label="Largeur">
+                {% for largeur, libelle in {375: 'Téléphone', 768: 'Tablette', 1200: 'Bureau'} %}
+                    <button type="button" role="radio" aria-checked="{{ largeur == 1200 ? 'true' : 'false' }}" data-action="labo-bibliotheque#largeur" data-largeur="{{ largeur }}">{{ libelle }} <small>{{ largeur }}</small></button>
+                {% endfor %}
+            </div>
+            <div class="lb-segment" role="radiogroup" aria-label="Univers">
+                <button type="button" role="radio" aria-checked="true" data-action="labo-bibliotheque#univers" data-choix-univers="adultes">Adultes</button>
+                <button type="button" role="radio" aria-checked="false" data-action="labo-bibliotheque#univers" data-choix-univers="enfants">Enfants</button>
+            </div>
+        </div>
+        <a class="lb-entete__retour" href="{{ path('app_constructeur') }}">Constructeur de pages</a>
+        <a class="lb-entete__retour" href="{{ path('app_labo') }}">Retour au labo</a>
+    </header>
+
+    <div class="lb-corps">
+        <nav class="lb-sommaire" aria-label="Composants">
+            {% for niveau, composants in niveaux %}
+                <h2>{{ nomsNiveaux[niveau] }}</h2>
+                <ul>
+                    {% for c in composants %}
+                        <li><a href="#{{ c.code }}"{{ c.code in selection.choisis ? ' class="est-choisi"' }} data-lien-code="{{ c.code }}"><span>{{ c.nom }}</span><span class="lb-statut lb-statut--{{ c.statut }}" title="{{ statuts[c.statut] }}"></span></a></li>
+                    {% endfor %}
+                </ul>
+            {% endfor %}
+        </nav>
+
+        <form class="lb-fiches" method="post" action="{{ path('app_labo_bibliotheque_selection') }}" data-action="change->labo-bibliotheque#compter input->labo-bibliotheque#modifie submit->labo-bibliotheque#enregistre">
+            <input type="hidden" name="_token" value="{{ csrf_token('selection') }}">
+            <div class="lb-selection" role="region" aria-label="Ma sélection">
+                {% for m in app.flashes('succes') %}<span class="lb-selection__ok">{{ m }}</span>{% endfor %}
+                <span><strong data-labo-bibliotheque-target="compteur">{{ selection.choisis|length }}</strong> composant(s) choisi(s){% if selection.enregistreeLe is defined %} · dernier enregistrement le {{ selection.enregistreeLe|date('d/m à H:i') }}{% endif %}</span>
+                <span class="lb-selection__modifie" data-labo-bibliotheque-target="modifie" hidden>Modifications non enregistrées</span>
+                <button type="submit" class="lb-selection__bouton">Enregistrer ma sélection</button>
+            </div>
+            <section class="lb-intro">
+                <h1>Bibliothèque de composants</h1>
+                <p>Chaque composant n'utilise que les tokens de la DA. Les éléments de base suivent l'univers choisi en haut ; les composants adultes et enfants restent dans leur univers.
+                        Cochez « Je l'utilise » sur chaque composant que vous voulez dans les pages, ajoutez une remarque si besoin, puis enregistrez : la sélection sert à faire la V1 des pages.</p>
+            </section>
+            {% for niveau, composants in niveaux %}
+                <h2 class="lb-niveau">{{ nomsNiveaux[niveau] }}</h2>
+                {% for c in composants %}
+                    {{ include('labo/bibliotheque/_fiche.html.twig') }}
+                {% endfor %}
+            {% endfor %}
+        </form>
+    </div>
+</body>
+</html>

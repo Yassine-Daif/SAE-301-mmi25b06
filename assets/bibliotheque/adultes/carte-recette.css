@@ -1,0 +1,14 @@
+/* a-carte-recette : photo en tête, infos pratiques en ligne. Plus éditoriale que la carte atelier, sans prix ni places. */
+.a-carte-recette { position: relative; display: grid; gap: var(--e-3); }
+.a-carte-recette__photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface-alt); }
+.a-carte-recette__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--m-lent) var(--m-sortie); }
+.a-carte-recette:hover .a-carte-recette__photo img { transform: scale(calc(1 + .06 * var(--m-amplitude))); }
+.a-carte-recette__sucre { position: absolute; right: var(--e-3); bottom: var(--e-3); }
+.a-carte-recette__titre { margin: 0; font: var(--t-graisse-titre) var(--t-xl) / var(--t-interligne-titre) var(--t-police-titre); text-wrap: balance; }
+.a-carte-recette__titre a { color: inherit; text-decoration: none; background: linear-gradient(currentColor 0 0) 0 100% / 0 2px no-repeat; transition: background-size var(--m-normal) var(--m-sortie); }
+.a-carte-recette__titre a::after { content: ""; position: absolute; inset: 0; }
+.a-carte-recette:hover .a-carte-recette__titre a { background-size: 100% 2px; }
+.a-carte-recette:has(a:focus-visible) { outline: 3px solid var(--r-focus); outline-offset: 6px; border-radius: var(--f-rayon-l); }
+.a-carte-recette__titre a:focus-visible { outline: none; }
+.a-carte-recette__infos { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); margin: 0; padding: 0; list-style: none; font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-carte-recette__infos li { display: inline-flex; align-items: center; gap: var(--e-1); }

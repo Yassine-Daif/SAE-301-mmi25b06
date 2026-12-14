@@ -3,8 +3,8 @@
 {% block title %}Mes informations{% endblock %}
 
 {% block compte %}
-    <h1>Mes informations</h1>
-    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+    <h1 class="b-titre b-titre--2">Mes informations</h1>
+    {{ form_start(form, {attr: {class: 'formulaire-cz compte__carte', novalidate: 'novalidate'}}) }}
         <fieldset>
             <legend>Coordonnées</legend>
             {{ form_row(form.prenom) }}
@@ -23,6 +23,6 @@
             {{ form_row(form.nouveauMotDePasse.second) }}
         </fieldset>
         {{ form_row(form.motDePasseActuel) }}
-        <button type="submit" class="bouton-large">Enregistrer</button>
+        <twig:Adulte:Bouton>Enregistrer</twig:Adulte:Bouton>
     {{ form_end(form) }}
 {% endblock %}

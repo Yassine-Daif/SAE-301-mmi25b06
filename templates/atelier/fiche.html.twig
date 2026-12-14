@@ -1,83 +1,93 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Fiche d'un atelier (maquette « Fiche d'un atelier V1 »). À gauche, tout ce qui rassure : photo, repères,
+    déroulé, allergènes, animateur. À droite, le panneau de réservation reste visible au défilement.
+    Un créneau complet propose la liste d'attente au lieu d'un bouton grisé.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}{{ activite.titre }}{% endblock %}
 {% block description %}{{ activite.accroche }}{% endblock %}
 
 {% block contenu %}
-    <twig:FilAriane :liens="{'Ateliers': path('app_ateliers'), (activite.publicLibelle): path('app_ateliers', {public: activite.public}), (activite.titre): null}" />
-
-    <div class="deux-colonnes">
-        {# À gauche : tout ce qui rassure. #}
-        <article class="pile">
-            <img class="vignette" src="{{ photo(activite) }}" alt="" width="1200" height="900">
-            <h1>{{ activite.titre }}</h1>
-            <ul class="ligne liste-simple" aria-label="En bref">
-                <li class="etiquette">{{ activite.publicLibelle }}</li>
-                <li class="etiquette">{{ activite.dureeMinutes|duree }}</li>
-                <li class="etiquette">Niveau {{ activite.niveauLibelle|lower }}</li>
-                {% if activite.bio %}<li class="etiquette">Ingrédients bio et locaux</li>{% endif %}
-                {% if activite.sucreEnMoins %}<li class="etiquette">{{ activite.sucreEnMoins }} % de sucre en moins</li>{% endif %}
-            </ul>
-            <p>{{ activite.description }}</p>
-            {% if activite.aEmporter %}<p><strong>Vous repartez avec :</strong> {{ activite.aEmporter }}.</p>{% endif %}
-
-            {% if activite.deroule %}<h2>Le déroulé</h2><p>{{ activite.deroule }}</p>{% endif %}
-            {% if activite.allergenes %}<h2>Allergènes</h2><p>{{ activite.allergenes }}</p>{% endif %}
-            {% if activite.animateur %}<h2>L'animateur</h2><p>{{ activite.animateur }}</p>{% endif %}
-            {% if activite.infoParents %}<h2>Faut-il rester ?</h2><p>{{ activite.infoParents }}</p>{% endif %}
-
-            <h2>Conditions</h2>
-            <ul>
-                {% if activite.ageMin %}<li>À partir de {{ activite.ageMin }} ans{{ activite.ageMax ? ' et jusqu\'à ' ~ activite.ageMax ~ ' ans' }}.</li>{% endif %}
-                {% if activite.accompagnementObligatoire %}<li>Un adulte doit accompagner l'enfant.</li>{% endif %}
-                <li>Annulation gratuite jusqu'à 48 h avant (le délai exact est indiqué pour chaque créneau). Après, report possible une fois.</li>
-                <li>Quand un créneau est complet, la liste d'attente vous prévient si une place se libère.</li>
-            </ul>
-            {% if activite.recette %}
-                <p><a href="{{ path('app_recette', {slug: activite.recette.slug}) }}">Voir la recette : {{ activite.recette.titre }}</a></p>
-            {% endif %}
-        </article>
-
-        {# À droite : le panneau de réservation, visible au défilement. #}
-        <aside class="panneau colonne-collante pile" aria-labelledby="titre-reserver">
-            <h2 id="titre-reserver">Prix</h2>
-            <ul class="liste-simple">
-                {% for tarif in activite.tarifsActifs %}
-                    <li><span class="prix">{{ tarif.prix|prix }}</span> · {{ tarif.libelle }}<br><span class="texte-doux">{{ tarif.critere }}</span></li>
-                {% endfor %}
-            </ul>
-            {% if fratrie and activite.tarifsActifs|filter(t => t.nbEnfants > 0)|length %}
-                <p>{{ fratrie.libelle }} : <strong>{{ fratrie.valeurLibelle }}</strong>, appliqué automatiquement.</p>
-            {% endif %}
-
-            <h2>Choisissez un créneau</h2>
-            {% if creneaux is empty %}
-                <p>Pas de date pour l'instant. Revenez bientôt ou appelez-nous au 03 25 00 00 00.</p>
-            {% else %}
-                <ul class="liste-simple">
-                    {% for creneau in creneaux %}
-                        {% if loop.index == 5 %}</ul><details class="plus-de-dates"><summary class="pastille">Voir {{ creneaux|length - 4 }} autre{{ creneaux|length > 5 ? 's' }} date{{ creneaux|length > 5 ? 's' }}</summary><ul class="liste-simple">{% endif %}
-                        <li class="pile">
-                            <div class="ligne-entre">
-                                <strong>{{ creneau.debut|format_datetime(pattern: "EEE d MMM · H'h'mm", locale: 'fr')|capitalize }} à {{ creneau.fin|format_datetime(pattern: "H'h'mm", locale: 'fr') }}</strong>
-                                <twig:Places :creneau="creneau" />
-                            </div>
-                            {% if not creneau.reservable %}
-                                <span class="texte-doux">Réservations closes.</span>
-                            {% elseif creneau.complet %}
-                                {% if creneau.listeAttenteOuverte %}
-                                    <a class="bouton bouton-secondaire bouton-large" href="{{ path('app_reservation_participants', {id: creneau.id}) }}">Rejoindre la liste d'attente</a>
-                                {% else %}
-                                    <span class="texte-doux">Liste d'attente pleine.</span>
-                                {% endif %}
-                            {% else %}
-                                <a class="bouton bouton-large" href="{{ path('app_reservation_participants', {id: creneau.id}) }}">Réserver ce créneau</a>
-                            {% endif %}
-                        </li>
+    <section class="bloc bloc--serre">
+        <div class="bloc__contenu">
+            <nav class="page-ariane" aria-label="Fil d'Ariane"><ol>
+                <li><a href="{{ path('app_ateliers') }}">Ateliers</a></li>
+                <li><a href="{{ path('app_ateliers', {public: activite.public}) }}">{{ activite.publicLibelle }}</a></li>
+                <li aria-current="page">{{ activite.titre }}</li>
+            </ol></nav>
+            <div class="page-fiche">
+                <article class="page-fiche__infos">
+                    <img class="page-fiche__photo" src="{{ photo(activite) }}" alt="" width="1200" height="700" fetchpriority="high">
+                    <h1 class="b-titre b-titre--1">{{ activite.titre }}</h1>
+                    <p class="page-fiche__reperes">
+                        <twig:Adulte:Etiquette ton="accent">{{ activite.publicLibelle }}</twig:Adulte:Etiquette>
+                        <twig:Adulte:Etiquette icone="horloge">{{ activite.dureeMinutes|duree }}</twig:Adulte:Etiquette>
+                        <twig:Adulte:Etiquette>Niveau {{ activite.niveauLibelle|lower }}</twig:Adulte:Etiquette>
+                        {% if activite.bio %}<twig:Adulte:Etiquette ton="bio">Ingrédients bio et locaux</twig:Adulte:Etiquette>{% endif %}
+                        {% if activite.sucreEnMoins %}<twig:Adulte:Etiquette ton="sucre">{{ activite.sucreEnMoins }} % de sucre en moins</twig:Adulte:Etiquette>{% endif %}
+                    </p>
+                    <p class="b-chapeau">{{ activite.description }}</p>
+                    {% if activite.aEmporter %}<p class="b-paragraphe"><strong>Vous repartez avec :</strong> {{ activite.aEmporter }}.</p>{% endif %}
+                    {% for point in [
+                        {titre: 'Le déroulé', texte: activite.deroule, icone: 'horloge'},
+                        {titre: 'Allergènes', texte: activite.allergenes, icone: 'info'},
+                        {titre: 'L\'animateur', texte: activite.animateur, icone: 'utilisateur'},
+                        {titre: 'Faut-il rester ?', texte: activite.infoParents, icone: 'personnes'},
+                    ]|filter(p => p.texte) %}
+                        <section class="page-fiche__point">
+                            <span class="page-fiche__icone"><twig:Base:Icone :nom="point.icone" /></span>
+                            <div><h2>{{ point.titre }}</h2><p>{{ point.texte }}</p></div>
+                        </section>
                     {% endfor %}
-                </ul>
-                {% if creneaux|length > 4 %}</details>{% endif %}
-            {% endif %}
-        </aside>
-    </div>
+                    <section class="page-fiche__point">
+                        <span class="page-fiche__icone"><twig:Base:Icone nom="coche" /></span>
+                        <div><h2>Conditions</h2>
+                            <ul>
+                                {% if activite.ageMin %}<li>À partir de {{ activite.ageMin }} ans{{ activite.ageMax ? ' et jusqu\'à ' ~ activite.ageMax ~ ' ans' }}.</li>{% endif %}
+                                {% if activite.accompagnementObligatoire %}<li>Un adulte doit accompagner l'enfant.</li>{% endif %}
+                                <li>Quand un créneau est complet, la liste d'attente vous prévient si une place se libère.</li>
+                            </ul>
+                        </div>
+                    </section>
+                    {% if activite.recette %}<twig:Base:Lien :href="path('app_recette', {slug: activite.recette.slug})" fleche>Voir la recette : {{ activite.recette.titre }}</twig:Base:Lien>{% endif %}
+                </article>
+
+                <aside class="page-fiche__panneau" aria-labelledby="titre-reserver">
+                    {% for tarif in activite.tarifsActifs %}
+                        <p class="page-fiche__prix"><twig:Adulte:Prix :centimes="tarif.prix" :grand="loop.first" /> <span>{{ tarif.libelle }}</span>{% if tarif.critere %}<br><small>{{ tarif.critere }}</small>{% endif %}</p>
+                    {% endfor %}
+                    {% if fratrie and activite.tarifsActifs|filter(t => t.nbEnfants > 0)|length %}
+                        <p class="page-fiche__note">{{ fratrie.libelle }} : <strong>{{ fratrie.valeurLibelle }}</strong>, appliqué automatiquement.</p>
+                    {% endif %}
+                    <h2 id="titre-reserver" class="b-titre b-titre--4">Choisissez un créneau</h2>
+                    {% if creneaux is empty %}
+                        <p>Pas de date pour l'instant. Revenez bientôt ou appelez-nous au 03 25 00 00 00.</p>
+                    {% else %}
+                        <ul class="page-creneaux">
+                            {% for creneau in creneaux|slice(0, 4) %}
+                                <li class="page-creneau{{ creneau.complet ? ' page-creneau--complet' }}">
+                                    <strong>{{ creneau.debut|format_datetime(pattern: "EEE d MMM · H'h'mm", locale: 'fr')|capitalize }} à {{ creneau.fin|format_datetime(pattern: "H'h'mm", locale: 'fr') }}</strong>
+                                    <twig:Adulte:Places :restantes="creneau.placesRestantes" :total="creneau.capacite" :attente="creneau.complet" />
+                                    {% if not creneau.reservable %}
+                                        <span class="page-fiche__note">Réservations closes.</span>
+                                    {% elseif creneau.complet %}
+                                        {% if creneau.listeAttenteOuverte %}
+                                            <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: creneau.id})" variante="secondaire" petit>Rejoindre la liste d'attente</twig:Adulte:Bouton>
+                                        {% else %}
+                                            <span class="page-fiche__note">Liste d'attente pleine.</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: creneau.id})" icone="fleche-droite" plein>Réserver ce créneau</twig:Adulte:Bouton>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        {% if creneaux|length > 4 %}<twig:Base:Lien :href="path('app_creneaux', {public: activite.public})" fleche>Voir toutes les dates</twig:Base:Lien>{% endif %}
+                    {% endif %}
+                    <p class="page-fiche__rassure"><twig:Base:Icone nom="coche" /> Annulation gratuite jusqu'à 48 h avant. Report possible une fois.</p>
+                </aside>
+            </div>
+        </div>
+    </section>
 {% endblock %}

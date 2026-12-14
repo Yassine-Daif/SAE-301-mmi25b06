@@ -1,34 +1,30 @@
-{% extends 'layouts/grands.html.twig' %}
+{% extends 'security/_gabarit_acces.html.twig' %}
 
 {% block title %}Connexion{% endblock %}
-{% block description %}Connectez-vous à votre espace famille Chou'zy pour réserver et suivre les étoiles des enfants.{% endblock %}
+{% block description %}Connectez-vous à votre espace famille Chou'zy pour réserver et suivre les badges des enfants.{% endblock %}
 
-{% block contenu %}
-    <div class="deux-colonnes">
-        <section class="formulaire">
-            <h1>Connexion</h1>
-            {% if erreur %}
-                <div class="message message-error" role="alert">{{ erreur.messageKey|trans(erreur.messageData, 'security') }}</div>
-            {% endif %}
-            <form method="post" action="{{ path('app_connexion') }}" class="pile">
-                <div class="champ">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" value="{{ dernier_email }}" autocomplete="email" required autofocus>
-                </div>
-                <div class="champ">
-                    <label for="motDePasse">Mot de passe</label>
-                    <input type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" required>
-                </div>
-                <label class="choix"><input type="checkbox" name="_remember_me"> Rester connecté sur cet appareil</label>
-                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-                {% if app.request.query.get('retour') %}<input type="hidden" name="_target_path" value="{{ app.request.query.get('retour') }}">{% endif %}
-                <button type="submit" class="bouton-large">Se connecter</button>
-            </form>
-        </section>
-        <aside class="panneau pile">
-            <h2>Pas encore de compte ?</h2>
-            <p>Un seul compte pour toute la famille : vous réservez pour vos enfants, ils retrouvent leurs badges.</p>
-            <a class="bouton bouton-secondaire bouton-large" href="{{ path('app_inscription') }}">Créer un compte</a>
-        </aside>
+{% block acces %}
+    <h1 class="b-titre b-titre--1">Connexion</h1>
+    {% if erreur %}<twig:Base:Message type="erreur" class="message-error">{{ erreur.messageKey|trans(erreur.messageData, 'security') }}</twig:Base:Message>{% endif %}
+    <form method="post" action="{{ path('app_connexion') }}" class="formulaire-cz">
+        <div>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" value="{{ dernier_email }}" autocomplete="email" required autofocus>
+        </div>
+        <div data-controller="mot-de-passe" class="acces__mdp">
+            <label for="motDePasse">Mot de passe</label>
+            <input type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" required data-mot-de-passe-target="champ">
+            <button type="button" class="lien" data-action="mot-de-passe#basculer" data-mot-de-passe-target="bouton" aria-controls="motDePasse" aria-pressed="false">Afficher</button>
+        </div>
+        <div><input type="checkbox" id="rester" name="_remember_me"><label for="rester">Rester connecté sur cet appareil</label></div>
+        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        {% if app.request.query.get('retour') %}<input type="hidden" name="_target_path" value="{{ app.request.query.get('retour') }}">{% endif %}
+        <twig:Adulte:Bouton plein>Se connecter</twig:Adulte:Bouton>
+    </form>
+    <div class="acces__autre">
+        <h2>Pas encore de compte ?</h2>
+        <p>Un compte famille garde les badges de vos enfants et toutes vos réservations au même endroit.</p>
+        <twig:Adulte:Bouton :href="path('app_inscription')" variante="secondaire" plein>Créer un compte famille</twig:Adulte:Bouton>
+        <twig:Adulte:Bouton :href="path('app_ateliers')" variante="discret" plein>Continuer sans compte</twig:Adulte:Bouton>
     </div>
 {% endblock %}

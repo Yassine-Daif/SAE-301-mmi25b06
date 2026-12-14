@@ -1,0 +1,8 @@
+{# <twig:Bloc:Adulte:Faq titre="Questions fréquentes" :questions="[…]" tentacule /> #}
+{% props titre = 'Questions fréquentes', questions = [], fond = null, niveau = 2 %}
+<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu">
+        <div class="bloc__entete"><twig:Base:Titre :niveau="niveau">{{ titre }}</twig:Base:Titre></div>
+        <twig:Adulte:Faq :questions="questions" />
+    </div>
+</section>

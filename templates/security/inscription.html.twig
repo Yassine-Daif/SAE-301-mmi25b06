@@ -1,20 +1,20 @@
-{% extends 'layouts/grands.html.twig' %}
+{% extends 'security/_gabarit_acces.html.twig' %}
 
+{% set photo_acces = 'ph-famille' %}
 {% block title %}Créer un compte{% endblock %}
 {% block description %}Créez un compte famille Chou'zy : réservations, profils des enfants et badges gardés.{% endblock %}
 
-{% block contenu %}
-    <h1>Créer un compte</h1>
+{% block acces %}
+    <h1 class="b-titre b-titre--1">Créer un compte famille</h1>
     <p>Vous ajouterez ensuite les membres de votre famille (enfants, grands-parents).</p>
-    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
-        {{ form_row(form.prenom) }}
-        {{ form_row(form.nom) }}
+    {{ form_start(form, {attr: {class: 'formulaire-cz', novalidate: 'novalidate'}}) }}
+        <div class="acces__deux">{{ form_row(form.prenom) }}{{ form_row(form.nom) }}</div>
         {{ form_row(form.email) }}
         {{ form_row(form.telephone) }}
         {{ form_row(form.motDePasse.first) }}
         {{ form_row(form.motDePasse.second) }}
         {{ form_row(form.modeConfort) }}
-        <button type="submit" class="bouton-large">Créer mon compte</button>
+        <twig:Adulte:Bouton plein>Créer mon compte</twig:Adulte:Bouton>
     {{ form_end(form) }}
-    <p>Déjà un compte ? <a href="{{ path('app_connexion') }}">Se connecter</a></p>
+    <p class="acces__autre">Déjà un compte ? <a href="{{ path('app_connexion') }}">Se connecter</a></p>
 {% endblock %}

@@ -1,0 +1,21 @@
+{#
+    <twig:Enfant:CodeParent :action="path('app_enfants_quitter')" erreur="Ce n'est pas le bon code." />
+    Envoie le formulaire dès que 4 chiffres sont tapés (champ « code », jeton CSRF « quitter »).
+#}
+{% props action = '', erreur = null, envoyer = true %}
+<form class="e-code{{ erreur ? ' e-code--erreur' }}" method="post" action="{{ action }}" data-controller="code-parent" data-code-parent-envoyer-value="{{ envoyer ? 'true' : 'false' }}">
+    <h2 class="e-code__titre"><twig:Base:Icone nom="utilisateur" />Code des parents</h2>
+    <p class="e-code__aide">Un grand tape le code pour sortir.</p>
+    <div class="e-code__pastilles" aria-hidden="true">{% for i in 1..4 %}<span data-code-parent-target="pastille"></span>{% endfor %}</div>
+    <input type="hidden" name="code" data-code-parent-target="champ">
+    <input type="hidden" name="_token" value="{{ csrf_token('quitter') }}">
+    <p class="e-code__erreur" role="alert">{{ erreur }}</p>
+    <div class="e-code__touches">
+        {% for n in [1, 2, 3, 4, 5, 6, 7, 8, 9] %}<button type="button" class="e-code__touche" data-action="code-parent#taper" data-chiffre="{{ n }}">{{ n }}</button>{% endfor %}
+        <button type="button" class="e-code__touche e-code__touche--zero" data-action="code-parent#taper" data-chiffre="0">0</button>
+        <button type="button" class="e-code__touche e-code__touche--effacer" data-action="code-parent#effacer" aria-label="Effacer le dernier chiffre">Effacer</button>
+    </div>
+    {# Le formulaire part tout seul au 4e chiffre ; le bouton sert au clavier et sans JavaScript. #}
+    <button type="submit" class="e-code__valider">Valider</button>
+    <p class="b-cache" aria-live="polite" data-code-parent-target="annonce"></p>
+</form>

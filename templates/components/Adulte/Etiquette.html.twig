@@ -1,0 +1,3 @@
+{# <twig:Adulte:Etiquette ton="neutre|accent|sucre|bio|fort" icone="horloge">1 h 30</twig:Adulte:Etiquette> #}
+{% props ton = 'neutre', icone = null %}
+<span {{ attributes.defaults({class: 'a-etiquette' ~ (ton != 'neutre' ? ' a-etiquette--' ~ ton)}) }}>{% if icone %}<twig:Base:Icone :nom="icone" />{% endif %}{% block content %}{% endblock %}</span>

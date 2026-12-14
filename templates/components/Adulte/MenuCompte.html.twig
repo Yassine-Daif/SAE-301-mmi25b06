@@ -1,0 +1,17 @@
+{# <twig:Adulte:MenuCompte courante="app_compte_reservations" :demandes="2" /> : menu de l'espace parent, liens vers les vraies routes. #}
+{% props courante = null, demandes = 0 %}
+{% set liens = {
+    app_compte: ['Ma famille', 'personnes'],
+    app_compte_reservations: ['Réservations', 'horloge'],
+    app_compte_commandes: ['Commandes', 'panier'],
+    app_compte_cartes: ['Cartes cadeaux', 'cadeau'],
+    app_compte_informations: ['Mes informations', 'utilisateur'],
+} %}
+<nav class="a-menu-compte" aria-label="Mon espace">
+    <ul>
+        {% for route, l in liens %}
+            <li><a href="{{ path(route) }}"{{ route == courante ? ' aria-current="page"' }}><twig:Base:Icone :nom="l[1]" />{{ l[0] }}{% if route == 'app_compte' and demandes %}<span class="a-menu-compte__compteur"><span class="b-cache">, demandes en attente : </span>{{ demandes }}</span>{% endif %}</a></li>
+        {% endfor %}
+        <li class="a-menu-compte__sortie"><a href="{{ logout_path() }}"><twig:Base:Icone nom="fleche-droite" />Se déconnecter</a></li>
+    </ul>
+</nav>

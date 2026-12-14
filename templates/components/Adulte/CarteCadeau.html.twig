@@ -1,0 +1,8 @@
+{# <twig:Adulte:CarteCadeau :centimes="5000" pour="Mamie Jo" de="Léna et Théo" code="CZ-7K2P-91QX" ton="chocolat|creme" /> #}
+{% props centimes, pour = null, de = null, code = null, ton = 'chocolat' %}
+<div class="a-carte-cadeau{{ ton == 'creme' ? ' a-carte-cadeau--creme' }}" role="img" aria-label="Carte cadeau Chou'zy de {{ (centimes / 100)|number_format(0) }} euros{{ pour ? ' pour ' ~ pour }}">
+    <div class="a-carte-cadeau__haut"><span class="a-carte-cadeau__marque">Chou'zy</span><span class="a-carte-cadeau__type">Carte cadeau</span></div>
+    <span class="a-carte-cadeau__montant">{{ (centimes / 100)|number_format(centimes % 100 ? 2 : 0, ',', ' ') }} €</span>
+    {% if pour or de %}<span class="a-carte-cadeau__pour">{% if pour %}<strong>Pour {{ pour }}</strong>{% endif %}{% if de %}de la part de {{ de }}{% endif %}</span>{% else %}<span></span>{% endif %}
+    {% if code %}<span class="a-carte-cadeau__code">{{ code }}</span>{% endif %}
+</div>

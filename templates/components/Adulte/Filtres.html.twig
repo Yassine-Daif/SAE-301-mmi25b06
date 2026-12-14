@@ -1,0 +1,25 @@
+{#
+    <twig:Adulte:Filtres action="/ateliers" :groupes="[{nom: 'public', legende: 'Pour qui', choix: {duo: 'Duo 4-5 ans', enfant: '6-11 ans'}}]" :actifs="{public: ['duo']}" />
+    Formulaire GET. Les puces sont des cases à cocher : plusieurs choix par groupe.
+#}
+{% props action = '', groupes = [], actifs = {}, titre = 'Filtrer' %}
+{% set nombre = 0 %}{% for g in groupes %}{% set nombre = nombre + (actifs[g.nom] ?? [])|length %}{% endfor %}
+<details class="a-filtres" open data-controller="replie">
+    <summary><span>{{ titre }}</span>{% if nombre %}<span class="a-filtres__nombre">{{ nombre }} actif{{ nombre > 1 ? 's' }}</span>{% endif %}<twig:Base:Icone nom="chevron-bas" /></summary>
+    <form class="a-filtres__corps" method="get" action="{{ action }}">
+        {% for g in groupes %}
+            <fieldset>
+                <legend>{{ g.legende }}</legend>
+                <div class="a-filtres__puces">
+                    {% for valeur, libelle in g.choix %}
+                        <label class="a-filtres__puce"><input type="checkbox" name="{{ g.nom }}[]" value="{{ valeur }}"{{ valeur in (actifs[g.nom] ?? []) ? ' checked' }}><span>{{ libelle }}</span></label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        {% endfor %}
+        <div class="a-filtres__actions">
+            <twig:Adulte:Bouton petit>Voir les résultats</twig:Adulte:Bouton>
+            {% if nombre %}<twig:Adulte:Bouton :href="action ?: '?'" variante="discret" petit>Tout effacer</twig:Adulte:Bouton>{% endif %}
+        </div>
+    </form>
+</details>

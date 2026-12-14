@@ -1,0 +1,9 @@
+/* bloc-a-bandeau-photo : photo d'un côté, texte et bouton de l'autre ; « inverse » échange les côtés. */
+.bloc-bandeau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-7); align-items: center; }
+.bloc-bandeau--inverse .bloc-bandeau__media { order: 2; }
+.bloc-bandeau__media > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); }
+.bloc-bandeau__texte .a-bouton { margin-top: var(--e-3); }
+@media (max-width: 760px) { .bloc-bandeau { grid-template-columns: 1fr; } .bloc-bandeau--inverse .bloc-bandeau__media { order: 0; } }
+
+.bloc-bandeau__media--cadre { max-width: 380px; justify-self: center; }
+.bloc-bandeau__etiquettes { display: flex; flex-wrap: wrap; gap: var(--e-2); }

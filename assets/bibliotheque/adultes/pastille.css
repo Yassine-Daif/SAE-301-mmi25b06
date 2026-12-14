@@ -1,0 +1,29 @@
+/* a-pastille : petit bouton rond de l'en-tête (Aa, panier), avec compteur. */
+.a-pastille {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: calc(var(--f-cible) - 4px);
+    padding: 0 var(--e-4);
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-rond);
+    background: transparent;
+    color: var(--r-texte);
+    font: 500 var(--t-s) / 1 var(--t-police-texte);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--m-rapide);
+}
+.a-pastille:hover { background: var(--r-surface); }
+.a-pastille[aria-pressed="true"] { background: var(--r-surface-forte); color: var(--r-texte-sur-fort); }
+.a-pastille__aa { font: var(--t-graisse-titre) var(--t-m) / 1 var(--t-police-titre); }
+.a-pastille__compteur {
+    display: inline-grid; place-items: center;
+    min-width: 1.6em; height: 1.6em; padding: 0 .35em;
+    border-radius: var(--f-rayon-rond);
+    background: var(--r-action); color: var(--r-action-texte);
+    font-size: var(--t-xs); font-weight: 700;
+}
+.a-pastille__compteur:empty, .a-pastille__compteur[data-valeur="0"] { background: transparent; color: var(--r-texte-doux); border: 1.5px solid currentColor; }
+@media (max-width: 760px) { .a-pastille--compacte .a-pastille__libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .a-pastille--compacte { padding: 0 var(--e-3); } }

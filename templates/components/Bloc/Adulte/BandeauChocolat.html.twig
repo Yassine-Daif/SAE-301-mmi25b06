@@ -1,0 +1,12 @@
+{# <twig:Bloc:Adulte:BandeauChocolat titre="…" texte="…" :bouton="{…}" cadeau :montant="5000" />  Visuel : la carte cadeau, ou une photo ronde. #}
+{% props titre, surtitre = null, texte = null, bouton = null, cadeau = false, montant = 5000, photo = null, etoiles = null %}
+<section class="bloc bloc-chocolat" data-univers="adultes">
+    <div class="bloc__contenu bloc-chocolat__grille">
+        <div>
+            <twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre>
+            {% if texte %}<p class="b-chapeau">{{ texte }}</p>{% endif %}
+            {% if bouton %}<twig:Adulte:Bouton :href="bouton.href" variante="secondaire" icone="{{ etoiles ? 'etoile' : 'cadeau' }}" iconeAvant>{{ bouton.texte }}</twig:Adulte:Bouton>{% endif %}
+        </div>
+        <div class="bloc-chocolat__visuel">{% if etoiles %}<div class="bloc-chocolat__etoiles"><span class="bloc-chocolat__etoiles-titre">{{ etoiles.titre }}</span><span class="bloc-chocolat__etoiles-ligne" role="img" aria-label="{{ etoiles.gagnees }} étoiles sur {{ etoiles.sur }}">{% for i in 1..etoiles.sur %}<span class="{{ i <= etoiles.gagnees ? 'est-gagnee' }}">★</span>{% endfor %}</span><span>{{ etoiles.texte }}</span></div>{% elseif cadeau %}<twig:Adulte:CarteCadeau :centimes="montant" ton="creme" pour="vous" />{% elseif photo %}<img src="{{ photo }}" alt="" width="420" height="420" loading="lazy">{% endif %}</div>
+    </div>
+</section>

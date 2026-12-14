@@ -1,0 +1,7 @@
+<div class="fiche-variante"><span class="fiche-legende">Toutes les icônes (24 px)</span>
+    <div class="fiche-grille" style="grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); --b-icone-taille: 28px">
+        {% for nom in ['panier', 'menu', 'fermer', 'fleche-droite', 'fleche-gauche', 'chevron-bas', 'horloge', 'calendrier', 'personnes', 'utilisateur', 'coche', 'info', 'alerte', 'erreur', 'recherche', 'plus', 'moins', 'ecouter', 'etoile', 'lieu', 'telephone', 'cadeau', 'fouet'] %}
+            <div style="display: grid; justify-items: center; gap: 8px; padding: 12px; border-radius: 12px; background: var(--r-surface)"><twig:Base:Icone :nom="nom" /><code style="font-size: 12px">{{ nom }}</code></div>
+        {% endfor %}
+    </div>
+</div>

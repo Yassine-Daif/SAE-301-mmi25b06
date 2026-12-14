@@ -1,0 +1,18 @@
+{#
+    <twig:Adulte:Galerie :photos="photos_produit(produit)" nom="Tasse « Ma pause goûter »" />
+    Une grande image et, s'il y en a plusieurs, une rangée de vignettes : un clic sur une vignette change la grande image.
+    Sans JavaScript, chaque vignette est un lien vers l'image en grand.
+#}
+{% props photos, nom %}
+<div {{ attributes.defaults({class: 'a-galerie'}) }} data-controller="galerie">
+    <img class="a-galerie__grande" src="{{ photos|first }}" alt="{{ nom }}" width="1200" height="900" data-galerie-target="grande">
+    {% if photos|length > 1 %}
+        <ul class="a-galerie__vignettes" role="list">
+            {% for url in photos %}
+                <li><a href="{{ url }}" class="a-galerie__vignette" data-action="galerie#choisir" data-galerie-target="vignette"{% if loop.first %} aria-current="true"{% endif %}>
+                    <img src="{{ url }}" alt="Vue {{ loop.index }} sur {{ loop.length }}" width="120" height="90" loading="lazy">
+                </a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>

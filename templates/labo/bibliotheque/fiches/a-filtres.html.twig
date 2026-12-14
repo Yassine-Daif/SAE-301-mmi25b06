@@ -1,0 +1,7 @@
+<div style="max-width: 360px">
+    <twig:Adulte:Filtres :groupes="[
+        {nom: 'public', legende: 'Pour qui', choix: {duo: 'Duo 4-5 ans', enfant: '6-11 ans', famille: 'En famille', adulte: 'Adultes'}},
+        {nom: 'jour', legende: 'Quand', choix: {mercredi: 'Mercredi', samedi: 'Samedi', soir: 'Soir en semaine', vacances: 'Vacances'}},
+        {nom: 'niveau', legende: 'Niveau', choix: {debutant: 'Débutant', intermediaire: 'Intermédiaire', confirme: 'Confirmé'}}
+    ]" :actifs="{public: ['adulte'], jour: ['samedi']}" />
+</div>

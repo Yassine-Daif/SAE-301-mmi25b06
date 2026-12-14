@@ -1,0 +1,19 @@
+{#
+    <twig:Enfant:CarteDefi titre="…" consigne="…" image="…" recompense="Badge « Chef des fruits »" :jours="4" reussi>
+        <twig:block name="action">bouton</twig:block>
+    </twig:Enfant:CarteDefi>
+#}
+{% props titre, consigne, image = null, recompense = null, jours = null, reussi = false %}
+<article class="e-defi{{ reussi ? ' e-defi--reussi' }}">
+    <span class="e-defi__bandeau">{{ reussi ? 'Défi réussi !' : 'Défi de la semaine' }}</span>
+    {% if image %}<img class="e-defi__image" src="{{ image }}" alt="" width="140" height="140">{% endif %}
+    <div>
+        <h2 class="e-defi__titre">{{ titre }}</h2>
+        <p class="e-defi__consigne">{{ consigne }}</p>
+        <div class="e-defi__pied">
+            {% block action %}{% endblock %}
+            {% if recompense %}<span class="e-defi__recompense"><twig:Base:Icone nom="etoile" />{{ recompense }}</span>{% endif %}
+            {% if jours is not null and not reussi %}<span class="e-defi__jours">Encore {{ jours }} jour{{ jours > 1 ? 's' }}</span>{% endif %}
+        </div>
+    </div>
+</article>

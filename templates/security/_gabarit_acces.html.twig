@@ -1,0 +1,16 @@
+{#
+    Écran d'accès (maquette 04 « Connexion ») : une photo de famille à gauche, le formulaire à droite,
+    utilisé par la connexion et la création de compte.
+#}
+{% extends 'layouts/site.html.twig' %}
+
+{% block contenu %}
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu acces">
+            <img class="acces__photo" src="{{ asset('images/cz/' ~ (photo_acces ?? 'ph-duo-maman') ~ '.jpg') }}" alt="" width="600" height="760">
+            <div class="acces__formulaire">{% block acces %}{% endblock %}</div>
+        </div>
+    </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
+{% endblock %}

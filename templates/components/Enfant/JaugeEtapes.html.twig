@@ -1,0 +1,6 @@
+{# <twig:Enfant:JaugeEtapes :courante="3" :total="6" /> #}
+{% props courante = 1, total = 1 %}
+<div class="e-jauge">
+    <span class="e-jauge__texte">Étape {{ courante }} sur {{ total }}</span>
+    <ol class="e-jauge__choux" aria-hidden="true">{% for i in 1..total %}<li class="{{ i < courante ? 'e-jauge__fait' : (i == courante ? 'e-jauge__courant' : '') }}"></li>{% endfor %}</ol>
+</div>

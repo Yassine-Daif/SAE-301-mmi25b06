@@ -1,0 +1,81 @@
+/*
+ * Bibliothèque Chou'zy : un fichier par composant. Chaque composant n'utilise que les tokens
+ * (assets/styles/tokens.css). Préfixes : b- base, a- adultes, e- enfants.
+ */
+@import url("./base/socle.css");
+@import url("./base/texte.css");
+@import url("./base/lien.css");
+@import url("./base/icone.css");
+@import url("./base/champ.css");
+@import url("./base/choix.css");
+@import url("./base/message.css");
+@import url("./base/logo.css");
+@import url("./adultes/bouton.css");
+@import url("./adultes/pastille.css");
+@import url("./adultes/etiquette.css");
+@import url("./adultes/places.css");
+@import url("./adultes/prix.css");
+@import url("./adultes/carte-atelier.css");
+@import url("./adultes/carte-produit.css");
+@import url("./adultes/carte-recette.css");
+@import url("./adultes/carte-partenaire.css");
+@import url("./adultes/ligne-creneau.css");
+@import url("./adultes/etapes-reservation.css");
+@import url("./adultes/tuile-choix.css");
+@import url("./adultes/faq.css");
+@import url("./adultes/entete.css");
+@import url("./adultes/pied.css");
+@import url("./adultes/filtres.css");
+@import url("./adultes/agenda-semaine.css");
+@import url("./adultes/participant.css");
+@import url("./adultes/recapitulatif.css");
+@import url("./adultes/tableau.css");
+@import url("./adultes/menu-compte.css");
+@import url("./adultes/profil.css");
+@import url("./adultes/demande-enfant.css");
+@import url("./adultes/carte-cadeau.css");
+@import url("./adultes/ligne-atelier.css");
+@import url("./adultes/galerie.css");
+@import url("./enfants/bouton.css");
+@import url("./enfants/onglet.css");
+@import url("./enfants/bulle.css");
+@import url("./enfants/etoiles.css");
+@import url("./enfants/cadre-photo.css");
+@import url("./enfants/carte-recette.css");
+@import url("./enfants/tuile.css");
+@import url("./enfants/ingredients.css");
+@import url("./enfants/jauge-etapes.css");
+@import url("./enfants/etape.css");
+@import url("./enfants/minuteur.css");
+@import url("./enfants/medaillon-badge.css");
+@import url("./enfants/carte-defi.css");
+@import url("./enfants/choix-fouet.css");
+@import url("./enfants/profil.css");
+@import url("./enfants/code-parent.css");
+@import url("./enfants/entete.css");
+@import url("./blocs/socle.css");
+@import url("./blocs/heros.css");
+@import url("./blocs/trois-points.css");
+@import url("./blocs/bandeau-photo.css");
+@import url("./blocs/bandeau-chocolat.css");
+@import url("./blocs/texte.css");
+@import url("./blocs/contact.css");
+@import url("./blocs/portes.css");
+@import url("./blocs/accroche.css");
+@import url("./blocs/formats.css");
+@import url("./blocs/heros-enfants.css");
+@import url("./pages/pages.css");
+@import url("./pages/heritage.css");
+@import url("./pages/enfants-pages.css");
+@import url("./pages/reservation.css");
+@import url("./pages/zone-enfants.css");
+@import url("./pages/grands.css");
+@import url("./pages/confort.css");
+@import url("./pages/catalogue.css");
+@import url("./blocs/elements-page.css");
+@import url("./blocs/enfants.css");
+
+/* Mouvement réduit : les animations en boucle des anim-* s'arrêtent sur leur état de repos. */
+@media (prefers-reduced-motion: reduce) {
+    [class*="anim-"], [class*="anim-"] *, [class*="anim-"]::before, [class*="anim-"]::after { animation: none !important; }
+}

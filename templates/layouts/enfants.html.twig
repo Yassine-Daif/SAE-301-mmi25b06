@@ -1,58 +1,8 @@
 {#
-    Layout de la ZONE ENFANTS (parcours A), pensé pour la tablette en paysage.
-    Aucun prix, aucun lien vers la boutique ni vers l'extérieur.
-    Pour sortir, « Espace parents » demande le code parent.
+    Layout de la ZONE ENFANTS pour les pages pas encore refaites : en-tête enfants de la DA (prénom, mode, étoiles),
+    pied sans prix ni boutique. Le contenu garde son balisage, habillé par heritage.css.
 #}
-{% extends 'base.html.twig' %}
+{% extends 'layouts/grands.html.twig' %}
 
-{% set route = app.request.attributes.get('_route') %}
-
+{% block univers %}enfants{% endblock %}
 {% block body_class %}zone-enfants{% endblock %}
-
-{% block entete %}
-    <header class="enfants-entete" data-controller="entete">
-        <div class="conteneur">
-            <a class="marque" href="{{ path('app_enfants') }}" aria-label="Accueil de la zone enfants">
-                {{ include('partials/_logo.html.twig') }}
-                <span><b>Chou'zy</b></span>
-            </a>
-            <nav aria-label="Zone enfants">
-                <ul>
-                    <li><a href="{{ path('app_enfants_recettes') }}" {{ route starts with 'app_enfants_recette' ? 'aria-current="page"' }}>Mes recettes</a></li>
-                    <li><a href="{{ path('app_enfants_badges') }}" {{ route == 'app_enfants_badges' ? 'aria-current="page"' }}>Mes étoiles</a></li>
-                    <li><a href="{{ path('app_enfants_defi') }}" {{ route == 'app_enfants_defi' ? 'aria-current="page"' }}>Défi</a></li>
-                    <li><a href="{{ path('app_enfants_jeux') }}" {{ route == 'app_enfants_jeux' ? 'aria-current="page"' }}>Jeux</a></li>
-                    <li><a href="{{ path('app_enfants_labo') }}" {{ route == 'app_enfants_labo' ? 'aria-current="page"' }}>Labo</a></li>
-                    <li><a href="{{ path('app_enfants_ateliers') }}" {{ route == 'app_enfants_ateliers' ? 'aria-current="page"' }}>Mes ateliers</a></li>
-                </ul>
-            </nav>
-            <div class="actions">
-                {% if mode is defined %}
-                    <form method="post" action="{{ path('app_enfants_mode') }}" class="interrupteur-mode">
-                        <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
-                        <input type="hidden" name="retour" value="{{ app.request.requestUri }}">
-                        <button type="submit" name="mode" value="duo" aria-pressed="{{ mode == 'duo' ? 'true' : 'false' }}">À deux</button>
-                        <button type="submit" name="mode" value="apprenti" aria-pressed="{{ mode == 'apprenti' ? 'true' : 'false' }}">Tout seul</button>
-                    </form>
-                {% endif %}
-                {% if profil_enfant is defined and profil_enfant %}
-                    <span class="salut">{{ profil_enfant.avatar }} Salut {{ profil_enfant.prenom }} !</span>
-                    <a class="pastille pastille-citron" href="{{ path('app_enfants_badges') }}"><span class="etoile" aria-hidden="true"></span>{{ profil_enfant.badgesObtenus|length }} étoile{{ profil_enfant.badgesObtenus|length > 1 ? 's' }}</a>
-                {% endif %}
-                <a class="pastille" href="{{ path('app_enfants_quitter') }}">Espace parents</a>
-            </div>
-        </div>
-    </header>
-{% endblock %}
-
-{% block pied %}
-    <footer class="pied">
-        {{ include('partials/_mer.html.twig') }}
-        <div class="pied-fond">
-            <div class="conteneur ligne-entre">
-                <span class="marque">{{ include('partials/_logo.html.twig', {classe: 'calme'}) }}<b>Chou'zy</b></span>
-                <a href="{{ path('app_enfants_quitter') }}">Espace parents</a>
-            </div>
-        </div>
-    </footer>
-{% endblock %}

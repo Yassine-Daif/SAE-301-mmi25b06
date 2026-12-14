@@ -1,27 +1,42 @@
-{% extends 'layouts/enfants.html.twig' %}
+{#
+    Défi de la semaine (maquette 02 V1) : une grande photo, le défi en une phrase, l'astuce, puis deux actions.
+    Sous le défi, les deux autres coins de l'onglet « Défis » : le labo du poulpe et les jeux.
+#}
+{% extends 'layouts/site.html.twig' %}
+{% block univers %}enfants{% endblock %}
 
 {% block title %}Le défi{% endblock %}
 
 {% block contenu %}
-    {% if defi %}
-        <h1>Le défi : {{ defi.titre }}</h1>
-        <div class="etape-enfant">
-            <div class="pile">
-                <p style="font-size:1.3em">{{ defi.consigne }}</p>
-                {% if defi.astuce %}<p><strong>Astuce :</strong> {{ defi.astuce }}</p>{% endif %}
-                {% if defi.recette %}<a class="bouton bouton-secondaire" href="{{ path('app_enfants_recette', {slug: defi.recette.slug}) }}">Voir la recette</a>{% endif %}
-                <p class="texte-doux">Jusqu'au {{ defi.dateFin|format_date(pattern: 'EEEE d MMMM', locale: 'fr') }}.</p>
-            </div>
-            <div class="panneau centre pile">
-                {% if defi.badge %}<p><span style="font-size:3rem" aria-hidden="true">{{ defi.badge.icone }}</span><br>À gagner : {{ defi.badge.nom }}</p>{% endif %}
-                <form method="post" action="{{ path('app_enfants_defi_reussi', {id: defi.id}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
-                    <button type="submit" class="bouton-large">J'ai réussi le défi !</button>
-                </form>
+    <div class="bloc zone-enfants" data-univers="enfants">
+        <div class="bloc__contenu">
+            {% if defi %}
+                <div class="e-defisemaine">
+                    <img class="e-defisemaine__photo" src="{{ defi.image ?: (defi.recette ? photo(defi.recette) : photo('tarte')) }}" alt="" width="600" height="700">
+                    <div>
+                        <p class="e-defisemaine__dates">Défi du {{ defi.dateDebut|format_date(pattern: 'd', locale: 'fr') }} au {{ defi.dateFin|format_date(pattern: 'd MMMM', locale: 'fr') }}</p>
+                        <h1 class="b-titre b-titre--2">{{ defi.titre }}</h1>
+                        <p class="e-defisemaine__consigne">{{ defi.consigne }}</p>
+                        {% if defi.astuce %}<p class="e-defisemaine__astuce"><twig:Base:Icone nom="etoile" /> Astuce : {{ defi.astuce }}</p>{% endif %}
+                        {% if defi.badge %}<p class="e-defisemaine__badge"><span aria-hidden="true">{{ defi.badge.icone }}</span> À gagner : le badge « {{ defi.badge.nom }} »</p>{% endif %}
+                        <div class="e-defisemaine__actions">
+                            {% if defi.recette %}<twig:Enfant:Bouton :href="path('app_enfants_recette', {slug: defi.recette.slug})" plein>Voir la recette</twig:Enfant:Bouton>{% endif %}
+                            <form method="post" action="{{ path('app_enfants_defi_reussi', {id: defi.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
+                                <twig:Enfant:Bouton ton="clair" plein>J'ai réussi le défi !</twig:Enfant:Bouton>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <h1 class="b-titre b-titre--2">Pas de défi cette semaine</h1>
+                <p class="b-chapeau">Reviens bientôt ! En attendant, essaie le labo du poulpe.</p>
+            {% endif %}
+            <h2 class="e-defisemaine__autres">Encore envie de jouer ?</h2>
+            <div class="e-defisemaine__tuiles">
+                <twig:Enfant:Tuile :href="path('app_enfants_labo')" titre="Le labo du poulpe" sousTitre="Glisse les ingrédients dans le bol" :image="asset('images/cz/p-cupcake.svg')" ton="citron" />
+                <twig:Enfant:Tuile :href="path('app_enfants_jeux')" titre="Les jeux" sousTitre="Les mini-jeux de Chou'zy" :image="asset('images/cz/p-donut.svg')" ton="pate" />
             </div>
         </div>
-    {% else %}
-        <h1>Pas de défi cette semaine</h1>
-        <p>Reviens bientôt ! En attendant, essaie une <a href="{{ path('app_enfants_recettes') }}">recette</a>.</p>
-    {% endif %}
+    </div>
 {% endblock %}

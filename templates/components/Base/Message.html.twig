@@ -1,0 +1,11 @@
+{# <twig:Base:Message type="succes|alerte|erreur|info" titre="…" fermable>Texte</twig:Base:Message> #}
+{% props type = 'info', titre = null, fermable = false %}
+{% set icones = {succes: 'coche', alerte: 'alerte', erreur: 'erreur', info: 'info'} %}
+<div {{ attributes.defaults({class: 'b-message b-message--' ~ type, role: type in ['erreur', 'alerte'] ? 'alert' : 'status'}) }}{% if fermable %} data-controller="fermer"{% endif %}>
+    <twig:Base:Icone :nom="icones[type] ?? 'info'" />
+    <div class="b-message__contenu">
+        {% if titre %}<strong class="b-message__titre">{{ titre }}</strong>{% endif %}
+        {% block content %}{% endblock %}
+    </div>
+    {% if fermable %}<button type="button" class="b-message__fermer" data-action="fermer#fermer" aria-label="Fermer le message"><twig:Base:Icone nom="fermer" /></button>{% endif %}
+</div>

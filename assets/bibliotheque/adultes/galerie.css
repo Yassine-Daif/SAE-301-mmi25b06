@@ -1,0 +1,8 @@
+/* a-galerie : vues d'un produit. La vignette choisie porte un contour chocolat épais. */
+.a-galerie { display: grid; gap: var(--e-3); }
+.a-galerie__grande { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.a-galerie__vignettes { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
+.a-galerie__vignette { display: block; width: 84px; border: 2px solid transparent; border-radius: var(--f-rayon-m); overflow: hidden; opacity: .7; transition: opacity var(--m-rapide, .15s), border-color var(--m-rapide, .15s); }
+.a-galerie__vignette img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.a-galerie__vignette:hover, .a-galerie__vignette:focus-visible { opacity: 1; }
+.a-galerie__vignette[aria-current="true"] { border: 3px solid var(--cz-chocolat-noir); opacity: 1; }

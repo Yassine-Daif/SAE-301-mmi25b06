@@ -79,7 +79,7 @@ final class ParcoursTest extends WebTestCase
         // Étape 1 : une formule enfant, un participant ajouté à la main.
         $this->client->request('GET', '/reservation/creneau/'.$creneau->getId());
         self::assertResponseIsSuccessful();
-        $this->client->submitForm('Continuer vers le récapitulatif', [
+        $this->client->submitForm('Continuer', [
             "formules[$enfant]" => 1,
             'autres[0][prenom]' => 'Mila',
             'autres[0][type]' => 'enfant',
@@ -92,10 +92,10 @@ final class ParcoursTest extends WebTestCase
         $this->client->submitForm('Appliquer', ['code' => 'coachjulie']);
         $this->client->followRedirect();
         self::assertSelectorTextContains('.message-success', 'COACHJULIE');
-        self::assertSelectorTextContains('table', '40,80 €'); // 48 € - 15 %
+        self::assertSelectorTextContains('.reservation__total', '40,80 €'); // 48 € - 15 %
 
         // Étape 3 : paiement simulé, carte refusée puis acceptée.
-        $this->client->clickLink('Continuer vers le paiement (40,80 €)');
+        $this->client->clickLink('Aller au paiement (40,80 €)');
         $champs = ['paiement[titulaire]' => 'Lucas Martin', 'paiement[expiration]' => '12/30', 'paiement[cvc]' => '123', 'paiement[conditions]' => true];
         $this->client->submitForm('Confirmer la réservation (40,80 €)', $champs + ['paiement[numero]' => '4000 0000 0000 0002']);
         self::assertSelectorTextContains('.message-error', 'refusé');
@@ -103,6 +103,7 @@ final class ParcoursTest extends WebTestCase
         self::assertResponseRedirects();
         $this->client->followRedirect();
         self::assertSelectorTextContains('.message-success', 'Réservation confirmée');
+        self::assertSelectorTextContains('h1', 'C\'est réservé !');
         self::assertEmailCount(1);
     }
 
@@ -122,7 +123,7 @@ final class ParcoursTest extends WebTestCase
 
         $this->client->request('GET', '/enfants/quitter');
         $this->client->submitForm('Valider', ['code' => '0000']);
-        self::assertSelectorTextContains('.message-error', 'pas le bon code');
+        self::assertSelectorTextContains('.e-code__erreur', 'pas le bon code');
         $this->client->submitForm('Valider', ['code' => '1234']);
         self::assertResponseRedirects('/espace');
 
@@ -140,11 +141,11 @@ final class ParcoursTest extends WebTestCase
 
         $this->entrerDansLaZone($theo->getId());
         $this->client->request('GET', '/enfants/recettes/'.$recette->getSlug().'/etape/'.$nbEtapes);
-        $this->client->submitForm('J\'ai fini ! 🎉');
+        $this->client->submitForm('J\'ai fini !');
         $this->client->followRedirect();
         self::assertSelectorTextContains('h1', 'Bravo '.$theo->getPrenom());
         if ($recette->getBadge()) {
-            self::assertSelectorTextContains('.badges', $recette->getBadge()->getNom());
+            self::assertSelectorTextContains('.e-bravo .b-chapeau', $recette->getBadge()->getNom());
         }
     }
 
@@ -170,20 +171,18 @@ final class ParcoursTest extends WebTestCase
 
     public function testEntreeEnfantsSansDemanderLAge(): void
     {
-        $crawler = $this->client->request('GET', '/enfants');
-        self::assertSelectorTextContains('.portes-fouet', 'On cuisine à deux');
-        self::assertStringNotContainsString(' ans', $crawler->filter('.portes-fouet')->text());
-
-        $this->client->submit($crawler->selectButton('On cuisine à deux')->form());
-        $this->client->followRedirect();
-        self::assertSelectorTextContains('.interrupteur-mode [aria-pressed="true"]', 'À deux');
+        // Sans profil enfant, on entre tout de suite en mode « À deux », sans écran de choix.
+        $this->client->request('GET', '/enfants');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists('.portes-fouet');
+        self::assertSelectorTextContains('.e-mode [aria-pressed="true"]', 'À deux');
 
         // L'enfant passe en « tout seul » sans quitter la page où il est.
         $crawler = $this->client->request('GET', '/enfants/recettes');
         $this->client->submit($crawler->selectButton('Tout seul')->form());
         self::assertResponseRedirects('/enfants/recettes');
         $this->client->followRedirect();
-        self::assertSelectorTextContains('.interrupteur-mode [aria-pressed="true"]', 'Tout seul');
+        self::assertSelectorTextContains('.e-mode [aria-pressed="true"]', 'Tout seul');
 
         // L'accueil se souvient de la porte choisie.
         $this->client->request('GET', '/');
@@ -200,5 +199,23 @@ final class ParcoursTest extends WebTestCase
     {
         $crawler = $this->client->request('GET', '/enfants');
         $this->client->submit($crawler->filter(\sprintf('button[name="profil"][value="%d"]', $profil))->form());
+    }
+
+    public function testReservationGuideeEnModeConfort(): void
+    {
+        $this->client->getCookieJar()->set(new \Symfony\Component\BrowserKit\Cookie('confort', '1'));
+        $this->client->loginUser(self::utilisateur('sophie@exemple.fr'));
+
+        $this->client->request('GET', '/');
+        self::assertSelectorTextContains('h1', 'que souhaitez-vous faire');
+
+        $crawler = $this->client->request('GET', '/confort/reserver');
+        $crawler = $this->client->submit($crawler->selectButton('Suivant')->form(['formule' => 'grand_parent_enfant']));
+        self::assertSelectorTextContains('h1', 'Quel jour vous convient');
+        $this->client->submit($crawler->selectButton('Suivant')->form());
+        self::assertResponseRedirects();
+        $this->client->followRedirect();
+        // La suite est la réservation habituelle, avec la formule choisie déjà comptée.
+        self::assertSelectorExists('.reservation__formule input[value="1"]');
     }
 }

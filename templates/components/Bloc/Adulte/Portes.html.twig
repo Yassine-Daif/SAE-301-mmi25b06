@@ -1,0 +1,33 @@
+{#
+    <twig:Bloc:Adulte:Portes />  Accueil commun, maquette 01 V1 « Qui cuisine aujourd'hui ? ».
+    Deux portes de même taille, une par intention : on ne demande pas l'âge.
+    Une famille connectée avec plusieurs profils passe par le choix du profil.
+#}
+{% props titre = "Qui cuisine aujourd'hui ?", surtitre = 'Bake it healthy & easy · Atelier de pâtisserie healthy à Troyes', fond = 'burly', niveau = 1 %}
+{% set entree_enfants = app.user and app.user.profils|length > 1 ? path('app_profils') : path('app_enfants') %}
+<section class="bloc bloc-accueil{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu">
+        <div class="bloc__entete bloc__entete--centre">
+            <p class="b-surtitre">{{ surtitre }}</p>
+            <h{{ niveau }} class="b-titre bloc-accueil__titre lettres-pate" data-controller="lettres-pate">{{ titre }}</h{{ niveau }}>
+        </div>
+        <div class="bloc-portes">
+            <article class="bloc-porte bloc-porte--enfants" data-univers="enfants">
+                <button type="button" class="toque-vivante bloc-porte__toque" data-controller="toque-vivante" data-toque-vivante-svg-value="{{ asset('images/cz/logo-vivant.svg') }}" data-toque-vivante-humeur-value="ravi" data-action="mouseenter->toque-vivante#sauter toque-vivante#sauter" aria-label="La toque Chou'zy te dit bonjour">
+                    <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+                </button>
+                <h2 class="bloc-porte__titre">Je veux cuisiner et jouer</h2>
+                <p class="bloc-porte__texte">Zone enfants, de 4 à 11 ans. Recettes en images, défis et badges.</p>
+                <twig:Enfant:Bouton :href="entree_enfants" nappage>Entrer dans la zone enfants</twig:Enfant:Bouton>
+            </article>
+            <article class="bloc-porte bloc-porte--grands">
+                <div class="bloc-porte__cadre">
+                    <img class="bloc-porte__photo" src="{{ asset('images/cz/ph-eclairs.jpg') }}" alt="Deux éclairs nappés de chocolat et de crème, décorés de fleurs" width="800" height="500">
+                </div>
+                <h2 class="bloc-porte__titre">Je veux réserver, apprendre ou offrir</h2>
+                <p class="bloc-porte__texte">Zone grands, dès 12 ans. Ateliers, créneaux, boutique et cartes cadeaux.</p>
+                <twig:Adulte:Bouton :href="path('app_entre_grands')">Entrer dans la zone grands</twig:Adulte:Bouton>
+            </article>
+        </div>
+    </div>
+</section>

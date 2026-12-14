@@ -1,24 +1,17 @@
-{# Espace compte : layout grands + menu latéral. #}
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Espace parent (maquette 04 « Espace parent ») : le menu du compte dans une carte à gauche, la page à droite.
+    Sur téléphone, le menu passe au-dessus en ligne qui défile.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block contenu %}
-    <div class="avec-filtres">
-        <nav aria-label="Mon compte" class="panneau menu-compte">
-            <ul class="liste-simple">
-                {% for lien in [
-                    {route: 'app_compte', texte: 'Ma famille'},
-                    {route: 'app_compte_reservations', texte: 'Réservations'},
-                    {route: 'app_compte_commandes', texte: 'Commandes'},
-                    {route: 'app_compte_cartes', texte: 'Cartes cadeaux'},
-                    {route: 'app_compte_informations', texte: 'Mes informations'},
-                ] %}
-                    <li><a href="{{ path(lien.route) }}" {{ route == lien.route ? 'aria-current="page"' }}>{{ lien.texte }}</a></li>
-                {% endfor %}
-                <li><a href="{{ logout_path() }}">Se déconnecter</a></li>
-            </ul>
-        </nav>
-        <div>
-            {% block compte %}{% endblock %}
+    {% set route = app.request.attributes.get('_route') %}
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu compte">
+            <twig:Adulte:MenuCompte :courante="route starts with 'app_reservation' ? 'app_compte_reservations' : route" :demandes="demandes is defined ? demandes|length : 0" />
+            <div class="compte__page">{% block compte %}{% endblock %}</div>
         </div>
     </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

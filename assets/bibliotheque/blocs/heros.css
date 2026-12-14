@@ -1,0 +1,14 @@
+/* bloc-a-heros : texte à gauche, photo à droite ; chiffres clés sous les boutons. */
+.bloc-heros__grille { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--e-7); align-items: center; }
+.bloc-heros__boutons { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-5); }
+.bloc-heros__chiffres { display: flex; flex-wrap: wrap; gap: var(--e-6); margin: var(--e-7) 0 0; padding: var(--e-5) 0 0; border-top: 1.5px dashed var(--r-contour); list-style: none; }
+.bloc-heros__chiffres strong { display: block; font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
+.bloc-heros__chiffres span { font-size: var(--t-s); color: var(--r-texte-doux); }
+.bloc-heros__photo img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); }
+.bloc-heros__photo { position: relative; }
+.bloc-heros__mention { display: flex; gap: var(--e-2); align-items: center; margin: var(--e-4) 0 0; font-size: var(--t-s); color: var(--r-texte-doux); }
+.bloc-heros__mention span { color: var(--cz-pate-doree); letter-spacing: .15em; }
+/* Badge festonné de la DA (planche accueil) : un macaron citron penché sur le coin de la photo. */
+.bloc-heros__badge { position: absolute; top: -18px; right: -14px; display: grid; place-items: center; width: 110px; aspect-ratio: 1; padding: var(--e-3); background: var(--cz-citron); color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); text-align: center; rotate: 12deg;
+    clip-path: polygon(50% 0, 61% 9%, 75% 5%, 80% 19%, 95% 25%, 91% 39%, 100% 50%, 91% 61%, 95% 75%, 80% 81%, 75% 95%, 61% 91%, 50% 100%, 39% 91%, 25% 95%, 20% 81%, 5% 75%, 9% 61%, 0 50%, 9% 39%, 5% 25%, 20% 19%, 25% 5%, 39% 9%); }
+@media (max-width: 860px) { .bloc-heros__grille { grid-template-columns: 1fr; } .bloc-heros__photo img { aspect-ratio: 16 / 10; border-radius: var(--f-rayon-l); } }

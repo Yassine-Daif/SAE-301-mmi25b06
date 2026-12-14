@@ -1,0 +1,8 @@
+/* bloc-a-formats : trois cartes photo, une par format d'atelier. */
+.bloc-format { display: flex; flex-direction: column; overflow: hidden; border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); color: var(--r-texte); text-decoration: none; box-shadow: var(--f-ombre-forte); transition: transform var(--m-normal) var(--m-ressort); }
+.bloc-format:hover { transform: translateY(calc(-5px * (var(--m-amplitude) + .3))); }
+.bloc-format img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: var(--f-contour); }
+.bloc-format__corps { display: flex; flex-direction: column; align-items: start; gap: var(--e-2); padding: var(--e-4) var(--e-5) var(--e-5); flex: 1; }
+.bloc-format__titre { font: var(--t-graisse-titre) var(--t-xl) / 1.15 var(--t-police-titre); }
+.bloc-format__texte { font-size: var(--t-s); color: var(--r-texte-doux); }
+.bloc-format__lien { display: inline-flex; align-items: center; gap: var(--e-1); margin-top: auto; font-size: var(--t-s); font-weight: 700; }

@@ -1,0 +1,24 @@
+/* a-tableau : tableau de données. Sous 700 px, chaque ligne devient une carte et chaque cellule affiche son en-tête (data-titre). */
+.a-tableau { width: 100%; border-collapse: separate; border-spacing: 0; border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-surface); overflow: hidden; font-size: var(--t-s); }
+.a-tableau caption { margin-bottom: var(--e-3); text-align: left; font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); }
+.a-tableau th, .a-tableau td { padding: var(--e-3) var(--e-4); text-align: left; vertical-align: middle; }
+.a-tableau thead th { background: var(--r-surface-forte); color: var(--r-texte-sur-fort); font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.a-tableau tbody tr + tr > * { border-top: 1.5px solid var(--cz-pate); }
+.a-tableau tbody tr:hover { background: var(--cz-blanc-creme); }
+.a-tableau .a-tableau__nombre { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.a-statut { display: inline-flex; align-items: center; gap: var(--e-1); font-weight: 700; white-space: nowrap; }
+.a-statut::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: currentColor; }
+.a-statut--succes { color: var(--r-succes); }
+.a-statut--alerte { color: var(--r-alerte); }
+.a-statut--erreur { color: var(--r-erreur); }
+.a-statut--neutre { color: var(--r-texte-doux); }
+@media (max-width: 700px) {
+    .a-tableau, .a-tableau tbody, .a-tableau tr, .a-tableau td, .a-tableau tbody th { display: block; }
+    .a-tableau { border: 0; background: transparent; overflow: visible; }
+    .a-tableau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .a-tableau tbody tr { margin-bottom: var(--e-3); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--r-surface); }
+    .a-tableau tbody tr + tr > * { border-top: 0; }
+    .a-tableau td, .a-tableau tbody th { display: flex; justify-content: space-between; gap: var(--e-4); padding: var(--e-2) var(--e-4); text-align: right; }
+    .a-tableau tbody th { font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); text-align: left; padding-top: var(--e-3); }
+    .a-tableau td[data-titre]::before { content: attr(data-titre); text-align: left; font-weight: 700; color: var(--r-texte-doux); }
+}

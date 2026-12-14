@@ -1,0 +1,20 @@
+{#
+    <twig:Adulte:LigneAtelier :activite="activite" />
+    Une ligne du catalogue (maquette « Catalogue des ateliers V2 ») : photo, titre, durée, bio, prochain créneau, prix et bouton direct.
+#}
+{% props activite %}
+{% set a = activite %}
+{% set prochain = a.creneauxAVenir|first %}
+{% set duree = (a.dureeMinutes // 60) ~ ' h' ~ (a.dureeMinutes % 60 ? ' ' ~ a.dureeMinutes % 60) %}
+<article class="a-ligne-atelier">
+    <img class="a-ligne-atelier__photo" src="{{ photo(a) }}" alt="" width="260" height="200" loading="lazy">
+    <div class="a-ligne-atelier__infos">
+        <h2 class="a-ligne-atelier__titre"><a href="{{ path('app_atelier', {slug: a.slug}) }}">{{ a.titre }}</a></h2>
+        <p class="a-ligne-atelier__meta"><span>{{ duree }}</span><span>{{ a.publicLibelle }}</span>
+            {% if a.bio %}<twig:Adulte:Etiquette ton="bio">Bio et local</twig:Adulte:Etiquette>{% endif %}
+            {% if a.sucreEnMoins %}<twig:Adulte:Etiquette ton="sucre">−{{ a.sucreEnMoins }} % de sucre</twig:Adulte:Etiquette>{% endif %}</p>
+    </div>
+    <p class="a-ligne-atelier__prochain"><span>Prochain créneau</span><strong>{{ prochain ? prochain.debut|date_courte : 'Bientôt' }}</strong></p>
+    {% if a.prixMin is not null %}<twig:Adulte:Prix :centimes="a.prixMin" :des="a.tarifsActifs|length > 1" />{% else %}<span></span>{% endif %}
+    <twig:Adulte:Bouton :href="path('app_atelier', {slug: a.slug})" petit>Choisir un créneau<span class="b-cache"> : {{ a.titre }}</span></twig:Adulte:Bouton>
+</article>

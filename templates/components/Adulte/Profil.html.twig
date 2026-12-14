@@ -1,0 +1,16 @@
+{#
+    <twig:Adulte:Profil prenom="Léna" type="enfant" detail="8 ans" :infos="['Allergie : noix', '3 badges']" modifier="/…" />
+    <twig:Adulte:Profil ajout href="/compte/profils/ajouter" />  : la tuile pour ajouter un membre.
+#}
+{% props prenom = null, type = 'adulte', detail = null, image = null, infos = [], modifier = null, ajout = false, href = null %}
+{% if ajout %}
+    <a class="a-profil a-profil--ajout" href="{{ href }}"><twig:Base:Icone nom="plus" />Ajouter un membre</a>
+{% else %}
+    {% set types = {adulte: 'Adulte', enfant: 'Enfant, 6 à 11 ans', duo: 'Petit chef, 4-5 ans en duo'} %}
+    <article class="a-profil">
+        <twig:Adulte:Avatar :prenom="prenom" :type="type" :image="image" taille="64px" />
+        <div><h3 class="a-profil__prenom">{{ prenom }}</h3><p class="a-profil__type">{{ types[type] ?? type }}{{ detail ? ' · ' ~ detail }}</p></div>
+        {% if infos %}<div class="a-profil__infos">{% for i in infos %}<twig:Adulte:Etiquette>{{ i }}</twig:Adulte:Etiquette>{% endfor %}</div>{% endif %}
+        {% if modifier %}<div class="a-profil__actions"><twig:Adulte:Bouton :href="modifier" variante="secondaire" petit>Modifier</twig:Adulte:Bouton></div>{% endif %}
+    </article>
+{% endif %}

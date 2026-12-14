@@ -25,8 +25,14 @@ final class AccueilController extends AbstractController
     public const SESSION_PORTE = 'porte';
 
     #[Route('/', name: 'app_accueil')]
-    public function index(CreneauRepository $creneaux, Request $request): Response
+    public function index(CreneauRepository $creneaux, Request $request, Confort $confort): Response
     {
+        // Maquette 05 « Accueil confort » : en mode confort, l'accueil n'a que trois grandes actions.
+        if ($confort->reglages($request)['actif']) {
+            // Le constructeur ne remplace pas cet accueil : en mode confort, il garde ses trois grandes actions.
+            return $this->render('confort/accueil.html.twig', ['conseille' => $creneaux->findProchainsConfort(1)[0] ?? null, 'sans_constructeur' => true]);
+        }
+
         return $this->render('accueil/index.html.twig', [
             'prochains' => $creneaux->findProchains(4),
             'porte' => $request->hasPreviousSession() ? $request->getSession()->get(self::SESSION_PORTE) : null,
@@ -54,7 +60,7 @@ final class AccueilController extends AbstractController
         if ($profil->isEnfant()) {
             return $this->redirectToRoute('app_enfants');
         }
-        $reponse = $this->redirectToRoute('app_ateliers');
+        $reponse = $this->redirectToRoute('app_entre_grands');
         // Le profil « mode confort » active tout seul le grand affichage.
         if (Profil::TYPE_CONFORT === $profil->getType()) {
             $reglages = $confort->reglages($request);

@@ -7,7 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/** Un article de la boutique de matériel (moule, kit cookies, tablier…). */
+/** Un article de la boutique (carnet, tasse, tablier…), montré par les vues de ses mockups. */
 #[ORM\Entity(repositoryClass: ProduitRepository::class)]
 #[UniqueEntity(fields: ['slug'])]
 class Produit
@@ -44,6 +44,15 @@ class Produit
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
+
+    /**
+     * Vues du mockup, dans l'ordre d'affichage : noms de fichiers de assets/images/produits/.
+     * Une image envoyée dans le back-office passe avant elles.
+     *
+     * @var list<string>
+     */
+    #[ORM\Column(type: 'json')]
+    private array $galerie = [];
 
     #[ORM\ManyToOne(inversedBy: 'produits')]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
@@ -144,6 +153,20 @@ class Produit
     public function setImage(?string $image): static
     {
         $this->image = $image;
+
+        return $this;
+    }
+
+    /** @return list<string> */
+    public function getGalerie(): array
+    {
+        return $this->galerie;
+    }
+
+    /** @param list<string> $galerie */
+    public function setGalerie(array $galerie): static
+    {
+        $this->galerie = array_values($galerie);
 
         return $this;
     }

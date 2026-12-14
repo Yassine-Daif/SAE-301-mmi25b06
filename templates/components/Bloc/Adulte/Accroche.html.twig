@@ -1,0 +1,24 @@
+{#
+    <twig:Bloc:Adulte:Accroche />  Accueil de la zone grands, maquette 01 V2.
+    Une grande accroche et trois boutons d'intention empilés, à côté d'une photo avec la pastille « Moins sucré ! ».
+#}
+{% props titre = 'Moins de sucre, autant de plaisir.', surtitre = 'Atelier de pâtisserie healthy · Troyes', texte = 'Des ateliers de pâtisserie healthy et bio pour les enfants, les familles et les adultes, à Troyes.', photo = null, badge = 'Moins sucré !', fond = 'fond' %}
+<section class="bloc bloc-accroche{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu bloc-accroche__grille">
+        <div>
+            <span class="b-surtitre">{{ surtitre }}</span>
+            <h1 class="b-titre b-titre--1 lettres-pate" data-controller="lettres-pate">{{ titre }}</h1>
+            <p class="b-chapeau">{{ texte }}</p>
+            <div class="bloc-accroche__boutons">
+                <twig:Enfant:Bouton :href="path('app_enfants')" nappage><twig:Base:Icone nom="etoile" /> Cuisiner et jouer · zone enfants</twig:Enfant:Bouton>
+                <twig:Adulte:Bouton :href="path('app_ateliers')" plein>Réserver un atelier</twig:Adulte:Bouton>
+                <twig:Adulte:Bouton :href="path('app_offrir')" variante="secondaire" plein>Offrir un atelier</twig:Adulte:Bouton>
+            </div>
+        </div>
+        <div class="bloc-accroche__photo">
+            <img class="bloc-accroche__tentacule" src="{{ asset('images/cz/t-enroulee.svg') }}" alt="" width="120" height="220">
+            <img src="{{ photo ?? asset('images/cz/ph-gateau-fruits.jpg') }}" alt="Gâteau aux fruits rouges nappé de yaourt" width="800" height="700" fetchpriority="high">
+            {% if badge %}<span class="bloc-accroche__badge" aria-hidden="true">{{ badge }}</span>{% endif %}
+        </div>
+    </div>
+</section>

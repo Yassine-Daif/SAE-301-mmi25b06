@@ -1,0 +1,35 @@
+/* Blocs enfants : accueil avec la mascotte, carte d'étoiles, desserts, tuiles, « Montre à tes parents ». */
+.bloc-e-accueil { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-6); align-items: center; }
+.bloc-e-accueil__texte { display: grid; gap: var(--e-4); justify-items: start; }
+.bloc-e-accueil__mascotte { width: clamp(140px, 22vw, 260px); }
+@media (max-width: 700px) { .bloc-e-accueil { grid-template-columns: 1fr; justify-items: center; text-align: center; } .bloc-e-accueil__texte { justify-items: center; } }
+/* Carte d'étoiles, d'après la pièce « Étoiles de progression » de Lilian : carte penchée, étoiles citron à ombre dorée, tampon diplôme. */
+.bloc-e-etoiles { position: relative; max-width: 560px; margin-inline: auto; padding: var(--e-5) var(--e-6); border: 3px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-l); background: var(--cz-creme); box-shadow: 6px 6px 0 var(--cz-chocolat-noir); rotate: -2deg; }
+.bloc-e-etoiles__cases { display: flex; flex-wrap: wrap; gap: var(--e-3); margin: var(--e-3) 0; padding: 0; list-style: none; }
+.bloc-e-etoiles__cases li { width: 54px; height: 54px; }
+.bloc-e-etoiles__cases svg { width: 100%; height: 100%; overflow: visible; }
+.bloc-e-etoiles__cases path { stroke-width: 3; stroke-linejoin: round; }
+.bloc-e-etoiles__cases .ombre { fill: var(--cz-pate-doree); stroke: var(--cz-pate-doree); }
+.bloc-e-etoiles__cases .vide { fill: var(--cz-blanc-creme); stroke: var(--cz-chocolat-noir); }
+.bloc-e-etoiles__cases .pleine { fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); transition: transform .6s var(--m-ressort); }
+.bloc-e-etoiles__cases .est-gagnee .pleine { transform: scale(1); }
+.bloc-e-etoiles.est-a-animer .est-gagnee:not(.est-allumee) .pleine { transform: scale(0); }
+.bloc-e-etoiles__diplome { position: absolute; right: -26px; top: -30px; display: flex; align-items: center; gap: var(--e-2); padding: 6px 12px 6px 6px; border: 3px solid var(--cz-chocolat-noir); border-radius: 14px; background: var(--cz-citron); box-shadow: 4px 4px 0 var(--cz-chocolat-noir); rotate: 6deg; }
+.bloc-e-etoiles__diplome strong { max-width: 7em; font: var(--t-graisse-titre) 16px / 1.05 var(--t-police-titre); }
+@media (max-width: 700px) { .bloc-e-etoiles__diplome { right: -6px; } }
+.bloc-e-parents { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-5); padding: var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-citron); box-shadow: var(--f-ombre-forte); }
+.bloc-e-parents .b-titre { margin: 0 0 var(--e-2); }
+.bloc-e-parents p { margin: 0; }
+
+/* Pied de la zone enfants : la marque et la sortie vers l'espace parents. */
+.e-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-4); padding: var(--e-6) max(var(--e-5), calc((100% - var(--largeur-max)) / 2)); background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
+.e-pied__marque { display: inline-flex; align-items: center; gap: var(--e-3); font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
+.e-pied nav { display: flex; gap: var(--e-5); }
+.e-pied a { color: inherit; }
+
+/* Entrée de la zone enfants : la mascotte demande qui tient le fouet. */
+.e-choisir { display: grid; gap: var(--e-5); justify-items: center; text-align: center; }
+.e-choisir form { display: grid; gap: var(--e-5); justify-items: center; width: 100%; }
+.e-choisir .portes-fouet { width: 100%; }
+.e-choisir__titre { margin: 0; }
+.e-choisir__ou, .e-choisir__aide { margin: 0; color: var(--r-texte-doux); }

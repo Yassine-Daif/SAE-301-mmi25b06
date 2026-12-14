@@ -1,0 +1,28 @@
+/* a-carte-atelier : la carte d'un atelier dans les grilles adultes. Toute la carte est cliquable. */
+.a-carte-atelier {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-l);
+    background: var(--r-surface);
+    box-shadow: var(--f-ombre);
+    transition: transform var(--m-normal) var(--m-sortie), box-shadow var(--m-normal) var(--m-sortie);
+}
+.a-carte-atelier:hover, .a-carte-atelier:focus-within { transform: translateY(calc(-4px * var(--m-amplitude))); box-shadow: var(--f-ombre-forte); }
+.a-carte-atelier__photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: var(--f-contour); background: var(--r-surface-alt); }
+.a-carte-atelier__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--m-lent) var(--m-sortie); }
+.a-carte-atelier:hover .a-carte-atelier__photo img { transform: scale(calc(1 + .05 * var(--m-amplitude))); }
+.a-carte-atelier__badges { position: absolute; top: var(--e-3); left: var(--e-3); display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.a-carte-atelier__corps { display: flex; flex: 1; flex-direction: column; gap: var(--e-2); padding: var(--e-4) var(--e-5) var(--e-5); }
+.a-carte-atelier__public { font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--r-texte-doux); }
+.a-carte-atelier__titre { margin: 0; font: var(--t-graisse-titre) var(--t-xl) / var(--t-interligne-titre) var(--t-police-titre); text-wrap: balance; }
+.a-carte-atelier__titre a { color: inherit; text-decoration: none; }
+.a-carte-atelier__titre a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.a-carte-atelier__titre a:focus-visible { outline: none; }
+.a-carte-atelier:has(.a-carte-atelier__titre a:focus-visible) { outline: 3px solid var(--r-focus); outline-offset: 3px; }
+.a-carte-atelier__accroche { margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
+.a-carte-atelier__infos { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); margin: var(--e-1) 0 0; padding: 0; list-style: none; font-size: var(--t-s); }
+.a-carte-atelier__infos li { display: inline-flex; align-items: center; gap: var(--e-1); }
+.a-carte-atelier__pied { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e-3); margin-top: auto; padding-top: var(--e-3); border-top: 1.5px dashed var(--r-contour); }

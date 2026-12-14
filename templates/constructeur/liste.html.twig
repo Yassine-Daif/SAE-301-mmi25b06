@@ -1,0 +1,54 @@
+{% extends 'constructeur/_cadre.html.twig' %}
+{% block titre %}Pages{% endblock %}
+{% block corps %}
+<main class="cst-liste">
+    <twig:Base:Titre niveau="1" taille="2" surtitre="Constructeur">Les pages du site</twig:Base:Titre>
+    <p class="b-chapeau">Ouvrez une page pour la modifier dans l'éditeur : la vraie page s'affiche, vous ajoutez, déplacez et réglez ses blocs. Tant qu'une page n'est pas publiée, le site garde sa version d'origine.</p>
+
+    <h2 class="cst-sous-titre">Pages du site</h2>
+    <ul class="cst-cartes">
+        {% for route, nom in constant('App\\Entity\\Page::PAGES_DU_SITE') %}
+            {% set p = refaites[route] ?? null %}
+            <li class="cst-carte">
+                <div>
+                    <strong>{{ nom }}</strong>
+                    <span class="b-texte-doux">{{ path(route) }}</span>
+                </div>
+                <twig:Adulte:Etiquette :ton="p and p.publiee ? 'bio' : 'neutre'">{{ not p ? 'Version d\'origine' : (p.publiee ? 'Modifiée, en ligne' : 'Brouillon') }}</twig:Adulte:Etiquette>
+                {% if p %}
+                    <twig:Adulte:Bouton :href="path('app_constructeur_editer', {id: p.id})" petit>Modifier</twig:Adulte:Bouton>
+                {% else %}
+                    <form method="post" action="{{ path('app_constructeur_site', {route: route}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('constructeur') }}">
+                        <twig:Adulte:Bouton petit variante="secondaire">Modifier</twig:Adulte:Bouton>
+                    </form>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h2 class="cst-sous-titre">Pages nouvelles</h2>
+    {% if nouvelles %}
+        <ul class="cst-cartes">
+            {% for p in nouvelles %}
+                <li class="cst-carte">
+                    <div><strong>{{ p.titre }}</strong><span class="b-texte-doux">/pages/{{ p.slug }}</span></div>
+                    <twig:Adulte:Etiquette :ton="p.publiee ? 'bio' : 'neutre'">{{ p.publiee ? 'En ligne' : 'Brouillon' }}</twig:Adulte:Etiquette>
+                    <twig:Adulte:Bouton :href="path('app_constructeur_editer', {id: p.id})" petit>Modifier</twig:Adulte:Bouton>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="b-texte-doux">Aucune page nouvelle pour l'instant.</p>
+    {% endif %}
+
+    <form class="cst-nouvelle" method="post" action="{{ path('app_constructeur_nouvelle') }}" data-controller="constructeur-slug">
+        <twig:Base:Titre niveau="2" taille="4">Créer une page</twig:Base:Titre>
+        <twig:Base:Champ nom="titre" etiquette="Titre" requis data-action="input->constructeur-slug#remplir" data-constructeur-slug-target="titre" />
+        <twig:Base:Champ nom="slug" etiquette="Adresse : /pages/…" aide="Minuscules, chiffres et tirets : « atelier-noel »." requis data-constructeur-slug-target="slug" />
+        <label class="cst-champ"><span>Univers</span><select name="univers" class="b-champ__saisie"><option value="adultes">Adultes</option><option value="enfants">Enfants</option></select></label>
+        <input type="hidden" name="_token" value="{{ csrf_token('constructeur') }}">
+        <twig:Adulte:Bouton icone="plus" iconeAvant>Créer la page</twig:Adulte:Bouton>
+    </form>
+</main>
+{% endblock %}

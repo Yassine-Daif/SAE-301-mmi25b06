@@ -1,0 +1,8 @@
+{# <twig:Bloc:Enfant:MontreParents />  Pont vers les parents : l'enfant ne réserve pas, il montre. #}
+{% props titre = 'Tu as trouvé ton atelier ?', texte = 'Montre-le à tes parents : ce sont eux qui réservent.' %}
+<section class="bloc bloc--serre" data-univers="enfants">
+    <div class="bloc__contenu bloc-e-parents">
+        <div><twig:Base:Titre niveau="2">{{ titre }}</twig:Base:Titre><p>{{ texte }}</p></div>
+        <twig:Enfant:Bouton :href="path('app_enfants_ateliers')" ton="clair" icone="personnes">Voir les ateliers</twig:Enfant:Bouton>
+    </div>
+</section>

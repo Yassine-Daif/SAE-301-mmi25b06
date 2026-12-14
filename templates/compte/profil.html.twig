@@ -3,13 +3,13 @@
 {% block title %}{{ profil.id ? 'Modifier ' ~ profil.prenom : 'Ajouter un profil' }}{% endblock %}
 
 {% block compte %}
-    <h1>{{ profil.id ? 'Modifier le profil de ' ~ profil.prenom : 'Ajouter un membre de la famille' }}</h1>
-    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
+    <h1 class="b-titre b-titre--2">{{ profil.id ? 'Modifier le profil de ' ~ profil.prenom : 'Ajouter un membre de la famille' }}</h1>
+    {{ form_start(form, {attr: {class: 'formulaire-cz compte__carte', novalidate: 'novalidate'}}) }}
         {{ form_errors(form) }}
         {{ form_row(form.prenom) }}
         {{ form_row(form.type) }}
         {{ form_row(form.dateNaissance) }}
-        {{ form_row(form.avatar, {attr: {class: 'ligne'}}) }}
-        <button type="submit" class="bouton-large">Enregistrer</button>
+        <div class="choix-pilules">{{ form_row(form.avatar) }}</div>
+        <twig:Adulte:Bouton>Enregistrer</twig:Adulte:Bouton>
     {{ form_end(form) }}
 {% endblock %}

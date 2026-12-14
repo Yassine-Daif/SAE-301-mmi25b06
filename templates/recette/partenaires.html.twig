@@ -1,27 +1,48 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Événements et partenaires (maquette 04) : d'abord les prochaines soirées animées par un expert, avec « Réserver »,
+    puis les partenaires et leurs codes de réduction.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Événements et partenaires{% endblock %}
-
 {% block description %}Soirées et ateliers animés par des diététiciennes et des coachs, avec leurs codes de réduction chez Chou'zy à Troyes.{% endblock %}
 
 {% block contenu %}
-    <h1>Événements et partenaires</h1>
-    <p>Des professionnels de la santé et du sport animent des soirées chez Chou'zy et partagent leur code de réduction.</p>
-    <div class="grille">
-        {% for partenaire in partenaires %}
-            <article class="carte">
-                <span class="medaillon" aria-hidden="true">{{ partenaire.nom|split(' ')|map(m => m|first)|join|upper|slice(0, 2) }}</span>
-                <h2 class="h3">{{ partenaire.nom }}</h2>
-                <p class="texte-doux">{{ partenaire.metier }}</p>
-                <p>{{ partenaire.description }}</p>
-                {% for activite in partenaire.activites|filter(a => a.actif) %}
-                    <p><a href="{{ path('app_atelier', {slug: activite.slug}) }}">{{ activite.titre }}</a></p>
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu">
+            <h1 class="b-titre b-titre--1">Les rendez-vous du mois</h1>
+            <p class="b-chapeau">Une fois par mois, un expert cuisine avec notre pâtissier. On apprend, on goûte, on pose ses questions.</p>
+            <ul class="evenements" role="list">
+                {% for c in evenements %}
+                    {% set a = c.activite %}
+                    <li class="evenement">
+                        <img src="{{ photo(a) }}" alt="" width="400" height="260" loading="lazy">
+                        <p class="evenement__date">{{ c.debut|format_datetime(pattern: "EEEE d MMMM · H'h'mm", locale: 'fr')|capitalize }}</p>
+                        <h2>{{ a.titre }}</h2>
+                        <p class="evenement__expert"><span class="compte__initiale" aria-hidden="true">{{ a.partenaire.nom|first|upper }}</span> {{ a.partenaire.nom }}, {{ a.partenaire.metier|lower }}</p>
+                        <div class="evenement__pied">
+                            {% if a.prixMin %}<strong>{{ a.prixMin|prix }}</strong>{% endif %}
+                            <twig:Adulte:Bouton :href="path('app_reservation_participants', {id: c.id})" petit>Réserver<span class="b-cache"> : {{ a.titre }}</span></twig:Adulte:Bouton>
+                        </div>
+                    </li>
+                {% else %}
+                    <li>Pas de rendez-vous prévu pour le moment. <a href="{{ path('app_creneaux') }}">Voir tous les créneaux</a></li>
                 {% endfor %}
-                {% for reduction in partenaire.reductions|filter(r => r.utilisable) %}
-                    <p>Code <strong>{{ reduction.code }}</strong> : {{ reduction.valeurLibelle }}{{ reduction.dateFin ? ' jusqu\'au ' ~ reduction.dateFin|format_date(pattern: 'd MMMM', locale: 'fr') }}</p>
+            </ul>
+        </div>
+    </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
+    <div class="bloc bloc--fond">
+        <div class="bloc__contenu">
+            <h2 class="b-titre b-titre--2">Nos partenaires</h2>
+            <p class="b-chapeau">Des professionnels de la santé et du sport. Leur code se saisit au récapitulatif de la réservation.</p>
+            <ul class="evenements" role="list">
+                {% for partenaire in partenaires %}
+                    {% set reduction = partenaire.reductions|filter(r => r.utilisable)|first %}
+                    <li><twig:Adulte:CartePartenaire :nom="partenaire.nom" :metier="partenaire.metier" :code="reduction ? reduction.code : null" :reduction="reduction ? reduction.valeurLibelle : null">{{ partenaire.description }}</twig:Adulte:CartePartenaire></li>
                 {% endfor %}
-                {% if partenaire.lien %}<a class="bas" href="{{ partenaire.lien }}" rel="noopener">Son site</a>{% endif %}
-            </article>
-        {% endfor %}
+            </ul>
+        </div>
     </div>
 {% endblock %}

@@ -1,0 +1,8 @@
+{# Une page nouvelle faite avec le constructeur (/pages/…). Ses blocs remplacent « principal » (voir base.html.twig). #}
+{% extends 'base.html.twig' %}
+{% block title %}{{ page.titre }}{% endblock %}
+{% block univers %}{{ page.univers }}{% endblock %}
+{% block donnees_structurees %}{% if not page.publiee %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block entete %}{% if page.univers == 'enfants' %}<twig:Enfant:Entete />{% else %}<twig:Adulte:Entete :connecte="app.user is not null" />{% endif %}{% endblock %}
+{% block principal %}{% endblock %}
+{% block pied %}<twig:Adulte:Pied />{% endblock %}

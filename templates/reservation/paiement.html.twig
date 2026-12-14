@@ -1,15 +1,12 @@
-{% extends 'layouts/grands.html.twig' %}
+{% extends 'reservation/_gabarit.html.twig' %}
+{% set courante = 3 %}
 
 {% block title %}Paiement{% endblock %}
+{% block titre_etape %}Paiement{% endblock %}
 
-{% block contenu %}
-    <twig:EtapesParcours :etapes="etapes" :courante="3" />
-    <h1>Paiement</h1>
-    <div class="deux-colonnes">
-        <section class="pile">
-            {{ include('reservation/_devis.html.twig') }}
-            {{ include('partials/_paiement.html.twig', {bouton: devis.aPayer > 0 ? 'Confirmer la réservation (' ~ devis.aPayer|prix ~ ')' : 'Confirmer la réservation'}) }}
-        </section>
-        {{ include('reservation/_resume_creneau.html.twig') }}
+{% block etape %}
+    <div class="reservation__paiement">
+        {{ include('partials/_paiement.html.twig', {bouton: devis.aPayer > 0 ? 'Confirmer la réservation (' ~ devis.aPayer|prix ~ ')' : 'Confirmer la réservation'}) }}
     </div>
+    <p><twig:Base:Lien :href="path('app_reservation_recapitulatif', {id: creneau.id})">Retour au récapitulatif</twig:Base:Lien></p>
 {% endblock %}

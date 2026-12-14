@@ -1,76 +1,84 @@
+{#
+    Ma famille (maquette 04 « Espace parent ») : les demandes des enfants en premier, encadrées en orange,
+    puis deux cartes côte à côte : les prochains ateliers et les profils.
+#}
 {% extends 'layouts/compte.html.twig' %}
 
 {% block title %}Espace parent{% endblock %}
 
 {% block compte %}
-    <h1>Bonjour {{ app.user.prenom }}</h1>
+    <h1 class="b-titre b-titre--2">Bonjour {{ app.user.prenom }}</h1>
 
     {% if demandes %}
-        <section class="pile" aria-labelledby="titre-demandes">
-            <h2 id="titre-demandes">Demandes de vos enfants <span class="etiquette">{{ demandes|length }}</span></h2>
-            <ul class="liste-simple">
+        <section class="compte__carte compte__carte--demandes" aria-labelledby="titre-demandes">
+            <h2 id="titre-demandes"><span class="compte__compteur">{{ demandes|length }} demande{{ demandes|length > 1 ? 's' }}</span> Demandes de vos enfants</h2>
+            <ul class="compte__liste" role="list">
                 {% for demande in demandes %}
                     {% set prochain = demande.activite.creneauxAVenir|filter(c => c.reservable)|first %}
-                    <li class="ligne-entre">
-                        <span>
-                            <strong>{{ demande.profil.prenom }} aimerait faire {{ demande.activite.titre }}</strong><br>
-                            <span class="texte-doux">
-                                {% if prochain %}Prochain : {{ prochain.debut|format_datetime(pattern: "EEEE d MMM 'à' H'h'mm", locale: 'fr') }} · {{ demande.activite.prixMin|prix }} · <twig:Places :creneau="prochain" />{% else %}Pas de date pour l'instant{% endif %}
-                            </span>
+                    <li>
+                        <span class="compte__initiale" aria-hidden="true">{{ demande.profil.prenom|first|upper }}</span>
+                        <span class="compte__texte">
+                            <strong>{{ demande.profil.prenom }} aimerait faire {{ demande.activite.titre }}</strong>
+                            <span>{% if prochain %}{{ prochain.debut|format_datetime(pattern: "EEEE d MMM · H'h'mm", locale: 'fr')|capitalize }} · {{ demande.activite.prixMin|prix }} · <twig:Places :creneau="prochain" />{% else %}Pas de date pour l'instant{% endif %}</span>
                         </span>
-                        <span class="ligne">
-                            <form method="post" action="{{ path('app_compte_demande', {id: demande.id, reponse: 'non'}) }}" class="en-ligne">
-                                <input type="hidden" name="_token" value="{{ csrf_token('demande') }}">
-                                <button class="bouton-secondaire bouton">Pas cette fois</button>
-                            </form>
-                            <form method="post" action="{{ path('app_compte_demande', {id: demande.id, reponse: 'oui'}) }}" class="en-ligne">
-                                <input type="hidden" name="_token" value="{{ csrf_token('demande') }}">
-                                <button>Réserver</button>
-                            </form>
-                        </span>
+                        <form method="post" action="{{ path('app_compte_demande', {id: demande.id, reponse: 'non'}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('demande') }}">
+                            <twig:Adulte:Bouton variante="secondaire" petit>Pas cette fois</twig:Adulte:Bouton>
+                        </form>
+                        <form method="post" action="{{ path('app_compte_demande', {id: demande.id, reponse: 'oui'}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('demande') }}">
+                            <twig:Adulte:Bouton petit>Réserver</twig:Adulte:Bouton>
+                        </form>
                     </li>
                 {% endfor %}
             </ul>
         </section>
     {% endif %}
 
-    <section class="pile" aria-labelledby="titre-prochains" style="margin-top:2rem">
-        <div class="ligne-entre"><h2 id="titre-prochains">Prochains ateliers</h2><a href="{{ path('app_compte_reservations') }}">Toutes mes réservations</a></div>
-        <ul class="liste-simple">
-            {% for reservation in prochaines %}
-                <li class="ligne-entre">
-                    <span><strong>{{ reservation.creneau.debut|format_datetime(pattern: "EEE d MMM · H'h'mm", locale: 'fr')|capitalize }}</strong>
-                        · {{ reservation.participants|map(p => p.prenom)|join(', ') }} · {{ reservation.creneau.activite.titre }}<br>
-                        <span class="texte-doux">{{ reservation.statutLibelle }}</span></span>
-                    <a class="bouton bouton-secondaire" href="{{ path('app_reservation_detail', {numero: reservation.numero}) }}">Gérer</a>
-                </li>
-            {% else %}
-                <li>Aucun atelier prévu. <a href="{{ path('app_ateliers') }}">Voir les ateliers</a></li>
-            {% endfor %}
-        </ul>
-    </section>
+    <div class="compte__deux">
+        <section class="compte__carte" aria-labelledby="titre-prochains">
+            <h2 id="titre-prochains">Prochains ateliers</h2>
+            <ul class="compte__liste" role="list">
+                {% for reservation in prochaines %}
+                    <li>
+                        <span class="compte__initiale" aria-hidden="true"><twig:Base:Icone nom="horloge" /></span>
+                        <span class="compte__texte">
+                            <strong>{{ reservation.creneau.debut|format_datetime(pattern: "EEE d MMM · H'h'mm", locale: 'fr')|capitalize }}</strong>
+                            <span>{{ reservation.participants|map(p => p.prenom)|join(', ') }} · {{ reservation.creneau.activite.titre }}</span>
+                        </span>
+                        <twig:Adulte:Bouton :href="path('app_reservation_detail', {numero: reservation.numero})" variante="secondaire" petit>Gérer</twig:Adulte:Bouton>
+                    </li>
+                {% else %}
+                    <li>Aucun atelier prévu. <a href="{{ path('app_creneaux') }}">Voir les créneaux</a></li>
+                {% endfor %}
+            </ul>
+            <a class="compte__plus" href="{{ path('app_compte_reservations') }}">Toutes mes réservations</a>
+        </section>
 
-    <section class="pile" aria-labelledby="titre-profils" style="margin-top:2rem">
-        <div class="ligne-entre"><h2 id="titre-profils">Profils de la famille</h2><a class="bouton bouton-secondaire" href="{{ path('app_compte_profil_ajouter') }}">Ajouter un profil</a></div>
-        <ul class="liste-simple">
-            {% for profil in app.user.profils %}
-                <li class="ligne-entre">
-                    <span><span aria-hidden="true">{{ profil.avatar }}</span> <strong>{{ profil.prenom }}</strong> ·
-                        {% if profil.enfant %}{{ profil.age }} ans · mode {{ profil.modeEnfant }} · {{ profil.badgesObtenus|length }} badge{{ profil.badgesObtenus|length > 1 ? 's' }}{% elseif profil.type == 'confort' %}Mode confort{% else %}Adulte{% endif %}</span>
-                    <span class="ligne">
-                        <a href="{{ path('app_compte_profil_modifier', {id: profil.id}) }}">Modifier</a>
+        <section class="compte__carte" aria-labelledby="titre-profils">
+            <h2 id="titre-profils">Profils de la famille</h2>
+            <ul class="compte__liste" role="list">
+                {% for profil in app.user.profils %}
+                    <li>
+                        <span class="compte__initiale" aria-hidden="true">{{ profil.prenom|first|upper }}</span>
+                        <span class="compte__texte">
+                            <strong>{{ profil.prenom }}</strong>
+                            <span>{% if profil.enfant %}{{ profil.age }} ans · mode {{ profil.modeEnfant }} · {{ profil.badgesObtenus|length }} badge{{ profil.badgesObtenus|length > 1 ? 's' }}{% elseif profil.type == 'confort' %}Mode confort{% else %}Adulte{% endif %}</span>
+                        </span>
+                        <a href="{{ path('app_compte_profil_modifier', {id: profil.id}) }}">Modifier<span class="b-cache"> {{ profil.prenom }}</span></a>
                         {% if app.user.profils|length > 1 %}
-                            <form method="post" action="{{ path('app_compte_profil_supprimer', {id: profil.id}) }}" class="en-ligne" onsubmit="return confirm('Supprimer le profil de {{ profil.prenom|e('js') }} ?')">
+                            <form method="post" action="{{ path('app_compte_profil_supprimer', {id: profil.id}) }}" onsubmit="return confirm('Supprimer le profil de {{ profil.prenom|e('js') }} ?')">
                                 <input type="hidden" name="_token" value="{{ csrf_token('profil-supprimer') }}">
-                                <button class="bouton-lien">Supprimer</button>
+                                <button class="lien">Supprimer<span class="b-cache"> {{ profil.prenom }}</span></button>
                             </form>
                         {% endif %}
-                    </span>
-                </li>
-            {% endfor %}
-        </ul>
-        {% if not app.user.codeParent and app.user.profilsEnfants %}
-            <p class="message message-warning">Choisissez un code parent à 4 chiffres dans <a href="{{ path('app_compte_informations') }}">Mes informations</a> : il empêche les enfants de sortir seuls de leur zone.</p>
-        {% endif %}
-    </section>
+                    </li>
+                {% endfor %}
+            </ul>
+            <twig:Adulte:Bouton :href="path('app_compte_profil_ajouter')" variante="secondaire" icone="plus" iconeAvant plein>Ajouter un membre</twig:Adulte:Bouton>
+            {% if not app.user.codeParent and app.user.profilsEnfants %}
+                <twig:Base:Message type="alerte">Choisissez un code parent à 4 chiffres dans <a href="{{ path('app_compte_informations') }}">Mes informations</a> : il empêche les enfants de sortir seuls de leur zone.</twig:Base:Message>
+            {% endif %}
+        </section>
+    </div>
 {% endblock %}

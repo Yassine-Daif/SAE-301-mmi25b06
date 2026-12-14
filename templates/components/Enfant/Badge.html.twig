@@ -1,0 +1,7 @@
+{# <twig:Enfant:Badge nom="Roi du chou" image="…" date="12 déc." />  <twig:Enfant:Badge cache indice="Réussis 3 recettes" />  nouveau : arrive en tournant. #}
+{% props nom = null, image = null, date = null, cache = false, indice = null, nouveau = false %}
+<div class="e-badge {{ cache ? 'e-badge--cache' : 'e-badge--gagne' }}{{ nouveau ? ' e-badge--nouveau' }}">
+    <span class="e-badge__medaille" aria-hidden="true">{% if cache %}?{% elseif image %}<img src="{{ image }}" alt="">{% endif %}</span>
+    <span class="e-badge__ruban">{{ cache ? 'À gagner' : nom }}</span>
+    {% if cache and indice %}<span class="e-badge__date">{{ indice }}</span>{% elseif date %}<span class="e-badge__date">Gagné le {{ date }}</span>{% endif %}
+</div>

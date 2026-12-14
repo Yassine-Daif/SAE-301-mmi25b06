@@ -1,18 +1,15 @@
-{% extends 'layouts/enfants.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
+{% block univers %}enfants{% endblock %}
 
 {% block title %}Recettes{% endblock %}
 
 {% block contenu %}
-    <h1>Choisis ta recette</h1>
-    <div class="grille">
-        {% for recette in recettes %}
-            {% set faite = profil_enfant and recette.id in profil_enfant.recettesTerminees|map(r => r.recette.id) %}
-            <a class="carte pile" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}">
-                <span class="cadre-tartelette"><img src="{{ photo(recette) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
-                <strong>{{ recette.titre }}</strong>
-                <span>{{ recette.dureeMinutes|duree }} · <span aria-hidden="true">{% for i in 1..recette.difficulte %}⭐{% endfor %}</span><span class="visuellement-cache"> difficulté {{ recette.difficulte }} sur 3</span></span>
-                {% if faite %}<span class="etiquette">Déjà faite ✓</span>{% endif %}
-            </a>
-        {% endfor %}
+    <div class="bloc zone-enfants" data-univers="enfants">
+        <div class="bloc__contenu">
+            <h1 class="b-titre b-titre--1">Choisis ta recette</h1>
+            <ul class="e-recettes" role="list">
+                {% for recette in recettes %}{{ include('enfants/_carte_recette.html.twig') }}{% endfor %}
+            </ul>
+        </div>
     </div>
 {% endblock %}

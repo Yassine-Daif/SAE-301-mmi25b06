@@ -1,0 +1,18 @@
+/* a-etiquette : petite information sur une carte (public, niveau, bio, sucre en moins). */
+.a-etiquette {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+    padding: .2em .7em;
+    border: 1.5px solid var(--r-contour);
+    border-radius: var(--f-rayon-rond);
+    background: var(--r-surface);
+    color: var(--r-texte);
+    font: 500 var(--t-xs) / 1.4 var(--t-police-texte);
+    white-space: nowrap;
+}
+.a-etiquette .b-icone { --b-icone-taille: 1.1em; }
+.a-etiquette--accent { background: var(--cz-pate); }
+.a-etiquette--sucre { background: var(--cz-blanc-creme); border-style: dashed; }
+.a-etiquette--bio { background: #E3EBC8; border-color: #4E5F23; color: #3B4A17; }
+.a-etiquette--fort { background: var(--r-surface-forte); color: var(--r-texte-sur-fort); border-color: var(--r-surface-forte); }

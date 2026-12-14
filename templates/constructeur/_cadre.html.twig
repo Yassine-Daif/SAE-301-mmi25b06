@@ -1,0 +1,20 @@
+{# Cadre commun aux écrans du constructeur. #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{% block titre %}Constructeur{% endblock %} · Chou'zy</title>
+    {{ importmap('bibliotheque') }}
+    <link rel="stylesheet" href="{{ asset('styles/constructeur.css') }}">
+</head>
+<body class="cst" data-univers="adultes">
+    <header class="cst-barre">
+        <a class="cst-barre__marque" href="{{ path('app_constructeur') }}"><twig:Base:Icone nom="fouet" /> Constructeur de pages</a>
+        <nav class="cst-barre__liens"><a href="{{ path('admin') }}">Back-office</a>{% if app.environment == 'dev' %}<a href="{{ path('app_labo_bibliotheque') }}">Bibliothèque</a>{% endif %}<a href="{{ path('app_accueil') }}">Le site</a></nav>
+    </header>
+    {% for type, messages in app.flashes(['succes', 'erreur']) %}{% for m in messages %}<twig:Base:Message :type="type == 'succes' ? 'succes' : 'erreur'" class="cst-flash">{{ m }}</twig:Base:Message>{% endfor %}{% endfor %}
+    {% block corps %}{% endblock %}
+</body>
+</html>

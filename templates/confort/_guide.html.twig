@@ -1,0 +1,15 @@
+{#
+    Gabarit de la réservation guidée (maquettes 05) : « Étape n sur 4 » en mots et en barre, une question en grand,
+    des cartes-réponses, puis Retour et Suivant toujours au même endroit.
+#}
+{% extends 'layouts/site.html.twig' %}
+
+{% block contenu %}
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu guide">
+            <p class="guide__etape">Étape {{ etape }} sur 4 <span class="guide__barre" aria-hidden="true"><span style="width: {{ etape * 25 }}%"></span></span></p>
+            <h1 class="b-titre b-titre--1">{% block question %}{% endblock %}</h1>
+            {% block reponses %}{% endblock %}
+        </div>
+    </div>
+{% endblock %}

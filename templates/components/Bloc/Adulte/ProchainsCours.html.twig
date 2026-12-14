@@ -1,0 +1,29 @@
+{# <twig:Bloc:Adulte:ProchainsCours titre="Les prochains cours" :nombre="3" />  Données réelles : prochains créneaux ouverts. #}
+{% props titre = 'Les prochains cours', surtitre = null, nombre = 3, fond = null, lignes = false, creneaux = null %}
+{# creneaux : une liste déjà choisie par la page (ex. les cours adultes) ; sinon, les prochains créneaux ouverts. #}
+{% set creneaux = creneaux ?? bloc_donnees('prochains_cours', nombre) %}
+<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu">
+        <div class="bloc__entete"><twig:Base:Titre niveau="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre><twig:Base:Lien :href="path('app_creneaux')" fleche>Tout le calendrier</twig:Base:Lien></div>
+        {% if creneaux and lignes %}
+            <div class="bloc-lignes">
+                {% for c in creneaux %}
+                    {% set a = c.activite %}
+                    <twig:Adulte:LigneCreneau :date="c.debut" :atelier="a.titre" :href="path('app_atelier', {slug: a.slug})" :heure="c.debut|date('G \\h i')|replace({' 00': ''}) ~ ' – ' ~ c.fin|date('G \\h i')|replace({' 00': ''})"
+                        :public="a.publicLibelle" :restantes="c.placesRestantes" :total="c.capacite" :reserver="path('app_atelier', {slug: a.slug})" :photo="photo(a)" />
+                {% endfor %}
+            </div>
+        {% elseif creneaux %}
+            <div class="bloc__grille">
+                {% for c in creneaux %}
+                    {% set a = c.activite %}
+                    <twig:Adulte:CarteAtelier :titre="a.titre" :href="path('app_atelier', {slug: a.slug})" :photo="photo(a)" :public="a.publicLibelle" :accroche="a.accroche"
+                        :duree="(a.dureeMinutes // 60) ~ ' h' ~ (a.dureeMinutes % 60 ? ' ' ~ a.dureeMinutes % 60)" :prochain="c.debut|date_courte" :prix="a.prixMin" :prixDes="a.tarifsActifs|length > 1"
+                        :restantes="c.placesRestantes" :total="c.capacite" :etiquettes="(a.bio ? ['Bio'] : [])|merge(a.sucreEnMoins ? ['−' ~ a.sucreEnMoins ~ ' % de sucre'] : [])" />
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="bloc__vide">Pas de cours programmé pour l'instant. Revenez bientôt !</p>
+        {% endif %}
+    </div>
+</section>

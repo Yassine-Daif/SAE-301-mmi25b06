@@ -1,20 +1,27 @@
-{% extends 'layouts/grands.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Carte cadeau {{ carte.code }}{% endblock %}
 
 {% block contenu %}
-    <div class="panneau pile formulaire" style="margin:0 auto">
-        <p class="etiquette">Carte cadeau Chou'zy</p>
-        <h1>Pour {{ carte.destinataire }}</h1>
-        <p>Un atelier de pâtisserie chez Chou'zy · {{ carte.libelle }}</p>
-        {% if carte.message %}<p><em>« {{ carte.message }} »</em></p>{% endif %}
-        <p class="prix">{{ carte.montantInitial|prix }}</p>
-        <p>Code : <strong style="font-size:1.5em; letter-spacing:.1em">{{ carte.code }}</strong></p>
-        <p class="texte-doux">À saisir au récapitulatif de la réservation sur chouzy.fr. Valable jusqu'au {{ carte.dateExpiration|format_date(pattern: 'd MMMM yyyy', locale: 'fr') }}.
-            Solde actuel : {{ carte.solde|prix }}.</p>
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu carte-imprimable">
+            <div class="carte-imprimable__carte">
+                <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="120" height="99">
+                <p class="carte-imprimable__surtitre">Carte cadeau Chou'zy</p>
+                <h1 class="b-titre b-titre--1">Pour {{ carte.destinataire }}</h1>
+                <p>Un atelier de pâtisserie chez Chou'zy · {{ carte.libelle }}</p>
+                {% if carte.message %}<p><em>« {{ carte.message }} »</em></p>{% endif %}
+                <p class="carte-imprimable__montant">{{ carte.montantInitial|prix }}</p>
+                <p class="carte-imprimable__code">Code : <strong>{{ carte.code }}</strong></p>
+                <p class="carte-imprimable__aide">À saisir au récapitulatif de la réservation sur chouzy.fr. Valable jusqu'au {{ carte.dateExpiration|format_date(pattern: 'd MMMM yyyy', locale: 'fr') }}.
+                    Solde actuel : {{ carte.solde|prix }}.</p>
+            </div>
+            <div class="carte-imprimable__actions">
+                <twig:Adulte:Bouton type="button" onclick="window.print()">Imprimer</twig:Adulte:Bouton>
+                <twig:Adulte:Bouton :href="path('app_compte_cartes')" variante="secondaire">Mes cartes cadeaux</twig:Adulte:Bouton>
+            </div>
+        </div>
     </div>
-    <p class="centre ligne" style="justify-content:center; margin-top:1rem">
-        <button type="button" onclick="window.print()">Imprimer</button>
-        <a href="{{ path('app_compte_cartes') }}">Mes cartes cadeaux</a>
-    </p>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

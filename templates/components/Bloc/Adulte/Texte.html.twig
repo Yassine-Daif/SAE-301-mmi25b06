@@ -1,0 +1,11 @@
+{#
+    <twig:Bloc:Adulte:Texte titre="…" :html="'<p>…</p>'" />  ou le texte en contenu du composant.
+    html : seules les balises de mise en forme sont gardées (titres, paragraphes, listes, liens, gras, italique).
+#}
+{% props titre = null, surtitre = null, html = null, fond = null %}
+<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu bloc-texte">
+        {% if titre %}<twig:Base:Titre niveau="1" taille="2" :surtitre="surtitre">{{ titre }}</twig:Base:Titre>{% endif %}
+        <div class="bloc-texte__corps">{% if html %}{{ html|striptags('<h2><h3><p><ul><ol><li><a><strong><em><br>')|raw }}{% else %}{% block content %}{% endblock %}{% endif %}</div>
+    </div>
+</section>

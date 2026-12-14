@@ -146,10 +146,15 @@ final class ReservationController extends AbstractController
     }
 
     #[Route('/{numero}', name: 'app_reservation_detail', requirements: ['numero' => 'RES-[\w-]+'])]
-    public function detail(#[MapEntity(mapping: ['numero' => 'numero'])] Reservation $reservation): Response
+    public function detail(#[MapEntity(mapping: ['numero' => 'numero'])] Reservation $reservation, Request $request): Response
     {
         $this->verifierProprietaire($reservation);
         $this->service->expirerPropositions();
+
+        // Juste après la réservation, on montre l'écran de confirmation (maquette 03) au lieu du détail.
+        if ($request->query->has('nouvelle')) {
+            return $this->render('reservation/confirmee.html.twig', ['reservation' => $reservation]);
+        }
 
         return $this->render('reservation/detail.html.twig', ['reservation' => $reservation]);
     }
@@ -255,7 +260,8 @@ final class ReservationController extends AbstractController
             ? \sprintf('Vous êtes inscrit en liste d\'attente (%de). Si une place se libère, vous recevrez un e-mail et aurez 2 heures pour confirmer.', $reservation->getPositionAttente())
             : 'Réservation confirmée ! Un e-mail récapitulatif vous a été envoyé.');
 
-        return $this->redirectToRoute('app_reservation_detail', ['numero' => $reservation->getNumero()]);
+        // « nouvelle » affiche l'écran de confirmation, une seule fois, juste après la réservation.
+        return $this->redirectToRoute('app_reservation_detail', ['numero' => $reservation->getNumero(), 'nouvelle' => 1]);
     }
 
     /** Relit le formulaire de l'étape 1 et le transforme en brouillon (formules + participants). */

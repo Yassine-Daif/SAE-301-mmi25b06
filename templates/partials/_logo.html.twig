@@ -1,6 +1,2 @@
-{#
-    Logo vivant (toque à tentacules de la DA). Sans JavaScript, le logo fixe reste affiché.
-    Variables : classe (taille, « calme »).
-#}
-<span class="czlogo {{ classe|default('') }}" aria-hidden="true"
-      data-controller="logo" data-logo-url-value="{{ asset('images/cz/logo-vivant.svg') }}"><img src="{{ asset('images/chouzy/logo.svg') }}" alt=""></span>
+{# Logo fixe. Le logo animé reviendra comme composant de la bibliothèque. #}
+<img class="logo {{ classe ?? '' }}" src="{{ asset('images/chouzy/logo.svg') }}" alt="" width="56" height="56">

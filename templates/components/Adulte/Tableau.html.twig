@@ -1,0 +1,13 @@
+{#
+    <twig:Adulte:Tableau legende="Mes réservations" :colonnes="['Atelier', 'Date', 'Places', 'Statut']" :nombres="[2]">
+        <tr><th scope="row">…</th><td data-titre="Date">…</td>…</tr>
+    </twig:Adulte:Tableau>
+    Chaque <td> porte data-titre : c'est l'étiquette affichée quand le tableau devient des cartes sur téléphone.
+    Pour un statut : <span class="a-statut a-statut--succes|alerte|erreur|neutre">Confirmée</span>.
+#}
+{% props colonnes = [], legende = null, nombres = [] %}
+<table {{ attributes.defaults({class: 'a-tableau'}) }}>
+    {% if legende %}<caption>{{ legende }}</caption>{% endif %}
+    <thead><tr>{% for c in colonnes %}<th scope="col"{{ loop.index0 in nombres ? ' class="a-tableau__nombre"' }}>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>{% block content %}{% endblock %}</tbody>
+</table>

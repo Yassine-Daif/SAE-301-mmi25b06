@@ -109,23 +109,16 @@ Repartir d'une base vide (supprime toutes les données locales) :
 docker compose down -v
 ```
 
-## Intégration de la DA (V1)
+## Bibliothèque de composants (en cours, branche `refonte-bibliotheque`)
 
-- Couleurs officielles en variables `--cz-*` : `assets/styles/da-chouzy.css`.
-  Le reste du style (mêmes noms de classes qu'avant) : `assets/styles/app.css`.
-- Polices hébergées en local dans `assets/fonts/` (Baloo 2, DM Sans, Sniglet, licence OFL) :
-  aucun appel à Google Fonts sur le site.
-- Animations reprises du code de Lilian, en contrôleurs Stimulus (`assets/controllers/`) :
-  `logo` (logo vivant), `nappe` (nappages qui ondulent entre les sections), `mer` (mer de
-  chocolat du pied de page), `titre` (lettres qui sautent), `miettes` (vermicelles au clic sur
-  un bouton). Les outils communs sont dans `assets/chouzy/outils.js`. Les concepts des vol. 1
-  et 2 sont repris avec la palette officielle, pas avec leurs couleurs.
-- Les pages faites de sections pleine largeur remplissent le bloc Twig `principal` au lieu de
-  `contenu` (exemples : `templates/accueil/index.html.twig`, `templates/enfants/accueil.html.twig`).
-- Toutes les animations s'arrêtent quand le système demande moins d'animations
-  (`prefers-reduced-motion`).
-- L'audit du site et ce qui a été corrigé : `AUDIT.md`. Le parcours enfant ou adulte sans demander
-  l'âge y est expliqué (section 6).
+La bibliothèque se consulte dans le labo : http://localhost:8301/labo/bibliotheque (dev seulement). Chaque fiche montre le composant dans un cadre, en largeur téléphone, tablette ou bureau, et dans l'univers adultes ou enfants. Le registre est `src/Bibliotheque/Catalogue.php`. Les composants sont dans `templates/components/Base` et `Adulte`, leur CSS dans `assets/bibliotheque/`.
+
+- L'intégration V1 de la DA est retirée : le site revient à un style neutre pendant que la
+  bibliothèque se construit.
+- Tokens (palette, polices, espacements, formes, mouvement) : `assets/styles/tokens.css`.
+  `data-univers="enfants"` ou `"adultes"` sur `<body>` choisit l'univers.
+- L'inventaire des composants, page par page, et la banque de concepts de Lilian :
+  `BIBLIOTHEQUE.md`.
 
 ## Labo des maquettes
 

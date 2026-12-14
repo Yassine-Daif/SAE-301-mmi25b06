@@ -1,0 +1,33 @@
+/* a-bouton : principal (chocolat), secondaire (crème), discret (sans fond). Sobre, il se soulève au survol. */
+.a-bouton {
+    --a-bouton-fond: var(--r-action);
+    --a-bouton-texte: var(--r-action-texte);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2);
+    min-height: var(--f-cible);
+    padding: var(--e-3) var(--e-5);
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-m);
+    background: var(--a-bouton-fond);
+    color: var(--a-bouton-texte);
+    box-shadow: var(--f-ombre);
+    font: 700 var(--t-m) / 1.2 var(--t-police-texte);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--m-rapide) var(--m-sortie), box-shadow var(--m-rapide) var(--m-sortie), background var(--m-rapide);
+}
+.a-bouton:hover { transform: translate(-2px, -2px); box-shadow: var(--f-ombre-forte); }
+.a-bouton:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--r-contour); }
+.a-bouton--secondaire { --a-bouton-fond: var(--r-action-secondaire); --a-bouton-texte: var(--r-texte); }
+.a-bouton--secondaire:hover { --a-bouton-fond: var(--cz-blanc-creme); }
+.a-bouton--discret { --a-bouton-fond: transparent; --a-bouton-texte: var(--r-texte); border-color: transparent; box-shadow: none; padding-inline: var(--e-3); }
+.a-bouton--discret:hover { transform: none; box-shadow: none; background: var(--r-surface-alt); }
+.a-bouton--petit { min-height: calc(var(--f-cible) - 8px); padding: var(--e-2) var(--e-4); font-size: var(--t-s); }
+.a-bouton--plein { display: flex; width: 100%; }
+.a-bouton[aria-disabled="true"], .a-bouton:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.a-bouton .b-icone { --b-icone-taille: 1.15em; }
+.a-bouton:hover .b-icone:last-child:not(:first-child) { transform: translateX(calc(3px * var(--m-amplitude) + 1px)); transition: transform var(--m-normal) var(--m-sortie); }

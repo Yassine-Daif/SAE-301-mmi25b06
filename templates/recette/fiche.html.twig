@@ -1,34 +1,62 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Fiche recette (maquette 04) : grande photo, titre et étapes numérotées à gauche ; à droite une carte collante
+    avec les ingrédients recalculés selon le nombre de personnes, le sucre en moins et le prochain atelier.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}{{ recette.titre }}{% endblock %}
 {% block description %}{{ recette.resume }}{% endblock %}
 
 {% block contenu %}
-    <twig:FilAriane :liens="{'Recettes': path('app_recettes'), (recette.titre): null}" />
-    <div class="deux-colonnes">
-        <article class="pile">
-            <img class="vignette vignette-large" src="{{ photo(recette) }}" alt="" width="1200" height="900" decoding="async">
-            <h1>{{ recette.titre }}</h1>
-            <p>{{ recette.resume }}</p>
-            <p class="ligne">
-                <span class="etiquette">{{ recette.dureeMinutes|duree }}</span>
-                <span class="etiquette">{{ recette.portions }} parts</span>
-                <span class="etiquette">Difficulté {{ recette.difficulte }}/3</span>
-                {% if recette.sucreEnMoins %}<span class="etiquette">−{{ recette.sucreEnMoins }} % de sucre</span>{% endif %}
-            </p>
-            <h2>Préparation</h2>
-            <ol class="pile">
-                {% for etape in recette.etapes %}
-                    <li>{{ etape.texte }}{% if etape.minuteurSecondes %} <span class="texte-doux">({{ (etape.minuteurSecondes / 60)|round(0, 'ceil') }} min)</span>{% endif %}
-                        {% if etape.astuce %}<br><em>Astuce : {{ etape.astuce }}</em>{% endif %}</li>
-                {% endfor %}
-            </ol>
-            {% if recette.secretDuChef %}<p class="panneau"><strong>Le secret du chef :</strong> {{ recette.secretDuChef }}</p>{% endif %}
-        </article>
-        <aside class="panneau colonne-collante">
-            <h2>Ingrédients</h2>
-            <ul>{% for ingredient in recette.listeIngredients %}<li>{{ ingredient }}</li>{% endfor %}</ul>
-            <p><a href="{{ path('app_ateliers') }}">La faire en atelier avec nous</a></p>
-        </aside>
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu">
+            <twig:FilAriane :liens="{'Recettes': path('app_recettes'), (recette.titre): null}" />
+            <div class="fiche-recette">
+                <article class="fiche-recette__texte">
+                    <img class="fiche-recette__photo" src="{{ photo(recette) }}" alt="" width="1200" height="900" decoding="async">
+                    <h1 class="b-titre b-titre--1">{{ recette.titre }}</h1>
+                    <p class="b-chapeau">{{ recette.resume }}</p>
+                    <ul class="fiche-recette__infos" role="list">
+                        <li>{{ ['', 'Niveau facile', 'Niveau moyen', 'Niveau confirmé'][recette.difficulte] ?? '' }}</li>
+                        <li>{{ recette.dureeMinutes|duree }}</li>
+                        <li>{{ recette.portions }} parts</li>
+                    </ul>
+                    <h2 class="fiche-recette__sous-titre">Les étapes</h2>
+                    <ol class="fiche-recette__etapes" role="list">
+                        {% for etape in recette.etapes %}
+                            <li><span class="fiche-recette__numero" aria-hidden="true">{{ loop.index }}</span>
+                                <p>{{ etape.texte }}{% if etape.minuteurSecondes %} <span class="fiche-recette__duree">({{ (etape.minuteurSecondes / 60)|round(0, 'ceil') }} min)</span>{% endif %}
+                                {% if etape.astuce %}<br><em>Astuce : {{ etape.astuce }}</em>{% endif %}</p></li>
+                        {% endfor %}
+                    </ol>
+                    {% if recette.secretDuChef %}<p class="fiche-recette__secret"><twig:Base:Icone nom="etoile" /> <span><strong>Le secret du chef :</strong> {{ recette.secretDuChef }}</span></p>{% endif %}
+                </article>
+                <aside class="fiche-recette__carte" data-controller="portions" data-portions-base-value="{{ recette.portions }}">
+                    <h2>Ingrédients</h2>
+                    <div class="fiche-recette__pour">
+                        <span>Pour</span>
+                        <button type="button" class="rond" data-action="portions#moins" aria-label="Une personne de moins"><twig:Base:Icone nom="moins" /></button>
+                        <output aria-live="polite"><span data-portions-target="nombre">{{ recette.portions }}</span> personnes</output>
+                        <button type="button" class="rond" data-action="portions#plus" aria-label="Une personne de plus"><twig:Base:Icone nom="plus" /></button>
+                    </div>
+                    <ul class="fiche-recette__ingredients" role="list">
+                        {% for ingredient in recette.listeIngredients %}<li data-portions-target="ingredient">{{ ingredient }}</li>{% endfor %}
+                    </ul>
+                    {% if recette.sucreEnMoins %}<p class="fiche-recette__sucre"><strong>{{ recette.sucreEnMoins }} % de sucre en moins</strong> que la recette classique</p>{% endif %}
+                    <div class="fiche-recette__atelier">
+                        <h3>Apprenez-la en atelier</h3>
+                        {% if creneau %}
+                            <p>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM · H'h'mm", locale: 'fr')|capitalize }}{% if creneau.activite.prixMin %} · {{ creneau.activite.prixMin|prix }}{% endif %}</p>
+                            <twig:Adulte:Bouton :href="path('app_atelier', {slug: creneau.activite.slug})" plein>Voir le cours</twig:Adulte:Bouton>
+                        {% else %}
+                            <p>Pas de date pour le moment.</p>
+                            <twig:Adulte:Bouton :href="path('app_ateliers')" variante="secondaire" plein>Voir les ateliers</twig:Adulte:Bouton>
+                        {% endif %}
+                    </div>
+                </aside>
+            </div>
+        </div>
     </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

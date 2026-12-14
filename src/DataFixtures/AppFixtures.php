@@ -9,6 +9,7 @@ use App\Entity\CarteCadeau;
 use App\Entity\Categorie;
 use App\Entity\Commande;
 use App\Entity\Creneau;
+use App\Validator\CreneauCoherentValidator;
 use App\Entity\Defi;
 use App\Entity\DemandeEnfant;
 use App\Entity\EtapeRecette;
@@ -342,31 +343,32 @@ class AppFixtures extends Fixture
     private function chargerBoutique(): void
     {
         $categories = [];
-        foreach (['ustensiles' => 'Ustensiles', 'kits' => 'Kits à faire chez soi', 'livres' => 'Livres et carnets'] as $slug => $nom) {
+        // Les produits sont ceux des mockups de la maquette Figma (page « Mockups + flyers »), avec leurs vues.
+        foreach (['tenue' => 'Tenue de chef', 'cuisine' => 'Cuisine et goûter', 'carnets' => 'Carnets et sacs'] as $slug => $nom) {
             $categories[$slug] = (new Categorie())->setNom($nom)->setSlug($slug)->setOrdre(\count($categories));
             $this->om->persist($categories[$slug]);
         }
 
         foreach ([
-            ['fouet-silicone', 'Fouet en silicone', 'Un fouet doux pour les petites mains, qui ne raye pas les bols.', 1290, 14, 'ustensiles', false],
-            ['spatule-enfant', 'Spatule enfant', 'Une spatule à la taille des enfants, manche en bois de hêtre.', 890, 20, 'ustensiles', false],
-            ['moule-muffins', 'Moule à 6 muffins', 'Moule en silicone sans BPA, le même qu\'à l\'atelier.', 1990, 8, 'ustensiles', true],
-            ['tablier-enfant', 'Tablier enfant Chou\'zy', 'Tablier en coton bio, taille 4 à 11 ans.', 1690, 2, 'ustensiles', true],
-            ['kit-cookies', 'Kit cookies géants', 'Tous les ingrédients secs bio et la recette illustrée, pour 6 cookies.', 2490, 3, 'kits', true],
-            ['kit-arc-en-ciel', 'Kit muffins arc-en-ciel', 'Les poudres de légumes pour colorer sans colorant, et la recette.', 2690, 10, 'kits', false],
-            ['carnet-recettes', 'Carnet de recettes Chou\'zy', '20 recettes healthy illustrées, à faire en famille.', 1500, 25, 'livres', false],
-            ['set-emporte-pieces', 'Set d\'emporte-pièces', 'Six formes en inox : étoile, cœur, poulpe…', 1190, 0, 'ustensiles', false],
-        ] as [$slug, $nom, $description, $prix, $stock, $categorie, $enAvant]) {
+            ['carnet-recettes', 'Carnet de recettes Chou\'zy', 'Les recettes de l\'atelier, moins sucrées, avec les étapes illustrées et le mot de Chou\'zy. Pour cuisiner en famille.', 1500, 25, 'carnets', true, ['carnet-1', 'carnet-5', 'carnet-3', 'carnet-7', 'carnet-4', 'carnet-6', 'carnet-2']],
+            ['tablier-chef-du-gouter', 'Tablier « Chef du goûter »', 'Tablier crème avec le nappage chocolat et Chou\'zy, liens noirs réglables.', 1690, 12, 'tenue', true, ['tablier-clair-1', 'tablier-clair-2', 'tablier-clair-3']],
+            ['tablier-pas-touche', 'Tablier « Pas touche à mes choux ! »', 'Tablier chocolat avec le nappage doré et Chou\'zy, liens noirs réglables.', 1690, 2, 'tenue', false, ['tablier-chocolat-1', 'tablier-chocolat-2', 'tablier-chocolat-3']],
+            ['toque-chouzy', 'Toque de chef Chou\'zy', 'Toque blanche avec le bandeau nappage chocolat et le logo Chou\'zy.', 1290, 10, 'tenue', false, ['toque-1']],
+            ['tasse-pause-gouter', 'Tasse « Ma pause goûter »', 'Tasse blanche à anse noire, nappage chocolat sur le bord.', 1290, 18, 'cuisine', true, ['tasse-1', 'tasse-2', 'tasse-3', 'tasse-4']],
+            ['planche-gravee', 'Planche à découper gravée', 'Planche en bois avec Chou\'zy gravé, rainure pour le jus.', 2490, 0, 'cuisine', false, ['planche-1']],
+            ['tote-bag-chouzy', 'Tote bag Chou\'zy', 'Sac en toile crème, anses rouges, avec Chou\'zy et ses gourmandises.', 1490, 15, 'carnets', false, ['tote-1', 'tote-2', 'tote-3', 'tote-4']],
+        ] as [$slug, $nom, $description, $prix, $stock, $categorie, $enAvant, $vues]) {
             $produit = (new Produit())->setSlug($slug)->setNom($nom)->setDescription($description)->setPrix($prix)
-                ->setStock($stock)->setCategorie($categories[$categorie])->setEnAvant($enAvant);
+                ->setStock($stock)->setCategorie($categories[$categorie])->setEnAvant($enAvant)
+                ->setGalerie(array_map(static fn (string $vue): string => $vue.'.jpg', $vues));
             $this->om->persist($produit);
             $this->produits[$slug] = $produit;
         }
 
-        $this->commande('CMD-2026-0001', $this->utilisateurs['sophie'], Commande::STATUT_A_PREPARER, '-1 day', ['kit-cookies' => 1, 'tablier-enfant' => 1]);
+        $this->commande('CMD-2026-0001', $this->utilisateurs['sophie'], Commande::STATUT_A_PREPARER, '-1 day', ['tablier-chef-du-gouter' => 1, 'toque-chouzy' => 1]);
         $this->commande('CMD-2026-0002', $this->utilisateurs['martine'], Commande::STATUT_PRETE, '-3 days', ['carnet-recettes' => 2]);
-        $this->commande('CMD-2026-0003', $this->utilisateurs['lucas'], Commande::STATUT_RETIREE, '-12 days', ['moule-muffins' => 1, 'fouet-silicone' => 1]);
-        $this->commande('CMD-2026-0004', $this->utilisateurs['emma@exemple.fr'], Commande::STATUT_A_PREPARER, '-2 hours', ['spatule-enfant' => 2]);
+        $this->commande('CMD-2026-0003', $this->utilisateurs['lucas'], Commande::STATUT_RETIREE, '-12 days', ['tasse-pause-gouter' => 1, 'tote-bag-chouzy' => 1]);
+        $this->commande('CMD-2026-0004', $this->utilisateurs['emma@exemple.fr'], Commande::STATUT_A_PREPARER, '-2 hours', ['tasse-pause-gouter' => 2]);
 
         $carte = (new CarteCadeau())->setCode('CHZ-4F7K-2026')->setLibelle('Atelier enfant')->setMontantInitial(4800)->setSolde(4800)
             ->setDestinataire('Sacha')->setMessage('Pour mon petit chef préféré. Bisous, Mamie.')->setAcheteur($this->utilisateurs['martine']);
@@ -399,12 +401,18 @@ class AppFixtures extends Fixture
         }
         $samedi = $mercredi->modify('+3 days');
 
-        // Créneaux d'aujourd'hui, pour le tableau de bord et l'appel du jour.
-        $duoDuJour = $this->creneau('duo', $aujourdhui, '10:00', 12, 6);
-        $cookiesDuJour = $this->creneau('cookies', $aujourdhui, '14:00', 8, 8);
-        $this->reserver($duoDuJour, 'sophie', ['duo_4_5' => 1], [['Théo', true, 5], ['Sophie', false, null]]);
-        $this->remplir($duoDuJour, 'duo_4_5', 4);
-        $this->remplir($cookiesDuJour, 'enfant', 6);
+        // Créneaux d'aujourd'hui, pour le tableau de bord et l'appel du jour. L'atelier est fermé le dimanche et le lundi :
+        // ces jours-là, l'appel du jour est vide. Les heures (10 h et 11 h 30) ne chevauchent aucun créneau de la semaine.
+        $ouvertAujourdhui = (int) $aujourdhui->format('N') >= 2 && (int) $aujourdhui->format('N') <= 6;
+        if ($ouvertAujourdhui) {
+            $duoDuJour = $this->creneau('duo', $aujourdhui, '10:00', 12, 6);
+            $cookiesDuJour = $this->creneau('cookies', $aujourdhui, '11:30', 8, 8);
+            if ($duoDuJour && $cookiesDuJour) {
+                $this->reserver($duoDuJour, 'sophie', ['duo_4_5' => 1], [['Théo', true, 5], ['Sophie', false, null]]);
+                $this->remplir($duoDuJour, 'duo_4_5', 4);
+                $this->remplir($cookiesDuJour, 'enfant', 6);
+            }
+        }
 
         // Trois semaines de créneaux : mercredi, samedi et soirées.
         for ($semaine = 0; $semaine < 3; ++$semaine) {
@@ -413,14 +421,16 @@ class AppFixtures extends Fixture
 
             $c1 = $this->creneau('cookies', $mer, '14:00', 8, 8);
             $c2 = $this->creneau('cookies', $mer, '16:00', 8, 8);
-            $this->creneau('duo', $sam, '10:00', 12, 6);
+            if ($sam != $aujourdhui || !$ouvertAujourdhui) {
+                $this->creneau('duo', $sam, '10:00', 12, 6);
+            }
             $c4 = $this->creneau('tarte', $sam, '16:00', 12, 6);
             $this->creneau('buche', $mer->modify('+1 day'), '19:00', 10, 0);
-            $this->creneau('soiree', $mer->modify('+1 day'), '19:00', 14, 0);
+            $this->creneau('soiree', $mer->modify('-1 day'), '19:00', 14, 0);
             $this->creneau('express', $mer->modify('+2 days'), '18:30', 10, 0);
             $this->creneau('grandsparents', $mer->modify('-1 day'), '15:00', 12, 6);
 
-            if (0 === $semaine) {
+            if (0 === $semaine && $c1 && $c2 && $c4) {
                 // Mercredi 14 h presque complet, mercredi 16 h complet avec une liste d'attente.
                 $this->reserver($c1, 'sophie', ['enfant' => 1], [['Léna', true, 8]], 'Allergie aux noix');
                 $this->remplir($c1, 'enfant', 5);
@@ -429,24 +439,32 @@ class AppFixtures extends Fixture
                 $this->reserver($c2, 'lucas', ['enfant' => 1], [['Mila', true, 8]], null, Reservation::STATUT_LISTE_ATTENTE);
                 $this->reserver($c4, 'emma@exemple.fr', ['famille' => 1], [['Emma', false, null], ['Paul', false, null], ['Jade', true, 7], ['Lou', true, 9]]);
             }
-            if (1 === $semaine) {
+            if (1 === $semaine && $c4) {
                 $this->reserver($c4, 'sophie', ['duo_parent_enfant' => 1], [['Sophie', false, null], ['Léna', true, 8]], null, Reservation::STATUT_SUR_PLACE);
             }
         }
 
-        // Stage pendant les vacances (lundi qui suit la 2e semaine), 3 matinées.
-        $stage = $this->creneau('stage', $mercredi->modify('+12 days'), '09:30', 10, 10);
-        $stage->setFin($stage->getDebut()->modify('+2 days +3 hours'));
-        $this->remplir($stage, 'stage', 4);
+        // Stage pendant les vacances (du mardi au jeudi de la 3e semaine), 3 matinées.
+        $stage = $this->creneau('stage', $mercredi->modify('+13 days'), '09:30', 10, 10);
+        if ($stage) {
+            $stage->setFin($stage->getDebut()->modify('+2 days +3 hours'));
+            $this->remplir($stage, 'stage', 4);
+        }
 
         // Un atelier passé, pour l'historique « Mes réservations ».
         $passe = $this->creneau('cookies', $mercredi->modify('-14 days'), '14:00', 8, 8);
-        $passe->setStatut(Creneau::STATUT_FERME);
-        $this->reserver($passe, 'sophie', ['enfant' => 1], [['Léna', true, 8]]);
+        if ($passe) {
+            $passe->setStatut(Creneau::STATUT_FERME);
+            $this->reserver($passe, 'sophie', ['enfant' => 1], [['Léna', true, 8]]);
+        }
     }
 
-    private function creneau(string $activite, \DateTimeImmutable $jour, string $heure, int $capacite, ?int $enfantsMax): Creneau
+    /** Pas de créneau un jour férié (l'atelier est fermé) : la méthode rend alors null. */
+    private function creneau(string $activite, \DateTimeImmutable $jour, string $heure, int $capacite, ?int $enfantsMax): ?Creneau
     {
+        if (CreneauCoherentValidator::estFerie($jour)) {
+            return null;
+        }
         [$h, $m] = explode(':', $heure);
         $debut = $jour->setTime((int) $h, (int) $m);
         $a = $this->activites[$activite];

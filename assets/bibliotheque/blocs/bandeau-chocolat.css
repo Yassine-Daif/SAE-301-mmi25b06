@@ -1,0 +1,15 @@
+/* bloc-a-bandeau-chocolat : section sombre, texte crème, visuel à droite (carte cadeau ou photo). */
+.bloc-chocolat { --bloc-fond: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); }
+.bloc-chocolat .b-titre, .bloc-chocolat .b-chapeau { color: var(--cz-blanc-creme); }
+.bloc-chocolat .b-surtitre { color: var(--cz-pate-doree); }
+.bloc-chocolat__grille { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--e-7); align-items: center; }
+.bloc-chocolat__visuel { display: grid; justify-items: center; }
+.bloc-chocolat__visuel > img { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--cz-blanc-creme); border-radius: 50%; }
+.bloc-chocolat .a-bouton--secondaire { --a-bouton-fond: var(--cz-pate-doree); --a-bouton-texte: var(--cz-chocolat-noir); }
+@media (max-width: 760px) { .bloc-chocolat__grille { grid-template-columns: 1fr; } }
+
+/* Variante « étoiles » (planche accueil) : la carte d'étoiles d'un apprenti, penchée. */
+.bloc-chocolat__etoiles { display: grid; gap: var(--e-3); max-width: 360px; margin-inline: auto; padding: var(--e-5) var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-creme); color: var(--cz-chocolat-noir); box-shadow: var(--f-ombre-forte); rotate: 3deg; }
+.bloc-chocolat__etoiles-titre { font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
+.bloc-chocolat__etoiles-ligne { display: flex; gap: var(--e-2); font-size: 2.6rem; line-height: 1; color: var(--cz-blanc-creme); -webkit-text-stroke: 2px var(--cz-chocolat-noir); }
+.bloc-chocolat__etoiles-ligne .est-gagnee { color: var(--cz-citron); }

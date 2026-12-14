@@ -1,0 +1,56 @@
+{#
+    <twig:Adulte:Entete courante="app_ateliers" :panier="2" :confort="false" :connecte="true" />
+    Barre des maquettes 04 : six liens au centre, puis Aa, compte, panier et « Réserver ».
+    Sous 1100 px, les liens, le compte et « Réserver » passent dans le menu ; Aa et le panier restent visibles.
+#}
+{% props courante = null, panier = 0, confort = false, connecte = false %}
+{% set liens = {
+    app_ateliers: 'Ateliers',
+    app_creneaux: 'Créneaux',
+    app_offres: 'Offres et tarifs',
+    app_recettes: 'Recettes',
+    app_boutique: 'Boutique',
+    app_offrir: 'Offrir',
+} %}
+{# Les pages de détail allument le lien de leur rubrique. #}
+{% set c = {app_atelier: 'app_ateliers', app_recette: 'app_recettes', app_offrir_carte: 'app_offrir'}[courante ?? ''] ?? (courante ?? '') %}
+{% set c = c starts with 'app_reservation_' ? 'app_creneaux' : c %}
+{% set compte = connecte ? {route: 'app_compte', texte: 'Mon compte'} : {route: 'app_connexion', texte: 'Se connecter'} %}
+{% if confort %}
+{# Maquettes 05 : en mode confort, pas de menu caché. Le téléphone reste toujours visible, Aa mène aux réglages. #}
+<header class="a-entete a-entete--confort">
+    <div class="a-entete__barre">
+        <twig:Base:Logo taille="petit" :href="path('app_accueil')" />
+        <p class="a-entete__confort-etat">Mode confort activé</p>
+        <div class="a-entete__actions">
+            <a class="a-entete__gros" href="tel:+33325000000"><twig:Base:Icone nom="telephone" /> Appeler : 03 25 00 00 00</a>
+            <a class="a-entete__gros" href="{{ path('app_confort') }}"><span aria-hidden="true">Aa</span> Taille du texte</a>
+        </div>
+    </div>
+</header>
+{% else %}
+<header class="a-entete" data-controller="menu">
+    <div class="a-entete__barre">
+        <twig:Base:Logo taille="petit" :href="path('app_accueil')" />
+        <nav class="a-entete__nav" id="a-entete-nav" aria-label="Navigation principale" data-menu-target="panneau">
+            <ul>
+                {% for route, libelle in liens %}
+                    <li><a href="{{ path(route) }}"{{ route == c or c starts with route ~ '_' ? ' aria-current="page"' }}>{{ libelle }}</a></li>
+                {% endfor %}
+                <li class="a-entete__dans-menu"><a href="{{ path(compte.route) }}">{{ compte.texte }}</a></li>
+                <li class="a-entete__dans-menu"><a class="a-entete__reserver" href="{{ path('app_creneaux') }}">Réserver un atelier</a></li>
+            </ul>
+        </nav>
+        <div class="a-entete__actions">
+            <a class="a-entete__rond a-entete__aa" href="{{ path('app_confort') }}"{{ confort ? ' aria-current="true"' }} title="Mode confort"><span aria-hidden="true">Aa</span><span class="b-cache">Mode confort{{ confort ? ' (activé)' }}</span></a>
+            <a class="a-entete__rond a-entete__compte" href="{{ path(compte.route) }}" title="{{ compte.texte }}"><twig:Base:Icone nom="utilisateur" /><span class="b-cache">{{ compte.texte }}</span></a>
+            <a class="a-entete__rond" href="{{ path('app_panier') }}" title="Panier"{{ c starts with 'app_panier' or c starts with 'app_commande' ? ' aria-current="page"' }}>
+                <twig:Base:Icone nom="panier" /><span class="b-cache">Panier, {{ panier }} article{{ panier > 1 ? 's' }}</span>
+                {% if panier > 0 %}<span class="a-entete__compteur" aria-hidden="true">{{ panier }}</span>{% endif %}
+            </a>
+            <a class="a-entete__reserver a-entete__hors-menu" href="{{ path('app_creneaux') }}">Réserver</a>
+            <button type="button" class="a-entete__rond a-entete__menu" aria-expanded="false" aria-controls="a-entete-nav" data-menu-target="bouton" data-action="menu#basculer"><twig:Base:Icone nom="menu" /><span class="b-cache">Menu</span></button>
+        </div>
+    </div>
+</header>
+{% endif %}

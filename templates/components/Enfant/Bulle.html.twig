@@ -1,0 +1,6 @@
+{# <twig:Enfant:Bulle droite>Bravo, petit chef !</twig:Enfant:Bulle>  La mascotte parle ; droite la place à droite. #}
+{% props droite = false, mascotte = true %}
+<div class="e-bulle{{ droite ? ' e-bulle--droite' }}">
+    {% if mascotte %}<img class="e-bulle__mascotte" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="88" height="88">{% endif %}
+    <p class="e-bulle__texte">{% block content %}{% endblock %}</p>
+</div>

@@ -1,0 +1,11 @@
+{# <twig:Enfant:Profils nom="profil" :profils="[{id: 1, prenom: 'Léna', age: '8 ans', image: null}]" />  Boutons submit, à placer dans le formulaire de la page. #}
+{% props profils = [], nom = 'profil' %}
+<ul class="e-profils">
+    {% for p in profils %}
+        <li><button class="e-profil" name="{{ nom }}" value="{{ p.id }}">
+            <span class="e-profil__avatar" aria-hidden="true">{% if p.image ?? null %}<img src="{{ p.image }}" alt="">{% else %}{{ p.prenom|first|upper }}{% endif %}</span>
+            <span class="e-profil__prenom">{{ p.prenom }}</span>
+            {% if p.age is defined %}<span class="e-profil__age">{{ p.age }}</span>{% endif %}
+        </button></li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,13 @@
+{# <twig:Bloc:Adulte:Contact adresse="…" telephone="…" email="…" horaires="…" acces="…" /> #}
+{% props titre = 'Nous trouver', adresse = null, telephone = null, email = null, horaires = null, acces = null, fond = null %}
+<section class="bloc{{ fond ? ' bloc--' ~ fond }}" data-univers="adultes">
+    <div class="bloc__contenu">
+        <div class="bloc__entete"><twig:Base:Titre niveau="2">{{ titre }}</twig:Base:Titre></div>
+        <div class="bloc-contact">
+            {% if adresse %}<div class="bloc-contact__carte"><twig:Base:Icone nom="lieu" /><h3>Adresse</h3><p>{{ adresse|nl2br }}</p></div>{% endif %}
+            {% if telephone or email %}<div class="bloc-contact__carte"><twig:Base:Icone nom="telephone" /><h3>Nous joindre</h3>{% if telephone %}<p><a href="tel:{{ telephone|replace({' ': ''}) }}">{{ telephone }}</a></p>{% endif %}{% if email %}<p><a href="mailto:{{ email }}">{{ email }}</a></p>{% endif %}</div>{% endif %}
+            {% if horaires %}<div class="bloc-contact__carte"><twig:Base:Icone nom="horloge" /><h3>Horaires</h3><p>{{ horaires|nl2br }}</p></div>{% endif %}
+            {% if acces %}<div class="bloc-contact__carte"><twig:Base:Icone nom="personnes" /><h3>Accès</h3><p>{{ acces|nl2br }}</p></div>{% endif %}
+        </div>
+    </div>
+</section>

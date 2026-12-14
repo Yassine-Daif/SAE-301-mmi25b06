@@ -53,7 +53,7 @@ final class AdminTest extends WebTestCase
     {
         $this->client->request('GET', '/admin');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('body', 'Commandes à préparer');
+        self::assertSelectorTextContains('.cz-carte--alerte', 'à préparer');
         self::assertSelectorTextContains('body', 'Tablier'); // stock bas des fixtures
     }
 
@@ -82,15 +82,35 @@ final class AdminTest extends WebTestCase
         $crawler = $this->client->request('GET', '/admin/creneau/serie');
         $form = $crawler->selectButton('Créer les créneaux')->form();
         $lundi = new \DateTimeImmutable('monday next week');
-        $form['serie_creneaux[jours]'][2]->tick(); // mercredi
+        $form['serie_creneaux[jours]'][1]->tick(); // mercredi (la liste commence au mardi), soir libre
         $this->client->submit($form, [
-            'serie_creneaux[heure]' => '14:00',
+            'serie_creneaux[heure]' => '18:00',
             'serie_creneaux[du]' => $lundi->format('Y-m-d'),
             'serie_creneaux[au]' => $lundi->modify('+20 days')->format('Y-m-d'),
             'serie_creneaux[capacite]' => 8,
         ]);
         self::assertResponseRedirects('/admin/creneau');
         self::assertSame($avant + 3, self::em()->getRepository(Creneau::class)->count([]));
+    }
+
+    public function testSerieSauteLesJoursOuLAtelierEstDejaPris(): void
+    {
+        $avant = self::em()->getRepository(Creneau::class)->count([]);
+        $crawler = $this->client->request('GET', '/admin/creneau/serie');
+        self::assertSelectorTextNotContains('form', 'Dimanche');
+        self::assertSelectorTextNotContains('form', 'Lundi');
+        $form = $crawler->selectButton('Créer les créneaux')->form();
+        $lundi = new \DateTimeImmutable('monday next week');
+        $form['serie_creneaux[jours]'][1]->tick(); // mercredi : les cookies de 14 h y sont déjà
+        $this->client->submit($form, [
+            'serie_creneaux[heure]' => '14:00',
+            'serie_creneaux[du]' => $lundi->format('Y-m-d'),
+            'serie_creneaux[au]' => $lundi->modify('+20 days')->format('Y-m-d'),
+            'serie_creneaux[capacite]' => 8,
+        ]);
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('body', 'Jour sauté');
+        self::assertLessThan($avant + 3, self::em()->getRepository(Creneau::class)->count([]));
     }
 
     public function testAnnulerReservationProposeLaPlace(): void

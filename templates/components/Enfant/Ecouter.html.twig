@@ -1,0 +1,3 @@
+{# <twig:Enfant:Ecouter texte="Casse les œufs dans le bol." />  Lit le texte à voix haute (synthèse vocale du navigateur, en français). #}
+{% props texte, libelle = 'Écouter' %}
+<button type="button" class="e-ecouter" aria-label="{{ libelle }}" aria-pressed="false" data-controller="ecouter" data-ecouter-texte-value="{{ texte }}" data-action="ecouter#lire"><twig:Base:Icone nom="ecouter" /></button>

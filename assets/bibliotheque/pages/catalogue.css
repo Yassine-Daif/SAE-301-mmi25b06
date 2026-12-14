@@ -1,0 +1,95 @@
+/* Catalogue des ateliers (maquette V1) et créneaux de la semaine (maquette V1). */
+.catalogue { display: grid; grid-template-columns: 250px 1fr; gap: var(--e-6); align-items: start; }
+.catalogue__filtres { position: sticky; top: var(--e-4); display: grid; gap: var(--e-4); padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); }
+.catalogue__filtres-titre { margin: 0; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
+.catalogue__filtres fieldset { display: grid; gap: var(--e-2); margin: 0; padding: 0 0 var(--e-4); border: 0; border-bottom: 1px solid color-mix(in oklab, var(--cz-chocolat-noir) 15%, transparent); }
+.catalogue__filtres legend { margin-bottom: var(--e-2); padding: 0; font-weight: 700; }
+.catalogue__choix { display: flex; align-items: center; gap: var(--e-3); font-size: var(--t-s); cursor: pointer; }
+.catalogue__choix span:first-of-type { flex: 1; }
+.catalogue__choix input { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: 2px solid var(--cz-chocolat-noir); border-radius: 6px; background: var(--cz-blanc-creme); cursor: pointer; transition: background-color var(--m-rapide); }
+.catalogue__choix input:checked { background: var(--cz-chocolat-noir) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ee' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 75% no-repeat; }
+.catalogue__choix input:focus-visible { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
+.catalogue__nombre { font-size: var(--t-xs); color: var(--r-texte-doux); }
+.catalogue__filtres-pied { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.catalogue__entete { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--e-3) var(--e-5); margin-bottom: var(--e-5); }
+.catalogue__entete > div { flex: 1; }
+.catalogue__entete .b-titre { margin: 0; }
+.catalogue__compte { margin: 0; font-weight: 700; }
+.catalogue__tri { display: inline-flex; align-items: center; gap: var(--e-2); padding: var(--e-2) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font-weight: 700; }
+.catalogue__tri select { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.catalogue__grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--e-5); margin: 0; padding: 0; list-style: none; }
+.cat-carte { position: relative; display: flex; flex-direction: column; border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); overflow: hidden; transition: translate var(--m-rapide); }
+.cat-carte[hidden] { display: none; }
+.cat-carte:hover { translate: 0 -3px; }
+.cat-carte__photo { position: relative; aspect-ratio: 16 / 10; border-bottom: var(--f-contour); }
+.cat-carte__photo img { width: 100%; height: 100%; object-fit: cover; }
+.cat-carte__complet { position: absolute; top: var(--e-3); right: var(--e-3); padding: .2em .8em; border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); color: #b0124e; font-size: var(--t-xs); font-weight: 700; }
+.cat-carte__corps { flex: 1; display: grid; align-content: start; gap: var(--e-2); padding: var(--e-4); }
+.cat-carte__pilules { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; }
+.cat-carte__pilules > span { padding: .15em .7em; border: 1.5px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); font-size: var(--t-xs); font-weight: 700; }
+.cat-carte__titre { margin: 0; font: var(--t-graisse-titre) var(--t-l) / 1.15 var(--t-police-titre); }
+.cat-carte__titre a { color: inherit; text-decoration: none; }
+.cat-carte__titre a::after { content: ""; position: absolute; inset: 0; }
+.cat-carte__titre a:focus-visible { outline: none; }
+.cat-carte:has(a:focus-visible) { outline: 3px solid var(--cz-citron); outline-offset: 3px; }
+.cat-carte__quand { margin: 0; font-size: var(--t-s); color: var(--r-texte-doux); }
+.cat-carte__quand::first-letter { text-transform: uppercase; }
+.cat-carte__pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); margin-top: auto; padding-top: var(--e-2); }
+.cat-carte__plein { color: #b0124e; font-weight: 700; }
+.catalogue__vide { padding: var(--e-5); border: 2px dashed var(--cz-chocolat-noir); border-radius: var(--f-rayon-l); text-align: center; }
+::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+
+/* Créneaux V1 : la semaine en sept colonnes, un bloc par créneau, liseré à la couleur du public. */
+/* Plus large que les autres pages : cinq colonnes doivent tenir sans écraser les titres des ateliers. */
+.bloc__contenu.semaine { max-width: 1480px; }
+.semaine { --c-e45: #fc8cbe; --c-e611: #eaa951; --c-fam: #ffd84d; --c-adu: #906f4e; --c-conf: #deb887; display: grid; gap: var(--e-5); }
+.semaine__entete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-4); }
+.semaine__entete .b-titre { margin: 0; }
+.semaine__nav { display: flex; align-items: center; gap: var(--e-4); }
+.semaine__nav strong { min-width: 15ch; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); text-align: center; }
+.rond--inactif { opacity: .35; }
+.semaine__barre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); }
+.semaine__puce, .semaine__favoris { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 46px; padding: 0 18px; border: 2.5px solid var(--cz-chocolat-noir); border-radius: 26px; background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font: 700 var(--t-s) var(--t-police-texte); text-decoration: none; cursor: pointer; transition: background .25s, color .25s, translate .3s var(--m-ressort); }
+.semaine__puce:hover, .semaine__favoris:hover { translate: 0 -2px; }
+.semaine__puce[aria-pressed="true"], .semaine__favoris[aria-pressed="true"] { background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); box-shadow: 3px 3px 0 var(--cz-chocolat-noir); }
+.semaine__favoris { margin-left: auto; }
+.semaine__favoris[hidden] { display: none; }
+.semaine__point { flex: none; width: 12px; height: 12px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--c-adu); }
+.semaine__point--e45 { background: var(--c-e45); }
+.semaine__point--e611 { background: var(--c-e611); }
+.semaine__point--fam { background: var(--c-fam); }
+.semaine__point--conf { background: var(--c-conf); }
+.semaine__grille { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+/* Blocs compacts : aucune limite de créneaux par jour, une journée chargée (6 ou 7) doit rester lisible. */
+.semaine__jour { display: flex; flex-direction: column; gap: 6px; min-height: 320px; padding: 10px 8px 12px; border: 2px dashed transparent; border-radius: 20px; background: rgb(241 226 200 / .55); }
+.semaine__jour--libre { border: 3px solid var(--cz-chocolat-noir); background: var(--cz-blanc-creme); }
+.semaine__jour h2 { display: grid; justify-items: start; gap: 4px; margin: 0; padding: 2px 4px 4px; font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); }
+.semaine__jour h2 small { padding: 3px 7px; border: 2px solid var(--cz-chocolat-noir); border-radius: 12px; background: var(--cz-citron); color: var(--cz-chocolat-lait); font: 700 12px var(--t-police-texte); }
+.semaine__rien { margin: 0; padding: 0 6px; color: var(--r-texte-doux); font-style: italic; }
+.creneau { position: relative; display: grid; gap: 1px; padding: 7px 8px 7px 14px; overflow: hidden; border: 2px solid var(--cz-chocolat-noir); border-radius: 10px; background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); text-decoration: none; transition: translate .35s var(--m-ressort), box-shadow .25s, opacity .3s, filter .3s, scale .3s; }
+.creneau::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; border-right: 1.5px solid var(--cz-chocolat-noir); background: var(--c); }
+.creneau[href]:hover { translate: -1px -3px; box-shadow: 4px 5px 0 var(--cz-chocolat-noir); }
+.creneau:focus-visible { outline: 3px solid var(--r-focus); outline-offset: 2px; }
+.creneau__heure { font: var(--t-graisse-titre) 14px / 1.1 var(--t-police-titre); }
+.creneau strong { font-size: 14px; line-height: 1.15; }
+.creneau__public { color: var(--r-texte-doux); font-size: 12px; line-height: 1.2; }
+.creneau__places { margin-top: 2px; font-size: 12px; font-weight: 700; }
+.creneau--complet { border-style: dashed; background: transparent; }
+.creneau--complet .creneau__places { color: #b0124e; }
+.creneau.est-pale { opacity: .22; filter: grayscale(1); scale: .97; pointer-events: none; }
+.creneau__etoile { position: absolute; top: 6px; right: 6px; width: 15px; height: 15px; fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); stroke-width: 2; stroke-linejoin: round; opacity: 0; scale: 0; transition: scale .45s var(--m-ressort), opacity .2s; }
+.creneau.est-prefere .creneau__etoile { opacity: 1; scale: 1; }
+.semaine__legende { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
+.semaine__legende > span { display: inline-flex; align-items: center; gap: var(--e-2); }
+.semaine__legende [hidden] { display: none; }
+
+@media (max-width: 900px) {
+    .catalogue { grid-template-columns: 1fr; }
+    .catalogue__filtres { position: static; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .catalogue__filtres-titre, .catalogue__filtres-pied { grid-column: 1 / -1; }
+    /* Sur un petit écran, les sept jours défilent de côté, un jour et demi visible pour montrer qu'il y a une suite. */
+    .semaine__grille { grid-template-columns: repeat(5, minmax(190px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--e-2); }
+    .semaine__jour { min-height: 0; scroll-snap-align: start; }
+    .semaine__favoris { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .creneau, .creneau__etoile, .semaine__puce, .cat-carte { transition: none; } }

@@ -1,0 +1,164 @@
+/*
+ * Tokens de la bibliothèque Chou'zy.
+ *
+ * Règle : un composant n'utilise jamais une valeur en dur (couleur, taille, espacement,
+ * arrondi, ombre, durée). Il utilise un token « de rôle » (niveau 2), jamais directement
+ * une couleur de la palette (niveau 1).
+ *
+ * Niveau 1, palette : les 13 couleurs de la DA. Ne change pas.
+ * Niveau 2, rôles : ce que fait la couleur (fond de page, surface, action…). Valeurs par
+ *   défaut = univers adultes.
+ * Niveau 3, univers : [data-univers="enfants"] et [data-univers="adultes"] changent les rôles.
+ *   Enfants : couleurs vives, formes rondes et grosses, animations expressives.
+ *   Adultes : couleurs douces, formes sobres, plus d'espace, animations discrètes.
+ * Le mode confort (classe .confort sur <body>) agrandit textes et cibles dans les deux univers.
+ */
+
+/* ---------- Polices (hébergées en local, licence OFL) ---------- */
+@font-face { font-family: "Baloo 2"; font-weight: 600; font-display: swap; src: url("../fonts/baloo-2-latin-600.woff2") format("woff2"); }
+@font-face { font-family: "Baloo 2"; font-weight: 700; font-display: swap; src: url("../fonts/baloo-2-latin-700.woff2") format("woff2"); }
+@font-face { font-family: "Baloo 2"; font-weight: 800; font-display: swap; src: url("../fonts/baloo-2-latin-800.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 400; font-display: swap; src: url("../fonts/dm-sans-latin-400.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 500; font-display: swap; src: url("../fonts/dm-sans-latin-500.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 700; font-display: swap; src: url("../fonts/dm-sans-latin-700.woff2") format("woff2"); }
+@font-face { font-family: "Sniglet"; font-weight: 400; font-display: swap; src: url("../fonts/sniglet-latin-400.woff2") format("woff2"); }
+@font-face { font-family: "Sniglet"; font-weight: 800; font-display: swap; src: url("../fonts/sniglet-latin-800.woff2") format("woff2"); }
+
+:root {
+    /* ---------- Niveau 1 : palette de la DA ---------- */
+    --cz-chocolat-noir: #432617;
+    --cz-chocolat-lait: #5B2C19;
+    --cz-moka: #906F4E;
+    --cz-encre: #282827;
+    --cz-burlywood: #DEB887;
+    --cz-pate: #E5C89C;
+    --cz-creme: #EED7B1;
+    --cz-fond: #F1DDBA;
+    --cz-creme-claire: #F1E2C8;
+    --cz-blanc-creme: #FFFBF0;
+    --cz-texte-doux: #736048;
+    --cz-pate-doree: #EAA951;
+    --cz-citron: #FFD84D;
+
+    /* ---------- Typographie ---------- */
+    --t-police-titre: "Baloo 2", system-ui, sans-serif;
+    --t-police-texte: "DM Sans", system-ui, sans-serif;
+    --t-police-badge: "Sniglet", system-ui, sans-serif; /* badges et pastilles seulement */
+    --t-graisse-titre: 800;
+
+    /* Échelle des tailles (rapport 1,25). --t-base change selon l'univers et le mode confort. */
+    --t-base: 1rem;
+    --t-xs: calc(var(--t-base) * .8);
+    --t-s: calc(var(--t-base) * .9);
+    --t-m: var(--t-base);
+    --t-l: calc(var(--t-base) * 1.25);
+    --t-xl: calc(var(--t-base) * 1.56);
+    --t-2xl: calc(var(--t-base) * 1.95);
+    --t-3xl: calc(var(--t-base) * 2.44);
+    --t-4xl: calc(var(--t-base) * 3.05);
+    --t-interligne: 1.6;
+    --t-interligne-titre: 1.1;
+
+    /* ---------- Espacements (base 4 px) ---------- */
+    --e-1: .25rem;
+    --e-2: .5rem;
+    --e-3: .75rem;
+    --e-4: 1rem;
+    --e-5: 1.5rem;
+    --e-6: 2rem;
+    --e-7: 3rem;
+    --e-8: 4rem;
+    --e-9: 6rem;
+    --largeur-max: 1200px;
+    --largeur-texte: 68ch;
+
+    /* ---------- Formes ---------- */
+    --f-contour-epaisseur: 2px;
+    --f-contour: var(--f-contour-epaisseur) solid var(--r-contour);
+    --f-rayon-s: 8px;
+    --f-rayon-m: 14px;
+    --f-rayon-l: 20px;
+    --f-rayon-rond: 999px;
+    --f-ombre: 3px 3px 0 var(--r-contour);
+    --f-ombre-forte: 5px 5px 0 var(--r-contour);
+    --f-cible: 48px; /* hauteur minimale d'un bouton ou d'un champ */
+
+    /* ---------- Mouvement ---------- */
+    --m-rapide: 150ms;
+    --m-normal: 250ms;
+    --m-lent: 450ms;
+    --m-sortie: cubic-bezier(.2, .7, .2, 1);
+    --m-ressort: cubic-bezier(.34, 1.56, .64, 1);
+    --m-amplitude: .6; /* multiplie les déplacements des animations : discret chez les adultes */
+
+    /* ---------- Plans ---------- */
+    --z-entete: 50;
+    --z-menu: 60;
+    --z-dialogue: 100;
+
+    /* ---------- Niveau 2 : rôles (valeurs par défaut = adultes) ---------- */
+    --r-fond: var(--cz-fond);
+    --r-surface: var(--cz-creme-claire);
+    --r-surface-alt: var(--cz-creme);
+    --r-surface-forte: var(--cz-chocolat-noir);
+    --r-texte: var(--cz-chocolat-noir);
+    --r-texte-doux: var(--cz-texte-doux);
+    --r-texte-sur-fort: var(--cz-blanc-creme);
+    --r-contour: var(--cz-chocolat-noir);
+    --r-action: var(--cz-chocolat-lait);
+    --r-action-texte: var(--cz-blanc-creme);
+    --r-action-secondaire: var(--cz-creme-claire);
+    --r-accent: var(--cz-pate-doree);
+    --r-mise-en-avant: var(--cz-citron);
+    --r-focus: var(--cz-chocolat-lait);
+    --r-succes: #2F6B2A;
+    --r-alerte: #8A5A00;
+    --r-erreur: #A11A1A;
+}
+
+/* ---------- Niveau 3 : univers ---------- */
+[data-univers="adultes"] {
+    --t-base: 1rem;               /* 16 px minimum (wireframes) */
+    --f-contour-epaisseur: 2px;
+    --f-rayon-m: 12px;
+    --f-cible: 48px;
+    --m-amplitude: .5;
+    --r-fond: var(--cz-fond);
+    --r-surface: var(--cz-creme-claire);
+    --r-surface-alt: var(--cz-creme);
+    --r-action: var(--cz-chocolat-lait);
+    --r-accent: var(--cz-moka);
+}
+
+[data-univers="enfants"] {
+    --t-base: 1.375rem;           /* 22 px minimum (wireframes) */
+    --f-contour-epaisseur: 3px;
+    --f-rayon-m: 20px;
+    --f-rayon-l: 28px;
+    --f-ombre: 4px 4px 0 var(--r-contour);
+    --f-ombre-forte: 6px 6px 0 var(--r-contour);
+    --f-cible: 64px;
+    --m-amplitude: 1;
+    --r-fond: var(--cz-burlywood);
+    --r-surface: var(--cz-fond);
+    --r-surface-alt: var(--cz-pate);
+    --r-action: var(--cz-pate-doree);
+    --r-action-texte: var(--cz-chocolat-noir);
+    --r-accent: var(--cz-citron);
+}
+
+/* ---------- Mode confort et contraste (bouton Aa) ---------- */
+.confort {
+    --t-base: calc(1.375rem * var(--echelle-confort, 1));
+    --f-cible: 64px;
+    --m-amplitude: 0;
+}
+.contraste {
+    --r-texte-doux: var(--cz-chocolat-noir);
+    --r-surface: var(--cz-blanc-creme);
+    --f-contour-epaisseur: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root { --m-amplitude: 0; --m-rapide: 0ms; --m-normal: 0ms; --m-lent: 0ms; }
+}

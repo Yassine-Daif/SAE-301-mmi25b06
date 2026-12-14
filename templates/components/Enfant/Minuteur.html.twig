@@ -1,0 +1,13 @@
+{# <twig:Enfant:Minuteur :secondes="300" consigne="Pendant que ça cuit, range ton plan de travail !" /> #}
+{% props secondes = 60, consigne = null %}
+<div class="e-minuteur" data-controller="minuteur" data-minuteur-secondes-value="{{ secondes }}">
+    <div class="e-minuteur__donut" data-minuteur-target="donut">
+        <span class="e-minuteur__temps" data-minuteur-target="temps" role="timer" aria-live="off">{{ '%d:%02d'|format(secondes // 60, secondes % 60) }}</span>
+    </div>
+    {% if consigne %}<p class="b-paragraphe" style="text-align: center; margin: 0">{{ consigne }}</p>{% endif %}
+    <div class="e-minuteur__boutons">
+        <twig:Enfant:Bouton type="button" data-action="minuteur#basculer" data-minuteur-target="bouton">Lancer</twig:Enfant:Bouton>
+        <twig:Enfant:Bouton type="button" ton="clair" data-action="minuteur#remettre">Recommencer</twig:Enfant:Bouton>
+    </div>
+    <p class="b-cache" aria-live="assertive" data-minuteur-target="annonce"></p>
+</div>

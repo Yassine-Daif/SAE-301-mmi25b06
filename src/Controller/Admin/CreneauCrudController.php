@@ -27,6 +27,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\DateTimeFilter;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 /**
@@ -172,29 +173,49 @@ class CreneauCrudController extends AbstractCrudController
 
     /** Crée d'un coup les créneaux d'un atelier sur une période (ex. tous les mercredis à 14 h jusqu'en juin). */
     #[AdminRoute('/serie', name: 'serie', options: ['methods' => ['GET', 'POST']])]
-    public function serie(Request $request, EntityManagerInterface $em): Response
+    public function serie(Request $request, EntityManagerInterface $em, ValidatorInterface $validator): Response
     {
-        $form = $this->createForm(SerieCreneauxType::class);
+        // « Doubler le créneau » (tableau de bord) : la série reprend l'atelier, le jour et les places du créneau complet,
+        // et commence à l'heure où il finit.
+        $modele = $request->query->getInt('creneau') ? $em->find(Creneau::class, $request->query->getInt('creneau')) : null;
+        $form = $this->createForm(SerieCreneauxType::class, $modele ? [
+            'activite' => $modele->getActivite(),
+            'heure' => $modele->getFin(),
+            'jours' => [(int) $modele->getDebut()->format('N')],
+            'capacite' => $modele->getCapacite(),
+            'enfantsMax' => $modele->getEnfantsMax(),
+        ] : null);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $d = $form->getData();
             [$h, $m] = array_map('intval', explode(':', $d['heure']->format('H:i')));
             $nb = 0;
+            $sautes = [];
             for ($jour = $d['du']; $jour <= $d['au']; $jour = $jour->modify('+1 day')) {
                 if (!\in_array((int) $jour->format('N'), $d['jours'], true)) {
                     continue;
                 }
                 $debut = $jour->setTime($h, $m);
-                $em->persist((new Creneau())
+                $creneau = (new Creneau())
                     ->setActivite($d['activite'])
                     ->setDebut($debut)
                     ->setFin($debut->modify('+'.$d['activite']->getDureeMinutes().' minutes'))
                     ->setCapacite($d['capacite'])
-                    ->setEnfantsMax($d['enfantsMax']));
+                    ->setEnfantsMax($d['enfantsMax']);
+                // Un jour où l'atelier est déjà pris (ou hors horaires) est sauté, et signalé au gérant.
+                $erreurs = $validator->validate($creneau);
+                if (\count($erreurs) > 0) {
+                    $sautes[] = $erreurs[0]->getMessage();
+                    continue;
+                }
+                $em->persist($creneau);
                 ++$nb;
             }
             $em->flush();
             $this->addFlash('success', \sprintf('%d créneau(x) créé(s) pour « %s ».', $nb, $d['activite']->getTitre()));
+            foreach ($sautes as $message) {
+                $this->addFlash('warning', 'Jour sauté : '.$message);
+            }
 
             return $this->redirectToRoute('admin_creneau_index');
         }

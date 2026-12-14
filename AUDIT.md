@@ -1,5 +1,9 @@
 # Audit du site Chou'zy (V1 de la DA)
 
+> Cet audit porte sur l'intégration V1, retirée depuis. Il reste utile pour les points
+> fonctionnels (SEO, pages ajoutées, parcours sans âge), qui sont gardés. Le style est refait
+> avec la bibliothèque (voir `BIBLIOTHEQUE.md`).
+
 Audit fait le 12 décembre 2026 en local (http://localhost:8301), sur un écran de bureau
 (1440 × 900) et un téléphone (375 × 812), en invité, en parent connecté (Sophie) et dans la zone
 enfants (Léna). Chaque point dit ce qui ne va pas, puis ce qui est fait. La colonne « État » est

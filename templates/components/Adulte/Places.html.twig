@@ -1,0 +1,12 @@
+{#
+    <twig:Adulte:Places :restantes="2" :total="8" :attente="false" />
+    Peu de places : 2 ou moins. Complet : 0 (avec ou sans liste d'attente).
+#}
+{% props restantes, total = 8, attente = false %}
+{% set etat = restantes <= 0 ? 'complet' : (restantes <= 2 ? 'peu' : 'ok') %}
+<span class="a-places a-places--{{ etat }}">
+    <span class="a-places__jauge" aria-hidden="true">
+        {% for i in 1..total %}<span class="a-places__place{{ i <= total - restantes ? ' a-places__place--prise' }}"></span>{% endfor %}
+    </span>
+    {% if etat == 'complet' %}{{ attente ? 'Complet, liste d\'attente' : 'Complet' }}{% elseif etat == 'peu' %}Plus que {{ restantes }} place{{ restantes > 1 ? 's' }}{% else %}{{ restantes }} places{% endif %}
+</span>

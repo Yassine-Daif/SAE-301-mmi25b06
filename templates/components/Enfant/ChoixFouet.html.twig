@@ -1,0 +1,14 @@
+{# <twig:Enfant:ChoixFouet nom="mode" />  Deux boutons submit (valeurs duo et apprenti), à placer dans le formulaire de la page. #}
+{% props nom = 'mode' %}
+<div class="e-fouet">
+    <button class="e-fouet__porte e-fouet__porte--duo" name="{{ nom }}" value="duo">
+        <span class="e-fouet__icone"><twig:Base:Icone nom="personnes" /></span>
+        <span class="e-fouet__titre">On cuisine à deux</span>
+        <span class="e-fouet__texte">Un grand est à côté de moi.</span>
+    </button>
+    <button class="e-fouet__porte e-fouet__porte--seul" name="{{ nom }}" value="apprenti">
+        <span class="e-fouet__icone"><twig:Base:Icone nom="fouet" /></span>
+        <span class="e-fouet__titre">Je me débrouille</span>
+        <span class="e-fouet__texte">Je lis les étapes tout seul.</span>
+    </button>
+</div>

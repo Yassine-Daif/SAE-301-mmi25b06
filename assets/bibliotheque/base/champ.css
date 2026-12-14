@@ -1,0 +1,24 @@
+/* b-champ : étiquette, champ, aide et erreur. */
+.b-champ { display: grid; gap: var(--e-2); margin-bottom: var(--e-5); }
+.b-champ__etiquette { font-weight: 700; color: var(--r-texte); }
+.b-champ__requis { color: var(--r-texte-doux); font-weight: 400; }
+.b-champ__saisie {
+    width: 100%;
+    min-height: var(--f-cible);
+    padding: var(--e-3) var(--e-4);
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-m);
+    background: var(--r-surface);
+    color: var(--r-texte);
+    font: inherit;
+    transition: border-color var(--m-rapide), box-shadow var(--m-rapide), background var(--m-rapide);
+}
+textarea.b-champ__saisie { min-height: calc(var(--f-cible) * 2.5); resize: vertical; }
+.b-champ__saisie::placeholder { color: var(--r-texte-doux); opacity: .8; }
+.b-champ__saisie:hover { background: var(--cz-blanc-creme); }
+.b-champ__saisie:focus { outline: none; border-color: var(--r-action); box-shadow: var(--f-ombre); background: var(--cz-blanc-creme); }
+.b-champ__saisie:disabled { opacity: .55; cursor: not-allowed; background: var(--r-surface-alt); box-shadow: none; }
+.b-champ__aide { font-size: var(--t-s); color: var(--r-texte-doux); }
+.b-champ__erreur { display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-s); font-weight: 700; color: var(--r-erreur); }
+.b-champ--erreur .b-champ__saisie { border-color: var(--r-erreur); }
+.b-champ--erreur .b-champ__saisie:focus { box-shadow: 3px 3px 0 var(--r-erreur); }

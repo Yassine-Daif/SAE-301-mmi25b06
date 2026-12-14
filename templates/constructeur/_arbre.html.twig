@@ -1,0 +1,9 @@
+{#
+    Les nœuds d'une page du constructeur, dans l'ordre. Variables : noeuds, edition, contenu (le contenu calculé par le site).
+    En édition, chaque nœud est entouré d'un repère (.czc-noeud) que l'éditeur utilise pour sélectionner et déplacer.
+#}
+{% for n in noeuds %}
+    {% if edition %}<div class="czc-noeud" data-czc-id="{{ n.id }}" data-czc-code="{{ n.code }}" data-czc-nom="{{ n.nom }}">{% endif %}
+    {% if n.composant %}{{ component(n.composant, n.props) }}{% else %}{{ include('constructeur/_element.html.twig') }}{% endif %}
+    {% if edition %}</div>{% endif %}
+{% endfor %}

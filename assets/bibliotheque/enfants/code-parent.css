@@ -1,0 +1,17 @@
+/* e-code-parent : clavier à gros chiffres pour qu'un parent sorte de la zone enfants. 4 pastilles se remplissent ; mauvais code : elles tremblent. */
+.e-code { display: grid; justify-items: center; gap: var(--e-5); max-width: 360px; margin: 0 auto; padding: var(--e-6) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); }
+.e-code__titre { margin: 0; display: flex; align-items: center; gap: var(--e-2); font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); text-align: center; }
+.e-code__aide { margin: calc(-1 * var(--e-3)) 0 0; font-size: var(--t-s); color: var(--cz-chocolat-lait); text-align: center; }
+.e-code__pastilles { display: flex; gap: var(--e-3); }
+.e-code__pastilles span { width: 22px; height: 22px; border: var(--f-contour); border-radius: 50%; background: transparent; transition: background var(--m-rapide), transform var(--m-normal) var(--m-ressort); }
+.e-code__pastilles .e-code__rempli { background: var(--cz-chocolat-noir); transform: scale(1.15); }
+.e-code--erreur .e-code__pastilles { animation: e-code-tremble .4s linear; }
+.e-code--erreur .e-code__pastilles span { border-color: var(--r-erreur); }
+.e-code__touches { display: grid; grid-template-columns: repeat(3, 72px); gap: var(--e-3); }
+.e-code__touche { display: grid; place-items: center; width: 72px; height: 72px; border: var(--f-contour); border-radius: 50%; background: var(--cz-fond); color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); cursor: pointer; transition: transform var(--m-rapide) var(--m-ressort), background var(--m-rapide); }
+.e-code__touche:hover { background: var(--cz-pate); }
+.e-code__touche:active { transform: scale(.9); background: var(--cz-pate-doree); }
+.e-code__touche--zero { grid-column: 2; }
+.e-code__touche--effacer { font-size: var(--t-m); background: transparent; border-style: dashed; }
+.e-code__erreur { min-height: 1.4em; margin: 0; color: var(--r-erreur); font-weight: 700; font-size: var(--t-s); }
+@keyframes e-code-tremble { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }

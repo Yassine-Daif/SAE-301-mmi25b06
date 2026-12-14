@@ -1,6 +1,6 @@
-{# Messages flash (success, warning, error, info) ajoutés par les contrôleurs avec addFlash(). #}
+{# Messages flash (success, warning, error, info) ajoutés par les contrôleurs avec addFlash(). La classe message-<type> reste pour les tests. #}
 {% for type, messages in app.flashes %}
     {% for message in messages %}
-        <div class="message message-{{ type }}" role="{{ type == 'error' ? 'alert' : 'status' }}">{{ message }}</div>
+        <twig:Base:Message :type="{success: 'succes', warning: 'alerte', error: 'erreur'}[type] ?? 'info'" class="message-{{ type }}">{{ message }}</twig:Base:Message>
     {% endfor %}
 {% endfor %}

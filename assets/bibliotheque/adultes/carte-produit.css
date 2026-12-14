@@ -1,0 +1,25 @@
+/* a-carte-produit : boutique. Photo ou illustration sur fond crème, ajout au panier sans quitter la page. */
+.a-carte-produit {
+    display: flex;
+    flex-direction: column;
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-l);
+    background: var(--r-surface);
+    overflow: hidden;
+    transition: box-shadow var(--m-normal) var(--m-sortie);
+}
+.a-carte-produit:hover { box-shadow: var(--f-ombre); }
+.a-carte-produit__visuel { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: var(--e-5); background: var(--cz-blanc-creme); border-bottom: var(--f-contour); }
+.a-carte-produit__visuel img { width: 100%; height: 100%; object-fit: contain; transition: transform var(--m-lent) var(--m-ressort); }
+.a-carte-produit--photo .a-carte-produit__visuel { padding: 0; }
+.a-carte-produit--photo .a-carte-produit__visuel img { object-fit: cover; }
+.a-carte-produit:hover .a-carte-produit__visuel img { transform: rotate(calc(-3deg * var(--m-amplitude))) scale(calc(1 + .04 * var(--m-amplitude))); }
+.a-carte-produit__corps { display: flex; flex: 1; flex-direction: column; gap: var(--e-2); padding: var(--e-4); }
+.a-carte-produit__nom { margin: 0; font: var(--t-graisse-titre) var(--t-l) / var(--t-interligne-titre) var(--t-police-titre); }
+.a-carte-produit__nom a { color: inherit; text-decoration: none; }
+.a-carte-produit__nom a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.a-carte-produit__detail { margin: 0; font-size: var(--t-s); color: var(--r-texte-doux); }
+.a-carte-produit__stock { font-size: var(--t-xs); font-weight: 700; color: var(--r-alerte); }
+.a-carte-produit__stock--epuise { color: var(--r-texte-doux); }
+.a-carte-produit__pied { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); margin-top: auto; padding-top: var(--e-3); }
+.a-carte-produit__pied form { margin: 0; }

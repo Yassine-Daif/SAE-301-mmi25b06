@@ -23,22 +23,35 @@
         {% block donnees_structurees %}{% endblock %}
         <link rel="preload" href="{{ asset('fonts/baloo-2-latin-800.woff2') }}" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="{{ asset('fonts/dm-sans-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="{{ asset('lilian/lilian.css') }}">
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
-    <body data-controller="miettes" class="{% block body_class %}{% endblock %}{{ reglages_confort.actif ? ' confort' }}{{ reglages_confort.contraste ? ' contraste' }}"
+    <body data-univers="{% block univers %}adultes{% endblock %}" class="{% block body_class %}{% endblock %}{{ reglages_confort.actif ? ' confort' }}{{ reglages_confort.contraste ? ' contraste' }}"
           {% if reglages_confort.actif %}style="--echelle-confort: {{ reglages_confort.taille / 100 }}"{% endif %}>
         <a class="lien-evitement" href="#contenu">Aller au contenu</a>
         {% block entete %}{% endblock %}
         <main id="contenu">
-            {% block principal %}
-                <div class="conteneur">
-                    {{ include('partials/_messages.html.twig') }}
-                    {% block contenu %}{% endblock %}
-                </div>
-            {% endblock %}
+            {# Une page du constructeur peut refaire cette page : ses blocs, avec le contenu d'origine là où elle le place. #}
+            {% set cz_page = sans_constructeur ?? false ? null : page_du_site() %}
+            {% if cz_page %}
+                {% if cz_page.edition %}<div data-czc-zone="racine">{% endif %}
+                {{ include('constructeur/_arbre.html.twig', {noeuds: cz_page.noeuds, edition: cz_page.edition, contenu: block('principal')}) }}
+                {% if cz_page.edition %}</div>{% if not cz_page.avec_contenu %}<div hidden><div class="czc-contenu" data-czc-contenu>{{ block('principal') }}</div></div>{% endif %}{% endif %}
+            {% else %}
+                {% block principal %}
+                    <div class="conteneur">
+                        {{ include('partials/_messages.html.twig') }}
+                        {% block contenu %}{% endblock %}
+                    </div>
+                {% endblock %}
+            {% endif %}
         </main>
         {% block pied %}{% endblock %}
+        {# Héros et mer de chocolat du labo de Lilian : ses deux scripts d'origine, chargés tels quels (assets/lilian/). #}
+        <script>window.CZ_IMAGES = {{ ({logo: asset('images/cz/logo-vivant.svg')}|merge(['eclair', 'macaron-rose', 'chou', 'tartelette', 'croissant', 'cupcake', 'macaron-citron', 'cannele', 'madeleine', 'donut', 'macaron-choco']|reduce((m, n) => m|merge({(n): asset('images/cz/p-' ~ n ~ '.svg')}), {})))|json_encode|raw }};</script>
+        <script src="{{ asset('lilian/h8-base.js') }}" defer></script>
+        <script src="{{ asset('lilian/cz-base.js') }}" defer></script>
     </body>
 </html>

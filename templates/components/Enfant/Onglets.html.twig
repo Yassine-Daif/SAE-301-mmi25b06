@@ -1,0 +1,7 @@
+{# <twig:Enfant:Onglets :onglets="[{texte: 'Recettes', href: '…', icone: 'fouet', courant: true}]" etiquette="Zone enfants" /> #}
+{% props onglets = [], etiquette = 'Navigation' %}
+<nav aria-label="{{ etiquette }}">
+    <ul class="e-onglets">
+        {% for o in onglets %}<li><a class="e-onglet" href="{{ o.href }}"{{ (o.courant ?? false) ? ' aria-current="page"' }}>{% if o.icone is defined %}<twig:Base:Icone :nom="o.icone" />{% endif %}{{ o.texte }}</a></li>{% endfor %}
+    </ul>
+</nav>

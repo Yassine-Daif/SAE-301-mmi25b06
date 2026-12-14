@@ -1,0 +1,14 @@
+{# <twig:Adulte:CartePartenaire nom="…" metier="Coach sportive" portrait="…" code="CHOUZY10" reduction="−10 % sur les ateliers">Texte</twig:Adulte:CartePartenaire> #}
+{% props nom, metier, portrait = null, code = null, reduction = null %}
+<article {{ attributes.defaults({class: 'a-carte-partenaire'}) }}>
+    {% if portrait %}<img class="a-carte-partenaire__portrait" src="{{ portrait }}" alt="" width="88" height="88" loading="lazy">{% else %}<span class="a-carte-partenaire__portrait" aria-hidden="true"></span>{% endif %}
+    <h3 class="a-carte-partenaire__nom">{{ nom }}</h3>
+    <p class="a-carte-partenaire__metier">{{ metier }}</p>
+    <p class="a-carte-partenaire__texte">{% block content %}{% endblock %}</p>
+    {% if code %}
+        <div class="a-carte-partenaire__code" data-controller="copier" data-copier-texte-value="{{ code }}">
+            <div><span>{{ reduction ?? 'Code de réduction' }}</span><br><strong>{{ code }}</strong></div>
+            <twig:Adulte:Bouton variante="secondaire" petit type="button" data-action="copier#copier" data-copier-target="bouton">Copier</twig:Adulte:Bouton>
+        </div>
+    {% endif %}
+</article>

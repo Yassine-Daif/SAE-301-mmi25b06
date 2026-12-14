@@ -1,0 +1,16 @@
+{#
+    <twig:Enfant:Ingredients :ingredients="[{quantite: '2', nom: 'bananes bien mûres'}]" suite="/…" />
+    Le bouton reste gris tant qu'il manque quelque chose, et dit combien (contrôleur « ingredients »).
+#}
+{% props ingredients = [], suite = null, titre = 'Prépare ton matériel' %}
+<section class="e-ingredients" data-controller="ingredients">
+    <h2 class="b-titre b-titre--2">{{ titre }}</h2>
+    <ul class="e-ingredients__liste">
+        {% for i in ingredients %}
+            <li><label class="e-ingredient"><input type="checkbox" data-ingredients-target="case" data-action="ingredients#compter"><span class="e-ingredient__texte">{% if i.quantite is defined %}<span class="e-ingredient__quantite">{{ i.quantite }}</span> {% endif %}{{ i.nom }}</span></label></li>
+        {% endfor %}
+    </ul>
+    <form method="get" action="{{ suite }}">
+        <twig:Enfant:Bouton plein desactive data-ingredients-target="bouton">C'est parti ! (encore {{ ingredients|length }} chose{{ ingredients|length > 1 ? 's' }})</twig:Enfant:Bouton>
+    </form>
+</section>

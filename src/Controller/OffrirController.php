@@ -27,9 +27,10 @@ final class OffrirController extends AbstractController
     private const SESSION = 'offrir';
 
     #[Route('/offrir', name: 'app_offrir')]
-    public function formulaire(Request $request): Response
+    public function formulaire(Request $request, TarifRepository $tarifs): Response
     {
-        $form = $this->createForm(OffrirType::class);
+        // Le premier atelier est choisi d'avance, comme sur la maquette : l'aperçu montre tout de suite un vrai montant.
+        $form = $this->createForm(OffrirType::class, ['tarif' => $tarifs->findOneBy(['actif' => true], ['ordre' => 'ASC'])]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $donnees = $form->getData();

@@ -1,0 +1,15 @@
+{# <twig:Bloc:Enfant:ChoisisDessert titre="Choisis ton dessert" :nombre="3" />  Données réelles : recettes enfants. #}
+{% props titre = 'Choisis ton dessert', nombre = 3 %}
+{% set recettes = bloc_donnees('recettes_enfants', nombre) %}
+<section class="bloc" data-univers="enfants">
+    <div class="bloc__contenu">
+        <div class="bloc__entete"><twig:Base:Titre niveau="2">{{ titre }}</twig:Base:Titre><twig:Base:Lien :href="path('app_enfants_recettes')" fleche>Toutes les recettes</twig:Base:Lien></div>
+        <div class="bloc__grille">
+            {% for r in recettes %}
+                <twig:Enfant:CarteRecette :titre="r.titre" :href="path('app_enfants_recette', {slug: r.slug})" :photo="photo(r)" :difficulte="r.difficulte" :duree="r.dureeMinutes ~ ' min'" />
+            {% else %}
+                <p class="bloc__vide">Les recettes arrivent bientôt !</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>

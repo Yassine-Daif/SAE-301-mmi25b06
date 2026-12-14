@@ -8,6 +8,7 @@ use App\Repository\ActiviteRepository;
 use App\Repository\CreneauRepository;
 use App\Repository\ReductionRepository;
 use App\Repository\TarifRepository;
+use App\Validator\CreneauCoherentValidator;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,27 +26,40 @@ final class AtelierController extends AbstractController
         'vacances' => 'Vacances scolaires',
     ];
 
+    /**
+     * Catalogue (maquette « Catalogue des ateliers V1 ») : filtres en cases à cocher, une carte par atelier.
+     * Le filtrage se fait aussi dans le navigateur (filtre_ateliers) ; le serveur le refait quand JavaScript manque.
+     */
     #[Route('/ateliers', name: 'app_ateliers')]
     public function catalogue(Request $request, ActiviteRepository $activites): Response
     {
-        $public = $this->filtre($request, 'public', Activite::PUBLICS);
-        $niveau = $this->filtre($request, 'niveau', Activite::NIVEAUX);
-        $quand = \array_key_exists($request->query->getString('quand'), self::QUAND) ? $request->query->getString('quand') : null;
-
-        $liste = $activites->findCatalogue($public, $niveau);
-        if ($quand) {
-            $liste = array_values(array_filter($liste, fn (Activite $a) => array_filter($a->getCreneauxAVenir(), fn (Creneau $c) => $this->correspond($c, $quand))));
-        }
+        $tous = $activites->findCatalogue(null, null);
         // Tri « prochaines dates » : les ateliers sans date passent à la fin.
         $prochaineDate = static fn (Activite $a) => ($a->getCreneauxAVenir()[0] ?? null)?->getDebut()->getTimestamp() ?? PHP_INT_MAX;
-        usort($liste, static fn (Activite $a, Activite $b) => $prochaineDate($a) <=> $prochaineDate($b));
+        usort($tous, static fn (Activite $a, Activite $b) => $prochaineDate($a) <=> $prochaineDate($b));
+
+        $quandDe = fn (Activite $a) => array_keys(array_filter(self::QUAND, fn (string $l, string $q) => (bool) array_filter($a->getCreneauxAVenir(), fn (Creneau $c) => $this->correspond($c, $q)), \ARRAY_FILTER_USE_BOTH));
+        $groupes = [
+            'public' => ['titre' => 'Pour qui', 'choix' => array_flip(Activite::PUBLICS), 'de' => static fn (Activite $a) => [$a->getPublic()]],
+            'quand' => ['titre' => 'Quand', 'choix' => self::QUAND, 'de' => $quandDe],
+            'niveau' => ['titre' => 'Niveau', 'choix' => array_flip(Activite::NIVEAUX), 'de' => static fn (Activite $a) => [$a->getNiveau()]],
+        ];
+        $cartes = array_map(static fn (Activite $a) => ['activite' => $a] + array_map(static fn (array $g) => ($g['de'])($a), $groupes), $tous);
+
+        $coches = [];
+        foreach ($groupes as $nom => $g) {
+            $coches[$nom] = array_values(array_intersect((array) ($request->query->all()[$nom] ?? []), array_keys($g['choix'])));
+            foreach ($g['choix'] as $valeur => $libelle) {
+                $groupes[$nom]['nombres'][$valeur] = \count(array_filter($cartes, static fn (array $c) => \in_array($valeur, $c[$nom], true)));
+            }
+        }
+        $visibles = array_filter($cartes, static fn (array $c) => !array_filter(array_keys($groupes), static fn (string $nom) => $coches[$nom] && !array_intersect($coches[$nom], $c[$nom])));
 
         return $this->render('atelier/catalogue.html.twig', [
-            'activites' => $liste,
-            'publics' => Activite::PUBLICS,
-            'niveaux' => Activite::NIVEAUX,
-            'quands' => self::QUAND,
-            'filtres' => ['public' => $public, 'niveau' => $niveau, 'quand' => $quand],
+            'cartes' => $cartes,
+            'visibles' => array_keys($visibles),
+            'groupes' => $groupes,
+            'coches' => $coches,
         ]);
     }
 
@@ -63,7 +77,10 @@ final class AtelierController extends AbstractController
         ]);
     }
 
-    /** Agenda de la semaine : les jours en colonnes, les ateliers en blocs (wireframe « Créneaux de la semaine »). */
+    /**
+     * Créneaux de la semaine (maquette « Créneaux V2 ») : une barre des sept jours, puis une liste par jour,
+     * plus simple à lire et plus accessible au lecteur d'écran qu'une grille.
+     */
     #[Route('/creneaux', name: 'app_creneaux')]
     public function creneaux(Request $request, CreneauRepository $creneaux): Response
     {
@@ -76,17 +93,18 @@ final class AtelierController extends AbstractController
         $public = $this->filtre($request, 'public', Activite::PUBLICS);
 
         $jours = [];
-        for ($i = 0; $i < 7; ++$i) {
+        // L'atelier est ouvert du mardi au samedi : la semaine affichée a cinq colonnes.
+        for ($i = 1; $i <= 5; ++$i) {
             $jours[$lundi->modify("+$i days")->format('Y-m-d')] = [];
         }
-        foreach ($creneaux->findEntre($lundi, $lundi->modify('+7 days'), $public) as $creneau) {
+        foreach ($creneaux->findEntre($lundi->modify('+1 day'), $lundi->modify('+6 days'), $public) as $creneau) {
             $jours[$creneau->getDebut()->format('Y-m-d')][] = $creneau;
         }
 
         return $this->render('atelier/creneaux.html.twig', [
             'lundi' => $lundi,
             'jours' => $jours,
-            'publics' => Activite::PUBLICS,
+            'feries' => array_values(array_filter(array_keys($jours), static fn (string $jour) => CreneauCoherentValidator::estFerie(new \DateTimeImmutable($jour)))),
             'public' => $public,
             'semaine_precedente' => $lundi < new \DateTimeImmutable('monday this week') ? null : $lundi->modify('-7 days'),
         ]);

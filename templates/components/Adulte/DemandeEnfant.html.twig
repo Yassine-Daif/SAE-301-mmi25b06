@@ -1,0 +1,12 @@
+{#
+    <twig:Adulte:DemandeEnfant prenom="Léna" atelier="Petits choux du mercredi" quand="il y a 2 heures" mot="Je veux faire les choux avec Inès !">
+        <twig:block name="actions">formulaires Accepter / Refuser</twig:block>
+    </twig:Adulte:DemandeEnfant>
+#}
+{% props prenom, atelier, quand = null, mot = null, type = 'enfant' %}
+<article class="a-demande">
+    <twig:Adulte:Avatar :prenom="prenom" :type="type" taille="52px" />
+    <p class="a-demande__texte"><strong>{{ prenom }}</strong> aimerait faire <strong>{{ atelier }}</strong>{% if quand %}<span class="a-demande__quand">Demandé {{ quand }}</span>{% endif %}</p>
+    {% if mot %}<p class="a-demande__mot">« {{ mot }} »</p>{% endif %}
+    <div class="a-demande__actions">{% block actions %}{% endblock %}</div>
+</article>

@@ -1,20 +1,36 @@
-{% extends 'layouts/enfants.html.twig' %}
+{#
+    Avant de cuisiner : « Prépare ton matériel » (maquette 02, mode apprenti V2), aussi en mode duo.
+    Chaque ingrédient est une grande case à cocher (liste de courses de Lilian). Le bouton dit ce qu'il reste à préparer, sans bloquer.
+#}
+{% extends 'layouts/site.html.twig' %}
+{% block univers %}enfants{% endblock %}
 
 {% block title %}{{ recette.titre }}{% endblock %}
 
 {% block contenu %}
-    <div class="etape-enfant">
-        <div class="pile">
-            <h1>{{ recette.titre }}</h1>
-            <p>{{ recette.resume }}</p>
-            <p>{{ recette.dureeMinutes|duree }} · pour {{ recette.portions }} · {{ recette.etapes|length }} étapes</p>
-            {% if recette.sucreEnMoins %}<p class="etiquette">{{ recette.sucreEnMoins }} % de sucre en moins</p>{% endif %}
-            <a class="bouton bouton-large" href="{{ path('app_enfants_recette_etape', {slug: recette.slug, n: 1}) }}">C'est parti !</a>
-        </div>
-        <div class="panneau">
-            <h2>Prépare tes ingrédients</h2>
-            <ul>{% for i in recette.listeIngredients %}<li>{{ i }}</li>{% endfor %}</ul>
-            {% if mode == 'duo' %}<p><strong>Avec ton grand :</strong> lisez la liste ensemble.</p>{% endif %}
+    <div class="bloc zone-enfants" data-univers="enfants">
+        <div class="bloc__contenu e-recette">
+            <div class="e-recette__photo">
+                <img src="{{ photo(recette) }}" alt="" width="600" height="600">
+                <p class="e-recette__nom">{{ recette.titre }}</p>
+                <p class="e-recette__infos"><span>{{ recette.dureeMinutes|duree }}</span><span>{{ recette.etapes|length }} étapes</span>{% if recette.sucreEnMoins %}<span>−{{ recette.sucreEnMoins }} % de sucre</span>{% endif %}</p>
+            </div>
+            <div class="e-courses" data-controller="liste-courses">
+                <h1 class="b-titre b-titre--2">Prépare ton matériel</h1>
+                {% if mode == 'duo' %}<p class="e-recette__duo">Avec ton grand : lisez la liste ensemble.</p>{% endif %}
+                <p class="e-courses__avancement"><span data-liste-courses-target="compte">0 sur {{ recette.listeIngredients|length }}</span><span class="e-courses__barre"><span data-liste-courses-target="barre"></span></span></p>
+                <ul class="e-courses__liste" role="list">
+                    {% for i in recette.listeIngredients %}
+                        <li><label>
+                            <input type="checkbox" data-action="liste-courses#cocher">
+                            <span class="e-courses__case" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span>
+                            <span class="e-courses__texte">{{ i }}<svg aria-hidden="true" preserveAspectRatio="none"><path/></svg></span>
+                        </label></li>
+                    {% endfor %}
+                </ul>
+                <p class="e-courses__pret" data-liste-courses-target="pret" aria-live="polite"><strong>Tout est prêt !</strong><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="70" height="58"></p>
+                <twig:Enfant:Bouton :href="path('app_enfants_recette_etape', {slug: recette.slug, n: 1})" icone="fleche-droite" nappage plein>C'est parti !<span data-liste-courses-target="reste"></span></twig:Enfant:Bouton>
+            </div>
         </div>
     </div>
 {% endblock %}

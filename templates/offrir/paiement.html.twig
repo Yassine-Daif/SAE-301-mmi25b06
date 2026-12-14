@@ -1,18 +1,27 @@
-{% extends 'layouts/grands.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Paiement de la carte cadeau{% endblock %}
 
 {% block contenu %}
-    <h1>Paiement de la carte cadeau</h1>
-    <div class="deux-colonnes">
-        <section>{{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ cadeau.montant|prix}) }}</section>
-        <aside class="panneau colonne-collante pile">
-            <h2>Aperçu</h2>
-            <p><strong>Pour {{ cadeau.destinataire }}</strong></p>
-            <p>{{ cadeau.libelle }} · {{ cadeau.montant|prix }}</p>
-            {% if cadeau.message %}<p><em>« {{ cadeau.message }} »</em></p>{% endif %}
-            <p>{{ cadeau.envoi == 'email' ? 'Envoyée par e-mail à ' ~ cadeau.email : 'À imprimer' }}</p>
-            <a href="{{ path('app_offrir') }}">Modifier</a>
-        </aside>
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu">
+            <twig:FilAriane :liens="{'Offrir': path('app_offrir'), 'Paiement': null}" />
+            <h1 class="b-titre b-titre--1">Paiement de la carte cadeau</h1>
+            <div class="panier">
+                <section class="commande__etape reservation__paiement">{{ include('partials/_paiement.html.twig', {bouton: 'Payer ' ~ cadeau.montant|prix}) }}</section>
+                <aside class="recap">
+                    <h2>Pour {{ cadeau.destinataire }}</h2>
+                    <dl>
+                        <div><dt>{{ cadeau.libelle }}</dt><dd>{{ cadeau.montant|prix }}</dd></div>
+                        <div><dt>Envoi</dt><dd>{{ cadeau.envoi == 'email' ? 'Par e-mail à ' ~ cadeau.email : 'À imprimer' }}</dd></div>
+                    </dl>
+                    {% if cadeau.message %}<p><em>« {{ cadeau.message }} »</em></p>{% endif %}
+                    <p class="recap__total"><span>Total</span><strong>{{ cadeau.montant|prix }}</strong></p>
+                    <a href="{{ path('app_offrir') }}">Modifier</a>
+                </aside>
+            </div>
+        </div>
     </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

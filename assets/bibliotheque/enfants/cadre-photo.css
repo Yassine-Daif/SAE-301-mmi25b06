@@ -1,0 +1,20 @@
+/* e-cadre-photo : concept « Cadre tartelette » (vol. 3). Bord de pâte dorée avec une couronne de perles, posé de travers. */
+.e-cadre {
+    margin: 0;
+    --e-cadre-perle: var(--cz-blanc-creme);
+    position: relative;
+    padding: 14px;
+    border: var(--f-contour);
+    border-radius: var(--f-rayon-l);
+    background:
+        radial-gradient(circle, var(--e-cadre-perle) 3px, transparent 3.5px) 0 0 / 14px 14px,
+        var(--cz-pate-doree);
+    box-shadow: var(--f-ombre-forte);
+    transform: rotate(var(--e-cadre-angle, -1.5deg));
+    transition: transform var(--m-lent) var(--m-ressort);
+}
+.e-cadre:hover { transform: rotate(0) scale(1.01); }
+.e-cadre img { width: 100%; aspect-ratio: var(--e-cadre-ratio, 4 / 3); object-fit: cover; border: var(--f-contour); border-radius: calc(var(--f-rayon-l) - 8px); background: var(--cz-creme); }
+.e-cadre--droite { --e-cadre-angle: 1.5deg; }
+.e-cadre--citron { background: radial-gradient(circle, var(--e-cadre-perle) 3px, transparent 3.5px) 0 0 / 14px 14px, var(--cz-citron); }
+.e-cadre__legende { position: absolute; left: 50%; bottom: -18px; translate: -50% 0; padding: .2em .9em; border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font: var(--t-graisse-titre) var(--t-s) / 1.3 var(--t-police-titre); white-space: nowrap; }

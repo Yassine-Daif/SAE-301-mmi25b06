@@ -1,0 +1,10 @@
+{# <twig:Adulte:Etapes :etapes="['Participants', 'Récapitulatif', 'Paiement']" :courante="2" /> #}
+{% props etapes = [], courante = 1 %}
+<nav class="a-etapes" aria-label="Étapes de la réservation">
+    <ol>
+        {% for etape in etapes %}
+            <li{% if loop.index < courante %} class="a-etapes__faite"{% elseif loop.index == courante %} aria-current="step"{% endif %}><span>{{ etape }}{% if loop.index < courante %}<span class="b-cache"> (terminée)</span>{% endif %}</span></li>
+        {% endfor %}
+    </ol>
+    <p class="a-etapes__resume" aria-hidden="true">Étape {{ courante }} sur {{ etapes|length }} : {{ etapes[courante - 1] ?? '' }}</p>
+</nav>

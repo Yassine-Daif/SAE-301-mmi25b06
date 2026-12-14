@@ -1,0 +1,36 @@
+{#
+    Gabarit des pages refaites avec la bibliothèque de composants (lot 3).
+    Il charge la bibliothèque au lieu de l'ancien style, et pose l'en-tête et le pied de l'univers.
+    Les pages remplissent le bloc « contenu » avec des blocs pleine largeur (<twig:Bloc:…>).
+#}
+{% extends 'base.html.twig' %}
+
+{% block importmap %}{{ importmap('bibliotheque') }}{% endblock %}
+
+{% block entete %}
+    {% if block('univers') == 'enfants' %}
+        <twig:Enfant:Entete :courante="app.request.attributes.get('_route')" :mode="mode ?? 'duo'"
+            :prenom="profil_enfant ?? false ? profil_enfant.prenom : null" :etoiles="profil_enfant ?? false ? profil_enfant.badgesObtenus|length : null" />
+    {% else %}
+        <twig:Adulte:Entete :courante="app.request.attributes.get('_route')" :panier="panier_nombre()" :connecte="app.user is not null" :confort="reglages_confort.actif" />
+    {% endif %}
+{% endblock %}
+
+{% block principal %}
+    {% set messages = include('partials/_messages.html.twig') %}
+    {% if messages|trim %}<div class="bloc bloc--serre"><div class="bloc__contenu">{{ messages }}</div></div>{% endif %}
+    {% block contenu %}{% endblock %}
+{% endblock %}
+
+{% block pied %}
+    {% if block('univers') == 'enfants' %}
+        {# Zone enfants : ni prix ni boutique, la seule sortie est l'espace parents (code parent). #}
+        <footer class="e-pied" data-univers="enfants">
+            <span class="e-pied__marque"><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="48" height="48"> Chou'zy</span>
+            <button type="button" class="oeuf" data-controller="explosion" data-action="explosion#exploser" data-explosion-couleurs-value='["#3B1A0D", "#5B2C19", "#7A3E1F", "#7A3E1F", "#EAA951"]' aria-label="Un donut. Ne clique pas dessus !"><img src="{{ asset('images/cz/p-donut.svg') }}" alt="" width="40" height="40"></button>
+            <nav aria-label="Pied de page"><a href="{{ path('app_enfants_quitter') }}">Espace parents</a><a href="{{ path('app_enfants_quitter') }}">Besoin d'aide ?</a></nav>
+        </footer>
+    {% else %}
+        <twig:Adulte:Pied />
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{#
+    <twig:Adulte:Pastille href="/panier" icone="panier" libelle="Panier" :compteur="2" compacte />
+    <twig:Adulte:Pastille aa libelle="Mode confort" :presse="true" />  (bouton, sans href)
+#}
+{% props libelle, href = null, icone = null, compteur = null, aa = false, presse = null, compacte = false %}
+{% set balise = href ? 'a' : 'button' %}
+<{{ balise }} {{ attributes.defaults({class: 'a-pastille' ~ (compacte ? ' a-pastille--compacte')}) }}{% if href %} href="{{ href }}"{% else %} type="submit"{% endif %}{% if presse is not null %} aria-pressed="{{ presse ? 'true' : 'false' }}"{% endif %}>
+    {% if aa %}<span class="a-pastille__aa" aria-hidden="true">Aa</span>{% endif %}
+    {% if icone %}<twig:Base:Icone :nom="icone" />{% endif %}
+    <span class="a-pastille__libelle">{{ libelle }}</span>
+    {% if compteur is not null %}<span class="a-pastille__compteur" data-valeur="{{ compteur }}"><span class="b-cache">, articles : </span>{{ compteur }}</span>{% endif %}
+</{{ balise }}>

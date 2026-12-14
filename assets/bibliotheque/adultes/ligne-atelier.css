@@ -1,0 +1,16 @@
+/* a-ligne-atelier : une ligne du catalogue. Sur téléphone, la ligne devient une carte. */
+.a-ligne-atelier { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr) auto auto auto; gap: var(--e-5); align-items: center; padding: var(--e-3) var(--e-5) var(--e-3) var(--e-3); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre-forte); }
+.a-ligne-atelier__photo { width: 130px; aspect-ratio: 13 / 10; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-m); }
+.a-ligne-atelier__titre { margin: 0 0 var(--e-2); font: var(--t-graisse-titre) var(--t-xl) / 1.15 var(--t-police-titre); }
+.a-ligne-atelier__titre a { color: inherit; text-decoration: none; }
+.a-ligne-atelier__titre a::after { content: ""; position: absolute; inset: 0; }
+.a-ligne-atelier__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
+.a-ligne-atelier__prochain { display: grid; margin: 0; font-size: var(--t-s); }
+.a-ligne-atelier__prochain span { color: var(--r-texte-doux); }
+.a-ligne-atelier .a-bouton { position: relative; z-index: 1; }
+@media (max-width: 900px) {
+    .a-ligne-atelier { grid-template-columns: 100px minmax(0, 1fr); padding: var(--e-3); }
+    .a-ligne-atelier__photo { width: 100px; grid-row: span 2; }
+    .a-ligne-atelier__prochain, .a-ligne-atelier .a-prix { grid-column: 2; }
+    .a-ligne-atelier .a-bouton { grid-column: 1 / -1; justify-self: stretch; }
+}

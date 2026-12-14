@@ -1,0 +1,18 @@
+{#
+    <twig:Enfant:Etape :numero="3" consigne="Écrase les bananes à la fourchette." image="…" adulte="Demande à un grand d'allumer le four.">
+        <twig:block name="navigation">boutons Précédent / Suivant</twig:block>
+    </twig:Enfant:Etape>
+#}
+{% props numero, consigne, image = null, adulte = null %}
+<section class="e-etape" aria-labelledby="etape-{{ numero }}">
+    <div class="e-etape__texte">
+        <span class="e-etape__numero" aria-hidden="true">{{ numero }}</span>
+        <div class="e-etape__ligne">
+            <p class="e-etape__consigne" id="etape-{{ numero }}"><span class="b-cache">Étape {{ numero }} : </span>{{ consigne }}</p>
+        </div>
+        <twig:Enfant:Ecouter :texte="consigne ~ (adulte ? ' ' ~ adulte : '')" libelle="Écouter la consigne" />
+        {% if adulte %}<p class="e-etape__adulte"><twig:Base:Icone nom="alerte" />{{ adulte }}</p>{% endif %}
+    </div>
+    {% if image %}<twig:Enfant:CadrePhoto :image="image" sens="droite" />{% endif %}
+    <div class="e-etape__navigation">{% block navigation %}{% endblock %}</div>
+</section>

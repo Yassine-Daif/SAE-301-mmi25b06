@@ -1,22 +1,68 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Boutique (maquette 04) : les rayons dans une carte à gauche, la grille de produits à droite.
+    « Ajouter » met un exemplaire au panier sans quitter la page des rayons.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Boutique{% endblock %}
-{% block description %}Ustensiles, kits à faire chez soi, livres et carnets de recettes Chou'zy, à retirer à l'atelier à Troyes.{% endblock %}
+{% block description %}Carnet de recettes, tabliers, toque, tasse et tote bag Chou'zy, à retirer à l'atelier à Troyes.{% endblock %}
 
 {% block contenu %}
-    <h1>Boutique</h1>
-    <p>Le matériel de nos ateliers, à retirer à l'atelier (12 rue de la Pâtisserie, Troyes).</p>
-    <nav aria-label="Rayons" class="ligne" style="margin-bottom:1.5rem">
-        <a class="bouton {{ categorie ? 'bouton-secondaire' }}" href="{{ path('app_boutique') }}">Tout</a>
-        {% for c in categories %}
-            <a class="bouton {{ categorie != c ? 'bouton-secondaire' }}" href="{{ path('app_boutique', {categorie: c.slug}) }}" {{ categorie == c ? 'aria-current="page"' }}>{{ c.nom }}</a>
-        {% endfor %}
-    </nav>
-    <div class="grille">
-        {% for produit in produits %}
-            <twig:CarteProduit :produit="produit" />
-        {% else %}
-            <p>Aucun produit dans ce rayon.</p>
-        {% endfor %}
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu boutique">
+            <nav class="boutique__rayons" aria-label="Rayons">
+                <h2>Rayons</h2>
+                <ul role="list">
+                    <li><a href="{{ path('app_boutique') }}"{{ not categorie ? ' aria-current="page"' }}>Tout voir</a></li>
+                    {% for c in categories %}
+                        <li><a href="{{ path('app_boutique', {categorie: c.slug}) }}"{{ categorie == c ? ' aria-current="page"' }}>{{ c.nom }}</a></li>
+                    {% endfor %}
+                    <li><a href="{{ path('app_offrir') }}">Cartes cadeaux</a></li>
+                </ul>
+                <p>Retrait gratuit à l'atelier, 12 rue de la Pâtisserie, Troyes.</p>
+            </nav>
+            <div>
+                <h1 class="b-titre b-titre--1">{{ categorie ? categorie.nom : 'La boutique' }}</h1>
+                <ul class="boutique__grille" role="list">
+                    {% for produit in produits %}
+                        <li>
+                            <twig:Adulte:CarteProduit :nom="produit.nom" :href="path('app_boutique_produit', {slug: produit.slug})" :image="photo(produit)" photo :prix="produit.prix" :detail="produit.categorie.nom ?? null" :stock="produit.stock" titreNiveau="h2">
+                                <twig:block name="action">
+                                    {% if produit.enStock %}
+                                        <form method="post" action="{{ path('app_panier_ajouter', {id: produit.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                                            <input type="hidden" name="quantite" value="1">
+                                            <twig:Adulte:Bouton petit icone="plus" iconeAvant aria-label="Ajouter « {{ produit.nom }} » au panier">Ajouter</twig:Adulte:Bouton>
+                                        </form>
+                                    {% endif %}
+                                </twig:block>
+                            </twig:Adulte:CarteProduit>
+                        </li>
+                    {% else %}
+                        <li>Aucun produit dans ce rayon.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
+    <div class="bloc bloc--fond">
+        <div class="bloc__contenu">
+            {# Easter egg (présentoir à donuts du labo vol. 2 de Lilian) : replié par défaut, en bas de la boutique. #}
+            <details class="oeuf-presentoir">
+                <summary><img src="{{ asset('images/cz/p-donut.svg') }}" alt="" width="28" height="28"> Un petit creux ?</summary>
+                <twig:Bloc:Adulte:Presentoir surtitre="Pause gourmande" titre="Le présentoir à donuts" :pieces="[
+                    ['images/cz/donuts/d-01.svg', 'Le donut nature', 'Une pâte levée, un voile de sucre'],
+                    ['images/cz/donuts/d-02.svg', 'Le donut chocolat', 'Glaçage au chocolat noir'],
+                    ['images/cz/donuts/d-03.svg', 'Le donut framboise', 'Glaçage aux framboises écrasées'],
+                    ['images/cz/donuts/d-04.svg', 'Le donut caramel', 'Caramel au beurre salé, juste un filet'],
+                    ['images/cz/donuts/d-05.svg', 'Le donut citron', 'Glaçage au citron de saison'],
+                    ['images/cz/donuts/d-06.svg', 'Le donut vanille', 'Crème vanille, sucre en moins'],
+                    ['images/cz/donuts/d-07.svg', 'Le donut pistache', 'Pistaches concassées'],
+                    ['images/cz/donuts/d-08.svg', 'Le donut du chef', 'La surprise du jour']
+                ]" />
+            </details>
+        </div>
     </div>
 {% endblock %}

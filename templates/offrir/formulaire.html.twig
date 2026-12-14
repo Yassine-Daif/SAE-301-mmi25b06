@@ -1,35 +1,56 @@
-{% extends 'layouts/grands.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
 
 {% block description %}Offrez un atelier de pâtisserie healthy à Troyes : une carte cadeau valable un an, envoyée par e-mail ou à imprimer.{% endblock %}
 
 {% block title %}Offrir un atelier{% endblock %}
 
 {% macro tuiles(champ) %}
-    <fieldset class="tuiles-choix">
+    <fieldset class="choix-pilules">
         <legend>{{ champ.vars.label }}</legend>
         {{ form_errors(champ) }}
-        {% for choix in champ %}
-            {% set morceaux = choix.vars.label|split(' · ') %}
-            <label class="tuile-choix">
-                {{ form_widget(choix) }}
-                <strong>{{ morceaux|first }}</strong>
-                {% if morceaux|length > 1 %}<span>{{ morceaux|last }}</span>{% endif %}
-            </label>
-        {% endfor %}
+        <div>
+            {# Le choix vide (« Montant libre ») passe en dernier, comme sur la maquette. #}
+            {% for choix in champ|filter(c => c.vars.value != '')|merge(champ|filter(c => c.vars.value == '')) %}
+                <label class="choix-pilule">{{ form_widget(choix) }} {{ choix.vars.label }}</label>
+            {% endfor %}
+        </div>
     </fieldset>
 {% endmacro %}
 
 {% block contenu %}
-    <h1>Offrir un atelier</h1>
-    <p>La personne choisira elle-même son jour. Valable 1 an.</p>
-    {{ form_start(form, {attr: {class: 'formulaire pile', novalidate: 'novalidate'}}) }}
-        {{ form_errors(form) }}
-        {{ _self.tuiles(form.tarif) }}
-        {{ form_row(form.montantLibre) }}
-        {{ form_row(form.destinataire) }}
-        {{ form_row(form.message, {attr: {placeholder: 'Pour mon petit chef préféré. Bisous, Mamie.'}}) }}
-        {{ _self.tuiles(form.envoi) }}
-        {{ form_row(form.emailDestinataire) }}
-        <button type="submit" class="bouton-large">Continuer vers le paiement</button>
-    {{ form_end(form) }}
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly">
+        <div class="bloc__contenu">
+            {# Maquette « Offrir un atelier V1 » : le formulaire à gauche, l'aperçu de la carte à droite, mis à jour pendant la saisie. #}
+            <div class="offrir" data-controller="apercu-cadeau">
+                <div>
+                    <h1 class="b-titre b-titre--1">Offrir un atelier</h1>
+                    <p class="b-chapeau">La personne choisira elle-même son jour. Valable 1 an.</p>
+                    {{ form_start(form, {attr: {class: 'formulaire-cz', novalidate: 'novalidate', 'data-action': 'input->apercu-cadeau#maj change->apercu-cadeau#maj'}}) }}
+                        {{ form_errors(form) }}
+                        {{ _self.tuiles(form.tarif) }}
+                        <div class="offrir__libre">{{ form_row(form.montantLibre) }}</div>
+                        <fieldset>
+                            <legend>{{ form.message.vars.label }}</legend>
+                            {{ form_row(form.destinataire) }}
+                            {{ form_row(form.message, {label: 'Message', attr: {placeholder: 'Pour mon petit chef préféré. Bisous, Mamie.'}}) }}
+                        </fieldset>
+                        {{ _self.tuiles(form.envoi) }}
+                        {# Champ à tentacule (labo vol. 3 de Lilian) : la tentacule Crochet sort pendant la saisie et salue quand l'adresse est valide. #}
+                        <div class="champ-tentacule" data-controller="champ-tentacule" data-action="input->champ-tentacule#verifier focusin->champ-tentacule#verifier focusout->champ-tentacule#verifier">
+                            <span class="champ-tentacule__clip" aria-hidden="true"><img src="{{ asset('images/cz/t-crochet.svg') }}" alt="" width="58" height="120"></span>
+                            {{ form_row(form.emailDestinataire) }}
+                        </div>
+                        <twig:Adulte:Bouton icone="fleche-droite">Continuer vers le paiement</twig:Adulte:Bouton>
+                    {{ form_end(form) }}
+                </div>
+                <aside class="offrir__apercu" aria-label="Aperçu de la carte">
+                    <p>Aperçu</p>
+                    <div data-apercu-cadeau-target="carte"><twig:Adulte:CarteCadeau :centimes="4800" :pour="form.destinataire.vars.value ?: 'Sacha'" ton="creme" /></div>
+                    <p>Un atelier de pâtisserie chez Chou'zy, valable un an. Le code arrive après le paiement.</p>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

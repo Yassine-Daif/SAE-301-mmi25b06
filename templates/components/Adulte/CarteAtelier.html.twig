@@ -1,0 +1,25 @@
+{#
+    <twig:Adulte:CarteAtelier titre="…" href="…" photo="…" public="Adultes" accroche="…" duree="3 h"
+        :prix="4800" :prixDes="true" :restantes="3" :total="8" prochain="Samedi 19 décembre · 10 h" :etiquettes="['Bio', '−40 % de sucre']" titreNiveau="h3" />
+    Purement visuel : la page lui passe les valeurs (plus tard, un adaptateur depuis l'entité Activite).
+#}
+{% props titre, href, photo, public = null, accroche = null, duree = null, prix = null, prixDes = false, restantes = null, total = 8, prochain = null, etiquettes = [], titreNiveau = 'h3' %}
+<article {{ attributes.defaults({class: 'a-carte-atelier'}) }}>
+    <div class="a-carte-atelier__photo">
+        <img src="{{ photo }}" alt="" width="800" height="500" loading="lazy" decoding="async">
+        {% if etiquettes %}<div class="a-carte-atelier__badges">{% for e in etiquettes %}<twig:Adulte:Etiquette :ton="e starts with '−' ? 'sucre' : (e == 'Bio' ? 'bio' : 'neutre')">{{ e }}</twig:Adulte:Etiquette>{% endfor %}</div>{% endif %}
+    </div>
+    <div class="a-carte-atelier__corps">
+        {% if public %}<span class="a-carte-atelier__public">{{ public }}</span>{% endif %}
+        <{{ titreNiveau }} class="a-carte-atelier__titre"><a href="{{ href }}">{{ titre }}</a></{{ titreNiveau }}>
+        {% if accroche %}<p class="a-carte-atelier__accroche">{{ accroche }}</p>{% endif %}
+        <ul class="a-carte-atelier__infos">
+            {% if duree %}<li><twig:Base:Icone nom="horloge" /> {{ duree }}</li>{% endif %}
+            {% if prochain %}<li><twig:Base:Icone nom="calendrier" /> {{ prochain }}</li>{% endif %}
+        </ul>
+        <div class="a-carte-atelier__pied">
+            {% if prix is not null %}<twig:Adulte:Prix :centimes="prix" :des="prixDes" />{% endif %}
+            {% if restantes is not null %}<twig:Adulte:Places :restantes="restantes" :total="total" />{% elseif not prochain %}<span class="b-texte-doux b-petit">Pas de date pour l'instant</span>{% endif %}
+        </div>
+    </div>
+</article>

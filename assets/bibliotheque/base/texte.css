@@ -1,0 +1,25 @@
+/* b-texte : titres, surtitre, chapeau, paragraphe, texte doux. */
+.b-titre {
+    margin: 0 0 var(--e-3);
+    font-family: var(--t-police-titre);
+    font-weight: var(--t-graisse-titre);
+    line-height: var(--t-interligne-titre);
+    color: var(--r-texte);
+    text-wrap: balance;
+}
+.b-titre--1 { font-size: clamp(var(--t-2xl), 5vw, var(--t-4xl)); letter-spacing: -.01em; }
+.b-titre--2 { font-size: clamp(var(--t-xl), 3.6vw, var(--t-3xl)); }
+.b-titre--3 { font-size: var(--t-xl); }
+.b-titre--4 { font-size: var(--t-l); }
+.b-surtitre {
+    display: block;
+    margin-bottom: var(--e-2);
+    font: 700 var(--t-xs) / 1.2 var(--t-police-texte);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--r-texte-doux);
+}
+.b-chapeau { margin: 0 0 var(--e-4); max-width: var(--largeur-texte); font-size: var(--t-l); color: var(--r-texte); }
+.b-paragraphe { margin: 0 0 var(--e-4); max-width: var(--largeur-texte); text-wrap: pretty; }
+.b-texte-doux { color: var(--r-texte-doux); }
+.b-petit { font-size: var(--t-s); }

@@ -1,0 +1,8 @@
+/* bloc-a-texte : texte long, colonne de lecture confortable. */
+.bloc-texte { max-width: var(--largeur-texte); margin: 0 auto; }
+.bloc-texte__corps h2 { margin: var(--e-7) 0 var(--e-3); font: var(--t-graisse-titre) var(--t-2xl) / 1.15 var(--t-police-titre); }
+.bloc-texte__corps h3 { margin: var(--e-6) 0 var(--e-2); font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
+.bloc-texte__corps p, .bloc-texte__corps li { line-height: 1.7; }
+.bloc-texte__corps p { margin: 0 0 var(--e-4); }
+.bloc-texte__corps ul, .bloc-texte__corps ol { margin: 0 0 var(--e-4); padding-left: 1.3em; }
+.bloc-texte__corps a { color: var(--r-action); text-decoration-thickness: 2px; text-underline-offset: .2em; }

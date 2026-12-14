@@ -1,0 +1,16 @@
+/* e-minuteur : concept « Minuteur donut » (vol. 1). Un donut qui se vide, le temps au centre, une fête à la fin. */
+.e-minuteur { display: inline-grid; justify-items: center; gap: var(--e-4); }
+.e-minuteur__donut {
+    --e-minuteur-reste: 1;
+    position: relative; display: grid; place-items: center;
+    width: var(--e-minuteur-taille, 220px); aspect-ratio: 1;
+    border: var(--f-contour); border-radius: 50%;
+    background: conic-gradient(var(--cz-pate-doree) calc(var(--e-minuteur-reste) * 360deg), var(--cz-creme) 0);
+    box-shadow: var(--f-ombre-forte);
+}
+.e-minuteur__donut::before { content: ""; position: absolute; inset: 22%; border: var(--f-contour); border-radius: 50%; background: var(--cz-blanc-creme); }
+.e-minuteur__donut::after { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, var(--cz-citron) 2px, transparent 2.5px) 0 0 / 22px 22px; mask: radial-gradient(circle, transparent 58%, #000 59%); opacity: .7; pointer-events: none; }
+.e-minuteur__temps { position: relative; z-index: 1; font: var(--t-graisse-titre) var(--t-3xl) / 1 var(--t-police-titre); font-variant-numeric: tabular-nums; }
+.e-minuteur__boutons { display: flex; gap: var(--e-3); }
+.e-minuteur--fini .e-minuteur__donut { animation: e-minuteur-fete .6s var(--m-ressort) 3; background: var(--cz-citron); }
+@keyframes e-minuteur-fete { 30% { transform: scale(1.08) rotate(-6deg); } 60% { transform: scale(.96) rotate(5deg); } }

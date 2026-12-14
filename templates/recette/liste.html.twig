@@ -1,19 +1,37 @@
-{% extends 'layouts/grands.html.twig' %}
+{#
+    Recettes (maquette 04) : une recherche et des filtres en pilules, puis une grille de cartes.
+    Les filtres ne gardent que ce que les recettes savent dire : durée, difficulté, version enfant.
+#}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Recettes{% endblock %}
 {% block description %}Les recettes moins sucrées des ateliers Chou'zy, à refaire à la maison : cookies, muffins, truffes.{% endblock %}
 
 {% block contenu %}
-    <h1>Recettes</h1>
-    <p>Les recettes de nos ateliers, à refaire à la maison. Les mêmes existent en version pas à pas dans la zone enfants.</p>
-    <div class="grille">
-        {% for recette in recettes %}
-            <article class="carte">
-                <img class="vignette" src="{{ photo(recette) }}" alt="" width="800" height="600" loading="lazy" decoding="async">
-                <h2 class="h3"><a href="{{ path('app_recette', {slug: recette.slug}) }}">{{ recette.titre }}</a></h2>
-                <p>{{ recette.resume }}</p>
-                <p class="texte-doux bas">{{ recette.dureeMinutes|duree }} · {{ recette.portions }} parts{{ recette.sucreEnMoins ? ' · −' ~ recette.sucreEnMoins ~ ' % de sucre' }}</p>
-            </article>
-        {% endfor %}
+    <twig:Bloc:Vague haut="fond" bas="burly" />
+    <div class="bloc bloc--burly" data-controller="filtre-cartes">
+        <div class="bloc__contenu">
+            <div class="recettes__haut">
+                <h1 class="b-titre b-titre--1">Recettes moins sucrées</h1>
+                <label class="recettes__recherche"><span class="b-cache">Rechercher une recette</span>
+                    <input type="search" placeholder="Rechercher une recette" data-filtre-cartes-target="recherche" data-action="filtre-cartes#filtrer">
+                    <twig:Base:Icone nom="recherche" />
+                </label>
+            </div>
+            <div class="recettes__filtres" role="group" aria-label="Filtrer les recettes">
+                {% for valeur, libelle in {'': 'Toutes', 'rapide': 'Moins de 30 min', 'facile': 'Facile', 'enfant': 'Version enfant'} %}
+                    <button type="button" class="pilule" aria-pressed="{{ loop.first ? 'true' : 'false' }}" data-filtre-cartes-target="filtre" data-valeur="{{ valeur }}" data-action="filtre-cartes#choisir">{{ libelle }}</button>
+                {% endfor %}
+            </div>
+            <ul class="recettes__grille" role="list">
+                {% for recette in recettes %}
+                    <li data-filtre-cartes-target="carte" data-texte="{{ (recette.titre ~ ' ' ~ recette.resume)|lower }}" data-tags="{{ recette.dureeMinutes < 30 ? 'rapide ' }}{{ recette.difficulte == 1 ? 'facile ' }}{{ recette.visibleEnfants ? 'enfant' }}">
+                        <twig:Adulte:CarteRecette :titre="recette.titre" :href="path('app_recette', {slug: recette.slug})" :photo="photo(recette)" :duree="recette.dureeMinutes|duree" :parts="recette.portions ~ ' parts'" :sucre="recette.sucreEnMoins ? '−' ~ recette.sucreEnMoins ~ ' % de sucre' : null" titreNiveau="h2" />
+                    </li>
+                {% endfor %}
+            </ul>
+            <p class="recettes__vide" data-filtre-cartes-target="vide" hidden>Aucune recette ne correspond. <button type="button" class="lien" data-action="filtre-cartes#toutes">Voir toutes les recettes</button></p>
+        </div>
     </div>
+    <twig:Bloc:Vague haut="burly" bas="fond" />
 {% endblock %}

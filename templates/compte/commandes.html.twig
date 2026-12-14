@@ -3,21 +3,18 @@
 {% block title %}Mes commandes{% endblock %}
 
 {% block compte %}
-    <h1>Mes commandes</h1>
-    <table>
-        <thead><tr><th>Numéro</th><th>Date</th><th>Articles</th><th>Statut</th><th class="nombre">Total</th></tr></thead>
-        <tbody>
+    <h1 class="b-titre b-titre--2">Mes commandes</h1>
+    <twig:Adulte:Tableau :colonnes="['Numéro', 'Date', 'Articles', 'Statut', 'Total']" :nombres="[2, 4]">
         {% for c in commandes %}
             <tr>
-                <td><a href="{{ path('app_compte_commande', {numero: c.numero}) }}">{{ c.numero }}</a></td>
-                <td>{{ c.dateCommande|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
-                <td>{{ c.nbArticles }}</td>
-                <td>{{ c.statutLibelle }}</td>
-                <td class="nombre">{{ c.total|prix }}</td>
+                <th scope="row"><a href="{{ path('app_compte_commande', {numero: c.numero}) }}">{{ c.numero }}</a></th>
+                <td data-titre="Date">{{ c.dateCommande|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
+                <td data-titre="Articles" class="a-tableau__nombre">{{ c.nbArticles }}</td>
+                <td data-titre="Statut"><span class="a-statut a-statut--{{ c.statut in ['retiree'] ? 'neutre' : (c.statut == 'prete' ? 'succes' : 'alerte') }}">{{ c.statutLibelle }}</span></td>
+                <td data-titre="Total" class="a-tableau__nombre">{{ c.total|prix }}</td>
             </tr>
         {% else %}
             <tr><td colspan="5">Aucune commande. <a href="{{ path('app_boutique') }}">Voir la boutique</a></td></tr>
         {% endfor %}
-        </tbody>
-    </table>
+    </twig:Adulte:Tableau>
 {% endblock %}

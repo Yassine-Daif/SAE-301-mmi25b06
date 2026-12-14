@@ -1,0 +1,21 @@
+/* Toque vivante (logo animé) hors héros : classes du logo, comme dans le labo de Lilian. Le héros, lui, est dans assets/lilian/lilian.css. */
+.toque-vivante svg, .toque-vivante img { display: block; width: 100%; height: auto; overflow: visible; }
+/* La toque vivante (classes du logo, comme dans le labo de Lilian). */
+.toque-vivante .tent > path, .toque-vivante .ap-tent > path { transform-box: fill-box; transform-origin: 50% 0; animation: e-heros-tentacule 2.6s ease-in-out infinite alternate; }
+.toque-vivante .t2 { animation-delay: -.5s !important; } .toque-vivante .t3 { animation-delay: -1.1s !important; animation-duration: 2.2s !important; }
+.toque-vivante .t4 { animation-delay: -1.6s !important; } .toque-vivante .t5 { animation-delay: -.8s !important; } .toque-vivante .t6 { animation-delay: -2s !important; animation-duration: 2.3s !important; }
+.toque-vivante .t1, .toque-vivante .t2 { transform-origin: 100% 0; } .toque-vivante .t4, .toque-vivante .t5 { transform-origin: 0 0; }
+@keyframes e-heros-tentacule { from { rotate: -7deg; } to { rotate: 8deg; } }
+.toque-vivante .tent, .toque-vivante .ap-tent, .toque-vivante .toque, .toque-vivante .ap-toque, .toque-vivante .visage { animation: e-heros-flotte 2.4s ease-in-out infinite; }
+@keyframes e-heros-flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+.toque-vivante .star, .toque-vivante .apstar { transform-box: fill-box; transform-origin: 50% 50%; animation: e-heros-etoile 2.8s ease-in-out infinite; }
+.toque-vivante .s2 { animation-delay: -.7s; } .toque-vivante .s3 { animation-delay: -1.4s; } .toque-vivante .s4 { animation-delay: -2.1s; }
+@keyframes e-heros-etoile { 0%, 100% { scale: 1; rotate: 0deg; } 45% { scale: 1.22; rotate: 18deg; } 60% { scale: .86; rotate: -6deg; } }
+.toque-vivante .eyes, .toque-vivante .mouth, .toque-vivante .tongue, .toque-vivante .cheek { transform-box: fill-box; transform-origin: 50% 50%; }
+.toque-vivante .cheek { transition: scale .4s var(--m-ressort); }
+.toque-vivante .czlogo-g { transform-box: view-box; transform-origin: 196px 300px; }
+.toque-vivante.est-saut .czlogo-g { animation: e-heros-saut .9s cubic-bezier(.3, 0, .3, 1); }
+@keyframes e-heros-saut { 0% { transform: none; } 18% { transform: translateY(10px) scale(1.06, .9); } 45% { transform: translateY(-46px) scale(.94, 1.08) rotate(-4deg); } 70% { transform: translateY(4px) scale(1.05, .95); } 85% { transform: translateY(-6px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toque-vivante * { animation: none !important; } }
+.toque-vivante { padding: 0; border: 0; background: none; cursor: pointer; }
+.toque-vivante--bravo { display: block; width: min(260px, 70%); margin-inline: auto; }
