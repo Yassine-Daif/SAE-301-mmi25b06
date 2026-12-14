@@ -40,6 +40,8 @@
 ::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
 /* Créneaux V1 : la semaine en sept colonnes, un bloc par créneau, liseré à la couleur du public. */
+/* Plus large que les autres pages : sept colonnes doivent tenir sans écraser les titres des ateliers. */
+.bloc__contenu.semaine { max-width: 1480px; }
 .semaine { --c-e45: #fc8cbe; --c-e611: #eaa951; --c-fam: #ffd84d; --c-adu: #906f4e; --c-conf: #deb887; display: grid; gap: var(--e-5); }
 .semaine__entete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-4); }
 .semaine__entete .b-titre { margin: 0; }
