@@ -1,0 +1,10 @@
+/*
+ * Rivière de chocolat sous l'en-tête de chaque page (templates/base.html.twig, dessin dans assets/riviere.js).
+ * La bande prend 40 px, prend la couleur de la section qui suit, et ses coulures pendent sur le haut de la page.
+ * Sans JavaScript, ou quand le héros de la page a déjà sa rivière, elle n'apparaît pas.
+ */
+.riviere-page { display: none; position: relative; z-index: 2; height: 40px; pointer-events: none; }
+.js .riviere-page { display: block; }
+main:has(.hero .nappe.crown) > .riviere-page { display: none; }
+.riviere-page .nappe.crown { position: absolute; inset: 0; }
+.riviere-page canvas { position: absolute; top: 0; left: 0; display: block; width: 100%; height: calc(100% + 170px); }

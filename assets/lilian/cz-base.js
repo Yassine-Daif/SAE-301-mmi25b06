@@ -202,17 +202,14 @@ $$('.nappe:not(.crown)').forEach(el => { // la couronne du héros est la rivièr
     lp = { x: q.x, y: q.y, t: now };
   });
   el.addEventListener('click', e => { const q = local(e, el); splash(q.x, 14, 1); });
-  // Ajout Chou'zy (à la place de l'easter egg du pied de page) : un clic fait exploser la pâtisserie en miettes,
-  // puis elle se reforme. scale et opacity se composent avec le transform posé à chaque image par la boucle.
-  floats.forEach(f => f.im.addEventListener('click', e => {
+  // Ajout Chou'zy : un clic fait éclater la pâtisserie en chocolat sur tout l'écran (explosion de la bibliothèque,
+  // assets/bibliotheque/outils/explosion.js, chargée à la demande par l'importmap de la page).
+  // pointerdown et pas click : une pâtisserie qui flotte peut glisser sous le doigt entre l'appui et le relâchement.
+  floats.forEach(f => f.im.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
     e.stopPropagation();
-    if (f.boum) return;
-    const r = f.im.getBoundingClientRect(), q = local(e, el);
-    burst(r.left + r.width / 2, r.top + r.height / 2, 26, { shape: 'crumb', colors: CRUMBS, power: 1.1, spread: 1 });
-    splash(q.x, 10, .8);
-    f.boum = f.im.animate([{ scale: 1, opacity: 1 }, { scale: 1.35, opacity: 0, offset: .18 }, { scale: .3, opacity: 0, offset: .8 }, { scale: 1, opacity: 1 }],
-      { duration: RM.matches ? 600 : 2000, easing: 'ease-out' });
-    f.boum.onfinish = () => { f.boum = null; };
+    splash(local(e, el).x, 10, .8);
+    import('/assets/bibliotheque/outils/explosion.js').then(m => m.exploser(f.im)).catch(() => {});
   }));
   // la tentacule qui sort de la mer
   async function peek() {

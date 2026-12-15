@@ -20,3 +20,6 @@ body.confort .a-pied__mer::before, body.confort .a-pied__mer::after, body.confor
 .a-pied .lz .sea { height: 400px; background: var(--r-fond); }
 @media (max-width: 700px) { .a-pied .lz .sea { height: 360px; } }
 .a-pied .lz .mer { background-color: transparent; }
+/* Zone enfants : la même mer, plus basse, au-dessus de la barre enfants (templates/layouts/site.html.twig). */
+.a-pied--enfants .lz .sea { height: 300px; }
+.a-pied--enfants .lz .mer { background-image: linear-gradient(transparent 0 160px, var(--cz-chocolat-noir) 160px); }

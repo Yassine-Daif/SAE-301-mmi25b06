@@ -1,8 +1,10 @@
-{# Carte recette (labo vol. 1 de Lilian) : la carte s'incline vers la souris, une tentacule sort de derrière. Variables : recette. #}
+{# Carte recette (labo vol. 1 de Lilian) : la carte s'incline vers la souris. Un nappage de chocolat borde le haut de la carte
+   et coule derrière la photo au survol ; la pâtisserie dessinée de la recette se pose alors sur le cadre. Variables : recette. #}
 {% set faite = profil_enfant and recette.id in profil_enfant.recettesTerminees|map(r => r.recette.id) %}
 <li class="e-recettes__case">
-    <img class="e-carte-recette__tentacule" src="{{ asset('images/cz/t-coin.svg') }}" alt="" aria-hidden="true">
     <a class="e-carte-recette" href="{{ path('app_enfants_recette', {slug: recette.slug}) }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser">
+        <svg class="e-carte-recette__nappage{{ loop.index is odd ? ' est-inverse' }}" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg>
+        <img class="e-carte-recette__gourmandise" src="{{ illustration(recette.titre) }}" alt="" width="72" height="72" loading="lazy">
         <span class="e-carte-recette__photo"><img src="{{ photo(recette) }}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>
         <strong class="e-carte-recette__titre">{{ recette.titre }}</strong>
         <span class="e-carte-recette__infos">

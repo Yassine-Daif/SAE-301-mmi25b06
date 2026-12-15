@@ -18,6 +18,13 @@
   .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--noir)}
   .btn.small{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px;box-shadow:3px 3px 0 var(--noir)}
   .btn.choc{background:var(--lait);color:var(--blanc)}
+  /* Bouton chocolat (labo « zone grands ») : dégradé lait vers noir, reflet en haut, nappage noir qui déborde un peu et coule au survol */
+  .hero .btn.choc{position:relative;background:linear-gradient(180deg,var(--lait) 0%,var(--lait) 40%,var(--noir) 130%)}
+  .hero .btn.choc::after{content:"";position:absolute;left:10px;right:10px;top:5px;height:9px;border-radius:99px;background:linear-gradient(180deg,rgba(255,251,240,.28),rgba(255,251,240,0));pointer-events:none;z-index:0}
+  .hero .btn.choc>span{position:relative;z-index:2}
+  .hero .btn.choc .drip{position:absolute;left:6px;top:-1px;z-index:1;width:calc(100% - 12px);height:30px;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 0 rgba(255,251,240,.28))}
+  .hero .btn.choc .drip path{fill:var(--noir);transform-origin:50% 0;transform:scaleY(.6);transition:transform calc(.45s*var(--k)) var(--spring)}
+  .hero .btn.choc:hover .drip path,.hero .btn.choc:focus-visible .drip path{transform:scaleY(1.2)}
   .btn.line{background:var(--blanc);color:var(--noir)}
   .btn.citron{background:var(--citron);color:var(--noir)}
   .czlogo{display:block;padding:0;border:0;background:none;position:relative}

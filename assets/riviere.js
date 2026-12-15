@@ -1,9 +1,13 @@
 /*
- * Rivière de chocolat en haut du héros (élément .nappe.crown de templates/components/Bloc/Enfant/Heros.html.twig).
+ * Rivière de chocolat en haut du héros (élément .nappe.crown de templates/components/Bloc/Enfant/Heros.html.twig)
+ * et sous l'en-tête des autres pages (bande .riviere-page de templates/base.html.twig, coulures plus courtes).
  * Reprend la rivière du labo vol. 2 de Lilian (h8-fluides.js) : une surface en ressorts couplés, une houle,
- * des reflets qui glissent, et le pointeur qui remue le chocolat. Elle pend du haut de la page. Les coulures
- * ne sont pas des tubes réguliers : chacune s'allonge à sa vitesse, son goulot se pince, puis une goutte se
- * détache et tombe, et la coulure remonte d'un coup avant de repartir.
+ * des reflets qui glissent, et le pointeur qui remue le chocolat. Elle pend du haut de la page.
+ * Les coulures suivent un chocolat épais : chacune garde à peu près sa largeur, se raccorde à la nappe par un
+ * congé arrondi et finit par une tête ronde plus large que le corps. Elle ralentit en s'allongeant et la plupart
+ * s'arrêtent. De temps en temps, une vague de chocolat descend le long d'une coulure et la relance. Une coulure
+ * assez longue alourdit sa tête, son cou se pince, puis la goutte se détache (un fil qui casse, une gouttelette)
+ * et oscille en tombant ; la coulure remonte d'un coup.
  * Chargé à part (module sans dépendance), comme assets/rideau.js. Si l'on réduit les animations, une seule image fixe.
  */
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -16,7 +20,7 @@ const PAS = 10; // une colonne d'eau tous les 10 px
 const hasard = (a, b) => a + Math.random() * (b - a);
 const borne = (v, a, b) => Math.max(a, Math.min(b, v));
 
-function riviere(el) {
+function riviere(el, courtes = false) {
     const toile = document.createElement('canvas');
     toile.setAttribute('aria-hidden', 'true');
     el.append(toile);
@@ -26,10 +30,12 @@ function riviere(el) {
     const base = () => Math.min(46, H * .38);
 
     function nouvelleCoulure(x) {
-        const grosse = Math.random() < .25;
-        const w = grosse ? hasard(15, 22) : hasard(7, 14);
-        const Lmax = grosse ? hasard(60, 105) : hasard(26, 70);
-        return { x, w, Lmax, L0: hasard(4, 10), L: hasard(4, Lmax), vL: 0, vitesse: hasard(5, 16), ph: hasard(0, 6), recul: 0 };
+        const u = Math.random(), Lfin = (u < .45 ? hasard(6, 26) : u < .85 ? hasard(28, 66) : hasard(72, 125)) * (courtes ? .45 : 1);
+        // une longue coulure porte plus de chocolat : elle est aussi plus large
+        const w = (Math.random() < .2 ? hasard(15, 21) : hasard(10, 14)) + Lfin * .06;
+        const c = { x, w, Lfin, L: hasard(2, Lfin), vL: 0, v: hasard(16, 32), tete: hasard(1.1, 1.25), pince: 0, penche: hasard(-.05, .05), ondes: [], etat: 'coule', attente: 0 };
+        if (c.L > Lfin * .8) { c.L = Lfin; c.etat = 'repos'; c.attente = hasard(1, 9); }
+        return c;
     }
 
     function redimensionner() {
@@ -40,7 +46,7 @@ function riviere(el) {
         const n = Math.max(24, Math.round(W / PAS));
         if (n !== N) { N = n; h = new Array(N).fill(0); v = new Array(N).fill(0); }
         coulures = [];
-        for (let x = hasard(20, 70); x < W - 15; x += hasard(55, 165)) coulures.push(nouvelleCoulure(x));
+        for (let x = hasard(15, 60); x < W - 15; x += hasard(38, 150)) coulures.push(nouvelleCoulure(x));
         // larges creux où le chocolat s'affaisse entre les coulures : le bord n'est jamais une ligne droite
         creux = [];
         for (let x = hasard(0, 80); x < W + 40; x += hasard(110, 240)) creux.push({ x, w: hasard(50, 120), p: hasard(5, 15), ph: hasard(0, 6) });
@@ -70,49 +76,85 @@ function riviere(el) {
         }
     }
 
+    // Au-delà de cette longueur, la tête finit par se détacher. Sous l'en-tête, les coulures restent courtes pour ne pas cacher les titres.
+    const seuil = (c) => courtes ? 30 : 70 + c.w, PLAFOND = courtes ? 46 : Infinity;
+    const R = (c) => c.w / 2 * c.tete;
+    const boutDe = (c) => surface(c.x) - 2 + c.L + R(c);
+
     function avancerCoulures(dt) {
         for (const c of coulures) {
-            if (c.recul > 0) {
-                // après la chute, la coulure remonte comme un ressort, puis se remet à couler
-                c.vL += ((c.L0 - c.L) * 60 - c.vL * 9) * dt;
+            for (const o of c.ondes) o.y += 65 * dt;
+            if (c.etat === 'coule') {
+                // un chocolat épais ralentit à mesure qu'il s'allonge
+                c.L += c.v * (1 + elan * .6) * Math.max(0, 1 - c.L / c.Lfin) ** .7 * dt + .2 * dt;
+                if (c.L >= c.Lfin - .4) {
+                    if (c.Lfin > seuil(c)) c.etat = 'goutte';
+                    else { c.etat = 'repos'; c.attente = hasard(3, 11); }
+                }
+            } else if (c.etat === 'repos') {
+                c.attente -= dt * (1 + elan);
+                if (c.attente <= 0 && !c.ondes.length && c.L < PLAFOND) {
+                    // une vague de chocolat descend le long de la coulure ; arrivée en bas, elle la relance
+                    c.ondes.push({ y: -4, a: hasard(.35, .6), allonge: hasard(10, 38) });
+                }
+            } else if (c.etat === 'goutte') {
+                // la tête s'alourdit et tire la coulure, le cou se pince de plus en plus vite
+                c.tete += (1.62 - c.tete) * 1.4 * dt;
+                c.L += 7 * dt;
+                c.pince = Math.min(1, c.pince + (.3 + 2.6 * c.pince * c.pince) * dt);
+                if (c.pince >= 1) detacher(c);
+            } else if (c.etat === 'recul') {
+                // la coulure remonte comme un ressort, puis se repose
+                c.vL += ((c.Lfin - c.L) * 90 - c.vL * 11) * dt;
                 c.L += c.vL * dt;
-                c.recul -= dt;
-                continue;
+                c.attente -= dt;
+                if (c.attente <= 0) { c.etat = 'repos'; c.attente = hasard(2, 7); }
             }
-            const respire = .6 + .5 * Math.sin(t * .9 + c.ph) + .3 * Math.sin(t * 2.3 + c.ph * 2);
-            c.L += c.vitesse * Math.max(.15, respire) * (1 + elan * .6) * dt;
-            if (c.L >= c.Lmax) {
-                const r = rayon(c);
-                gouttes.push({ x: c.x, y: boutDe(c), vx: hasard(-6, 6), vy: hasard(20, 60), r: r * .95 });
-                pousser(c.x, -2.5, 1);
-                c.recul = .7; c.vL = 0;
-                c.Lmax = c.w > 14 ? hasard(60, 105) : hasard(26, 70);
-            }
+            c.ondes = c.ondes.filter((o) => {
+                if (o.y < c.L) return true;
+                c.Lfin = Math.min(PLAFOND, c.L + o.allonge); c.v = hasard(14, 26); c.etat = 'coule';
+                return false;
+            });
         }
         gouttes = gouttes.filter((g) => {
-            g.vy += 1100 * dt; g.x += g.vx * dt; g.y += g.vy * dt;
+            g.age += dt; g.vy += 1250 * dt; g.x += g.vx * dt; g.y += g.vy * dt;
             return g.y < H + CHUTE + 20;
         });
     }
 
-    const rayon = (c) => c.w * (.42 + .14 * borne(c.L / c.Lmax, 0, 1));
+    function detacher(c) {
+        const r = R(c), bas = boutDe(c), rg = r * .92;
+        gouttes.push({ x: c.x + c.penche * c.L, y: bas - rg, vx: hasard(-4, 4), vy: hasard(30, 60), r: rg, age: 0, coulure: c });
+        gouttes.push({ x: c.x + c.penche * c.L, y: bas - r * 2.4, vx: hasard(-6, 6), vy: hasard(10, 30), r: Math.max(1.2, c.w * .09), age: 0 });
+        pousser(c.x, -2, 1);
+        c.Lfin = Math.max(6, c.L - r * 1.9); c.vL = -40; c.tete = hasard(1.1, 1.2); c.pince = 0;
+        c.etat = 'recul'; c.attente = .9;
+    }
 
-    // Une coulure : large raccord avec la nappe, corps qui s'affine, puis une goutte renflée au bout.
+    const smax = (a, b) => (a + b + Math.sqrt((a - b) ** 2 + 2.2)) / 2;
+
+    // Demi-largeur de la coulure à la distance y sous la nappe : congé, corps à peine effilé, vagues, cou, tête ronde.
+    function demiLargeur(c, y) {
+        const r = R(c), yc = c.L;
+        let corps = c.w / 2 * (1 - .14 * borne(y / Math.max(c.L, 1), 0, 1)) + c.w * .8 * Math.exp(-Math.max(0, y) / (c.w * .55));
+        for (const o of c.ondes) corps += c.w / 2 * o.a * Math.exp(-(((y - o.y) / (c.w * .9)) ** 2));
+        if (c.pince > 0) corps *= 1 - .86 * c.pince ** 1.6 * Math.exp(-(((y - (yc - r * 1.05)) / (c.w * .35 + r * .45)) ** 2));
+        if (y > yc) corps *= borne(1 - (y - yc) / (r * .55), 0, 1);
+        const dy = y - yc, tete = Math.abs(dy) < r ? Math.sqrt(r * r - dy * dy) : 0;
+        return smax(corps, tete);
+    }
+
     function dessinerCoulure(c) {
-        const s = surface(c.x) - 2, r = rayon(c), demi = c.w / 2, x = c.x;
-        const aile = c.w * 1.7;
-        const pince = borne(c.L / c.Lmax, 0, 1) ** 3; // le goulot se resserre juste avant la chute
-        const cou = r * (.72 - .3 * pince);
-        const bout = s + Math.max(c.L, aile * .55 + r);
-        const hc = Math.sqrt(r * r - cou * cou);
-        const a1 = Math.atan2(-hc, -cou), a2 = Math.atan2(-hc, cou);
-        const milieu = s + (bout - s) * .42;
-        ctx.moveTo(x - demi - aile, s - 8);
-        ctx.bezierCurveTo(x - demi - aile * .35, s - 2, x - demi * 1.05, s + aile * .15, x - demi, s + aile * .5);
-        ctx.bezierCurveTo(x - demi * .96, milieu, x - cou, bout - hc - r * 1.3, x - cou, bout - hc);
-        ctx.arc(x, bout, r, a1, a2, true);
-        ctx.bezierCurveTo(x + cou, bout - hc - r * 1.3, x + demi * .96, milieu, x + demi, s + aile * .5);
-        ctx.bezierCurveTo(x + demi * 1.05, s + aile * .15, x + demi + aile * .35, s - 2, x + demi + aile, s - 8);
+        const s = surface(c.x) - 2, fin = c.L + R(c);
+        const gauche = [], droite = [];
+        for (let y = -6; ; y += y > c.L ? .8 : 2) {
+            const yy = Math.min(y, fin), d = demiLargeur(c, yy), x = c.x + c.penche * Math.max(0, yy);
+            gauche.push(x - d, s + yy); droite.push(x + d, s + yy);
+            if (yy >= fin) break;
+        }
+        ctx.moveTo(gauche[0], gauche[1]);
+        for (let i = 2; i < gauche.length; i += 2) ctx.lineTo(gauche[i], gauche[i + 1]);
+        for (let i = droite.length - 2; i >= 0; i -= 2) ctx.lineTo(droite[i], droite[i + 1]);
         ctx.closePath();
     }
 
@@ -122,8 +164,6 @@ function riviere(el) {
         ctx.bezierCurveTo(k.x - d * .45, s + p * 1.25, k.x + d * .45, s + p * 1.25, k.x + d, s);
         ctx.closePath();
     }
-
-    const boutDe = (c) => surface(c.x) - 2 + Math.max(c.L, c.w * .85 + rayon(c));
 
     function dessiner(dt) {
         t += dt;
@@ -157,29 +197,39 @@ function riviere(el) {
         ctx.beginPath(); for (let x = 0; x <= W; x += 6) { const y = surface(x) - 20; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
         ctx.restore();
 
-        // brillant au bout de chaque coulure
-        ctx.fillStyle = REFLET + '.28)';
+        // reflets : un filet le long du corps, un point brillant sur la tête
+        ctx.save();
+        ctx.lineCap = 'round'; ctx.strokeStyle = REFLET + '.16)'; ctx.lineWidth = 1.6; ctx.fillStyle = REFLET + '.3)';
         for (const c of coulures) {
-            if (c.L < 8) continue;
-            const r = rayon(c), bout = boutDe(c);
-            ctx.beginPath(); ctx.ellipse(c.x - r * .38, bout - r * .3, r * .2, r * .3, -.5, 0, 7); ctx.fill();
+            const r = R(c), s = surface(c.x) - 2;
+            if (c.L > c.w * 1.6) {
+                ctx.beginPath();
+                for (let y = c.w * .9; y < c.L - r * .6; y += 3) { const x = c.x + c.penche * y - demiLargeur(c, y) * .45; y > c.w ? ctx.lineTo(x, s + y) : ctx.moveTo(x, s + y); }
+                ctx.stroke();
+            }
+            if (c.L > 4) { ctx.beginPath(); ctx.ellipse(c.x + c.penche * c.L - r * .4, s + c.L - r * .15, r * .18, r * .3, -.4, 0, 7); ctx.fill(); }
         }
+        ctx.restore();
 
-        // gouttes qui tombent : étirées par la vitesse, elles s'effacent sous la bande
+        // gouttes qui tombent : un fil les retient un instant, puis elles oscillent (allongées, aplaties) en s'effaçant sous la bande
         for (const g of gouttes) {
-            const etire = 1 + Math.min(.9, g.vy / 900);
             ctx.globalAlpha = borne(1 - (g.y - H) / CHUTE, 0, 1);
             ctx.fillStyle = CHOCOLAT;
-            ctx.beginPath(); ctx.ellipse(g.x, g.y, g.r / Math.sqrt(etire), g.r * etire, 0, 0, 7); ctx.fill();
-            ctx.fillStyle = REFLET + '.4)';
-            ctx.beginPath(); ctx.arc(g.x - g.r * .3, g.y - g.r * .4, g.r * .25, 0, 7); ctx.fill();
+            if (g.coulure && g.age < .07) {
+                const c = g.coulure;
+                ctx.strokeStyle = CHOCOLAT; ctx.lineWidth = Math.max(1, c.w * .12 * (1 - g.age / .07)); ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(c.x + c.penche * c.L, boutDe(c) - 1); ctx.lineTo(g.x, g.y - g.r * .8); ctx.stroke();
+            }
+            const o = .24 * Math.exp(-g.age * 5) * Math.cos(g.age * 36), etire = 1 + Math.min(.2, g.vy / 3500);
+            ctx.beginPath(); ctx.ellipse(g.x, g.y, g.r * (1 + o) / etire, g.r * (1 - o) * etire, 0, 0, 7); ctx.fill();
+            if (g.r > 2.5) { ctx.fillStyle = REFLET + '.35)'; ctx.beginPath(); ctx.ellipse(g.x - g.r * .35, g.y - g.r * .35, g.r * .2, g.r * .28, -.4, 0, 7); ctx.fill(); }
         }
         ctx.globalAlpha = 1;
     }
 
     // Le pointeur remue le chocolat quand il passe près de la surface (on écoute tout le héros).
     let avant = null;
-    const zone = el.closest('section') || el.parentElement;
+    const zone = el.closest('section, main') || el.parentElement;
     zone.addEventListener('pointermove', (e) => {
         if (RM.matches) return;
         const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, maintenant = performance.now();
@@ -214,4 +264,19 @@ function riviere(el) {
     requestAnimationFrame(image);
 }
 
-document.querySelectorAll('.nappe.crown').forEach(riviere);
+// La bande sous l'en-tête (templates/base.html.twig) prend la couleur de la section qui la suit.
+function fondSuivant(el) {
+    for (let n = el.nextElementSibling; n; n = n.firstElementChild) {
+        const c = getComputedStyle(n).backgroundColor;
+        if (c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)') return c;
+    }
+    return '';
+}
+
+document.querySelectorAll('.nappe.crown').forEach((el) => {
+    const bande = el.closest('.riviere-page');
+    if (!bande) { riviere(el); return; }
+    if (document.querySelector('.hero .nappe.crown')) { bande.remove(); return; }
+    bande.style.backgroundColor = fondSuivant(bande);
+    riviere(el, true);
+});
