@@ -1,0 +1,65 @@
+{#
+    Boîte de réception des messages de contact : la liste à gauche, le message ouvert à droite.
+    La réponse s'écrit sous le message et part par e-mail (route admin_message_contact_repondre).
+#}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% set icones = {reservation: 'fa-ticket', groupe: 'fa-people-group', boutique: 'fa-bag-shopping', autre: 'fa-comment'} %}
+{% set onglets = {a_traiter: 'À traiter', repondus: 'Répondus', tous: 'Tous'} %}
+
+{% block content_title %}Messages{% endblock %}
+
+{% block page_actions %}
+    <span class="cz-compteur">{{ aTraiter }} à traiter</span>
+    <a class="btn btn-secondary" href="{{ path('admin_message_contact_index') }}"><i class="fa fa-list"></i> Liste</a>
+{% endblock %}
+
+{% block main %}
+    <nav class="cz-onglets" aria-label="Filtrer les messages">
+        {% for cle, libelle in onglets %}
+            <a href="{{ path('admin_message_contact_boite', {filtre: cle}) }}" {{ filtre == cle ? 'aria-current="page"' }}>{{ libelle }}{% if cle == 'a_traiter' and aTraiter %} <span>{{ aTraiter }}</span>{% endif %}</a>
+        {% endfor %}
+    </nav>
+
+    <div class="cz-boite">
+        <ul class="cz-boite__liste">
+            {% for m in messages %}
+                <li>
+                    <a class="cz-boite__item{{ ouvert and ouvert.id == m.id ? ' est-ouvert' }}{{ not m.lu ? ' est-non-lu' }}" href="{{ path('admin_message_contact_boite', {filtre: filtre, id: m.id}) }}">
+                        <i class="fa {{ icones[m.sujet] ?? 'fa-comment' }}" aria-hidden="true"></i>
+                        <span class="cz-boite__qui"><strong>{{ m.nom }}</strong><time>{{ m.envoyeLe|format_datetime(pattern: 'd MMM, HH:mm', locale: 'fr') }}</time></span>
+                        <span class="cz-boite__sujet">{{ m.sujetLibelle }}{% if m.reponse %} · <i class="fa fa-reply" aria-hidden="true"></i> répondu{% endif %}</span>
+                        <span class="cz-boite__extrait">{{ m.message|length > 90 ? m.message|slice(0, 90) ~ '…' : m.message }}</span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="cz-boite__vide"><i class="fa fa-mug-hot" aria-hidden="true"></i> Rien à traiter. Tous les messages ont une réponse.</li>
+            {% endfor %}
+        </ul>
+
+        {% if ouvert %}
+            <article class="cz-boite__message cz-carte">
+                <header>
+                    <h2>{{ ouvert.nom }}</h2>
+                    <p><span class="badge badge-secondary">{{ ouvert.sujetLibelle }}</span> · reçu le {{ ouvert.envoyeLe|format_datetime(pattern: "EEEE d MMMM 'à' HH:mm", locale: 'fr') }} · <a href="mailto:{{ ouvert.email }}">{{ ouvert.email }}</a></p>
+                </header>
+                <blockquote>{{ ouvert.message|nl2br }}</blockquote>
+
+                {% if ouvert.reponse %}
+                    <div class="cz-boite__reponse">
+                        <p><i class="fa fa-reply" aria-hidden="true"></i> Votre réponse, le {{ ouvert.reponduLe|format_datetime(pattern: "d MMMM 'à' HH:mm", locale: 'fr') }}</p>
+                        <blockquote>{{ ouvert.reponse|nl2br }}</blockquote>
+                    </div>
+                {% endif %}
+
+                <form method="post" action="{{ path('admin_message_contact_repondre', {id: ouvert.id}) }}" class="cz-boite__form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('repondre' ~ ouvert.id) }}">
+                    <input type="hidden" name="retour" value="boite">
+                    <label class="form-label" for="reponse">{{ ouvert.reponse ? 'Écrire une autre réponse' : 'Votre réponse' }} (envoyée par e-mail à {{ ouvert.email }})</label>
+                    <textarea class="form-control" id="reponse" name="reponse" rows="5" required minlength="5" placeholder="Bonjour {{ ouvert.nom|split(' ')|first }}, …"></textarea>
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> Envoyer la réponse</button>
+                </form>
+            </article>
+        {% endif %}
+    </div>
+{% endblock %}

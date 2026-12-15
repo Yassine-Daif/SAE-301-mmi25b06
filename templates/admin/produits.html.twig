@@ -1,0 +1,44 @@
+{#
+    Produits de la boutique en cartes, par rayon. Le stock se change avec −1, +1 et +5 ; un stock bas est
+    signalé en rouge. Le bouton « En vente » retire le produit de la boutique sans le supprimer.
+#}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% set jeton = csrf_token('stock') %}
+
+{% block content_title %}Produits et stocks{% endblock %}
+
+{% block page_actions %}
+    <a class="btn btn-secondary" href="{{ path('admin_produit_index') }}"><i class="fa fa-list"></i> Liste</a>
+    <a class="btn btn-primary" href="{{ path('admin_produit_new') }}"><i class="fa fa-plus"></i> Nouveau produit</a>
+{% endblock %}
+
+{% block main %}
+    {% for rayon, produits in rayons %}
+        <h2 class="cz-jour">{{ rayon ?: 'Sans rayon' }}</h2>
+        <div class="cz-produits">
+            {% for p in produits %}
+                <article class="cz-produit{{ not p.actif ? ' est-hors-vente' }}{{ p.stockBas ? ' est-bas' }}" id="produit-{{ p.id }}">
+                    <img src="{{ p.image or p.galerie ? photo(p) : illustration(p.nom) }}" alt="" width="320" height="240" loading="lazy">
+                    <div class="cz-produit__corps">
+                        <h3><a href="{{ path('admin_produit_edit', {entityId: p.id}) }}">{{ p.nom }}</a></h3>
+                        <p>{{ p.prix|prix }}{% if p.enAvant %} · <i class="fa fa-star" aria-hidden="true"></i> mis en avant{% endif %}</p>
+                        <div class="cz-produit__stock">
+                            <span><strong>{{ p.stock }}</strong> en stock{% if p.stock == 0 %} · <span class="cz-alerte">épuisé</span>{% elseif p.stockBas %} · <span class="cz-alerte">stock bas</span>{% endif %}</span>
+                            <form method="post" action="{{ path('admin_produit_stock', {id: p.id}) }}">
+                                <input type="hidden" name="_token" value="{{ jeton }}">
+                                <button class="btn btn-secondary btn-sm" name="ajout" value="-1" {{ p.stock == 0 ? 'disabled' }} aria-label="Retirer 1 {{ p.nom }}">−1</button>
+                                <button class="btn btn-secondary btn-sm" name="ajout" value="1" aria-label="Ajouter 1 {{ p.nom }}">+1</button>
+                                <button class="btn btn-secondary btn-sm" name="ajout" value="5" aria-label="Ajouter 5 {{ p.nom }}">+5</button>
+                            </form>
+                        </div>
+                        <form method="post" action="{{ path('admin_produit_stock', {id: p.id}) }}">
+                            <input type="hidden" name="_token" value="{{ jeton }}">
+                            <button class="cz-interrupteur" name="actif" value="1" aria-pressed="{{ p.actif ? 'true' : 'false' }}">{{ p.actif ? 'En vente' : 'Hors vente' }}</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% endfor %}
+{% endblock %}

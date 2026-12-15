@@ -1,0 +1,49 @@
+{#
+    Suivi des commandes de la boutique en trois colonnes. Le bouton d'une carte passe la commande à la colonne
+    suivante (route admin_commande_statut). « Prête » envoie un e-mail au client.
+#}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% set titres = {a_preparer: ['À préparer', 'fa-mortar-pestle'], prete: ['Prête à retirer', 'fa-box'], retiree: ['Retirée (7 derniers jours)', 'fa-check']} %}
+{% set suivant = {a_preparer: ['prete', 'Prête à retirer', 'fa-box'], prete: ['retiree', 'Retirée', 'fa-check']} %}
+
+{% block content_title %}Commandes{% endblock %}
+
+{% block page_actions %}
+    <a class="btn btn-secondary" href="{{ path('admin_commande_index') }}"><i class="fa fa-list"></i> Toutes les commandes</a>
+{% endblock %}
+
+{% block main %}
+    <p class="cz-sous-titre">Retrait à l'atelier. Passez une commande à « Prête » quand le sac est fait : le client reçoit un e-mail.</p>
+    <div class="cz-colonnes">
+        {% for statut, commandes in colonnes %}
+            <section class="cz-colonne cz-colonne--{{ statut }}" aria-labelledby="col-{{ statut }}">
+                <h2 id="col-{{ statut }}"><i class="fa {{ titres[statut][1] }}" aria-hidden="true"></i> {{ titres[statut][0] }} <span>{{ commandes|length }}</span></h2>
+                {% for c in commandes %}
+                    <article class="cz-commande">
+                        <header>
+                            <a href="{{ path('admin_commande_detail', {entityId: c.id}) }}"><strong>{{ c.numero }}</strong></a>
+                            <time>{{ c.dateCommande|format_datetime(pattern: 'EEE d MMM, HH:mm', locale: 'fr') }}</time>
+                        </header>
+                        <p class="cz-commande__client"><i class="fa fa-user" aria-hidden="true"></i> {{ c.utilisateur }}</p>
+                        <ul>
+                            {% for l in c.lignes %}<li><span>{{ l.quantite }} ×</span> {{ l.libelle }}</li>{% endfor %}
+                        </ul>
+                        <footer>
+                            <strong>{{ c.total|prix }}</strong>
+                            {% if c.modePaiement == 'sur_place' and statut != 'retiree' %}<span class="cz-alerte">À régler au retrait</span>{% else %}<span>Payée</span>{% endif %}
+                        </footer>
+                        {% if suivant[statut] is defined %}
+                            {% set s = suivant[statut] %}
+                            <form method="post" action="{{ path('admin_commande_statut', {id: c.id, statut: s[0], token: jetons[c.id], retour: 'suivi'}) }}">
+                                <button type="submit" class="btn btn-primary"><i class="fa {{ s[2] }}"></i> {{ s[1] }}</button>
+                            </form>
+                        {% endif %}
+                    </article>
+                {% else %}
+                    <p class="cz-colonne__vide">Aucune commande.</p>
+                {% endfor %}
+            </section>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Reservation;
+use App\Repository\CreneauRepository;
 use App\Service\ReservationService;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
@@ -82,6 +83,7 @@ class ReservationCrudController extends AbstractCrudController
         return $actions
             ->disable(Action::NEW, Action::EDIT, Action::DELETE)
             ->add(Crud::PAGE_INDEX, Action::DETAIL)
+            ->add(Crud::PAGE_INDEX, Action::new('parCreneau', 'Par créneau', 'fa fa-calendar-day')->linkToCrudAction('parCreneau')->createAsGlobalAction())
             ->add(Crud::PAGE_DETAIL, $encaisser)
             ->add(Crud::PAGE_DETAIL, $annuler);
     }
@@ -144,6 +146,38 @@ class ReservationCrudController extends AbstractCrudController
             $this->addFlash('danger', $e->getMessage());
         }
 
+        if ('creneaux' === $request->query->getString('retour')) {
+            return $this->redirectToRoute('admin_reservation_par_creneau', ['_fragment' => 'creneau-'.$reservation->getCreneau()->getId()]);
+        }
+
         return $this->redirectToRoute('admin_reservation_detail', ['entityId' => $reservation->getId()]);
+    }
+
+    /**
+     * Les réservations des 14 prochains jours, groupées par créneau : qui vient, l'âge des enfants,
+     * les allergies, ce qui reste à encaisser et la liste d'attente.
+     */
+    #[AdminRoute('/par-creneau', name: 'par_creneau', options: ['methods' => ['GET']])]
+    public function parCreneau(CreneauRepository $creneaux): Response
+    {
+        $aujourdhui = new \DateTimeImmutable('today');
+        $jours = [];
+        $jetons = [];
+        foreach ($creneaux->findEntre($aujourdhui, $aujourdhui->modify('+14 days')) as $creneau) {
+            $venues = $attente = [];
+            foreach ($creneau->getReservations() as $reservation) {
+                if (\in_array($reservation->getStatut(), Reservation::STATUTS_OCCUPANT, true)) {
+                    $venues[] = $reservation;
+                } elseif (Reservation::STATUT_LISTE_ATTENTE === $reservation->getStatut()) {
+                    $attente[] = $reservation;
+                }
+                if (Reservation::STATUT_SUR_PLACE === $reservation->getStatut()) {
+                    $jetons[$reservation->getId()] = $this->csrf->getToken('encaisser'.$reservation->getId())->getValue();
+                }
+            }
+            $jours[$creneau->getDebut()->format('Y-m-d')][] = ['creneau' => $creneau, 'venues' => $venues, 'attente' => $attente];
+        }
+
+        return $this->render('admin/reservations.html.twig', ['jours' => $jours, 'jetons' => $jetons]);
     }
 }
