@@ -10,7 +10,8 @@
 .a-duo { --duo-taille: clamp(150px, 30cqw, 270px); --duo-rayon: min(38cqw, 310px); container-type: inline-size; display: grid; gap: var(--e-5); max-width: 900px; margin-inline: auto; }
 
 .a-duo__scene {
-    position: relative; height: clamp(290px, 44cqw, 410px); overflow: hidden;
+    /* isolation : les flèches (z-index 60) restent dans la scène et ne passent plus sur l'en-tête collant. */
+    position: relative; isolation: isolate; height: clamp(260px, 38cqw, 360px); overflow: hidden;
     border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte);
     background: radial-gradient(120% 80% at 50% 100%, var(--cz-creme), var(--cz-creme-claire) 70%);
     touch-action: pan-y; cursor: grab; user-select: none;
@@ -26,6 +27,20 @@
 }
 .a-duo[data-espace="grands"] .a-duo__halo { background: var(--cz-pate-doree); }
 
+.a-duo__choix { display: flex; justify-content: center; gap: var(--e-3); flex-wrap: wrap; }
+.a-duo__choix-bouton {
+    display: inline-flex; align-items: center; gap: var(--e-2); padding: 6px 20px 6px 6px; cursor: pointer;
+    border: var(--f-contour); border-radius: 999px; background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir);
+    box-shadow: 3px 3px 0 var(--r-contour); font: 400 var(--t-m) / 1.2 var(--t-police-texte);
+    transition: background-color .25s ease, transform .25s var(--m-ressort);
+}
+.a-duo__choix-bouton img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: var(--cz-creme-claire); }
+.a-duo__choix-bouton strong { font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); margin-right: .25em; }
+.a-duo__choix-bouton:hover { transform: translateY(-2px); }
+.a-duo__choix-bouton.est-actif { background: var(--cz-citron); }
+.a-duo__choix-bouton[data-index="1"].est-actif { background: var(--cz-pate-doree); }
+.a-duo__choix-bouton:focus-visible { outline: 3px solid var(--cz-chocolat-noir); outline-offset: 3px; }
+html:not(.js) .a-duo__choix { display: none; }
 .a-duo__plat { position: absolute; left: 10%; bottom: 26px; width: 80%; height: 92px; pointer-events: none; }
 .a-duo__plat ellipse { fill: var(--cz-blanc-creme); stroke: var(--cz-chocolat-noir); stroke-width: 3; }
 .a-duo__plat .filet { fill: none; stroke: var(--cz-creme); stroke-dasharray: 10 8; }
