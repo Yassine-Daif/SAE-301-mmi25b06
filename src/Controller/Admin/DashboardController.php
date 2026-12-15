@@ -100,7 +100,8 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('Aujourd\'hui', 'fa fa-house');
 
         yield MenuItem::section('Ateliers');
-        yield MenuItem::linkTo(CreneauCrudController::class, 'Créneaux', 'fa fa-calendar');
+        yield MenuItem::linkToRoute('Planning des créneaux', 'fa fa-calendar-week', 'admin_creneau_planning');
+        yield MenuItem::linkTo(CreneauCrudController::class, 'Liste des créneaux', 'fa fa-calendar');
         yield MenuItem::linkTo(ReservationCrudController::class, 'Réservations', 'fa fa-ticket');
         yield MenuItem::linkTo(ActiviteCrudController::class, 'Ateliers', 'fa fa-chalkboard-user');
         yield MenuItem::linkTo(TarifCrudController::class, 'Tarifs', 'fa fa-tags');

@@ -1,0 +1,114 @@
+{#
+    Planning de la semaine (back-office). Une colonne par jour, du mardi au samedi, et une ligne par demi-heure
+    entre l'ouverture et la fermeture. Chaque créneau est un bloc placé à son heure, coloré selon le public.
+    Le JavaScript (assets/admin/planning.js) ajoute le +, la poubelle et le glisser-déposer ; il recharge
+    seulement la grille après chaque changement.
+#}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% set couleurs = {duo_4_5: 'e45', enfant_6_11: 'e611', famille: 'fam', adulte: 'adu', confort: 'conf'} %}
+{% set mardi = lundi|date_modify('+1 day') %}
+{% set samedi = lundi|date_modify('+5 days') %}
+
+{% block content_title %}Planning des créneaux{% endblock %}
+
+{% block page_actions %}
+    <a class="btn btn-secondary" href="{{ path('admin_creneau_index') }}"><i class="fa fa-list"></i> Liste</a>
+    <a class="btn btn-secondary" href="{{ path('admin_creneau_serie') }}"><i class="fa fa-calendar-plus"></i> Créer une série</a>
+{% endblock %}
+
+{% block main %}
+<div class="planning" id="planning"
+     data-jeton="{{ csrf_token('planning') }}"
+     data-url-ajouter="{{ path('admin_creneau_planning_ajouter') }}"
+     data-url-deplacer="{{ path('admin_creneau_planning_deplacer', {id: 0}) }}"
+     data-url-supprimer="{{ path('admin_creneau_planning_supprimer', {id: 0}) }}"
+     data-ouverture="{{ ouverture }}"
+     style="--amplitude: {{ amplitude }}; --decalage: {{ (60 - ouverture % 60) % 60 }}">
+
+    <div class="planning__barre">
+        <nav class="planning__semaine" aria-label="Changer de semaine">
+            <a class="planning__fleche" href="{{ path('admin_creneau_planning', {semaine: lundi|date_modify('-7 days')|date('Y-m-d')}) }}" data-semaine><i class="fa fa-chevron-left"></i><span class="visually-hidden">Semaine précédente</span></a>
+            <strong>Du {{ mardi|format_datetime(pattern: 'd MMMM', locale: 'fr') }} au {{ samedi|format_datetime(pattern: 'd MMMM yyyy', locale: 'fr') }}</strong>
+            <a class="planning__fleche" href="{{ path('admin_creneau_planning', {semaine: lundi|date_modify('+7 days')|date('Y-m-d')}) }}" data-semaine><i class="fa fa-chevron-right"></i><span class="visually-hidden">Semaine suivante</span></a>
+            <a class="planning__auj" href="{{ path('admin_creneau_planning') }}" data-semaine>Cette semaine</a>
+        </nav>
+        <p class="planning__aide"><i class="fa fa-hand-pointer"></i> Glissez un créneau pour le déplacer · <i class="fa fa-plus"></i> pour en ajouter un · cliquez un créneau pour ouvrir sa fiche</p>
+    </div>
+
+    <div class="planning__grille">
+        <div class="planning__heures" aria-hidden="true">
+            {% for minute in range((60 - ouverture % 60) % 60, amplitude, 60) %}
+                <span style="--haut: {{ minute }}">{{ (ouverture + minute) // 60 }} h</span>
+            {% endfor %}
+        </div>
+        {% for cle, jour in jours %}
+            {% set libre = jour.date|date('N') in ['3', '6'] %}
+            <section class="planning__jour{{ jour.ouvert ? '' : ' planning__jour--ferme' }}{{ libre ? ' planning__jour--libre' }}" data-jour="{{ cle }}" aria-labelledby="pj-{{ cle }}">
+                <header>
+                    <h2 id="pj-{{ cle }}">{{ jour.date|format_datetime(pattern: 'EEEE d', locale: 'fr')|capitalize }}</h2>
+                    {% if jour.ouvert %}
+                        <button type="button" class="planning__plus" data-ajouter-jour="{{ cle }}" title="Ajouter un créneau le {{ jour.date|format_datetime(pattern: 'EEEE d MMMM', locale: 'fr') }}"><i class="fa fa-plus"></i><span class="visually-hidden">Ajouter un créneau</span></button>
+                    {% endif %}
+                </header>
+                <div class="planning__colonne">
+                    {% if not jour.ouvert %}
+                        <p class="planning__ferme">{{ jour.date|date('N') == '5' ? 'Jour de préparation' : 'Fermé (jour férié)' }}</p>
+                    {% endif %}
+                    {% for b in jour.blocs %}
+                        {% set c = b.creneau %}
+                        {% set a = c.activite %}
+                        {% set vide = c.reservations is empty %}
+                        <article class="planning__bloc{{ c.complet ? ' est-complet' }}{{ b.mobile and vide ? ' est-mobile' }}{{ c.passe ? ' est-passe' }}"
+                                 style="--haut: {{ b.haut }}; --duree: {{ b.duree }}; --c: var(--c-{{ couleurs[a.public] ?? 'adu' }})"
+                                 data-id="{{ c.id }}" data-duree="{{ b.duree }}"
+                                 data-fiche="{{ path('admin_creneau_detail', {entityId: c.id}) }}"
+                                 tabindex="0" aria-label="{{ a.titre }}, {{ b.debut|date('G:i') }} à {{ b.fin|date('G:i') }}, {{ c.placesPrises }} sur {{ c.capacite }} places">
+                            <span class="planning__heure">{{ b.debut|date('G') }} h{{ b.debut|date('i') != '00' ? ' ' ~ b.debut|date('i') }} · {{ b.fin|date('G') }} h{{ b.fin|date('i') != '00' ? ' ' ~ b.fin|date('i') }}</span>
+                            <strong>{{ a.titre }}</strong>
+                            <span class="planning__places">{{ c.complet ? 'Complet' : c.placesPrises ~ ' / ' ~ c.capacite ~ ' places' }}</span>
+                            {% if vide %}
+                                <button type="button" class="planning__poubelle" data-supprimer="{{ c.id }}" title="Supprimer ce créneau"><i class="fa fa-trash"></i><span class="visually-hidden">Supprimer</span></button>
+                            {% else %}
+                                <i class="fa fa-user-check planning__reserve" title="Ce créneau a des réservations : il ne se déplace pas et s'annule depuis sa fiche."></i>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    </div>
+
+    <p class="planning__legende">
+        {% for valeur, nom in {duo_4_5: '4-5 ans en duo', enfant_6_11: '6-11 ans', famille: 'Famille', adulte: 'Adultes', confort: 'Mode confort'} %}
+            <span><span class="planning__point" style="--c: var(--c-{{ couleurs[valeur] }})"></span>{{ nom }}</span>
+        {% endfor %}
+        <span><i class="fa fa-user-check"></i> A des réservations (ne se déplace pas)</span>
+    </p>
+
+    <dialog class="planning__dialogue" id="planning-ajout">
+        <form method="dialog" class="planning__form">
+            <h2>Nouveau créneau</h2>
+            <p class="planning__jour-choisi" data-libelle></p>
+            <label>Atelier
+                <select name="activite" class="form-select" required>
+                    {% for a in activites %}
+                        <option value="{{ a.id }}" data-duree="{{ a.dureeMinutes }}">{{ a.titre }} ({{ a.dureeMinutes // 60 }} h{{ a.dureeMinutes % 60 ? a.dureeMinutes % 60 }})</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <div class="planning__ligne">
+                <label>Heure <input type="time" name="heure" class="form-control" step="900" min="09:30" max="21:00" value="14:00" required></label>
+                <label>Places <input type="number" name="capacite" class="form-control" min="1" value="8" required></label>
+            </div>
+            <p class="planning__erreur" data-erreur hidden></p>
+            <div class="planning__boutons">
+                <button type="button" class="btn btn-secondary" data-fermer>Annuler</button>
+                <button type="submit" class="btn btn-primary" value="ok">Ajouter</button>
+            </div>
+        </form>
+    </dialog>
+    <div class="planning__toast" role="status" aria-live="polite" hidden></div>
+</div>
+<script type="module" src="{{ asset('admin/planning.js') }}"></script>
+{% endblock %}

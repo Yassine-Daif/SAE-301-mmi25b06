@@ -2,10 +2,14 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Activite;
 use App\Entity\Creneau;
 use App\Entity\Participant;
 use App\Form\SerieCreneauxType;
+use App\Repository\ActiviteRepository;
+use App\Repository\CreneauRepository;
 use App\Service\ReservationService;
+use App\Validator\CreneauCoherentValidator;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
@@ -25,6 +29,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\DateTimeFilter;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -32,7 +37,8 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 /**
  * Créneaux : capacité et conditions propres à chaque séance.
- * Actions en plus : appel du jour (tablette), annulation d'un créneau, création d'une série.
+ * Actions en plus : planning de la semaine (ajout, déplacement, suppression), appel du jour (tablette),
+ * annulation d'un créneau, création d'une série.
  *
  * @extends AbstractCrudController<Creneau>
  */
@@ -89,7 +95,10 @@ class CreneauCrudController extends AbstractCrudController
             ->askConfirmation('Annuler ce créneau ? Toutes les réservations seront annulées et remboursées, et les clients prévenus par e-mail.')
             ->displayIf(static fn (Creneau $c): bool => Creneau::STATUT_ANNULE !== $c->getStatut() && !$c->isPasse());
 
+        $planning = Action::new('planning', 'Planning', 'fa fa-calendar-week')->linkToCrudAction('planning')->createAsGlobalAction();
+
         return $actions
+            ->add(Crud::PAGE_INDEX, $planning)
             ->add(Crud::PAGE_INDEX, $appel)
             ->add(Crud::PAGE_DETAIL, $appel)
             ->add(Crud::PAGE_INDEX, $serie)
@@ -169,6 +178,141 @@ class CreneauCrudController extends AbstractCrudController
         $this->addFlash('success', \sprintf('Créneau annulé. %d réservation(s) annulée(s) et remboursée(s), clients prévenus.', $nb));
 
         return $this->redirectToRoute('admin_creneau_detail', ['entityId' => $creneau->getId()]);
+    }
+
+    /**
+     * Planning de la semaine, comme la page Créneaux du site mais compact : une colonne par jour d'ouverture,
+     * un bloc par créneau placé à son heure. Le gérant ajoute (+), déplace (glisser-déposer) et supprime (poubelle).
+     */
+    #[AdminRoute('/planning', name: 'planning', options: ['methods' => ['GET']])]
+    public function planning(Request $request, CreneauRepository $creneaux, ActiviteRepository $activites): Response
+    {
+        try {
+            $lundi = new \DateTimeImmutable($request->query->getString('semaine', 'now'));
+        } catch (\Exception) {
+            $lundi = new \DateTimeImmutable();
+        }
+        $lundi = $lundi->modify('monday this week')->setTime(0, 0);
+        [$h, $m] = array_map('intval', explode(':', CreneauCoherentValidator::OUVERTURE));
+        $ouverture = $h * 60 + $m;
+        [$h, $m] = array_map('intval', explode(':', CreneauCoherentValidator::FERMETURE));
+        $fermeture = $h * 60 + $m;
+
+        $jours = [];
+        for ($i = 1; $i <= 5; ++$i) {
+            $jour = $lundi->modify("+$i days");
+            $jours[$jour->format('Y-m-d')] = [
+                'date' => $jour,
+                'ouvert' => \in_array((int) $jour->format('N'), CreneauCoherentValidator::JOURS, true) && !CreneauCoherentValidator::estFerie($jour),
+                'blocs' => [],
+            ];
+        }
+        foreach ($creneaux->findEntre($lundi, $lundi->modify('+7 days')) as $creneau) {
+            foreach (CreneauCoherentValidator::plages($creneau) as [$debut, $fin]) {
+                $cle = $debut->format('Y-m-d');
+                if (!isset($jours[$cle])) {
+                    continue;
+                }
+                $minutes = (int) $debut->format('G') * 60 + (int) $debut->format('i');
+                $jours[$cle]['blocs'][] = [
+                    'creneau' => $creneau,
+                    'debut' => $debut,
+                    'fin' => $fin,
+                    'haut' => $minutes - $ouverture,
+                    'duree' => (int) (($fin->getTimestamp() - $debut->getTimestamp()) / 60),
+                    // Un stage sur plusieurs jours ne se déplace pas d'un geste : on le modifie dans sa fiche.
+                    'mobile' => \count(CreneauCoherentValidator::plages($creneau)) === 1 && !$creneau->isPasse(),
+                ];
+            }
+        }
+
+        return $this->render('admin/planning.html.twig', [
+            'lundi' => $lundi,
+            'jours' => $jours,
+            'ouverture' => $ouverture,
+            'amplitude' => $fermeture - $ouverture,
+            'activites' => $activites->findBy(['actif' => true], ['titre' => 'ASC']),
+        ]);
+    }
+
+    #[AdminRoute('/planning/ajouter', name: 'planning_ajouter', options: ['methods' => ['POST']])]
+    public function planningAjouter(Request $request, EntityManagerInterface $em, ValidatorInterface $validator): JsonResponse
+    {
+        $donnees = $this->donneesPlanning($request);
+        $activite = $em->find(Activite::class, (int) ($donnees['activite'] ?? 0));
+        $debut = $this->dateDuPlanning($donnees['debut'] ?? '');
+        if (!$activite || !$debut) {
+            return new JsonResponse(['erreur' => 'Choisissez un atelier, un jour et une heure.'], 422);
+        }
+        $creneau = (new Creneau())
+            ->setActivite($activite)
+            ->setDebut($debut)
+            ->setFin($debut->modify('+'.$activite->getDureeMinutes().' minutes'))
+            ->setCapacite(max(1, (int) ($donnees['capacite'] ?? 10)));
+
+        return $this->enregistrer($creneau, $em, $validator, 'Créneau ajouté.');
+    }
+
+    #[AdminRoute('/{id}/deplacer', name: 'planning_deplacer', options: ['methods' => ['POST']])]
+    public function planningDeplacer(Creneau $creneau, Request $request, EntityManagerInterface $em, ValidatorInterface $validator): JsonResponse
+    {
+        $debut = $this->dateDuPlanning($this->donneesPlanning($request)['debut'] ?? '');
+        if (!$debut) {
+            return new JsonResponse(['erreur' => 'Heure invalide.'], 422);
+        }
+        if (!$creneau->getReservations()->isEmpty()) {
+            return new JsonResponse(['erreur' => 'Ce créneau a des réservations : les clients ont choisi cette date. Pour le changer, annulez-le (les clients sont prévenus et remboursés).'], 409);
+        }
+        $duree = $creneau->getFin()->getTimestamp() - $creneau->getDebut()->getTimestamp();
+        $creneau->setDebut($debut)->setFin($debut->modify("+$duree seconds"));
+
+        return $this->enregistrer($creneau, $em, $validator, 'Créneau déplacé.');
+    }
+
+    #[AdminRoute('/{id}/supprimer', name: 'planning_supprimer', options: ['methods' => ['POST']])]
+    public function planningSupprimer(Creneau $creneau, Request $request, EntityManagerInterface $em): JsonResponse
+    {
+        $this->donneesPlanning($request);
+        if (!$creneau->getReservations()->isEmpty()) {
+            return new JsonResponse(['erreur' => 'Ce créneau a des réservations : il ne se supprime pas, il s\'annule depuis sa fiche.'], 409);
+        }
+        $em->remove($creneau);
+        $em->flush();
+
+        return new JsonResponse(['message' => 'Créneau supprimé.']);
+    }
+
+    /** Corps JSON d'une requête du planning, après contrôle du jeton CSRF. */
+    private function donneesPlanning(Request $request): array
+    {
+        if (!$this->isCsrfTokenValid('planning', $request->headers->get('X-Jeton', ''))) {
+            throw $this->createAccessDeniedException();
+        }
+
+        return $request->toArray();
+    }
+
+    private function dateDuPlanning(string $valeur): ?\DateTimeImmutable
+    {
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d H:i', $valeur);
+
+        return $date ?: null;
+    }
+
+    private function enregistrer(Creneau $creneau, EntityManagerInterface $em, ValidatorInterface $validator, string $message): JsonResponse
+    {
+        $erreurs = $validator->validate($creneau);
+        if (\count($erreurs) > 0) {
+            if ($creneau->getId()) {
+                $em->refresh($creneau);
+            }
+
+            return new JsonResponse(['erreur' => $erreurs[0]->getMessage()], 422);
+        }
+        $em->persist($creneau);
+        $em->flush();
+
+        return new JsonResponse(['message' => $message]);
     }
 
     /** Crée d'un coup les créneaux d'un atelier sur une période (ex. tous les mercredis à 14 h jusqu'en juin). */

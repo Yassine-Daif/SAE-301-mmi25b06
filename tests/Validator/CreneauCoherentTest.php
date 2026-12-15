@@ -26,8 +26,8 @@ final class CreneauCoherentTest extends KernelTestCase
 
     public function testJourFermeRefuse(): void
     {
-        self::assertStringContainsString('mardi au samedi', $this->messages($this->creneau('sunday next week 10:00')));
-        self::assertStringContainsString('mardi au samedi', $this->messages($this->creneau('monday next week 10:00')));
+        self::assertStringContainsString('fermé le dimanche et le lundi', $this->messages($this->creneau('sunday next week 10:00')));
+        self::assertStringContainsString('fermé le dimanche et le lundi', $this->messages($this->creneau('monday next week 10:00')));
     }
 
     public function testJoursFeries(): void

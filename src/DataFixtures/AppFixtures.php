@@ -467,9 +467,19 @@ class AppFixtures extends Fixture
         }
     }
 
-    /** Deux messages du formulaire de contact : un à lire, un déjà répondu. */
+    /** Messages du formulaire de contact : les mêmes que la migration Version20261215160000 met en ligne. */
     private function chargerMessages(): void
     {
+        $this->om->persist((new MessageContact())->setNom('Nadia Benali')->setEmail('nadia@exemple.fr')->setSujet('reservation')
+            ->setMessage("Bonjour, je travaille le mercredi. Est-ce que ma mère peut accompagner mon fils de 5 ans à l'atelier duo à ma place ?")
+            ->setEnvoyeLe(new \DateTimeImmutable('-40 minutes')));
+        $this->om->persist((new MessageContact())->setNom('Hugo Lambert')->setEmail('hugo@exemple.fr')->setSujet('boutique')
+            ->setMessage("Bonjour, j'ai commandé un kit cookies samedi. Je peux venir le chercher à l'atelier plutôt qu'attendre la livraison ?")
+            ->setEnvoyeLe(new \DateTimeImmutable('-1 day')));
+        $this->om->persist((new MessageContact())->setNom('Julie Moreau')->setEmail('julie.dieteticienne@exemple.fr')->setSujet('autre')
+            ->setMessage("Bonjour, je suis diététicienne à Troyes. J'aimerais animer une soirée sur les goûters de sportif avec vous. On peut en parler ?")
+            ->setEnvoyeLe(new \DateTimeImmutable('-4 days'))
+            ->repondre("Bonjour Julie, avec plaisir ! Je vous appelle cette semaine pour fixer un jeudi soir. Claire"));
         $this->om->persist((new MessageContact())->setNom('Claire Martin')->setEmail('claire@exemple.fr')->setSujet('groupe')
             ->setMessage("Bonjour, peut-on fêter l'anniversaire de ma fille (8 ans) à l'atelier un samedi, avec 8 enfants ? Merci !")
             ->setEnvoyeLe(new \DateTimeImmutable('-3 hours')));
