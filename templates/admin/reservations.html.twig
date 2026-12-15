@@ -1,0 +1,61 @@
+{#
+    Réservations des 14 prochains jours, groupées par jour puis par créneau. Pour chaque famille : qui vient,
+    l'âge des enfants, les allergies en rouge, le paiement. « Encaissé » enregistre un paiement sur place.
+#}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% set couleurs = {duo_4_5: 'e45', enfant_6_11: 'e611', famille: 'fam', adulte: 'adu', confort: 'conf'} %}
+
+{% block content_title %}Réservations{% endblock %}
+
+{% block page_actions %}
+    <a class="btn btn-secondary" href="{{ path('admin_creneau_planning') }}"><i class="fa fa-calendar-week"></i> Planning</a>
+    <a class="btn btn-secondary" href="{{ path('admin_reservation_index') }}"><i class="fa fa-list"></i> Toutes les réservations</a>
+{% endblock %}
+
+{% block main %}
+    <p class="cz-sous-titre">Les 14 prochains jours. Les allergies et remarques sont en rouge.</p>
+    {% for jour, creneaux in jours %}
+        <h2 class="cz-jour">{{ jour|format_date(pattern: 'EEEE d MMMM', locale: 'fr')|capitalize }}</h2>
+        <div class="cz-resas">
+            {% for bloc in creneaux %}
+                {% set c = bloc.creneau %}
+                <section class="cz-resa cz-carte" id="creneau-{{ c.id }}" style="--c: var(--c-{{ couleurs[c.activite.public] ?? 'adu' }})">
+                    <header>
+                        <div>
+                            <strong>{{ c.debut|date('G') }} h{{ c.debut|date('i') != '00' ? c.debut|date('i') }} · {{ c.activite.titre }}</strong>
+                            <span>{{ c.placesPrises }} / {{ c.capacite }} places{% if bloc.attente %} · {{ bloc.attente|length }} en attente{% endif %}</span>
+                        </div>
+                        {% if bloc.venues %}<a class="btn btn-secondary btn-sm" href="{{ path('admin_creneau_appel', {id: c.id}) }}"><i class="fa fa-clipboard-check"></i> Appel</a>{% endif %}
+                    </header>
+                    {% for r in bloc.venues %}
+                        <div class="cz-resa__famille">
+                            <a href="{{ path('admin_reservation_detail', {entityId: r.id}) }}" class="cz-resa__client">{{ r.utilisateur }}</a>
+                            <span class="cz-resa__qui">
+                                {% for p in r.participants %}{{ p.prenom }}{% if p.enfant and p.age %} ({{ p.age }} ans){% endif %}{{ not loop.last ? ', ' }}{% else %}{{ r.nbPlaces }} place{{ r.nbPlaces > 1 ? 's' }}{% endfor %}
+                            </span>
+                            {% if r.remarques %}<span class="cz-alerte"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{ r.remarques }}</span>{% endif %}
+                            {% if r.statut == 'sur_place' %}
+                                <form method="post" action="{{ path('admin_reservation_encaisser', {id: r.id, token: jetons[r.id], retour: 'creneaux'}) }}" class="cz-resa__paiement">
+                                    <span class="cz-alerte">{{ r.resteAPayer|prix }} à encaisser</span>
+                                    <button type="submit" class="btn btn-success btn-sm"><i class="fa fa-euro-sign"></i> Encaissé</button>
+                                </form>
+                            {% elseif r.statut == 'place_proposee' %}
+                                <span class="badge badge-primary">Place proposée</span>
+                            {% else %}
+                                <span class="badge badge-success">Payée</span>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <p class="cz-resa__vide">Aucune réservation pour l'instant.</p>
+                    {% endfor %}
+                    {% if bloc.attente %}
+                        <p class="cz-resa__attente"><i class="fa fa-hourglass-half" aria-hidden="true"></i> En attente : {% for r in bloc.attente %}<a href="{{ path('admin_reservation_detail', {entityId: r.id}) }}">{{ r.utilisateur }}</a>{{ not loop.last ? ', ' }}{% endfor %}</p>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Aucun créneau dans les 14 prochains jours.</p>
+    {% endfor %}
+{% endblock %}

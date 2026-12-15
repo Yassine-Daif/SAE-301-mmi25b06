@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Commande;
+use App\Repository\CommandeRepository;
 use App\Service\CommandeService;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
@@ -58,7 +59,8 @@ class CommandeCrudController extends AbstractCrudController
 
     public function configureActions(Actions $actions): Actions
     {
-        $actions->disable(Action::NEW, Action::EDIT, Action::DELETE)->add(Crud::PAGE_INDEX, Action::DETAIL);
+        $actions->disable(Action::NEW, Action::EDIT, Action::DELETE)->add(Crud::PAGE_INDEX, Action::DETAIL)
+            ->add(Crud::PAGE_INDEX, Action::new('suivi', 'Suivi en colonnes', 'fa fa-table-columns')->linkToCrudAction('suivi')->createAsGlobalAction());
         foreach (self::PASSAGES as $statut => [$libelle, $icone, $depuis]) {
             $action = Action::new('statut_'.$statut, $libelle, $icone)
                 ->linkToRoute('admin_commande_statut', fn (Commande $c): array => [
@@ -105,6 +107,40 @@ class CommandeCrudController extends AbstractCrudController
             $this->addFlash('danger', $e->getMessage());
         }
 
+        if ('suivi' === $request->query->getString('retour')) {
+            return $this->redirectToRoute('admin_commande_suivi');
+        }
+
         return $this->redirectToRoute('admin_commande_detail', ['entityId' => $commande->getId()]);
+    }
+
+    /**
+     * Suivi des commandes en trois colonnes : à préparer, prête, retirée. Un bouton fait passer la commande
+     * à la colonne suivante. La colonne « Retirée » montre seulement les 7 derniers jours.
+     */
+    #[AdminRoute('/suivi', name: 'suivi', options: ['methods' => ['GET']])]
+    public function suivi(CommandeRepository $repository): Response
+    {
+        $commandes = $repository->createQueryBuilder('c')
+            ->addSelect('u', 'l')
+            ->join('c.utilisateur', 'u')
+            ->leftJoin('c.lignes', 'l')
+            ->andWhere('c.statut IN (:enCours) OR (c.statut = :retiree AND c.dateCommande >= :semaine)')
+            ->setParameter('enCours', [Commande::STATUT_A_PREPARER, Commande::STATUT_PRETE])
+            ->setParameter('retiree', Commande::STATUT_RETIREE)
+            ->setParameter('semaine', new \DateTimeImmutable('-7 days'))
+            ->orderBy('c.dateCommande')
+            ->getQuery()->getResult();
+
+        $colonnes = [Commande::STATUT_A_PREPARER => [], Commande::STATUT_PRETE => [], Commande::STATUT_RETIREE => []];
+        foreach ($commandes as $commande) {
+            $colonnes[$commande->getStatut()][] = $commande;
+        }
+        $jetons = [];
+        foreach ($commandes as $commande) {
+            $jetons[$commande->getId()] = $this->csrf->getToken('statut'.$commande->getId())->getValue();
+        }
+
+        return $this->render('admin/commandes.html.twig', ['colonnes' => $colonnes, 'jetons' => $jetons]);
     }
 }

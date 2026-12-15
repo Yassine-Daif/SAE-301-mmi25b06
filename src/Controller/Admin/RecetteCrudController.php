@@ -37,7 +37,7 @@ class RecetteCrudController extends AbstractCrudController
         yield ImageField::new('image')->setBasePath('uploads/recettes')->setUploadDir('public/uploads/recettes')
             ->setUploadedFileNamePattern('[slug]-[randomhash].[extension]')->setRequired(false)->hideOnIndex();
         yield IntegerField::new('dureeMinutes', 'Durée (min)');
-        yield IntegerField::new('difficulte', 'Difficulté (1 à 3)');
+        yield IntegerField::new('difficulte', 'Difficulté (1 à 3)')->formatValue(static fn (?int $n): string => str_repeat('★', (int) $n).str_repeat('☆', 3 - (int) $n));
         yield IntegerField::new('portions')->hideOnIndex();
         yield TextareaField::new('ingredients')->setHelp('Un ingrédient par ligne.')->hideOnIndex();
         yield IntegerField::new('sucreEnMoins', 'Sucre en moins (%)')->setRequired(false)->hideOnIndex();

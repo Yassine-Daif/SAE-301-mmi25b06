@@ -102,14 +102,14 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::section('Ateliers');
         yield MenuItem::linkToRoute('Planning des créneaux', 'fa fa-calendar-week', 'admin_creneau_planning');
         yield MenuItem::linkTo(CreneauCrudController::class, 'Liste des créneaux', 'fa fa-calendar');
-        yield MenuItem::linkTo(ReservationCrudController::class, 'Réservations', 'fa fa-ticket');
+        yield MenuItem::linkToRoute('Réservations', 'fa fa-ticket', 'admin_reservation_par_creneau');
         yield MenuItem::linkTo(ActiviteCrudController::class, 'Ateliers', 'fa fa-chalkboard-user');
         yield MenuItem::linkTo(TarifCrudController::class, 'Tarifs', 'fa fa-tags');
         yield MenuItem::linkTo(ReductionCrudController::class, 'Réductions et codes', 'fa fa-percent');
 
         yield MenuItem::section('Boutique');
-        yield MenuItem::linkTo(CommandeCrudController::class, 'Commandes', 'fa fa-bag-shopping');
-        yield MenuItem::linkTo(ProduitCrudController::class, 'Produits et stocks', 'fa fa-box');
+        yield MenuItem::linkToRoute('Commandes', 'fa fa-bag-shopping', 'admin_commande_suivi');
+        yield MenuItem::linkToRoute('Produits et stocks', 'fa fa-box', 'admin_produit_stocks');
         yield MenuItem::linkTo(CategorieCrudController::class, 'Rayons', 'fa fa-folder');
         yield MenuItem::linkTo(CarteCadeauCrudController::class, 'Cartes cadeaux', 'fa fa-gift');
 
@@ -120,7 +120,7 @@ class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('Contacts');
         $nonLus = $this->messages->compterNonLus();
-        yield MenuItem::linkTo(MessageContactCrudController::class, 'Messages', 'fa fa-envelope')->setBadge($nonLus ?: false, 'danger');
+        yield MenuItem::linkToRoute('Messages', 'fa fa-envelope', 'admin_message_contact_boite')->setBadge($nonLus ?: false, 'danger');
         yield MenuItem::linkTo(UtilisateurCrudController::class, 'Clients', 'fa fa-users');
         yield MenuItem::linkTo(PartenaireCrudController::class, 'Partenaires', 'fa fa-handshake');
 

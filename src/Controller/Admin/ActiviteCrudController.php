@@ -51,7 +51,13 @@ class ActiviteCrudController extends AbstractCrudController
             ->setUploadedFileNamePattern('[slug]-[randomhash].[extension]')
             ->setRequired(false)
             ->hideOnIndex();
-        yield ChoiceField::new('public')->setChoices(Activite::PUBLICS);
+        yield ChoiceField::new('public')->setChoices(Activite::PUBLICS)->renderAsBadges([
+            Activite::PUBLIC_DUO => 'danger',
+            Activite::PUBLIC_ENFANT => 'warning',
+            Activite::PUBLIC_FAMILLE => 'warning',
+            Activite::PUBLIC_ADULTE => 'secondary',
+            Activite::PUBLIC_CONFORT => 'info',
+        ]);
         yield ChoiceField::new('niveau')->setChoices(Activite::NIVEAUX)->hideOnIndex();
         yield IntegerField::new('dureeMinutes', 'Durée (minutes)');
         yield BooleanField::new('actif', 'Visible sur le site');

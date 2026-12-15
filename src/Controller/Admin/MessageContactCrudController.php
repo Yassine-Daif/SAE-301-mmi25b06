@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\MessageContact;
+use App\Repository\MessageContactRepository;
 use App\Service\Notificateur;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
@@ -53,11 +54,13 @@ class MessageContactCrudController extends AbstractCrudController
     public function configureActions(Actions $actions): Actions
     {
         $repondre = Action::new('repondre', 'Répondre', 'fa fa-reply')->linkToCrudAction('repondre')->asPrimaryAction();
+        $boite = Action::new('boite', 'Boîte de réception', 'fa fa-inbox')->linkToCrudAction('boite')->createAsGlobalAction();
 
         return $actions
             ->disable(Action::NEW, Action::EDIT)
             ->add(Crud::PAGE_INDEX, Action::DETAIL)
             ->add(Crud::PAGE_INDEX, $repondre)
+            ->add(Crud::PAGE_INDEX, $boite)
             ->add(Crud::PAGE_DETAIL, $repondre);
     }
 
@@ -105,6 +108,9 @@ class MessageContactCrudController extends AbstractCrudController
                 $this->em->flush();
                 $notificateur->envoyer($message->getEmail(), 'Réponse de Chou\'zy : '.$message->getSujetLibelle(), 'reponse_contact', ['message' => $message]);
                 $this->addFlash('success', 'Réponse envoyée à '.$message->getEmail().'.');
+                if ('boite' === $request->getPayload()->getString('retour')) {
+                    return $this->redirectToRoute('admin_message_contact_boite', ['id' => $message->getId(), 'filtre' => 'repondus']);
+                }
 
                 return $this->redirectToRoute('admin_message_contact_detail', ['entityId' => $message->getId()]);
             }
@@ -113,5 +119,35 @@ class MessageContactCrudController extends AbstractCrudController
         $this->em->flush();
 
         return $this->render('admin/repondre.html.twig', ['message' => $message, 'erreur' => $erreur], new Response(status: $erreur ? 422 : 200));
+    }
+
+    /**
+     * Boîte de réception : la liste à gauche, le message ouvert à droite avec la réponse en dessous.
+     * Par défaut elle montre les messages sans réponse, du plus ancien au plus récent : le plus urgent en haut.
+     */
+    #[AdminRoute('/boite', name: 'boite', options: ['methods' => ['GET']])]
+    public function boite(Request $request, MessageContactRepository $repository): Response
+    {
+        $filtre = $request->query->getString('filtre', 'a_traiter');
+        $qb = $repository->createQueryBuilder('m');
+        match ($filtre) {
+            'repondus' => $qb->andWhere('m.reponse IS NOT NULL')->orderBy('m.reponduLe', 'DESC'),
+            'tous' => $qb->orderBy('m.envoyeLe', 'DESC'),
+            default => $qb->andWhere('m.reponse IS NULL')->orderBy('m.envoyeLe', 'ASC'),
+        };
+        $messages = $qb->getQuery()->getResult();
+
+        $ouvert = $request->query->getInt('id') ? $repository->find($request->query->getInt('id')) : ($messages[0] ?? null);
+        if ($ouvert && !$ouvert->isLu()) {
+            $ouvert->setLu(true);
+            $this->em->flush();
+        }
+
+        return $this->render('admin/boite.html.twig', [
+            'messages' => $messages,
+            'ouvert' => $ouvert,
+            'filtre' => $filtre,
+            'aTraiter' => $repository->count(['reponse' => null]),
+        ]);
     }
 }
