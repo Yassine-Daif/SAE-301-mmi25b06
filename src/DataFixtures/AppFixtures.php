@@ -255,9 +255,9 @@ class AppFixtures extends Fixture
                 'tarifs' => ['soiree_expert'], 'partenaire' => 'julie', 'enfantsMax' => 0,
             ],
             'express' => [
-                'titre' => 'Truffes express du soir', 'public' => Activite::PUBLIC_ADULTE, 'duree' => 90,
+                'titre' => 'Truffes express du soir', 'public' => Activite::PUBLIC_ADULTE, 'duree' => 60,
                 'accroche' => 'Un atelier court après le travail.', 'description' => 'Des truffes sans sucre ajouté, à offrir ou à garder.',
-                'deroule' => 'Atelier 75 min, emballage 15 min.', 'allergenes' => 'Fruits à coque.', 'emporter' => '20 truffes dans une boîte cadeau',
+                'deroule' => 'Atelier 50 min, emballage 10 min.', 'allergenes' => 'Fruits à coque.', 'emporter' => '20 truffes dans une boîte cadeau',
                 'tarifs' => ['express'], 'recette' => 'truffes', 'sucre' => 100, 'enfantsMax' => 0,
             ],
             'stage' => [
@@ -408,9 +408,10 @@ class AppFixtures extends Fixture
         }
         $samedi = $mercredi->modify('+3 days');
 
-        // Créneaux d'aujourd'hui, pour le tableau de bord et l'appel du jour. L'atelier est fermé le dimanche et le lundi :
-        // ces jours-là, l'appel du jour est vide. Les heures (10 h et 11 h 30) ne chevauchent aucun créneau de la semaine.
-        $ouvertAujourdhui = (int) $aujourdhui->format('N') >= 2 && (int) $aujourdhui->format('N') <= 6;
+        // Créneaux d'aujourd'hui, pour le tableau de bord et l'appel du jour. Pas d'atelier le dimanche, le lundi (fermé)
+        // ni le vendredi (préparations) : ces jours-là, l'appel du jour est vide. Les heures (10 h et 11 h 30) ne chevauchent
+        // aucun créneau de la semaine.
+        $ouvertAujourdhui = \in_array((int) $aujourdhui->format('N'), [2, 3, 4, 6], true);
         if ($ouvertAujourdhui) {
             $duoDuJour = $this->creneau('duo', $aujourdhui, '10:00', 12, 6);
             $cookiesDuJour = $this->creneau('cookies', $aujourdhui, '11:30', 8, 8);
@@ -434,7 +435,7 @@ class AppFixtures extends Fixture
             $c4 = $this->creneau('tarte', $sam, '16:00', 12, 6);
             $this->creneau('buche', $mer->modify('+1 day'), '19:00', 10, 0);
             $this->creneau('soiree', $mer->modify('-1 day'), '19:00', 14, 0);
-            $this->creneau('express', $mer->modify('+2 days'), '18:30', 10, 0);
+            $this->creneau('express', $mer, '18:30', 10, 0);
             $this->creneau('grandsparents', $mer->modify('-1 day'), '15:00', 12, 6);
 
             if (0 === $semaine && $c1 && $c2 && $c4) {
