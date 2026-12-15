@@ -24,7 +24,7 @@ final class OffrirTest extends WebTestCase
     {
         $this->client->request('GET', '/offrir');
         self::assertResponseIsSuccessful();
-        self::assertSelectorCount(11, '.offrir__tuiles:not(.offrir__tuiles--envoi) .offrir__tuile', '10 formules et le montant libre');
+        self::assertSelectorCount(12, '.offrir__tuiles:not(.offrir__tuiles--envoi) .offrir__tuile', '11 formules et le montant libre');
         self::assertSelectorTextContains('.offrir__tuile', '48 €');
         self::assertSelectorTextContains('.offrir-carte__montant', '48 €', 'la première formule est choisie d\'avance');
         self::assertSelectorTextContains('.offrir__selection', 'Enfant 6 à 11 ans');
@@ -36,14 +36,14 @@ final class OffrirTest extends WebTestCase
         $crawler = $this->client->request('GET', '/offrir');
         $this->client->submit($crawler->filter('#offrir')->form([
             'offrir[tarif]' => '',
-            'offrir[montantLibre]' => 30,
+            'offrir[montantLibre]' => 50,
             'offrir[destinataire]' => 'Léa',
             'offrir[message]' => 'Joyeux anniversaire !',
             'offrir[envoi]' => 'imprimer',
         ]));
         self::assertResponseRedirects('/offrir/paiement');
         $cadeau = $this->client->getRequest()->getSession()->get('offrir');
-        self::assertSame(3000, $cadeau['montant']);
+        self::assertSame(5000, $cadeau['montant']);
         self::assertSame('Léa', $cadeau['destinataire']);
     }
 
@@ -58,7 +58,7 @@ final class OffrirTest extends WebTestCase
             'offrir[envoi]' => 'imprimer',
         ]));
         self::assertResponseStatusCodeSame(422);
-        self::assertSelectorTextContains('.offrir__libre', 'Choisissez un montant entre 10 et 500 €.');
+        self::assertSelectorTextContains('.offrir__libre', 'Choisissez un montant entre 49 et 500 €.');
     }
 
     public function testMessageTropLongEtPrenomManquant(): void
