@@ -28,13 +28,13 @@ final class AppExtension
      * Le premier mot de la liste trouvé dans le titre choisit la photo (l'ordre compte).
      */
     private const PHOTOS = [
-        'cookie' => 'ph-enfant-toque', 'arc-en-ciel' => 'ph-muffins-arc-en-ciel', 'muffin' => 'ph-enfant-fouet',
-        'chocolat' => 'ph-dome-chocolat', 'truffe' => 'ph-dome-chocolat', 'bûche' => 'ph-dome-chocolat',
+        'cookie' => 'ph-cookies', 'arc-en-ciel' => 'ph-muffins-arc-en-ciel', 'muffin' => 'ph-muffins',
+        'truffe' => 'ph-truffes', 'bûche' => 'ph-buche', 'chocolat' => 'ph-dome-chocolat',
         'fraise' => 'ph-verrines-fraise', 'verrine' => 'ph-verrines-fraise', 'framboise' => 'ph-fondant-framboise',
         'pomme' => 'ph-tarte-pommes', 'tarte' => 'ph-tarte-pommes', 'éclair' => 'ph-eclairs', 'pécan' => 'ph-entremets-pecan',
         'caramel' => 'ph-entremets-caramel',
-        'duo' => 'ph-duo-maman', 'famille' => 'ph-famille', 'grands-parents' => 'ph-duo-papa', 'noël' => 'ph-enfant-cheffe',
-        'diététicienne' => 'ph-verrines-fraise', 'fruit' => 'ph-gateau-fruits',
+        'duo' => 'ph-duo-maman', 'famille' => 'ph-famille', 'grands-parents' => 'ph-grands-parents', 'noël' => 'ph-noel',
+        'diététicienne' => 'ph-atelier-adultes', 'fruit' => 'ph-gateau-fruits',
     ];
     private const PHOTOS_SECOURS = ['ph-gateau-fruits', 'ph-entremets-caramel', 'ph-eclairs', 'ph-fondant-framboise', 'ph-enfant-cheffe'];
 
