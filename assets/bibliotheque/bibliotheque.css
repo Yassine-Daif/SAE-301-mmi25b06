@@ -74,6 +74,7 @@
 @import url("./pages/catalogue.css");
 @import url("./blocs/elements-page.css");
 @import url("./blocs/enfants.css");
+@import url("./blocs/rideau.css");
 
 /* Mouvement réduit : les animations en boucle des anim-* s'arrêtent sur leur état de repos. */
 @media (prefers-reduced-motion: reduce) {
