@@ -1,6 +1,51 @@
-/* bloc-a-trois-points : trois promesses numérotées, gros numéro en pâte dorée. */
-.bloc-points { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: point; }
-.bloc-points li { position: relative; padding: calc(var(--e-5) + 64px) var(--e-5) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); counter-increment: point; }
-.bloc-points li::before { content: counter(point); position: absolute; top: var(--e-5); left: var(--e-5); display: grid; place-items: center; width: 48px; height: 48px; border: var(--f-contour); border-radius: 50%; background: var(--cz-pate-doree); font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); }
+/*
+ * bloc-a-trois-points : étapes numérotées en fiches recettes un peu penchées, numéro en pâte dorée posé sur le bord.
+ * Contrôleur trois-points : un fil de chocolat se dessine d'un numéro à l'autre (quand les fiches sont côte à côte),
+ * un petit Chou'zy saute de l'un à l'autre, et chaque fiche s'éveille quand il l'atteint.
+ */
+.bloc-points-cadre { position: relative; padding-top: 72px; } /* place pour les arcs du fil et le petit Chou'zy */
+.bloc-points { position: relative; z-index: 1; display: grid; gap: var(--e-6) var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 0; padding: 0; list-style: none; }
+.bloc-points li {
+    position: relative; padding: calc(var(--e-6) + 14px) var(--e-5) var(--e-5);
+    border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--r-surface); box-shadow: var(--f-ombre-forte);
+    rotate: -1.2deg; transition: rotate .45s var(--m-ressort), translate .45s var(--m-ressort), box-shadow .3s ease;
+}
+.bloc-points li:nth-child(3n + 2) { rotate: .9deg; }
+.bloc-points li:nth-child(3n) { rotate: -.5deg; }
+.bloc-points li:hover { rotate: 0deg; translate: 0 -6px; box-shadow: 8px 9px 0 var(--r-contour); }
+
+.bloc-points__numero {
+    position: absolute; top: -27px; left: var(--e-5); display: grid; place-items: center; width: 54px; height: 54px;
+    border: var(--f-contour); border-radius: 50%; background: var(--cz-pate-doree); box-shadow: 3px 3px 0 var(--r-contour);
+    outline: 2px dashed var(--cz-creme); outline-offset: -9px;
+    font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); color: var(--cz-chocolat-noir);
+}
+.bloc-points__deco { position: absolute; top: -34px; right: var(--e-4); width: 76px; height: auto; rotate: 9deg; pointer-events: none; }
+.bloc-points li:hover .bloc-points__deco { animation: points-sautille .6s ease-out; }
 .bloc-points h3 { margin: 0 0 var(--e-2); font: var(--t-graisse-titre) var(--t-xl) / 1.15 var(--t-police-titre); }
 .bloc-points p { margin: 0; color: var(--r-texte-doux); }
+
+/* Fil de chocolat : un pointillé discret marque le chemin, le chocolat le recouvre en se dessinant. */
+.bloc-points__fil { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bloc-points__fil path { fill: none; stroke-linecap: round; }
+.bloc-points__fil-trace { stroke: var(--cz-moka); stroke-width: 2; stroke-dasharray: 2 9; opacity: .55; }
+.bloc-points__fil-choc { stroke: var(--cz-chocolat-lait); stroke-width: 5; }
+.bloc-points-cadre.est-colonne { padding-top: 30px; }
+.bloc-points-cadre.est-colonne .bloc-points__fil { display: none; }
+.bloc-points__guide { position: absolute; top: 0; left: 0; z-index: 2; width: 58px; height: auto; pointer-events: none; will-change: transform; }
+.bloc-points__guide[hidden] { display: none; } /* une règle générale img { display: block } passerait avant hidden */
+
+/* Avant que Chou'zy n'arrive, les fiches attendent un peu plus bas. */
+.bloc-points-cadre.est-attente li:not(.est-atteint) { opacity: 0; translate: 0 26px; }
+.bloc-points-cadre.est-attente li { transition: opacity .45s ease, rotate .45s var(--m-ressort), translate .6s var(--m-ressort), box-shadow .3s ease; }
+.bloc-points li.est-atteint .bloc-points__numero { animation: points-numero .6s var(--m-ressort); }
+.bloc-points li.est-atteint .bloc-points__deco { animation: points-deco .7s var(--m-ressort) .15s both; }
+
+@keyframes points-numero { 0% { scale: .4; } 60% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes points-deco { from { opacity: 0; scale: .3; rotate: -25deg; } }
+@keyframes points-sautille { 0%, 100% { translate: 0 0; } 35% { translate: 0 -12px; rotate: -4deg; } 65% { translate: 0 2px; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .bloc-points li, .bloc-points-cadre.est-attente li { transition: none; }
+    .bloc-points li:hover .bloc-points__deco, .bloc-points li.est-atteint .bloc-points__numero, .bloc-points li.est-atteint .bloc-points__deco { animation: none; }
+}
