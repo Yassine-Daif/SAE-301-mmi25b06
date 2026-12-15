@@ -1,0 +1,173 @@
+/*
+ * Zone enfants : la collection de badges (templates/enfants/badges.html.twig, contrôleur boite-badges)
+ * et le défi de la semaine avec « Encore envie de jouer ? » (templates/enfants/defi.html.twig, contrôleur defi-semaine).
+ * Reprend les pièces de la bibliothèque : médaillon de badge, étoiles de progression, cadre photo, bulle, bandeau citron.
+ */
+
+/* ---------- Collection : en-tête et jauge ---------- */
+.e-badges__entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); margin-bottom: var(--e-4); }
+.e-badges__entete .b-titre { margin: 0; }
+/* La jauge se remplit de chocolat au lait selon la part des badges gagnés. */
+.e-badges__jauge {
+    position: relative; margin: 0; padding: .45em 1.2em; overflow: hidden;
+    border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-citron); box-shadow: 3px 3px 0 var(--cz-chocolat-noir);
+    font-size: var(--t-s);
+}
+.e-badges__jauge::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--part) * 100%); background: var(--cz-pate-doree); animation: e-jauge-remplit 1.4s var(--m-sortie) .3s both; }
+.e-badges__jauge strong { position: relative; }
+@keyframes e-jauge-remplit { from { width: 0; } }
+
+/* ---------- Collection : la boîte de chocolats ---------- */
+/* L'enveloppe isole Chou'zy : il passe derrière la boîte sans disparaître sous le fond de la page. */
+.e-boite-zone { position: relative; isolation: isolate; margin: var(--e-8) 0 var(--e-7); }
+.e-boite {
+    position: relative; padding: var(--e-6) var(--e-5) var(--e-5);
+    border: var(--f-contour); border-radius: 30px;
+    background: radial-gradient(circle at 50% 0, rgb(255 251 240 / .12), transparent 60%), var(--cz-chocolat-lait);
+    box-shadow: 8px 8px 0 var(--cz-chocolat-noir), inset 0 0 0 10px var(--cz-chocolat-noir), inset 0 0 0 13px var(--cz-pate-doree);
+}
+/* Chou'zy guette derrière la boîte ; il sort la tête quand on touche un badge caché. */
+.e-boite__chouzy { position: absolute; top: 0; right: 8%; z-index: -1; width: 110px; height: auto; translate: 0 -62%; transition: translate .5s var(--m-ressort); }
+.e-boite-zone:hover .e-boite__chouzy { translate: 0 -72%; }
+.e-boite__cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--e-5) var(--e-3); margin: 0; padding: var(--e-3); list-style: none; }
+.e-boite__case { position: relative; display: grid; justify-items: center; align-content: start; gap: var(--e-2); text-align: center; }
+
+/* L'alvéole : un creux de chocolat noir bordé d'une caissette en pointillé. */
+.e-boite__praline {
+    position: relative; display: grid; place-items: center; width: 112px; aspect-ratio: 1; padding: 0;
+    border: 0; border-radius: 50%; background: var(--cz-chocolat-noir); cursor: pointer;
+    box-shadow: inset 0 7px 0 rgb(0 0 0 / .3), inset 0 -2px 0 rgb(255 251 240 / .12);
+}
+.e-boite__praline::before { content: ""; position: absolute; inset: -7px; border: 3px dashed var(--cz-pate-doree); border-radius: 50%; opacity: .7; transition: rotate 1.2s var(--m-sortie); }
+.e-boite__praline:hover::before, .e-boite__praline:focus-visible::before { rotate: 120deg; }
+.e-boite__praline:focus-visible { outline: 4px solid var(--cz-citron); outline-offset: 10px; }
+
+/* Le médaillon : doré et brillant (pièce « médaillon de badge »), ou un « ? » qui respire. */
+.e-boite__medaille {
+    position: relative; display: grid; place-items: center; width: 88px; aspect-ratio: 1; overflow: hidden;
+    border-radius: 50%; font-size: 2.6rem; line-height: 1;
+    transition: rotate var(--m-normal) var(--m-ressort), scale var(--m-normal) var(--m-ressort);
+}
+.est-gagne .e-boite__medaille {
+    border: var(--f-contour); background: radial-gradient(circle at 35% 30%, var(--cz-citron), var(--cz-pate-doree) 70%);
+    box-shadow: 0 5px 0 rgb(0 0 0 / .35), inset 0 0 0 7px rgb(255 251 240 / .45);
+}
+.est-gagne .e-boite__medaille::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 40%, rgb(255 251 240 / .75) 50%, transparent 60%); translate: -100% 0; }
+.est-gagne .e-boite__praline:hover .e-boite__medaille, .est-gagne .e-boite__praline:focus-visible .e-boite__medaille { rotate: -8deg; scale: 1.08; }
+.est-gagne .e-boite__praline:hover .e-boite__medaille::after { translate: 100% 0; transition: translate .8s var(--m-sortie); }
+.est-cache .e-boite__medaille { color: var(--cz-moka); font: var(--t-graisse-titre) 2.6rem / 1 var(--t-police-titre); animation: e-boite-respire 3s ease-in-out calc(var(--i) * -.4s) infinite; }
+@keyframes e-boite-respire { 50% { scale: 1.12; color: var(--cz-burlywood); } }
+
+.e-boite__ruban { margin-top: -18px; position: relative; padding: .1em .8em; border: 2px solid var(--cz-chocolat-noir); border-radius: 6px; background: var(--cz-citron); font: var(--t-graisse-titre) var(--t-xs) / 1.4 var(--t-police-titre); rotate: -4deg; }
+.e-boite__nom { max-width: 16ch; margin: 0; color: var(--cz-blanc-creme); font-size: var(--t-s); line-height: 1.35; }
+.est-gagne .e-boite__nom { font: var(--t-graisse-titre) var(--t-m) / 1.2 var(--t-police-titre); color: var(--cz-citron); }
+.est-cache .e-boite__nom { color: var(--cz-creme); }
+
+/* Arrivée : les alvéoles apparaissent, puis les médaillons tombent dedans (contrôleur boite-badges). */
+.e-boite-zone.est-a-poser .e-boite__case:not(.est-posee) .e-boite__medaille { opacity: 0; translate: 0 -60px; scale: .6; }
+.e-boite-zone.est-a-poser .e-boite__medaille { transition: opacity .2s, translate .6s var(--m-ressort), scale .6s var(--m-ressort), rotate var(--m-normal) var(--m-ressort); }
+/* Petites étoiles lancées par un badge gagné. */
+.e-boite__etincelle { position: absolute; left: 50%; top: 56px; z-index: 3; width: 18px; height: 18px; margin: -9px; fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); stroke-width: 2; pointer-events: none; }
+
+/* ---------- Collection : étoiles de progression ---------- */
+.e-badges__etoiles { max-width: 640px; }
+.e-badges__etoiles .b-titre { margin: 0; }
+.e-badges__etoiles .bloc-e-etoiles__cases li { width: 48px; height: 48px; }
+
+/* ---------- Défi de la semaine ---------- */
+.e-defisemaine { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: var(--e-7); align-items: start; }
+.e-defisemaine__visuel { position: relative; padding: var(--e-4) var(--e-3) var(--e-5); }
+.e-defisemaine__tampon { position: absolute; top: -10px; left: -14px; z-index: 2; width: 118px; height: 118px; rotate: -12deg; animation: e-tampon-tourne 18s linear infinite; }
+.e-defisemaine__tampon circle { fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); stroke-width: 3; }
+.e-defisemaine__tampon text { fill: var(--cz-chocolat-noir); font: 700 11.5px/1 var(--t-police-titre); letter-spacing: .06em; text-transform: uppercase; }
+.e-defisemaine__tampon-etoile { fill: var(--cz-pate-doree); stroke: var(--cz-chocolat-noir); stroke-width: 2.5; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 50%; animation: e-tampon-tourne 18s linear infinite reverse; }
+@keyframes e-tampon-tourne { to { rotate: 348deg; } }
+.e-defisemaine__gourmandise { position: absolute; right: -10px; bottom: 10px; z-index: 2; width: 96px; height: auto; filter: drop-shadow(4px 4px 0 var(--cz-chocolat-noir)); transform-origin: 50% 90%; animation: e-defi-balance 3.4s ease-in-out infinite; }
+
+.e-defisemaine__bandeau {
+    display: inline-block; margin: 0 0 var(--e-3); padding: .3em 1em; rotate: -2deg;
+    border: var(--f-contour); border-radius: var(--f-rayon-s); background: var(--cz-citron); box-shadow: 3px 3px 0 var(--cz-chocolat-noir);
+    font: var(--t-graisse-titre) var(--t-s) / 1.3 var(--t-police-titre);
+}
+.e-defisemaine__texte > .b-titre { margin: 0 0 var(--e-4); }
+.e-defisemaine__texte .e-bulle { --e-bulle-mascotte: 72px; margin-bottom: var(--e-5); }
+
+/* Les jours du défi : passés en chocolat, aujourd'hui en citron qui palpite. */
+.e-defisemaine__semaine { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-4); margin-bottom: var(--e-5); }
+.e-defisemaine__semaine ol { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.e-defisemaine__semaine li {
+    display: grid; place-items: center; width: 38px; height: 38px;
+    border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme);
+    font: var(--t-graisse-titre) var(--t-s) / 1 var(--t-police-titre); text-transform: uppercase;
+    animation: e-jour-arrive .5s var(--m-ressort) calc(var(--i) * 70ms) both;
+}
+.e-defisemaine__semaine .est-passe { background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); }
+.e-defisemaine__semaine .est-aujourdhui { background: var(--cz-citron); box-shadow: 0 0 0 0 var(--cz-pate-doree); animation: e-jour-arrive .5s var(--m-ressort) calc(var(--i) * 70ms) both, e-jour-palpite 1.6s ease-out 1s infinite; }
+.e-defisemaine__semaine p { margin: 0; font-size: var(--t-m); }
+@keyframes e-jour-arrive { from { opacity: 0; scale: .3; } }
+@keyframes e-jour-palpite { 0% { box-shadow: 0 0 0 0 var(--cz-pate-doree); } 100% { box-shadow: 0 0 0 12px transparent; } }
+
+/* L'astuce se retourne comme une carte. Sans JavaScript, elle est simplement affichée. */
+.e-astuce { position: relative; display: grid; margin-bottom: var(--e-4); perspective: 900px; }
+.e-astuce__face, .e-astuce__dos {
+    grid-area: 1 / 1; display: flex; align-items: center; gap: var(--e-3); margin: 0; padding: var(--e-3) var(--e-4);
+    border: var(--f-contour); border-radius: var(--f-rayon-m); box-shadow: 4px 4px 0 var(--cz-chocolat-noir);
+    font-size: var(--t-m); text-align: left; backface-visibility: hidden; transition: rotate .7s var(--m-ressort), visibility 0s .35s;
+}
+.e-astuce__face { display: none; width: 100%; background: var(--cz-pate-doree); color: var(--cz-chocolat-noir); cursor: pointer; font-weight: 700; }
+.e-astuce__face small { display: block; font-weight: 400; font-size: var(--t-s); }
+.e-astuce__face:hover { rotate: x 8deg; }
+.e-astuce__dos { background: var(--cz-blanc-creme); }
+.e-astuce .b-icone { flex: none; fill: var(--cz-citron); --b-icone-taille: 1.5em; }
+.js .e-astuce__face { display: flex; }
+.js .e-astuce__dos { rotate: y 180deg; visibility: hidden; }
+.js .e-astuce.est-retournee .e-astuce__face { rotate: y -180deg; visibility: hidden; }
+.js .e-astuce.est-retournee .e-astuce__dos { rotate: y 0deg; visibility: visible; }
+/* La face qui arrive est visible tout de suite (le dos caché suffit pendant le retournement) ; celle qui part se cache à mi-course. */
+.js .e-astuce.est-retournee .e-astuce__dos, .js .e-astuce:not(.est-retournee) .e-astuce__face { transition: rotate .7s var(--m-ressort), visibility 0s; }
+
+/* Le badge à gagner : médaillon doré de la bibliothèque, qui brille de temps en temps. */
+.e-defisemaine__prix { display: flex; align-items: center; gap: var(--e-4); margin: 0 0 var(--e-5); font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
+.e-defisemaine__prix small { display: block; font: 700 var(--t-xs) / 1.4 var(--t-police-texte); letter-spacing: .1em; text-transform: uppercase; color: var(--cz-chocolat-lait); }
+.e-defisemaine__medaille { flex: none; width: 76px; font-size: 2.1rem; animation: e-defi-balance 4s ease-in-out infinite; }
+.e-defisemaine__medaille::after { animation: e-medaille-brille 4s var(--m-sortie) 1s infinite; }
+@keyframes e-medaille-brille { 0%, 70% { translate: -100% 0; } 100% { translate: 100% 0; } }
+.e-defisemaine__actions { display: grid; gap: var(--e-3); max-width: 480px; }
+
+/* ---------- Encore envie de jouer ? Chou'zy jongle ---------- */
+.e-jouer {
+    position: relative; display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.3fr); align-items: center; gap: var(--e-5);
+    margin-top: var(--e-8); padding: var(--e-5) var(--e-6); overflow: hidden;
+    border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte);
+    background: radial-gradient(circle, rgb(255 251 240 / .35) 3px, transparent 3.5px) 0 0 / 22px 22px, var(--cz-pate);
+}
+.e-jouer__scene { position: relative; height: 230px; }
+.e-jouer__chouzy { position: absolute; left: 50%; bottom: -6px; width: 150px; height: auto; translate: -50% 0; animation: e-jouer-rebond .8s ease-in-out infinite alternate; }
+/* Chaque pâtisserie part d'une main et retombe dans l'autre : le cadre va de gauche à droite, la pâtisserie monte et redescend. */
+.e-jouer__vol { position: absolute; left: calc(50% - 32px); bottom: 70px; animation: e-jouer-va 1.6s ease-in-out calc(var(--i) * -.53s) infinite alternate; }
+.e-jouer__patisserie { display: block; padding: 0; border: 0; background: none; cursor: pointer; animation: e-jouer-monte .8s calc(var(--i) * -.53s) infinite; }
+.e-jouer__patisserie img { display: block; width: 64px; height: 64px; filter: drop-shadow(3px 3px 0 var(--cz-pate-doree)); animation: e-jouer-tourne 1.6s linear infinite; }
+.e-jouer__patisserie:focus-visible { outline: 4px solid var(--r-focus); outline-offset: 4px; border-radius: 50%; }
+.e-jouer__scene:hover .e-jouer__patisserie, .e-jouer__scene:hover .e-jouer__vol, .e-jouer__scene:hover .e-jouer__patisserie img { animation-play-state: paused; }
+@keyframes e-jouer-va { from { translate: -78px 0; } to { translate: 78px 0; } }
+@keyframes e-jouer-monte { 0%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 50% { translate: 0 -120px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); } }
+@keyframes e-jouer-tourne { to { rotate: 360deg; } }
+@keyframes e-jouer-rebond { to { translate: -50% -6px; } }
+.e-jouer__texte .b-titre { margin: 0 0 var(--e-2); }
+.e-jouer__texte p { margin: 0 0 var(--e-4); font-size: var(--t-m); }
+
+@media (max-width: 860px) {
+    .e-defisemaine, .e-jouer { grid-template-columns: 1fr; }
+    .e-defisemaine__visuel { max-width: 420px; margin-inline: auto; }
+    .e-jouer { text-align: center; }
+    .e-jouer__texte .e-bouton { justify-self: center; }
+    .e-boite__chouzy { width: 84px; }
+}
+@media (max-width: 480px) { .e-boite__cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } .e-boite { padding-inline: var(--e-3); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .e-badges__jauge::before, .est-cache .e-boite__medaille, .e-defisemaine__tampon, .e-defisemaine__tampon-etoile, .e-defisemaine__gourmandise,
+    .e-defisemaine__semaine li, .e-defisemaine__medaille, .e-defisemaine__medaille::after, .e-jouer__chouzy, .e-jouer__vol, .e-jouer__patisserie, .e-jouer__patisserie img { animation: none; }
+    .e-jouer__vol:nth-child(1) { translate: -70px -60px; } .e-jouer__vol:nth-child(3) { translate: 70px -30px; } .e-jouer__vol:nth-child(2) { translate: 0 -110px; }
+    .e-astuce__face, .e-astuce__dos { transition: none; }
+}
