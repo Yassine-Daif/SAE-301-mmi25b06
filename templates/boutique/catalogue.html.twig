@@ -1,6 +1,8 @@
 {#
     Boutique (maquette 04) : les rayons dans une carte à gauche, la grille de produits à droite.
-    « Ajouter » met un exemplaire au panier sans quitter la page des rayons.
+    « Ajouter » met un exemplaire au panier.
+    Habillage (pages/grands-habillage.css) : un store rayé coiffe les rayons, les cartes arrivent l'une après l'autre
+    et s'inclinent vers la souris, le prix est une étiquette ; « Ajouter » fait voler l'article jusqu'au panier (contrôleur panier-anime).
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -12,6 +14,7 @@
     <div class="bloc bloc--burly">
         <div class="bloc__contenu boutique">
             <nav class="boutique__rayons" aria-label="Rayons">
+                <span class="boutique__store" aria-hidden="true"></span>
                 <h2>Rayons</h2>
                 <ul role="list">
                     <li><a href="{{ path('app_boutique') }}"{{ not categorie ? ' aria-current="page"' }}>Tout voir</a></li>
@@ -26,11 +29,11 @@
                 <h1 class="b-titre b-titre--1">{{ categorie ? categorie.nom : 'La boutique' }}</h1>
                 <ul class="boutique__grille" role="list">
                     {% for produit in produits %}
-                        <li>
+                        <li class="boutique__case" style="--i: {{ loop.index0 }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser">
                             <twig:Adulte:CarteProduit :nom="produit.nom" :href="path('app_boutique_produit', {slug: produit.slug})" :image="photo(produit)" photo :prix="produit.prix" :detail="produit.categorie.nom ?? null" :stock="produit.stock" titreNiveau="h2">
                                 <twig:block name="action">
                                     {% if produit.enStock %}
-                                        <form method="post" action="{{ path('app_panier_ajouter', {id: produit.id}) }}">
+                                        <form method="post" action="{{ path('app_panier_ajouter', {id: produit.id}) }}" data-controller="panier-anime" data-action="panier-anime#ajouter">
                                             <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
                                             <input type="hidden" name="quantite" value="1">
                                             <twig:Adulte:Bouton petit icone="plus" iconeAvant aria-label="Ajouter « {{ produit.nom }} » au panier">Ajouter</twig:Adulte:Bouton>

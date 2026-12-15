@@ -1,0 +1,120 @@
+/*
+    Habillage des pages Recettes, Boutique, Panier et Réglages d'affichage : les éléments animés de la bibliothèque
+    (cartes qui s'inclinent, nappage, pâtisseries, étiquettes citron, Chou'zy). Les gabarits et contrôleurs restent ceux de grands.css et confort.css.
+    Tout s'arrête avec prefers-reduced-motion et en mode confort (en bas du fichier).
+*/
+:root { --nappage-masque: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z'/%3E%3C/svg%3E"); }
+@keyframes gh-arrive { from { opacity: 0; translate: 0 26px; scale: .96; } }
+@keyframes gh-flotte { 50% { translate: 0 -10px; rotate: 6deg; } }
+@keyframes gh-rebond { 0% { scale: .7; } 60% { scale: 1.15; } }
+
+/* Cartes inclinables (contrôleur carte-recette) */
+.recettes__case, .boutique__case { --rx: 0deg; --ry: 0deg; position: relative; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .12s linear, translate .4s var(--m-ressort); animation: gh-arrive .6s var(--m-ressort) calc(var(--i) * 70ms) both; }
+.recettes__case:hover, .boutique__case:hover { translate: 0 -6px; }
+
+/* ---------- Recettes ---------- */
+.recettes__recherche { isolation: isolate; }
+.recettes__chouzy { position: absolute; z-index: -1; right: 44px; top: 0; width: 64px; height: auto; translate: 0 -46%; rotate: -6deg; transition: translate .5s var(--m-ressort), rotate .5s var(--m-ressort); }
+.recettes__recherche:hover .recettes__chouzy, .recettes__recherche:focus-within .recettes__chouzy { translate: 0 -72%; rotate: 5deg; }
+.recettes__recherche input { box-shadow: 4px 4px 0 var(--cz-chocolat-noir); transition: box-shadow .25s, translate .25s; }
+.recettes__recherche input:focus { translate: -2px -2px; box-shadow: 6px 6px 0 var(--cz-chocolat-noir); }
+.recettes__filtres .pilule { transition: translate .3s var(--m-ressort), background-color .2s; }
+.recettes__filtres .pilule:hover { translate: 0 -3px; }
+.recettes__filtres .pilule[aria-pressed="true"] { animation: gh-rebond .45s var(--m-ressort); box-shadow: 3px 3px 0 var(--cz-pate-doree); }
+.recettes__grille .a-carte-recette__photo { box-shadow: 5px 5px 0 var(--cz-chocolat-noir); transition: box-shadow .3s; }
+.recettes__case:hover .a-carte-recette__photo { box-shadow: 9px 10px 0 var(--cz-chocolat-noir); }
+/* Nappage : du chocolat coule du haut de la photo au survol. */
+.recettes__grille .a-carte-recette__photo::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 38px; background: var(--cz-chocolat-noir); -webkit-mask: var(--nappage-masque) 0 0 / 100% 100% no-repeat; mask: var(--nappage-masque) 0 0 / 100% 100% no-repeat; transform-origin: 50% 0; transform: scaleY(.45); transition: transform .7s var(--m-ressort); pointer-events: none; }
+.recettes__case:hover .a-carte-recette__photo::before, .recettes__case:focus-within .a-carte-recette__photo::before { transform: scaleY(1.15); }
+.recettes__grille .a-carte-recette__sucre { z-index: 1; border: 2px solid var(--cz-chocolat-noir); background: var(--cz-citron); color: var(--cz-chocolat-noir); font-weight: 700; rotate: -4deg; transition: rotate .5s var(--m-ressort); }
+.recettes__case:hover .a-carte-recette__sucre { rotate: 3deg; }
+.recettes__gourmandise { position: absolute; top: -18px; right: -14px; z-index: 2; width: 58px; height: auto; opacity: 0; rotate: -30deg; scale: .3; filter: drop-shadow(3px 3px 0 var(--cz-chocolat-noir)); pointer-events: none; transition: opacity .2s, rotate .6s var(--m-ressort), scale .6s var(--m-ressort); }
+.recettes__case:hover .recettes__gourmandise, .recettes__case:focus-within .recettes__gourmandise { opacity: 1; rotate: 12deg; scale: 1; }
+.recettes__vide { display: flex; align-items: center; gap: var(--e-4); padding: var(--e-4) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
+.recettes__vide[hidden] { display: none; }
+.recettes__vide img { width: 72px; height: auto; animation: gh-flotte 3s ease-in-out infinite; }
+
+/* ---------- Boutique ---------- */
+.boutique__rayons { padding-top: calc(var(--e-4) + 30px); overflow: hidden; }
+/* Le store rayé de la boutique, festonné en bas. */
+.boutique__store { position: absolute; inset: 0 0 auto; height: 34px; border-bottom: 0; background: repeating-linear-gradient(90deg, var(--cz-pate-doree) 0 22px, var(--cz-blanc-creme) 22px 44px); -webkit-mask: radial-gradient(11px at 11px 23px, #000 98%, #0000) 0 0 / 22px 100% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 23px no-repeat; mask: radial-gradient(11px at 11px 23px, #000 98%, #0000) 0 0 / 22px 100% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 23px no-repeat; transform-origin: 50% 0; transition: transform .6s var(--m-ressort); }
+.boutique__rayons:hover .boutique__store { transform: scaleY(1.12) skewX(-3deg); }
+.boutique__rayons a { position: relative; transition: translate .3s var(--m-ressort), background-color .2s; }
+.boutique__rayons a:hover { translate: 6px 0; }
+.boutique__rayons [aria-current] { box-shadow: 3px 3px 0 var(--cz-pate-doree); }
+.boutique__grille .a-carte-produit { box-shadow: 5px 5px 0 var(--cz-chocolat-noir); transition: box-shadow .3s; }
+.boutique__case:hover .a-carte-produit { box-shadow: 9px 10px 0 var(--cz-chocolat-noir); }
+.boutique__grille .a-prix { position: relative; padding: 3px 10px 3px 20px; border: 2px solid var(--cz-chocolat-noir); border-radius: 6px 12px 12px 6px; background: var(--cz-citron); rotate: -3deg; transition: rotate .5s var(--m-ressort); }
+.boutique__grille .a-prix::before { content: ""; position: absolute; left: 6px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme); }
+.boutique__grille .a-prix__montant { font-size: var(--t-l); }
+.boutique__case:hover .a-prix { rotate: 2deg; }
+.boutique__grille .a-carte-produit__stock { align-self: start; padding: 1px 8px; border-radius: 10px; background: var(--cz-blanc-creme); animation: gh-rebond 1.6s var(--m-ressort) infinite alternate; }
+
+/* ---------- Panier ---------- */
+.panier-vide { position: relative; justify-items: center; max-width: 560px; margin: 0 auto; padding: var(--e-6) var(--e-5) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); text-align: center; }
+.panier-vide__scene { position: relative; width: 150px; height: 130px; }
+.panier-vide__chouzy { width: 150px; height: auto; animation: gh-flotte 4s ease-in-out infinite; }
+.panier-vide__gourmandises { position: absolute; inset: var(--e-5) var(--e-5) auto; height: 130px; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.panier-vide__gourmandises li { position: absolute; top: calc(10px + var(--k) * 34px); animation: gh-flotte 3s ease-in-out calc(var(--k) * -1s) infinite; }
+.panier-vide__gourmandises li:nth-child(1) { left: 6%; }
+.panier-vide__gourmandises li:nth-child(2) { right: 8%; top: 4px; }
+.panier-vide__gourmandises li:nth-child(3) { left: 16%; top: 84px; }
+.panier-vide__gourmandises button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; pointer-events: auto; transition: scale .3s var(--m-ressort); }
+.panier-vide__gourmandises button:hover { scale: 1.15; }
+.panier-vide__gourmandises button:focus-visible { outline: 3px solid var(--r-focus); outline-offset: 2px; }
+.panier-vide__gourmandises img { width: 48px; height: auto; filter: drop-shadow(2px 3px 0 var(--cz-chocolat-noir)); }
+.panier-vide__texte { font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
+.panier__ligne { box-shadow: 5px 5px 0 var(--cz-chocolat-noir); animation: gh-arrive .5s var(--m-ressort) calc(var(--i) * 80ms) both; transition: translate .35s var(--m-ressort); }
+.panier__ligne:hover { translate: 0 -3px; }
+.panier__ligne img { border: 2px solid var(--cz-chocolat-noir); transition: rotate .5s var(--m-ressort), scale .5s var(--m-ressort); }
+.panier__ligne:hover img { rotate: -5deg; scale: 1.06; }
+.panier__nombre { display: grid; place-items: center; min-width: 34px; height: 34px; border: 2px solid var(--cz-chocolat-noir); border-radius: 10px; background: var(--cz-citron); animation: gh-rebond .5s var(--m-ressort) both; }
+.panier__quantite .rond { transition: scale .25s var(--m-ressort), background-color .2s; }
+.panier__quantite .rond:not(:disabled):hover { scale: 1.12; background: var(--cz-pate-doree); }
+.panier__quantite .rond:not(:disabled):active { scale: .9; }
+/* Récapitulatif en ticket de caisse : bord crénelé en haut, ligne prédécoupée avant le total. */
+.recap { --ticket: var(--cz-pate); margin-top: 12px; background: var(--ticket); }
+.recap::before { content: ""; position: absolute; inset: -12px 18px auto; height: 12px; background: var(--ticket); -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 100% / 16px 100% repeat-x; mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 100% / 16px 100% repeat-x; }
+.recap__total { position: relative; margin-inline: calc(-1 * var(--e-5)); padding: var(--e-4) var(--e-5) 0; border-top: 2px dashed var(--cz-chocolat-noir); }
+.recap__total::before, .recap__total::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border: var(--f-contour); border-radius: 50%; background: var(--cz-burlywood); }
+.recap__total::before { left: -13px; }
+.recap__total::after { right: -13px; }
+.recap__total strong { padding: 2px 12px; border: 2px solid var(--cz-chocolat-noir); border-radius: 10px; background: var(--cz-citron); rotate: -2deg; }
+
+/* ---------- Réglages d'affichage ---------- */
+.reglage { animation: gh-arrive .5s var(--m-ressort) calc(var(--i, 0) * 80ms) both; transition: translate .3s var(--m-ressort), box-shadow .3s; }
+.reglage:hover { translate: 0 -3px; box-shadow: var(--f-ombre-forte); }
+/* Interrupteur : le bouton est un biscuit aux pépites qui roule. */
+.reglage input[role=switch] { border: 2px solid var(--cz-chocolat-noir); }
+.reglage input[role=switch]::after { top: 2px; left: 2px; background: radial-gradient(circle at 30% 35%, var(--cz-chocolat-lait) 0 2.5px, transparent 3px), radial-gradient(circle at 65% 30%, var(--cz-chocolat-lait) 0 2px, transparent 2.5px), radial-gradient(circle at 55% 68%, var(--cz-chocolat-lait) 0 3px, transparent 3.5px), radial-gradient(circle at 25% 70%, var(--cz-chocolat-lait) 0 1.8px, transparent 2.3px), var(--cz-pate-doree); border: 2px solid var(--cz-chocolat-noir); box-shadow: none; transition: translate .5s var(--m-ressort), rotate .5s var(--m-ressort); }
+.reglage input[role=switch]:checked::after { rotate: 360deg; }
+.reglage .guide__barre { height: 18px; border: 2px solid var(--cz-chocolat-noir); background: var(--cz-creme); }
+.reglage .guide__barre > span { background: repeating-linear-gradient(90deg, var(--cz-chocolat-lait) 0 22px, var(--cz-chocolat-noir) 22px 24px); transition: width .5s var(--m-ressort); }
+.reglage__curseur .pilule { box-shadow: 3px 3px 0 var(--cz-chocolat-noir); transition: translate .2s, box-shadow .2s, background-color .2s; }
+.reglage__curseur .pilule:hover { background: var(--cz-citron); }
+.reglage__curseur .pilule:active { translate: 3px 3px; box-shadow: 0 0 0 var(--cz-chocolat-noir); }
+.reglage__tailles { gap: var(--e-2); margin-top: var(--e-3); }
+.reglage__tailles label { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--e-4); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font-weight: 700; cursor: pointer; transition: background-color .2s, translate .3s var(--m-ressort); }
+.reglage__tailles label:hover { translate: 0 -2px; }
+.reglage__tailles input { position: absolute; opacity: 0; }
+.reglage__tailles label:has(input:checked) { background: var(--cz-citron); animation: gh-rebond .4s var(--m-ressort); }
+.reglage__tailles label:has(input:focus-visible) { outline: 4px solid var(--r-focus); outline-offset: 2px; }
+/* Chou'zy lit l'exemple dans une bulle. */
+.reglage__apercu { display: flex; align-items: center; gap: var(--e-4); margin-top: var(--e-3); }
+.reglage__apercu img { flex: none; width: 76px; height: auto; animation: gh-flotte 4s ease-in-out infinite; }
+.reglage__apercu .reglage__exemple { position: relative; flex: 1; padding: var(--e-3) var(--e-4); border: 2.5px solid var(--cz-chocolat-noir); border-radius: 18px; background: var(--cz-fond); }
+.reglage__apercu .reglage__exemple::before, .reglage__apercu .reglage__exemple::after { content: ""; position: absolute; clip-path: polygon(100% 0, 0 72%, 100% 100%); }
+.reglage__apercu .reglage__exemple::before { left: -21px; top: 50%; width: 22px; height: 24px; margin-top: -12px; background: var(--cz-chocolat-noir); }
+.reglage__apercu .reglage__exemple::after { left: -14px; top: 50%; width: 17px; height: 16px; margin-top: -7px; background: var(--cz-fond); }
+
+/* grands.css les rend statiques sous 900 px : on garde un repère pour le store et le bord du ticket. */
+@media (max-width: 900px) { .boutique__rayons, .recap { position: relative; top: 0; } }
+@media (max-width: 700px) {
+    .recettes__chouzy { display: none; }
+    .panier-vide__gourmandises li:nth-child(3) { left: 4%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .recettes__case, .boutique__case, .recettes__case *, .boutique__case *, .panier-vide *, .panier__ligne, .panier__ligne *, .reglage, .reglage *, .reglage *::after, .recettes__filtres .pilule, .recettes__vide img, .recettes__grille .a-carte-recette__photo::before { animation: none; transition: none; }
+}
+body.confort :is(.recettes__case, .boutique__case, .recettes__case *, .boutique__case *, .panier-vide *, .panier__ligne, .panier__ligne *, .reglage, .reglage *, .recettes__filtres .pilule, .recettes__vide img),
+body.confort .reglage input::after, body.confort .recettes__grille .a-carte-recette__photo::before { animation: none; transition: none; }
