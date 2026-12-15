@@ -1,0 +1,6 @@
+# Titres et boutons d'EasyAdmin : la traduction du paquet donne « Créer "Atelier" » et « Créer Créneau ».
+page_title:
+    new: 'Ajouter : %entity_label_singular%'
+    edit: 'Modifier : %entity_label_singular%'
+action:
+    new: 'Ajouter'

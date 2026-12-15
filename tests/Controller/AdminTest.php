@@ -49,6 +49,15 @@ final class AdminTest extends WebTestCase
         }
     }
 
+    public function testTitresEtBoutonsEnFrancais(): void
+    {
+        $this->client->request('GET', '/admin/activite');
+        self::assertSelectorTextSame('.action-new', 'Ajouter');
+
+        $this->client->request('GET', '/admin/activite/new');
+        self::assertPageTitleSame('Ajouter : Atelier');
+    }
+
     public function testTableauDeBord(): void
     {
         $this->client->request('GET', '/admin');
