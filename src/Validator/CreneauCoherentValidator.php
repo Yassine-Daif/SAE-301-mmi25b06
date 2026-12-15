@@ -12,8 +12,8 @@ final class CreneauCoherentValidator extends ConstraintValidator
 {
     public const OUVERTURE = '09:30';
     public const FERMETURE = '21:30';
-    /** Jours d'ouverture (1 = lundi … 7 = dimanche). */
-    public const JOURS = [2, 3, 4, 5, 6];
+    /** Jours d'ouverture (1 = lundi … 7 = dimanche). Le vendredi sert aux préparations. */
+    public const JOURS = [2, 3, 4, 6];
 
     public function __construct(private readonly CreneauRepository $creneaux)
     {
@@ -29,7 +29,7 @@ final class CreneauCoherentValidator extends ConstraintValidator
         }
         foreach ($this->plages($creneau) as [$debut, $fin]) {
             if (!\in_array((int) $debut->format('N'), self::JOURS, true)) {
-                $this->context->buildViolation('L\'atelier est ouvert du mardi au samedi : le {{ jour }} est fermé.')
+                $this->context->buildViolation('Pas d\'atelier le {{ jour }} : l\'atelier est fermé le dimanche et le lundi, et le vendredi sert aux préparations.')
                     ->setParameter('{{ jour }}', $debut->format('d/m/Y'))->atPath('debut')->addViolation();
 
                 return;
