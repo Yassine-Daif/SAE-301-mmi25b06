@@ -89,10 +89,11 @@ class AppFixtures extends Fixture
         // code, libellé, critère affiché, prix (centimes), places, enfants, adultes
         $donnees = [
             ['enfant', 'Enfant 6 à 11 ans', 'Pour un enfant de 6 à 11 ans, seul à l\'atelier.', 4800, 1, 1, 0],
-            ['duo_4_5', 'Duo 4-5 ans + parent', 'Un enfant de 4 ou 5 ans avec un adulte qui cuisine avec lui.', 5200, 2, 1, 1],
+            ['duo_4_5', 'Duo 4-5 ans + parent', 'Un enfant de 4 ou 5 ans avec un adulte qui cuisine avec lui.', 6000, 2, 1, 1],
             ['duo_parent_enfant', 'Duo parent + enfant', 'Un adulte et un enfant de 6 à 11 ans sur le même plan de travail.', 8500, 2, 1, 1],
             ['famille', 'Famille', 'Deux adultes et deux enfants, un plan de travail pour quatre.', 15000, 4, 2, 2],
             ['adulte', 'Adulte', 'Pour une personne à partir de 12 ans.', 7500, 1, 0, 1],
+            ['adultes_duo', 'Deux adultes', 'Deux personnes à partir de 12 ans, sur le même plan de travail.', 14000, 2, 0, 2],
             ['soiree_expert', 'Soirée expert', 'Une place pour une soirée animée par un partenaire.', 5900, 1, 0, 1],
             ['express', 'Atelier express', 'Une place pour un atelier court du soir.', 4900, 1, 0, 1],
             ['confort', 'Mode confort', 'Pour une personne âgée : petit groupe, assis, rythme doux.', 6000, 1, 0, 1],
@@ -244,7 +245,7 @@ class AppFixtures extends Fixture
                 'accroche' => 'La bûche de Noël, avec 40 % de sucre en moins.',
                 'description' => 'Un biscuit roulé à la farine complète, une crème au chocolat noir et aux dattes. Technique et astuces pour réduire le sucre.',
                 'deroule' => 'Biscuit 45 min, crème 45 min, montage et décor 60 min.', 'allergenes' => 'Gluten, œuf, lait, fruits à coque.',
-                'emporter' => 'Votre bûche pour 8 et la fiche recette', 'tarifs' => ['adulte'], 'sucre' => 40, 'enfantsMax' => 0,
+                'emporter' => 'Votre bûche pour 8 et la fiche recette', 'tarifs' => ['adulte', 'adultes_duo'], 'sucre' => 40, 'enfantsMax' => 0,
             ],
             'soiree' => [
                 'titre' => 'Soirée avec une diététicienne', 'public' => Activite::PUBLIC_ADULTE, 'duree' => 120,

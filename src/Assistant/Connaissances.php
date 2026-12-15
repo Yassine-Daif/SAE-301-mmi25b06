@@ -38,7 +38,7 @@ final class Connaissances
         if ($enfants) {
             $lignes[] = "Dans l'espace enfants, l'enfant suit des recettes étape par étape et gagne des étoiles (des badges) quand il termine une recette ou un défi de la semaine.";
         } else {
-            $lignes[] = 'On peut offrir un atelier avec une carte cadeau, dès 25 €. La boutique vend des ustensiles et des produits à retirer à l\'atelier.';
+            $lignes[] = 'On peut offrir un atelier avec une carte cadeau : un atelier au choix, ou un montant libre de 49 à 500 €. La boutique vend des ustensiles et des produits à retirer à l\'atelier.';
             $lignes[] = 'Annulation gratuite en général jusqu\'à 48 h avant l\'atelier (le délai exact est sur la page du créneau). Paiement en ligne ou sur place.';
         }
 

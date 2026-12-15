@@ -25,14 +25,14 @@
         {nom: 'Stage vacances', prix: t.stage.prix ?? 13500, seance: 4500, nombre: '3 matinées', pour: t.stage.critere ?? '', manquee: 'Report une fois'},
     ],
     'Famille': [
-        {nom: 'Duo 4-5 ans + parent', prix: t.duo_4_5.prix ?? 5200, seance: t.duo_4_5.prix ?? 5200, nombre: '1', pour: t.duo_4_5.critere ?? '', manquee: 'Report une fois'},
+        {nom: 'Duo 4-5 ans + parent', prix: t.duo_4_5.prix ?? 6000, seance: t.duo_4_5.prix ?? 6000, nombre: '1', pour: t.duo_4_5.critere ?? '', manquee: 'Report une fois'},
         {nom: 'Duo parent + enfant', prix: t.duo_parent_enfant.prix ?? 8500, seance: t.duo_parent_enfant.prix ?? 8500, nombre: '1', pour: t.duo_parent_enfant.critere ?? '', manquee: 'Report une fois', fort: true},
         {nom: 'Famille (2 + 2)', prix: t.famille.prix ?? 15000, seance: t.famille.prix ?? 15000, nombre: '1', pour: t.famille.critere ?? '', manquee: 'Report une fois'},
     ],
     'Adultes': [
         {nom: 'Cours adulte', prix: t.adulte.prix ?? 7500, seance: t.adulte.prix ?? 7500, nombre: '1', pour: t.adulte.critere ?? '', manquee: 'Report une fois', fort: true},
-        {nom: 'Atelier express', prix: t.express.prix ?? 4900, seance: t.express.prix ?? 4900, nombre: '1', pour: t.express.critere ?? '', manquee: 'Report une fois'},
-        {nom: 'Soirée expert', prix: t.soiree_expert.prix ?? 5900, seance: t.soiree_expert.prix ?? 5900, nombre: '1', pour: t.soiree_expert.critere ?? '', manquee: 'Report une fois'},
+        {nom: 'À deux', prix: t.adultes_duo.prix ?? 14000, seance: t.adultes_duo.prix ?? 14000, nombre: '1', pour: t.adultes_duo.critere ?? '', manquee: 'Report une fois'},
+        {nom: 'Carte de 5 cours', prix: 34000, seance: 6800, nombre: '5', pour: 'Cinq cours adulte.', manquee: 'Report une fois'},
     ],
     'Mode confort': [
         {nom: 'Atelier confort', prix: t.confort.prix ?? 6000, seance: t.confort.prix ?? 6000, nombre: '1', pour: t.confort.critere ?? '', manquee: 'Report une fois', fort: true},
@@ -76,7 +76,7 @@
                 <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><img src="{{ illustration('chocolat') }}" alt="" width="48" height="48" loading="lazy"><strong>Soirée avec un expert</strong><span>Coach, diététicienne · {{ (t.soiree_expert.prix ?? 5900)|prix }}</span></a></li>
                 <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><img src="{{ illustration('éclair') }}" alt="" width="48" height="48" loading="lazy"><strong>Atelier express du soir</strong><span>1 h · {{ (t.express.prix ?? 4900)|prix }}</span></a></li>
                 <li><a href="{{ path('app_creneaux', {public: 'enfant_6_11'}) }}"><img src="{{ illustration('tarte') }}" alt="" width="48" height="48" loading="lazy"><strong>Stage vacances</strong><span>3 matinées · {{ (t.stage.prix ?? 13500)|prix }}</span></a></li>
-                <li><a href="{{ path('app_offrir') }}"><img src="{{ illustration('gâteau') }}" alt="" width="48" height="48" loading="lazy"><strong>Carte cadeau</strong><span>À offrir dès 25 €</span></a></li>
+                <li><a href="{{ path('app_offrir') }}"><img src="{{ illustration('gâteau') }}" alt="" width="48" height="48" loading="lazy"><strong>Carte cadeau</strong><span>Un atelier, ou un montant dès 49 €</span></a></li>
             </ul>
         </div>
     </div>

@@ -33,10 +33,10 @@ final class OffrirType extends AbstractType
             ])
             ->add('montantLibre', IntegerType::class, [
                 'label' => 'Montant libre (en euros)',
-                'help' => 'Entre 10 et 500 €.',
+                'help' => 'Entre 49 et 500 €.',
                 'required' => false,
-                'attr' => ['min' => 10, 'max' => 500, 'step' => 1, 'inputmode' => 'numeric'],
-                'constraints' => [new Assert\Range(notInRangeMessage: 'Choisissez un montant entre {{ min }} et {{ max }} €.', min: 10, max: 500)],
+                'attr' => ['min' => 49, 'max' => 500, 'step' => 1, 'inputmode' => 'numeric'],
+                'constraints' => [new Assert\Range(notInRangeMessage: 'Choisissez un montant entre {{ min }} et {{ max }} €.', min: 49, max: 500)],
             ])
             ->add('destinataire', TextType::class, [
                 'label' => 'Pour',
