@@ -12,6 +12,7 @@ export class RemplissageToque {
         this.toile = toile;
         this.pourcentEl = pourcent;
         this.p = 0; this.but = 0; this.t = 0; this.bulles = [];
+        this.vitesse = 3; // part de l'écart avec « but » rattrapée par seconde
     }
 
     async charger(urlSvg) {
@@ -60,7 +61,7 @@ export class RemplissageToque {
     dessiner(dt) {
         if (!this.silhouette) return;
         this.t += dt;
-        this.p += (this.but - this.p) * Math.min(1, dt * 3);
+        this.p += (this.but - this.p) * Math.min(1, dt * this.vitesse);
         this.pourcentEl.textContent = `${Math.round(this.p)} %`;
         const toile = this.toile, ctx = toile.getContext('2d'), r = devicePixelRatio || 1;
         if (toile.width !== S * r) { toile.width = toile.height = S * r; }

@@ -2,11 +2,11 @@
  * Rideau entre deux pages (templates/partials/_rideau.html.twig, contrôleur « rideau »).
  * Fermeture : le fond se colore, les deux moitiés coulent du haut et du bas, la toque arrive en rebondissant.
  * Ouverture : la toque se remplit jusqu'à 100 %, s'efface, puis les moitiés repartent et le fond s'éclaircit.
- * Durées reprises de la transition du site SAE 105.
+ * Durées raccourcies le 15/12 : le rideau entier dure environ 1,3 s (voir assets/rideau.js).
  */
 .rideau {
-    --rideau-entree: 700ms;
-    --rideau-sortie: 800ms;
+    --rideau-entree: 380ms;
+    --rideau-sortie: 450ms;
     position: fixed;
     inset: 0;
     z-index: calc(var(--z-dialogue) + 10);
@@ -35,9 +35,9 @@
 .rideau__pourcent { margin: 0; color: var(--cz-chocolat-noir); font: 800 var(--t-l) / 1 var(--t-police-titre); font-variant-numeric: tabular-nums; }
 
 /* Fermeture, avant de quitter la page */
-.rideau.est-ferme .rideau__fond { opacity: 1; transition: opacity 250ms ease; }
-.rideau.est-ferme .rideau__moitie { transform: none; transition: transform var(--rideau-entree) ease-out 100ms; }
-.rideau.est-ferme .rideau__chargement { animation: rideau-toque-arrive 800ms var(--m-ressort) 350ms both; }
+.rideau.est-ferme .rideau__fond { opacity: 1; transition: opacity 150ms ease; }
+.rideau.est-ferme .rideau__moitie { transform: none; transition: transform var(--rideau-entree) ease-out 40ms; }
+.rideau.est-ferme .rideau__chargement { animation: rideau-toque-arrive 420ms var(--m-ressort) 120ms both; }
 
 /* Arrivée : le rideau est fermé dès le premier affichage (classe posée par le script du <head>) */
 html.rideau-arrivee .rideau[hidden] { display: block; }
@@ -45,13 +45,13 @@ html.rideau-arrivee .rideau__fond { opacity: 1; }
 html.rideau-arrivee .rideau__moitie { transform: none; }
 html.rideau-arrivee .rideau__chargement { opacity: 1; transform: translate(-50%, -50%); }
 /* Secours : si le contrôleur ne démarre pas, le rideau s'efface seul. */
-html.rideau-arrivee .rideau:not(.est-ouvert) { animation: rideau-secours 1ms 6s forwards; }
+html.rideau-arrivee .rideau:not(.est-ouvert) { animation: rideau-secours 1ms 4s forwards; }
 
 /* Ouverture */
-.rideau.est-ouvert .rideau__chargement { animation: rideau-toque-part 500ms ease-in both; }
-.rideau.est-ouvert .rideau__moitie--haut { transform: translateY(-100%); transition: transform var(--rideau-sortie) ease-in 250ms; }
-.rideau.est-ouvert .rideau__moitie--bas { transform: translateY(100%); transition: transform var(--rideau-sortie) ease-in 250ms; }
-.rideau.est-ouvert .rideau__fond { opacity: 0; transition: opacity 600ms ease 450ms; }
+.rideau.est-ouvert .rideau__chargement { animation: rideau-toque-part 260ms ease-in both; }
+.rideau.est-ouvert .rideau__moitie--haut { transform: translateY(-100%); transition: transform var(--rideau-sortie) ease-in 120ms; }
+.rideau.est-ouvert .rideau__moitie--bas { transform: translateY(100%); transition: transform var(--rideau-sortie) ease-in 120ms; }
+.rideau.est-ouvert .rideau__fond { opacity: 0; transition: opacity 300ms ease 250ms; }
 
 @keyframes rideau-toque-arrive {
     0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(-90deg); }

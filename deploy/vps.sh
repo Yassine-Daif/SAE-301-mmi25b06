@@ -31,7 +31,11 @@ git submodule update --init --recursive --quiet || echo "Attention : le jeu Shou
 git log -1 --format='%h %s'
 
 echo "== Dépendances"
-composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts --quiet
+composer install --no-dev --classmap-authoritative --no-interaction --no-progress --no-scripts --quiet
+# Les variables de .env et .env.local sont compilées en PHP : Symfony ne relit plus les fichiers .env à chaque requête.
+# Après une modification de .env.local, relancer la mise à jour pour qu'elle soit prise en compte.
+composer dump-env prod --quiet
+chgrp www-data .env.local.php && chmod 640 .env.local.php
 
 console() { sudo -u www-data php bin/console "$@" --no-interaction; }
 echo "== Base de données"
