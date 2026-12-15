@@ -13,3 +13,18 @@ body:has(> #contenu) > #contenu { flex: 1 0 auto; }
 img, svg { display: block; max-width: 100%; }
 :focus-visible { outline: 3px solid var(--r-focus); outline-offset: 3px; }
 .b-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Texte sélectionné aux couleurs de la marque (chocolat sur citron, bien lisible). */
+::selection { background: var(--cz-citron); color: var(--cz-chocolat-noir); }
+
+/* Barre de défilement. Chrome, Edge, Safari et Opera lisent ::-webkit-scrollbar, ce qui permet un pouce arrondi.
+   Firefox ne le connaît pas : il prend scrollbar-color. Chrome lit aussi scrollbar-color et ignore alors
+   ::-webkit-scrollbar, d'où le @supports qui réserve scrollbar-color aux navigateurs sans ::-webkit-scrollbar. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--cz-creme-claire); }
+::-webkit-scrollbar-thumb { border: 3px solid var(--cz-creme-claire); border-radius: 10px; background: var(--cz-chocolat-lait); }
+::-webkit-scrollbar-thumb:hover { background: var(--cz-chocolat-noir); }
+::-webkit-scrollbar-corner { background: var(--cz-creme-claire); }
+@supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--cz-chocolat-lait) var(--cz-creme-claire); }
+}
