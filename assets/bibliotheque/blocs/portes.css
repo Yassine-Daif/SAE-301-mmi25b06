@@ -1,43 +1,104 @@
-/* bloc-portes : accueil commun (maquette 01 V1). Deux portes de même taille : enfants (citron, toque) et grands (crème, photo). */
+/*
+ * bloc-portes : accueil commun (maquette 01 V1). Plateau tournant à deux poulpes, l'un devant, l'autre au fond
+ * (variante du carrousel présentoir) : Chou'zy pour les enfants, le poulpe parent pour les grands. Contrôleur duo-poulpes.
+ * Le contrôleur écrit sur chaque poulpe --x (place sur le plateau, en part du rayon), --y (hauteur et sautillement, en px),
+ * --s (échelle), --r (inclinaison, en degrés) et --b (luminosité) ; le gabarit écrit les valeurs de départ.
+ */
 .bloc-accueil__titre { margin: 0; font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
 .bloc-accueil .b-surtitre { flex-basis: 100%; margin: 0; }
-.bloc-portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6); }
-.bloc-porte { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre-forte); }
-.bloc-porte__titre { margin: 0; font: var(--t-graisse-titre) var(--t-2xl) / 1.1 var(--t-police-titre); }
-.bloc-porte__texte { margin: 0 0 var(--e-3); color: var(--r-texte-doux); }
-.bloc-porte > :last-child { align-self: start; margin-top: auto; }
-.bloc-porte--enfants { align-items: center; text-align: center; background: var(--cz-citron); }
-.bloc-porte--enfants .bloc-porte__texte { color: var(--cz-chocolat-noir); font-size: var(--t-l); }
-.bloc-porte--enfants > :last-child { align-self: center; }
-.bloc-porte__toque { width: 190px; padding: 0; cursor: pointer; }
-.bloc-porte__toque img, .bloc-porte__toque svg { display: block; width: 100%; height: auto; }
-/* Au survol de la porte, la photo zoome un peu. */
-.bloc-porte__cadre { position: relative; margin-bottom: var(--e-2); }
-.bloc-porte__photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-m); transition: scale var(--m-lent) var(--m-sortie); }
-.bloc-porte--grands:hover .bloc-porte__photo, .bloc-porte--grands:focus-within .bloc-porte__photo { scale: 1.03; }
-@media (max-width: 760px) { .bloc-portes { grid-template-columns: 1fr; } .bloc-porte { padding: var(--e-5); } .bloc-porte__toque { width: 140px; } }
-@media (prefers-reduced-motion: reduce) { .bloc-porte__photo { transition: none; } }
 
-/* Profils de la famille (maquette 01 V3) : une tartelette par profil. Au survol, la croûte tourne d'un cran, la tartelette se soulève et la toque apparaît. */
-.profils-famille .b-titre { margin: var(--e-2) 0; }
-.tartelettes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-6); margin: var(--e-7) 0 var(--e-6); padding: 0; list-style: none; }
-.tartelette { position: relative; display: grid; justify-items: center; gap: var(--e-1); width: 180px; padding: var(--e-5) 0 0; border: 0; background: none; color: var(--r-texte); font: inherit; text-decoration: none; cursor: pointer; }
-.tartelette__croute {
-    display: grid; place-items: center; width: 170px; height: 170px; margin-bottom: var(--e-2);
-    background: var(--cz-burlywood); filter: drop-shadow(4px 5px 0 var(--cz-chocolat-noir));
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l6 4 7-2 4 6 7 0 2 7 6 3-1 7 5 5-3 6 3 6-5 5 1 7-6 3-2 7-7 0-4 6-7-2-6 4-6-4-7 2-4-6-7 0-2-7-6-3 1-7-5-5 3-6-3-6 5-5-1-7 6-3 2-7 7 0 4-6 7 2z'/%3E%3C/svg%3E") center / contain no-repeat;
-    transition: rotate var(--m-lent) var(--m-ressort), translate var(--m-normal) var(--m-ressort), filter var(--m-normal);
+.a-duo { --duo-taille: clamp(150px, 30cqw, 270px); --duo-rayon: min(38cqw, 310px); container-type: inline-size; display: grid; gap: var(--e-5); max-width: 900px; margin-inline: auto; }
+
+.a-duo__scene {
+    position: relative; height: clamp(290px, 44cqw, 410px); overflow: hidden;
+    border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte);
+    background: radial-gradient(120% 80% at 50% 100%, var(--cz-creme), var(--cz-creme-claire) 70%);
+    touch-action: pan-y; cursor: grab; user-select: none;
 }
-.tartelette__croute > span { display: grid; place-items: center; width: 74%; aspect-ratio: 1; border: 3px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-creme-claire); font: var(--t-graisse-titre) 3.4rem / 1 var(--t-police-titre); }
-.tartelette--enfant .tartelette__croute > span { background: var(--cz-citron); }
-.tartelette__prenom { font: var(--t-graisse-titre) var(--t-xl) / 1.1 var(--t-police-titre); }
-.tartelette__info { color: var(--r-texte-doux); font-size: var(--t-s); }
-.tartelette__toque { position: absolute; top: -18px; z-index: 1; width: 64px; opacity: 0; translate: 0 16px; transition: opacity var(--m-normal), translate var(--m-normal) var(--m-ressort); pointer-events: none; }
-.tartelette:hover .tartelette__croute, .tartelette:focus-visible .tartelette__croute { rotate: 15deg; translate: 0 -6px; filter: drop-shadow(6px 10px 0 var(--cz-chocolat-noir)); }
-.tartelette:hover .tartelette__croute > span, .tartelette:focus-visible .tartelette__croute > span { rotate: -15deg; }
-.tartelette:hover .tartelette__toque, .tartelette:focus-visible .tartelette__toque { opacity: 1; translate: 0 0; }
-.tartelette--ajouter .tartelette__croute { background: none; filter: none; mask: none; }
-.tartelette--ajouter .tartelette__croute > span { width: 128px; border: 3px dashed var(--cz-chocolat-noir); background: var(--cz-fond); }
-.profils-famille__pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e-5); margin: 0; }
-@media (max-width: 600px) { .tartelette { width: 140px; } .tartelette__croute { width: 130px; height: 130px; } .tartelette__croute > span { font-size: 2.6rem; } }
-@media (prefers-reduced-motion: reduce) { .tartelette__croute, .tartelette__toque { transition: none; } }
+.a-duo__scene.est-saisi { cursor: grabbing; }
+.a-duo__scene:focus-visible { outline: 3px solid var(--cz-pate-doree); outline-offset: 4px; }
+
+/* Halo derrière le poulpe de devant : citron pour les enfants, pâte dorée pour les grands. */
+.a-duo__halo {
+    position: absolute; left: 50%; bottom: 40px; width: calc(var(--duo-taille) * 1.9); aspect-ratio: 1; translate: -50% 20%;
+    border-radius: 50%; background: var(--cz-citron); opacity: .55;
+    mask: radial-gradient(closest-side, #000 45%, transparent); transition: background-color .6s ease;
+}
+.a-duo[data-espace="grands"] .a-duo__halo { background: var(--cz-pate-doree); }
+
+.a-duo__plat { position: absolute; left: 10%; bottom: 26px; width: 80%; height: 92px; pointer-events: none; }
+.a-duo__plat ellipse { fill: var(--cz-blanc-creme); stroke: var(--cz-chocolat-noir); stroke-width: 3; }
+.a-duo__plat .filet { fill: none; stroke: var(--cz-creme); stroke-dasharray: 10 8; }
+
+.a-duo__poulpe {
+    position: absolute; left: 50%; bottom: 62px; width: var(--duo-taille); padding: 0; border: 0; background: none; cursor: pointer;
+    transform-origin: 50% 100%;
+    transform: translateX(-50%) translateX(calc(var(--x, 0) * var(--duo-rayon))) translateY(calc(var(--y, 0) * 1px)) scale(var(--s, 1)) rotate(calc(var(--r, 0) * 1deg));
+    filter: brightness(var(--b, 1));
+}
+.a-duo__poulpe img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.a-duo__poulpe:focus-visible { outline: 3px solid var(--cz-pate-doree); outline-offset: 6px; border-radius: var(--f-rayon-m); }
+
+.a-duo__fleche {
+    position: absolute; top: 50%; z-index: 60; display: grid; place-items: center; width: 48px; height: 48px; padding-bottom: 4px; translate: 0 -50%;
+    border: 3px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme); box-shadow: 3px 3px 0 var(--cz-chocolat-noir);
+    color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) 26px / 1 var(--t-police-titre); cursor: pointer;
+}
+.a-duo__fleche:active { transform: translate(3px, 3px); box-shadow: none; }
+.a-duo__fleche--g { left: 16px; }
+.a-duo__fleche--d { right: 16px; }
+
+.a-duo__cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6) var(--e-5); padding-top: 14px; }
+
+/* La carte est la bulle du poulpe de devant : pointe vers le haut, nappage qui coule du bord. */
+.a-duo__carte {
+    --bulle-fond: var(--cz-creme-claire); --bulle-nappe: var(--cz-chocolat-lait); --bulle-pastille: var(--cz-creme);
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--e-3);
+    padding: calc(var(--e-5) + 34px) var(--e-6) var(--e-6); text-align: center;
+    border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); background: var(--bulle-fond);
+}
+.a-duo__carte--enfants { --bulle-fond: var(--cz-citron); --bulle-nappe: var(--cz-pate-doree); --bulle-pastille: var(--cz-blanc-creme); }
+.a-duo__carte::before {
+    content: ""; position: absolute; top: -13px; left: 50%; width: 24px; height: 24px; translate: -50% 0; rotate: 45deg;
+    border-top: var(--f-contour); border-left: var(--f-contour); border-radius: 5px 0 0; background: var(--bulle-nappe);
+}
+.a-duo__nappage {
+    position: absolute; top: 0; left: 0; width: 100%; height: 52px; overflow: visible; pointer-events: none;
+    clip-path: inset(0 round calc(var(--f-rayon-l) - 2px) calc(var(--f-rayon-l) - 2px) 0 0);
+}
+.a-duo__nappage path { fill: var(--bulle-nappe); }
+.a-duo__goutte { transform-box: fill-box; transform-origin: 50% 0; }
+
+.a-duo__espace { margin: 0; font: var(--t-graisse-titre) var(--t-s) / 1 var(--t-police-titre); letter-spacing: .08em; text-transform: uppercase; color: var(--r-texte-doux); }
+.a-duo__carte--enfants .a-duo__espace { color: var(--cz-chocolat-noir); }
+.a-duo__titre { margin: 0; font: var(--t-graisse-titre) var(--t-2xl) / 1.1 var(--t-police-titre); }
+
+.a-duo__atouts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-2); margin: 0 0 var(--e-2); padding: 0; list-style: none; }
+.a-duo__atouts li {
+    padding: .3em .9em; border: var(--f-contour); border-radius: 999px; background: var(--bulle-pastille); box-shadow: 2px 2px 0 var(--r-contour);
+    font: var(--t-graisse-titre) var(--t-s) / 1.2 var(--t-police-titre); rotate: -2deg; transition: rotate .3s var(--m-ressort), scale .3s var(--m-ressort);
+}
+.a-duo__atouts li:nth-child(even) { rotate: 1.5deg; }
+.a-duo__atouts li:hover { rotate: 0deg; scale: 1.08; }
+
+/* Avec JavaScript : une seule bulle, celle du poulpe de devant. Sans : les deux cartes et pas de flèches. */
+.js .a-duo__cartes { grid-template-columns: 1fr; max-width: 620px; width: 100%; margin-inline: auto; }
+.js .a-duo__carte:not(.est-active) { display: none; }
+.js .a-duo__carte.est-active { transform-origin: 50% 0; animation: duo-bulle .6s var(--m-ressort) both; }
+.js .a-duo__carte.est-active .a-duo__goutte { animation: duo-coule .9s ease-out calc(.15s + var(--i) * .07s) both, duo-respire calc(2.6s + var(--i) * .37s) ease-in-out calc(1.1s + var(--i) * .07s) infinite alternate; }
+.js .a-duo__carte.est-active .a-duo__atouts li { animation: duo-pastille .5s var(--m-ressort) calc(.25s + var(--i) * .08s) both; }
+html:not(.js) .a-duo__fleche { display: none; }
+@keyframes duo-bulle { from { opacity: 0; transform: translateY(-16px) scale(.72); } }
+@keyframes duo-coule { from { transform: scaleY(0); } }
+@keyframes duo-respire { to { transform: scaleY(1.2); } }
+@keyframes duo-pastille { from { opacity: 0; transform: translateY(10px) scale(.4); } }
+
+@media (max-width: 760px) {
+    .a-duo__cartes { grid-template-columns: 1fr; }
+    .a-duo__carte { padding: calc(var(--e-5) + 30px) var(--e-5) var(--e-5); }
+    .a-duo__fleche { top: auto; bottom: 14px; translate: none; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .js .a-duo__carte.est-active, .js .a-duo__carte.est-active .a-duo__goutte, .js .a-duo__carte.est-active .a-duo__atouts li { animation: none; }
+    .a-duo__halo, .a-duo__atouts li { transition: none; }
+}

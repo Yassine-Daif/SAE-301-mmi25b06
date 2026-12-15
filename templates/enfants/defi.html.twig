@@ -1,6 +1,8 @@
 {#
-    Défi de la semaine (maquette 02 V1) : une grande photo, le défi en une phrase, l'astuce, puis deux actions.
-    Sous le défi, le lien vers les jeux.
+    Défi de la semaine (maquette 02 V1), avec les pièces de la bibliothèque : cadre photo, tampon qui tourne, bulle de Chou'zy,
+    bandeau citron, médaillon de badge, bouton nappage. Les jours du défi sont des pastilles (aujourd'hui palpite),
+    l'astuce se retourne comme une carte (contrôleur defi-semaine). Styles : pages/enfants-collection.css.
+    Sous le défi, Chou'zy jongle avec trois pâtisseries qui éclatent en chocolat quand on les touche (contrôleur explosion).
 #}
 {% extends 'layouts/site.html.twig' %}
 {% block univers %}enfants{% endblock %}
@@ -11,16 +13,55 @@
     <div class="bloc zone-enfants" data-univers="enfants">
         <div class="bloc__contenu">
             {% if defi %}
-                <div class="e-defisemaine">
-                    <img class="e-defisemaine__photo" src="{{ defi.image ?: (defi.recette ? photo(defi.recette) : photo('tarte')) }}" alt="" width="600" height="700">
-                    <div>
-                        <p class="e-defisemaine__dates">Défi du {{ defi.dateDebut|format_date(pattern: 'd', locale: 'fr') }} au {{ defi.dateFin|format_date(pattern: 'd MMMM', locale: 'fr') }}</p>
+                {% set aujourdhui = 'now'|date('Y-m-d') %}
+                {% set duree = ((defi.dateFin|date('U') - defi.dateDebut|date('U')) / 86400)|round(0, 'floor') %}
+                {% set jours = [] %}
+                {% for n in 0..max(duree, 0) %}{% set jours = jours|merge([defi.dateDebut|date_modify('+' ~ n ~ ' days')]) %}{% endfor %}
+                {% set reste = jours|filter(j => j|date('Y-m-d') >= aujourdhui)|length %}
+                <div class="e-defisemaine" data-controller="defi-semaine">
+                    <div class="e-defisemaine__visuel">
+                        <twig:Enfant:CadrePhoto :image="defi.image ?: (defi.recette ? photo(defi.recette) : photo('tarte'))" :legende="defi.titre" ratio="6 / 7" />
+                        <svg class="e-defisemaine__tampon" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                            <defs><path id="defi-tampon-cercle" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
+                            <circle cx="60" cy="60" r="56"/>
+                            <text><textPath href="#defi-tampon-cercle">Défi de la semaine ★ Défi de la semaine ★</textPath></text>
+                            <path class="e-defisemaine__tampon-etoile" d="M60 42l5.6 11.6 12.8 1.6-9.4 8.8 2.4 12.6L60 70.4l-11.4 6.2 2.4-12.6-9.4-8.8 12.8-1.6Z"/>
+                        </svg>
+                        <img class="e-defisemaine__gourmandise" src="{{ illustration(defi.titre) }}" alt="" width="96" height="96">
+                    </div>
+                    <div class="e-defisemaine__texte">
+                        <p class="e-defisemaine__bandeau">Défi du {{ defi.dateDebut|format_date(pattern: 'd', locale: 'fr') }} au {{ defi.dateFin|format_date(pattern: 'd MMMM', locale: 'fr') }}</p>
                         <h1 class="b-titre b-titre--2">{{ defi.titre }}</h1>
-                        <p class="e-defisemaine__consigne">{{ defi.consigne }}</p>
-                        {% if defi.astuce %}<p class="e-defisemaine__astuce"><twig:Base:Icone nom="etoile" /> Astuce : {{ defi.astuce }}</p>{% endif %}
-                        {% if defi.badge %}<p class="e-defisemaine__badge"><span aria-hidden="true">{{ defi.badge.icone }}</span> À gagner : le badge « {{ defi.badge.nom }} »</p>{% endif %}
+                        <twig:Enfant:Bulle>{{ defi.consigne }}</twig:Enfant:Bulle>
+
+                        <div class="e-defisemaine__semaine">
+                            <ol aria-hidden="true">
+                                {% for j in jours %}
+                                    {% set d = j|date('Y-m-d') %}
+                                    <li class="{{ d < aujourdhui ? 'est-passe' : (d == aujourdhui ? 'est-aujourdhui') }}" style="--i: {{ loop.index0 }}">{{ j|format_date(pattern: 'EEEEE', locale: 'fr') }}</li>
+                                {% endfor %}
+                            </ol>
+                            <p>{% if reste > 1 %}Encore <strong>{{ reste }} jours</strong> pour le relever{% elseif reste == 1 %}<strong>Dernier jour</strong> pour le relever !{% else %}Le défi est terminé.{% endif %}</p>
+                        </div>
+
+                        {% if defi.astuce %}
+                            <div class="e-astuce" data-defi-semaine-target="astuce">
+                                <button type="button" class="e-astuce__face" aria-expanded="false" aria-controls="defi-astuce" data-action="defi-semaine#retourner">
+                                    <twig:Base:Icone nom="etoile" /> <span>Une astuce ? <small>Touche la carte pour la retourner.</small></span>
+                                </button>
+                                <p class="e-astuce__dos" id="defi-astuce" tabindex="-1"><twig:Base:Icone nom="etoile" /> <span><strong>Astuce :</strong> {{ defi.astuce }}</span></p>
+                            </div>
+                        {% endif %}
+
+                        {% if defi.badge %}
+                            <p class="e-defisemaine__prix">
+                                <span class="e-badge__medaille e-defisemaine__medaille" aria-hidden="true">{{ defi.badge.icone }}</span>
+                                <span><small>À gagner</small> le badge « {{ defi.badge.nom }} »</span>
+                            </p>
+                        {% endif %}
+
                         <div class="e-defisemaine__actions">
-                            {% if defi.recette %}<twig:Enfant:Bouton :href="path('app_enfants_recette', {slug: defi.recette.slug})" plein>Voir la recette</twig:Enfant:Bouton>{% endif %}
+                            {% if defi.recette %}<twig:Enfant:Bouton :href="path('app_enfants_recette', {slug: defi.recette.slug})" plein nappage>Voir la recette</twig:Enfant:Bouton>{% endif %}
                             <form method="post" action="{{ path('app_enfants_defi_reussi', {id: defi.id}) }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
                                 <twig:Enfant:Bouton ton="clair" plein>J'ai réussi le défi !</twig:Enfant:Bouton>
@@ -32,10 +73,22 @@
                 <h1 class="b-titre b-titre--2">Pas de défi cette semaine</h1>
                 <p class="b-chapeau">Reviens bientôt ! En attendant, essaie les jeux.</p>
             {% endif %}
-            <h2 class="e-defisemaine__autres">Encore envie de jouer ?</h2>
-            <div class="e-defisemaine__tuiles">
-                <twig:Enfant:Tuile :href="path('app_enfants_jeux')" titre="Les jeux" sousTitre="Les mini-jeux de Chou'zy" :image="asset('images/cz/p-donut.svg')" ton="pate" />
-            </div>
+
+            <section class="e-jouer" aria-labelledby="e-jouer-titre">
+                <div class="e-jouer__scene">
+                    {% for p in [{nom: 'donut', texte: 'Un donut'}, {nom: 'macaron-rose', texte: 'Un macaron'}, {nom: 'cupcake', texte: 'Un cupcake'}] %}
+                        <span class="e-jouer__vol" style="--i: {{ loop.index0 }}">
+                            <button type="button" class="e-jouer__patisserie" data-controller="explosion" data-action="explosion#exploser" aria-label="{{ p.texte }} qui vole. Touche-le !"><img src="{{ asset('images/cz/p-' ~ p.nom ~ '.svg') }}" alt="" width="64" height="64"></button>
+                        </span>
+                    {% endfor %}
+                    <img class="e-jouer__chouzy" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+                </div>
+                <div class="e-jouer__texte">
+                    <h2 class="b-titre b-titre--3" id="e-jouer-titre">Encore envie de jouer ?</h2>
+                    <p>Les mini-jeux de Chou'zy t'attendent.</p>
+                    <twig:Enfant:Bouton :href="path('app_enfants_jeux')" icone="fleche-droite">Les jeux</twig:Enfant:Bouton>
+                </div>
+            </section>
         </div>
     </div>
 {% endblock %}

@@ -10,6 +10,9 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        {# Classe js : la page sait que JavaScript tourne (ex. le présentoir de l'accueil n'affiche qu'une carte).
+           Rideau de transition : si on arrive d'une autre page du site (départ il y a moins de 15 s), il est fermé dès le premier affichage (partials/_rideau.html.twig). #}
+        <script>document.documentElement.classList.add('js'); try { var cz = JSON.parse(sessionStorage.getItem('cz-rideau')); if (cz && Date.now() - cz.t < 15000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('rideau-arrivee'); window.czRideauDebut = performance.now(); } } catch (e) {}</script>
         <title>{% block title %}Atelier de pâtisserie healthy à Troyes{% endblock %} · Chou'zy</title>
         <meta name="description" content="{% block description %}Chou'zy, atelier de pâtisserie healthy à Troyes : ateliers enfants, en famille et adultes, recettes moins sucrées, produits bio et locaux.{% endblock %}">
         <link rel="canonical" href="{{ url(app.request.attributes.get('_route') ?? 'app_accueil', app.request.attributes.get('_route_params') ?? {}) }}">
@@ -33,6 +36,9 @@
         <a class="lien-evitement" href="#contenu">Aller au contenu</a>
         {% block entete %}{% endblock %}
         <main id="contenu">
+            {# Rivière de chocolat sous l'en-tête (assets/riviere.js, blocs/riviere.css). Une page dont le héros a déjà la sienne s'en passe. #}
+            <div class="riviere-page" aria-hidden="true"><div class="nappe crown"></div></div>
+            <script type="module" src="{{ asset('riviere.js') }}" async></script>
             {# Une page du constructeur peut refaire cette page : ses blocs, avec le contenu d'origine là où elle le place. #}
             {% set cz_page = sans_constructeur ?? false ? null : page_du_site() %}
             {% if cz_page %}
@@ -55,6 +61,7 @@
             {% endif %}
         </main>
         {% block pied %}{% endblock %}
+        {{ include('partials/_rideau.html.twig') }}
         {# Héros et mer de chocolat du labo de Lilian : ses deux scripts d'origine, chargés tels quels (assets/lilian/). #}
         <script>window.CZ_IMAGES = {{ ({logo: asset('images/cz/logo-vivant.svg')}|merge(['eclair', 'macaron-rose', 'chou', 'tartelette', 'croissant', 'cupcake', 'macaron-citron', 'cannele', 'madeleine', 'donut', 'macaron-choco']|reduce((m, n) => m|merge({(n): asset('images/cz/p-' ~ n ~ '.svg')}), {})))|json_encode|raw }};</script>
         <script src="{{ asset('lilian/h8-base.js') }}" defer></script>

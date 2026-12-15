@@ -53,22 +53,8 @@
 .e-bravo__note { color: var(--r-texte-doux); }
 .e-bravo__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); }
 
-/* Médaillons de badges (bravo et collection). */
+/* Médaillons de badges (bravo). La collection et le défi : pages/enfants-collection.css. */
 .medaillon-badge { display: grid; place-items: center; width: 96px; aspect-ratio: 1; border: var(--f-contour); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--cz-citron), var(--cz-pate-doree) 70%); box-shadow: var(--f-ombre); font-size: 2.6rem; }
-.collection { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--e-6) var(--e-4); margin: var(--e-5) 0; padding: 0; list-style: none; }
-.collection li { display: grid; justify-items: center; gap: var(--e-2); text-align: center; font-size: var(--t-m); animation: e-badge-arrive .4s var(--m-ressort) calc(var(--i) * 40ms) both; }
-.collection .cache .medaillon-badge { border-style: dashed; background: var(--cz-fond); box-shadow: none; color: var(--cz-chocolat-lait); font: var(--t-graisse-titre) 2.4rem / 1 var(--t-police-titre); }
-.collection .cache strong { color: var(--r-texte-doux); font-weight: 500; font-size: var(--t-s); }
-.collection .gagne:hover .medaillon-badge { rotate: -8deg; scale: 1.06; }
-.collection .medaillon-badge { transition: rotate var(--m-normal) var(--m-ressort), scale var(--m-normal) var(--m-ressort); }
-@keyframes e-badge-arrive { from { opacity: 0; translate: 0 12px; } }
-.e-badges__entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-3); }
-.e-badges__compte { padding: .3em 1em; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-citron); font-size: var(--t-s); font-weight: 700; }
-.e-badges__etoiles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4); padding: var(--e-4) var(--e-5); border-radius: var(--f-rayon-l); background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
-.e-badges__etoiles p { display: grid; margin: 0; font-size: var(--t-m); }
-.e-badges__etoiles p span { color: var(--cz-citron); font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; }
-.e-badges__etoiles ol { display: flex; flex-wrap: wrap; gap: var(--e-1); margin: 0; padding: 0; list-style: none; color: rgb(255 251 240 / .3); font-size: 1.6rem; }
-.e-badges__etoiles .pleine { color: var(--cz-citron); }
 
 /* Montre à tes parents : trois cartes, un bouton chacune. */
 .e-ateliers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--e-5); margin: 0; padding: 0; list-style: none; }
@@ -80,16 +66,6 @@
 .e-atelier--demande { box-shadow: none; }
 .e-ateliers__note { margin-top: var(--e-5); color: var(--r-texte-doux); font-size: var(--t-m); }
 
-/* Défi de la semaine. */
-.e-defisemaine { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: var(--e-7); align-items: start; }
-.e-defisemaine__photo { width: 100%; aspect-ratio: 6 / 7; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); }
-.e-defisemaine__dates { display: inline-block; margin: 0 0 var(--e-3); padding: .2em .9em; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-citron); font-size: var(--t-s); font-weight: 700; }
-.e-defisemaine__consigne { margin: 0 0 var(--e-4); }
-.e-defisemaine__astuce, .e-defisemaine__badge { display: flex; align-items: center; gap: var(--e-3); margin: 0 0 var(--e-3); padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); font-size: var(--t-m); }
-.e-defisemaine__actions { display: grid; gap: var(--e-3); max-width: 480px; margin-top: var(--e-5); }
-.e-defisemaine__autres { margin: var(--e-8) 0 var(--e-4); font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
-.e-defisemaine__tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-5); }
-
 /* Code parent : la fenêtre s'ouvre sur un voile chocolat. */
 .e-quitter { display: grid; place-items: center; min-height: 70vh; padding: var(--e-6) var(--e-4); background: rgb(59 26 13 / .55); }
 .e-quitter__fenetre { display: grid; justify-items: center; gap: var(--e-4); }
@@ -98,9 +74,9 @@
 .e-code__valider { justify-self: stretch; min-height: 48px; border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); font: 700 var(--t-m) / 1 var(--t-police-texte); cursor: pointer; }
 
 @media (max-width: 900px) {
-    .e-recettes--trois, .e-recette, .e-cuisine__corps, .e-defisemaine, .e-defisemaine__tuiles { grid-template-columns: 1fr; }
+    .e-recettes--trois, .e-recette, .e-cuisine__corps { grid-template-columns: 1fr; }
     .e-accueil__bandeau { flex-wrap: wrap; justify-content: center; text-align: center; }
     .e-cuisine__haut { flex-wrap: wrap; }
     .e-cuisine__haut .e-pas { order: 3; flex-basis: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .e-bravo__etoile, .collection li { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .e-bravo__etoile { animation: none; } }

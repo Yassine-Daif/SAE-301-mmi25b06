@@ -1,6 +1,8 @@
 {#
     Panier (maquette 04) : une carte par article avec − et +, le récapitulatif à droite.
     Les ateliers ne passent pas par le panier : ils se réservent depuis leur créneau.
+    Habillage (pages/grands-habillage.css) : panier vide avec Chou'zy et des pâtisseries qui éclatent quand on les touche ;
+    les lignes arrivent l'une après l'autre et se replient quand on les supprime (contrôleur panier-anime) ; le récapitulatif est un ticket de caisse.
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -13,7 +15,15 @@
             <h1 class="b-titre b-titre--1">Mon panier</h1>
             {% if lignes is empty %}
                 <div class="panier-vide">
-                    <p>Votre panier est vide.</p>
+                    <div class="panier-vide__scene" aria-hidden="true">
+                        <img class="panier-vide__chouzy" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+                    </div>
+                    <ul class="panier-vide__gourmandises" role="list">
+                        {% for nom, texte in {donut: 'Un donut', 'macaron-rose': 'Un macaron', cupcake: 'Un cupcake'} %}
+                            <li style="--k: {{ loop.index0 }}"><button type="button" data-controller="explosion" data-action="explosion#exploser" aria-label="{{ texte }} qui flotte. Touchez-le !"><img src="{{ asset('images/cz/p-' ~ nom ~ '.svg') }}" alt="" width="64" height="64"></button></li>
+                        {% endfor %}
+                    </ul>
+                    <p class="panier-vide__texte">Votre panier est vide.</p>
                     <twig:Adulte:Bouton :href="path('app_boutique')">Voir la boutique</twig:Adulte:Bouton>
                     <p>Pour un atelier, la réservation se fait depuis <a href="{{ path('app_creneaux') }}">ses créneaux</a>.</p>
                 </div>
@@ -22,7 +32,7 @@
                     <ul class="panier__lignes" role="list">
                         {% for ligne in lignes %}
                             {% set p = ligne.produit %}
-                            <li class="panier__ligne">
+                            <li class="panier__ligne" style="--i: {{ loop.index0 }}">
                                 <img src="{{ photo(p) }}" alt="" width="96" height="72">
                                 <div class="panier__nom">
                                     <a href="{{ path('app_boutique_produit', {slug: p.slug}) }}">{{ p.nom }}</a>
@@ -35,11 +45,11 @@
                                             <input type="hidden" name="quantite" value="{{ ligne.quantite + pas }}">
                                             <button type="submit" class="rond" aria-label="{{ pas < 0 ? 'Un de moins' : 'Un de plus' }} : {{ p.nom }}"{{ pas > 0 and ligne.quantite >= p.stock ? ' disabled' }}><twig:Base:Icone :nom="pas < 0 ? 'moins' : 'plus'" /></button>
                                         </form>
-                                        {% if loop.first %}<span aria-label="Quantité">{{ ligne.quantite }}</span>{% endif %}
+                                        {% if loop.first %}<span class="panier__nombre" aria-label="Quantité">{{ ligne.quantite }}</span>{% endif %}
                                     {% endfor %}
                                 </div>
                                 <strong class="panier__prix">{{ ligne.sousTotal|prix }}</strong>
-                                <form method="post" action="{{ path('app_panier_retirer', {id: p.id}) }}">
+                                <form method="post" action="{{ path('app_panier_retirer', {id: p.id}) }}" data-controller="panier-anime" data-action="panier-anime#retirer">
                                     <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
                                     <button type="submit" class="lien">Supprimer</button>
                                 </form>

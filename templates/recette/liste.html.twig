@@ -1,6 +1,8 @@
 {#
     Recettes (maquette 04) : une recherche et des filtres en pilules, puis une grille de cartes.
     Les filtres ne gardent que ce que les recettes savent dire : durée, difficulté, version enfant.
+    Habillage (pages/grands-habillage.css) : Chou'zy guette derrière la recherche, les cartes arrivent l'une après l'autre
+    et s'inclinent vers la souris, un nappage coule sur la photo et la pâtisserie de la recette s'y pose.
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -14,6 +16,7 @@
             <div class="recettes__haut">
                 <h1 class="b-titre b-titre--1">Recettes moins sucrées</h1>
                 <label class="recettes__recherche"><span class="b-cache">Rechercher une recette</span>
+                    <img class="recettes__chouzy" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
                     <input type="search" placeholder="Rechercher une recette" data-filtre-cartes-target="recherche" data-action="filtre-cartes#filtrer">
                     <twig:Base:Icone nom="recherche" />
                 </label>
@@ -25,12 +28,13 @@
             </div>
             <ul class="recettes__grille" role="list">
                 {% for recette in recettes %}
-                    <li data-filtre-cartes-target="carte" data-texte="{{ (recette.titre ~ ' ' ~ recette.resume)|lower }}" data-tags="{{ recette.dureeMinutes < 30 ? 'rapide ' }}{{ recette.difficulte == 1 ? 'facile ' }}{{ recette.visibleEnfants ? 'enfant' }}">
+                    <li class="recettes__case" style="--i: {{ loop.index0 }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser" data-filtre-cartes-target="carte" data-texte="{{ (recette.titre ~ ' ' ~ recette.resume)|lower }}" data-tags="{{ recette.dureeMinutes < 30 ? 'rapide ' }}{{ recette.difficulte == 1 ? 'facile ' }}{{ recette.visibleEnfants ? 'enfant' }}">
                         <twig:Adulte:CarteRecette :titre="recette.titre" :href="path('app_recette', {slug: recette.slug})" :photo="photo(recette)" :duree="recette.dureeMinutes|duree" :parts="recette.portions ~ ' parts'" :sucre="recette.sucreEnMoins ? '−' ~ recette.sucreEnMoins ~ ' % de sucre' : null" titreNiveau="h2" />
+                        <img class="recettes__gourmandise" src="{{ illustration(recette.titre) }}" alt="" width="64" height="64" loading="lazy">
                     </li>
                 {% endfor %}
             </ul>
-            <p class="recettes__vide" data-filtre-cartes-target="vide" hidden>Aucune recette ne correspond. <button type="button" class="lien" data-action="filtre-cartes#toutes">Voir toutes les recettes</button></p>
+            <p class="recettes__vide" data-filtre-cartes-target="vide" hidden><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">Aucune recette ne correspond. <button type="button" class="lien" data-action="filtre-cartes#toutes">Voir toutes les recettes</button></p>
         </div>
     </div>
     <twig:Bloc:Vague haut="burly" bas="fond" />

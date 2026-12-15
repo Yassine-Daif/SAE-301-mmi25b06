@@ -1,13 +1,6 @@
 {# <twig:Adulte:Pied /> : pied de page commun (maquettes 01 et 04). La mer de chocolat de Lilian, puis quatre colonnes. #}
 <footer class="a-pied">
-    {# Mer de chocolat du labo vol. 3 de Lilian : on la remue au pointeur, un clic éclabousse, un clic sur une pâtisserie la fait exploser. #}
-    <div class="lz" aria-hidden="true">
-        <div class="mer"><div class="sea" id="sea">
-            <canvas class="back"></canvas>
-            <img class="rise" id="rise" src="{{ asset('images/cz/t-crochet.svg') }}" alt="">
-            <canvas class="front"></canvas>
-        </div></div>
-    </div>
+    {{ include('partials/_mer_chocolat.html.twig') }}
     <div class="a-pied__grille">
         <div class="a-pied__marque">
             <twig:Base:Logo :href="path('app_accueil')" />

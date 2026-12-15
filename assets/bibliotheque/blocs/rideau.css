@@ -1,0 +1,72 @@
+/*
+ * Rideau entre deux pages (templates/partials/_rideau.html.twig, contrôleur « rideau »).
+ * Fermeture : le fond se colore, les deux moitiés coulent du haut et du bas, la toque arrive en rebondissant.
+ * Ouverture : la toque se remplit jusqu'à 100 %, s'efface, puis les moitiés repartent et le fond s'éclaircit.
+ * Durées reprises de la transition du site SAE 105.
+ */
+.rideau {
+    --rideau-entree: 700ms;
+    --rideau-sortie: 800ms;
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-dialogue) + 10);
+    overflow: hidden;
+    pointer-events: none;
+}
+.rideau.est-actif { pointer-events: auto; } /* pendant la fermeture, un second clic ne part pas ailleurs */
+
+.rideau__fond { position: absolute; inset: 0; background: var(--cz-burlywood); opacity: 0; }
+.rideau__moitie { position: absolute; left: 0; width: 100%; height: 50vh; height: 50dvh; }
+.rideau__moitie--haut { top: 0; transform: translateY(-100%); }
+.rideau__moitie--bas { bottom: 0; transform: translateY(100%); }
+
+/* Mêmes couleurs que les vagues du site : crème qui coule sur du burlywood, voile à mi-teinte entre les deux. */
+.rideau__choc { fill: var(--cz-fond); }
+.rideau__voile { fill: var(--cz-fond); opacity: .5; }
+
+.rideau__chargement {
+    position: absolute; top: 50%; left: 50%;
+    display: grid; justify-items: center; gap: var(--e-2);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+}
+.rideau__toque { width: clamp(150px, 40vmin, 220px); height: auto; aspect-ratio: 1; filter: drop-shadow(6px 6px 0 var(--cz-chocolat-noir)); }
+.rideau .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rideau__pourcent { margin: 0; color: var(--cz-chocolat-noir); font: 800 var(--t-l) / 1 var(--t-police-titre); font-variant-numeric: tabular-nums; }
+
+/* Fermeture, avant de quitter la page */
+.rideau.est-ferme .rideau__fond { opacity: 1; transition: opacity 250ms ease; }
+.rideau.est-ferme .rideau__moitie { transform: none; transition: transform var(--rideau-entree) ease-out 100ms; }
+.rideau.est-ferme .rideau__chargement { animation: rideau-toque-arrive 800ms var(--m-ressort) 350ms both; }
+
+/* Arrivée : le rideau est fermé dès le premier affichage (classe posée par le script du <head>) */
+html.rideau-arrivee .rideau[hidden] { display: block; }
+html.rideau-arrivee .rideau__fond { opacity: 1; }
+html.rideau-arrivee .rideau__moitie { transform: none; }
+html.rideau-arrivee .rideau__chargement { opacity: 1; transform: translate(-50%, -50%); }
+/* Secours : si le contrôleur ne démarre pas, le rideau s'efface seul. */
+html.rideau-arrivee .rideau:not(.est-ouvert) { animation: rideau-secours 1ms 6s forwards; }
+
+/* Ouverture */
+.rideau.est-ouvert .rideau__chargement { animation: rideau-toque-part 500ms ease-in both; }
+.rideau.est-ouvert .rideau__moitie--haut { transform: translateY(-100%); transition: transform var(--rideau-sortie) ease-in 250ms; }
+.rideau.est-ouvert .rideau__moitie--bas { transform: translateY(100%); transition: transform var(--rideau-sortie) ease-in 250ms; }
+.rideau.est-ouvert .rideau__fond { opacity: 0; transition: opacity 600ms ease 450ms; }
+
+@keyframes rideau-toque-arrive {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(-90deg); }
+    40% { opacity: 1; transform: translate(-50%, -50%) scale(1.25) rotate(10deg); }
+    70% { transform: translate(-50%, -50%) scale(.92) rotate(-4deg); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+@keyframes rideau-toque-part {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    30% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+}
+@keyframes rideau-secours { to { visibility: hidden; } }
+
+/* Le rideau ne joue jamais si l'on réduit les animations : le contrôleur laisse les liens partir tout de suite. */
+@media (prefers-reduced-motion: reduce) {
+    html.rideau-arrivee .rideau[hidden] { display: none; }
+}

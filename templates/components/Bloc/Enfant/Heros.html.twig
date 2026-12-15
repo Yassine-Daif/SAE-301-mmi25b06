@@ -9,7 +9,7 @@
 {% set boutons = bouton ? [bouton]|merge(boutons) : boutons %}
 <div class="lz">
 <section class="hero" id="haut"{% if phrases %} data-phrases="{{ phrases|json_encode }}"{% endif %}>
-  <div class="nappe crown" data-a="#432617" data-b="#F1DDBA" data-drips="1" aria-hidden="true"></div>
+  <div class="nappe crown" aria-hidden="true"></div>{# rivière de chocolat : assets/riviere.js #}
   <img class="tcoin hero-t" src="{{ asset('images/cz/t-enroulee.svg') }}" alt="" aria-hidden="true">
   <div class="wrap herogrid">
     <div class="herotxt">
@@ -18,7 +18,8 @@
       {% if texte %}<p class="lead">{{ texte }}</p>{% endif %}
       {% if boutons %}
         <div class="cta">
-          {% for b in boutons %}<a class="btn {{ loop.first ? 'choc' : 'line' }}" href="{{ b.href }}">{{ b.texte }}</a>{% endfor %}
+          {# bouton chocolat du labo « zone grands » de Lilian : du chocolat noir coule du haut au survol #}
+          {% for b in boutons %}<a class="btn {{ loop.first ? 'choc' : 'line' }}" href="{{ b.href }}">{% if loop.first %}<svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>{{ b.texte }}</span>{% else %}{{ b.texte }}{% endif %}</a>{% endfor %}
         </div>
       {% endif %}
       <p class="mini-stars"><svg class="st-contour" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z"/></svg><svg class="st-contour" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z"/></svg><svg class="st-contour" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z"/></svg> Bake it healthy &amp; easy</p>
@@ -32,3 +33,4 @@
   <div class="orbit" id="orbit" aria-hidden="true"></div>
 </section>
 </div>
+<script type="module" src="{{ asset('riviere.js') }}" async></script>

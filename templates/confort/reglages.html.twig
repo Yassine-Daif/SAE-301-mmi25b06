@@ -1,6 +1,8 @@
 {#
     Réglages d'affichage (maquette 05 V1) : une carte par réglage. La taille se change avec deux gros boutons
     plutôt qu'en glissant. Les réglages sont gardés sur cet appareil.
+    Habillage (pages/grands-habillage.css) : interrupteurs à bouton biscuit, tailles en pastilles, Chou'zy lit l'exemple dans une bulle.
+    Les animations restent courtes et s'arrêtent en mode confort.
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -12,11 +14,11 @@
         <div class="bloc__contenu guide">
             <h1 class="b-titre b-titre--1">Réglez l'affichage</h1>
             <form method="post" class="reglages" data-controller="reglages" data-reglages-tailles-value="{{ tailles|json_encode }}">
-                <label class="reglage">
+                <label style="--i: 0" class="reglage">
                     <span><strong>Mode confort</strong><span>Textes et boutons plus grands, une seule action par écran</span></span>
                     <input type="checkbox" name="actif" value="1" role="switch" {{ reglages_confort.actif ? 'checked' }}>
                 </label>
-                <fieldset class="reglage reglage--taille">
+                <fieldset style="--i: 1" class="reglage reglage--taille">
                     <legend><strong>Taille du texte</strong></legend>
                     <div class="reglage__curseur">
                         <button type="button" class="pilule" data-action="reglages#moins"><twig:Base:Icone nom="moins" /> Plus petit</button>
@@ -28,9 +30,12 @@
                             <label><input type="radio" name="taille" value="{{ taille }}" data-reglages-target="taille" data-action="reglages#apercu" {{ reglages_confort.taille == taille ? 'checked' }}> {{ taille }} %</label>
                         {% endfor %}
                     </div>
-                    <p class="reglage__exemple" data-reglages-target="exemple">Voici un exemple de texte à {{ reglages_confort.taille }} %.</p>
+                    <div class="reglage__apercu">
+                        <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+                        <p class="reglage__exemple" data-reglages-target="exemple">Voici un exemple de texte à {{ reglages_confort.taille }} %.</p>
+                    </div>
                 </fieldset>
-                <label class="reglage">
+                <label style="--i: 2" class="reglage">
                     <span><strong>Contraste renforcé</strong><span>Noir sur blanc, sans gris clair</span></span>
                     <input type="checkbox" name="contraste" value="1" role="switch" {{ reglages_confort.contraste ? 'checked' }}>
                 </label>

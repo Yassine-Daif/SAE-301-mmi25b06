@@ -84,6 +84,63 @@
 .semaine__legende > span { display: inline-flex; align-items: center; gap: var(--e-2); }
 .semaine__legende [hidden] { display: none; }
 
+/* ---------- Habillage des créneaux : puce à la couleur du public, jour courant, créneaux qui arrivent, « Réserver » au survol ---------- */
+.semaine__puce { transition: translate .3s var(--m-ressort), background-color .25s, box-shadow .25s; }
+.semaine__puce[style][aria-pressed="true"] { background: var(--c); color: var(--cz-chocolat-noir); }
+.semaine__puce[aria-pressed="true"] .semaine__point { animation: cat-coche .45s var(--m-ressort); }
+.semaine__nav .rond { transition: translate .3s var(--m-ressort), background-color .2s; }
+.semaine__nav a.rond:first-child:hover { translate: -4px 0; }
+.semaine__nav a.rond:last-child:hover { translate: 4px 0; }
+.semaine__nav a.rond:hover { background: var(--cz-citron); }
+.semaine__jour { background: radial-gradient(circle, rgb(255 251 240 / .55) 2px, transparent 2.5px) 0 0 / 16px 16px, rgb(241 226 200 / .55); animation: cat-arrive .5s var(--m-ressort) calc(var(--j) * 60ms) both; }
+.semaine__jour--libre { position: relative; overflow: hidden; padding-top: 0; background: var(--cz-blanc-creme); }
+.semaine__jour--libre h2 { margin: 0 -8px 6px; padding: 10px 12px 8px; border-bottom: 2.5px solid var(--cz-chocolat-noir); background: var(--cz-citron); }
+.semaine__jour--libre h2 small { background: var(--cz-blanc-creme); }
+.semaine__jour--aujourdhui { box-shadow: 0 0 0 4px var(--cz-pate-doree); }
+.semaine__aujourdhui { display: inline-block; margin-top: 2px; padding: 2px 8px; border-radius: 10px; background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); font: 700 12px var(--t-police-texte); animation: e-jour-palpite 1.6s ease-out infinite; }
+.creneau { animation: cat-arrive .45s var(--m-ressort) calc(var(--j, 0) * 60ms + var(--i) * 50ms + 150ms) both; }
+.creneau::before { width: 8px; border-radius: 0 6px 6px 0; }
+.creneau__aller { display: inline-flex; align-items: center; gap: 4px; max-height: 0; overflow: hidden; color: var(--cz-chocolat-lait); font: 700 12px var(--t-police-texte); opacity: 0; translate: -8px 0; transition: max-height .3s, opacity .2s, translate .35s var(--m-ressort); }
+.creneau__aller .b-icone { --b-icone-taille: 1em; }
+.creneau[href]:hover .creneau__aller, .creneau[href]:focus-visible .creneau__aller { max-height: 2em; opacity: 1; translate: 0 0; }
+.creneau.est-prefere { background: color-mix(in oklab, var(--cz-citron) 22%, var(--cz-blanc-creme)); }
+@keyframes e-jour-palpite { 0% { box-shadow: 0 0 0 0 var(--cz-pate-doree); } 100% { box-shadow: 0 0 0 10px transparent; } }
+
+/* ---------- Habillage du catalogue : Chou'zy, cartes qui s'inclinent, nappage, pâtisserie, étiquette de prix ---------- */
+.catalogue { --c-e45: #fc8cbe; --c-e611: #eaa951; --c-fam: #ffd84d; --c-adu: #906f4e; --c-conf: #deb887; }
+.catalogue__filtres { isolation: isolate; margin-top: 46px; }
+.catalogue__chouzy { position: absolute; top: 0; right: 18px; z-index: -1; width: 78px; height: auto; translate: 0 -64%; rotate: 6deg; transition: translate .5s var(--m-ressort), rotate .5s var(--m-ressort); }
+.catalogue__filtres:hover .catalogue__chouzy, .catalogue__filtres:focus-within .catalogue__chouzy { translate: 0 -78%; rotate: -4deg; }
+.catalogue__choix input:checked { animation: cat-coche .45s var(--m-ressort); }
+.catalogue__choix:hover input:not(:checked) { background: var(--cz-creme); }
+.catalogue__nombre { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 99px; background: var(--cz-creme); font-weight: 700; }
+.catalogue__choix:has(input:checked) .catalogue__nombre { background: var(--cz-citron); color: var(--cz-chocolat-noir); }
+@keyframes cat-coche { 0% { scale: .6; } 60% { scale: 1.2; } }
+
+.cat-carte { --rx: 0deg; --ry: 0deg; overflow: visible; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .12s linear, translate .4s var(--m-ressort), box-shadow .3s; animation: cat-arrive .6s var(--m-ressort) calc(var(--i) * 70ms) both; }
+.cat-carte:hover { translate: 0 -6px; box-shadow: 9px 10px 0 var(--cz-chocolat-noir); }
+.cat-carte__photo { border-radius: calc(var(--f-rayon-l) - 3px) calc(var(--f-rayon-l) - 3px) 0 0; }
+.cat-carte__photo img { transition: scale .8s var(--m-ressort); }
+.cat-carte:hover .cat-carte__photo img { scale: 1.07; }
+/* Nappage : un bord de chocolat sous la photo, qui coule au survol. */
+.cat-carte__corps { position: relative; }
+.cat-carte__nappage { position: absolute; top: -1px; left: 0; width: 100%; height: 30px; overflow: visible; pointer-events: none; }
+.cat-carte__nappage path { fill: var(--cz-chocolat-noir); transform-origin: 50% 0; transform: scaleY(.25); transition: transform .6s var(--m-ressort); }
+.cat-carte:hover .cat-carte__nappage path, .cat-carte:focus-within .cat-carte__nappage path { transform: scaleY(1); }
+.cat-carte__gourmandise { position: absolute; top: calc(var(--e-4) + 6px); right: -14px; z-index: 2; width: 64px; height: auto; opacity: 0; rotate: -30deg; scale: .3; filter: drop-shadow(3px 3px 0 var(--cz-chocolat-noir)); pointer-events: none; transition: opacity .2s, rotate .6s var(--m-ressort), scale .6s var(--m-ressort); }
+.cat-carte:hover .cat-carte__gourmandise, .cat-carte:focus-within .cat-carte__gourmandise { opacity: 1; rotate: 12deg; scale: 1; }
+.cat-carte__pilules { position: relative; z-index: 1; }
+.cat-carte__pilules > span { background: var(--cz-blanc-creme); }
+.cat-carte__public { display: inline-flex; align-items: center; gap: 6px; }
+.cat-carte__public::before { content: ""; width: 10px; height: 10px; border: 1.5px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--c); }
+.cat-carte__complet { z-index: 1; border: 2px solid var(--cz-chocolat-noir); rotate: 6deg; }
+/* Le prix est une étiquette citron accrochée à la carte. */
+.cat-carte .a-prix { position: relative; padding: 4px 12px 4px 20px; border: 2px solid var(--cz-chocolat-noir); border-radius: 6px 12px 12px 6px; background: var(--cz-citron); rotate: -3deg; transition: rotate .5s var(--m-ressort); }
+.cat-carte .a-prix::before { content: ""; position: absolute; left: 6px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme); }
+.cat-carte .a-prix__des { color: var(--cz-chocolat-lait); }
+.cat-carte:hover .a-prix { rotate: 3deg; }
+@keyframes cat-arrive { from { opacity: 0; translate: 0 24px; scale: .96; } }
+
 @media (max-width: 900px) {
     .catalogue { grid-template-columns: 1fr; }
     .catalogue__filtres { position: static; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
@@ -93,4 +150,4 @@
     .semaine__jour { min-height: 0; scroll-snap-align: start; }
     .semaine__favoris { margin-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .creneau, .creneau__etoile, .semaine__puce, .cat-carte { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .creneau, .creneau__etoile, .creneau__aller, .semaine__puce, .semaine__jour, .semaine__aujourdhui, .cat-carte, .cat-carte * { transition: none; animation: none; } .catalogue__choix input:checked { animation: none; } }

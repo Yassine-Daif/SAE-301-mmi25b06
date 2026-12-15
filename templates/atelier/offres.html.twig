@@ -1,6 +1,8 @@
 {#
     Offres et tarifs (maquettes 04 V1 puis V2 sur la même page) : d'abord cinq cartes pour choisir vite,
     puis le tableau qui compare les formules d'un même public. Les prix viennent des tarifs du back-office.
+    Habillage (pages/grands.css) : les cartes arrivent l'une après l'autre et s'inclinent vers la souris (contrôleur carte-recette),
+    une pâtisserie guette au coin, le prix est une étiquette citron ; la formule la plus avantageuse porte un nappage qui coule.
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -47,13 +49,15 @@
             <ul class="offres__cartes" role="list">
                 {% for c in cartes %}
                     {% set prix = c.prix ?? t[c.code].prix ?? null %}
-                    <li class="offre{{ c.code is null ? ' offre--avant' }}">
+                    <li class="offre{{ c.code is null ? ' offre--avant' }}" style="--i: {{ loop.index0 }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser">
+                        {% if c.code is null %}<svg class="offre__nappage" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg>{% endif %}
+                        <img class="offre__gourmandise" src="{{ illustration(c.nom ~ ' ' ~ c.points|join(' ')) }}" alt="" width="64" height="64" loading="lazy">
                         {% if c.code is null %}<span class="offre__ruban">Le plus avantageux</span>{% endif %}
                         <h2 class="offre__nom">{{ c.nom }}</h2>
                         <p class="offre__pour">{{ c.pour }}</p>
                         <p class="offre__prix">{{ prix|prix }}</p>
                         <p class="offre__unite">{{ c.unite }}</p>
-                        <ul class="offre__points" role="list">{% for p in c.points %}<li><twig:Base:Icone nom="coche" /> {{ p }}</li>{% endfor %}</ul>
+                        <ul class="offre__points" role="list">{% for p in c.points %}<li style="--k: {{ loop.index0 }}"><twig:Base:Icone nom="coche" /> {{ p }}</li>{% endfor %}</ul>
                         <twig:Adulte:Bouton :href="path('app_creneaux', {public: c.public})" :variante="c.code is null ? 'principal' : 'secondaire'" plein>Voir les créneaux</twig:Adulte:Bouton>
                     </li>
                 {% endfor %}
@@ -69,10 +73,10 @@
             </div>
 
             <ul class="offres__autres" role="list">
-                <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><strong>Soirée avec un expert</strong><span>Coach, diététicienne · {{ (t.soiree_expert.prix ?? 5900)|prix }}</span></a></li>
-                <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><strong>Atelier express du soir</strong><span>1 h · {{ (t.express.prix ?? 4900)|prix }}</span></a></li>
-                <li><a href="{{ path('app_creneaux', {public: 'enfant_6_11'}) }}"><strong>Stage vacances</strong><span>3 matinées · {{ (t.stage.prix ?? 13500)|prix }}</span></a></li>
-                <li><a href="{{ path('app_offrir') }}"><strong>Carte cadeau</strong><span>À offrir dès 25 €</span></a></li>
+                <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><img src="{{ illustration('chocolat') }}" alt="" width="48" height="48" loading="lazy"><strong>Soirée avec un expert</strong><span>Coach, diététicienne · {{ (t.soiree_expert.prix ?? 5900)|prix }}</span></a></li>
+                <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><img src="{{ illustration('éclair') }}" alt="" width="48" height="48" loading="lazy"><strong>Atelier express du soir</strong><span>1 h · {{ (t.express.prix ?? 4900)|prix }}</span></a></li>
+                <li><a href="{{ path('app_creneaux', {public: 'enfant_6_11'}) }}"><img src="{{ illustration('tarte') }}" alt="" width="48" height="48" loading="lazy"><strong>Stage vacances</strong><span>3 matinées · {{ (t.stage.prix ?? 13500)|prix }}</span></a></li>
+                <li><a href="{{ path('app_offrir') }}"><img src="{{ illustration('gâteau') }}" alt="" width="48" height="48" loading="lazy"><strong>Carte cadeau</strong><span>À offrir dès 25 €</span></a></li>
             </ul>
         </div>
     </div>

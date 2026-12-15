@@ -28,7 +28,7 @@ final class AppExtension
      * Le premier mot de la liste trouvé dans le titre choisit la photo (l'ordre compte).
      */
     private const PHOTOS = [
-        'cookie' => 'ph-enfant-toque', 'muffin' => 'ph-enfant-fouet',
+        'cookie' => 'ph-enfant-toque', 'arc-en-ciel' => 'ph-muffins-arc-en-ciel', 'muffin' => 'ph-enfant-fouet',
         'chocolat' => 'ph-dome-chocolat', 'truffe' => 'ph-dome-chocolat', 'bûche' => 'ph-dome-chocolat',
         'fraise' => 'ph-verrines-fraise', 'verrine' => 'ph-verrines-fraise', 'framboise' => 'ph-fondant-framboise',
         'pomme' => 'ph-tarte-pommes', 'tarte' => 'ph-tarte-pommes', 'éclair' => 'ph-eclairs', 'pécan' => 'ph-entremets-pecan',
