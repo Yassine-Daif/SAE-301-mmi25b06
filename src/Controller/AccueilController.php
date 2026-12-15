@@ -70,16 +70,16 @@ final class AccueilController extends AbstractController
         return $reponse;
     }
 
-    /** Après connexion : le gérant va au back-office, une famille avec plusieurs profils choisit qui cuisine. */
+    /**
+     * Après connexion : une famille avec plusieurs profils choisit qui cuisine.
+     * Le gérant est traité comme une famille : le back-office ne s'ouvre qu'en tapant /admin.
+     */
     #[Route('/espace', name: 'app_espace')]
     #[IsGranted('ROLE_USER')]
     public function espace(ProfilRepository $profils): Response
     {
         /** @var Utilisateur $utilisateur */
         $utilisateur = $this->getUser();
-        if ($utilisateur->isAdmin()) {
-            return $this->redirectToRoute('admin');
-        }
 
         return $profils->count(['utilisateur' => $utilisateur]) > 1
             ? $this->redirectToRoute('app_profils')
