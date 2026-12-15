@@ -1,0 +1,343 @@
+/*
+ * Assistant Chou'zy (templates/partials/_assistant.html.twig), d'après la planche Figma « 09 · Assistant Chou'zy ».
+ * .assistant--enfants : citron, grosses bulles, Chou'zy qui se dandine. .assistant--grands : chocolat, sobre.
+ */
+.assistant {
+    --as-fond: var(--cz-blanc-creme);
+    --as-bulle: var(--cz-creme-claire);
+    --as-haut: var(--cz-chocolat-lait);
+    --as-haut-texte: var(--cz-blanc-creme);
+    --as-moi: var(--cz-chocolat-lait);
+    --as-moi-texte: var(--cz-blanc-creme);
+    --as-rayon: 20px;
+    --as-trait: 3px;
+    --as-texte: 0.95rem;
+    position: fixed;
+    right: clamp(12px, 2.5vw, 28px);
+    bottom: clamp(12px, 2.5vw, 28px);
+    z-index: var(--z-dialogue);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    font-family: var(--t-police-texte);
+    color: var(--cz-chocolat-noir);
+}
+.assistant--enfants {
+    --as-haut: var(--cz-citron);
+    --as-haut-texte: var(--cz-chocolat-noir);
+    --as-moi: var(--cz-pate-doree);
+    --as-moi-texte: var(--cz-chocolat-noir);
+    --as-rayon: 30px;
+    --as-trait: 4px;
+    --as-texte: 1.05rem;
+}
+
+/* ===== Fenêtre ===== */
+.assistant__fenetre {
+    display: flex;
+    flex-direction: column;
+    width: min(420px, calc(100vw - 24px));
+    max-height: min(680px, calc(100dvh - 150px));
+    overflow: hidden;
+    background: var(--as-fond);
+    border: var(--as-trait) solid var(--cz-chocolat-noir);
+    border-radius: var(--as-rayon);
+    box-shadow: 0 7px 0 var(--cz-chocolat-noir);
+    transform-origin: bottom right;
+    animation: assistant-ouvre var(--m-normal) var(--m-ressort, ease-out);
+}
+.assistant__fenetre[hidden] { display: none; }
+@keyframes assistant-ouvre { from { opacity: 0; transform: translateY(16px) scale(0.94); } }
+
+.assistant__haut {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--as-haut);
+    color: var(--as-haut-texte);
+    border-bottom: var(--as-trait) solid var(--cz-chocolat-noir);
+}
+.assistant__mascotte { width: 46px; height: auto; flex: none; }
+.assistant--enfants .assistant__mascotte { width: 76px; margin-block: -6px; }
+.assistant__titres { flex: 1; min-width: 0; }
+.assistant__titre { margin: 0; font-family: var(--t-police-titre); font-weight: 700; font-size: 1.3rem; line-height: 1.1; }
+.assistant--enfants .assistant__titre { font-weight: 800; font-size: 1.6rem; }
+.assistant__sous-titre { margin: 0; font-size: 0.85rem; opacity: 0.85; }
+.assistant--enfants .assistant__sous-titre { font-family: var(--t-police-badge); opacity: 1; }
+
+.assistant__rond {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    --b-icone-taille: 20px;
+}
+.assistant--enfants .assistant__haut .assistant__rond { background: var(--cz-blanc-creme); border: 3px solid var(--cz-chocolat-noir); }
+.assistant__rond:hover { transform: translateY(-1px); }
+.assistant__effacer { width: 34px; height: 34px; --b-icone-taille: 17px; }
+
+/* ===== Conversation ===== */
+.assistant__fil {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1;
+    min-height: 120px;
+}
+.assistant__message {
+    max-width: 86%;
+    padding: 10px 14px;
+    border: calc(var(--as-trait) - 1px) solid var(--cz-chocolat-noir);
+    border-radius: calc(var(--as-rayon) - 6px);
+    font-size: var(--as-texte);
+    line-height: 1.45;
+    animation: assistant-bulle var(--m-normal) ease-out;
+}
+@keyframes assistant-bulle { from { opacity: 0; transform: translateY(8px); } }
+.assistant__message--chouzy {
+    align-self: flex-start;
+    background: var(--as-bulle);
+    border-bottom-left-radius: 6px;
+}
+.assistant__message--visiteur {
+    align-self: flex-end;
+    background: var(--as-moi);
+    color: var(--as-moi-texte);
+    border-bottom-right-radius: 6px;
+}
+.assistant--enfants .assistant__message--chouzy { font-weight: 500; }
+.assistant--enfants .assistant__message--visiteur { font-family: var(--t-police-badge); }
+.assistant__texte { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+
+.assistant__lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 14px;
+    border: 2px solid var(--cz-chocolat-noir);
+    border-radius: 999px;
+    background: var(--cz-blanc-creme);
+    color: var(--cz-chocolat-noir);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: 0 3px 0 var(--cz-chocolat-noir);
+    --b-icone-taille: 16px;
+}
+.assistant--enfants .assistant__lien {
+    background: var(--cz-pate-doree);
+    border-width: 3px;
+    font-family: var(--t-police-titre);
+    font-size: 1rem;
+}
+.assistant__lien:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--cz-chocolat-noir); }
+
+.assistant__ecouter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--cz-chocolat-lait);
+    font-family: var(--t-police-badge);
+    font-size: 0.9rem;
+    cursor: pointer;
+    --b-icone-taille: 18px;
+}
+.assistant__ecouter[hidden] { display: none; }
+.assistant__ecouter:hover { text-decoration: underline; }
+
+.assistant__message--attente .assistant__texte { display: flex; gap: 5px; padding-block: 6px; }
+.assistant__message--attente span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cz-chocolat-lait);
+    animation: assistant-points 1s infinite ease-in-out;
+}
+.assistant__message--attente span:nth-child(2) { animation-delay: 0.15s; }
+.assistant__message--attente span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes assistant-points { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+
+/* ===== Questions toutes prêtes ===== */
+.assistant__suggestions {
+    display: flex;
+    gap: 8px;
+    padding: 4px 16px 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.assistant__suggestion {
+    flex: none;
+    padding: 6px 13px;
+    border: 2px solid var(--cz-chocolat-noir);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--cz-chocolat-noir);
+    font: 500 0.85rem/1.2 var(--t-police-texte);
+    cursor: pointer;
+}
+.assistant--enfants .assistant__suggestions { padding-bottom: 14px; }
+.assistant--enfants .assistant__suggestion {
+    border-width: 3px;
+    font-family: var(--t-police-badge);
+    font-size: 0.95rem;
+    box-shadow: 0 3px 0 var(--cz-chocolat-noir);
+}
+.assistant--enfants .assistant__suggestion:nth-child(3n + 1) { background: var(--cz-citron); }
+.assistant--enfants .assistant__suggestion:nth-child(3n + 2) { background: var(--cz-pate); }
+.assistant--enfants .assistant__suggestion:nth-child(3n) { background: var(--cz-creme-claire); }
+.assistant__suggestion:hover { transform: translateY(-1px); }
+
+/* ===== Saisie ===== */
+.assistant__saisie {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px 8px;
+    background: var(--cz-creme-claire);
+    border-top: 2px solid color-mix(in srgb, var(--cz-chocolat-noir) 15%, transparent);
+}
+.assistant__champ {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 2px solid var(--cz-chocolat-noir);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--cz-chocolat-noir);
+    font: 400 1rem var(--t-police-texte);
+}
+.assistant--enfants .assistant__champ { border-width: 3px; border-radius: 999px; font-family: var(--t-police-badge); }
+.assistant__champ::placeholder { color: var(--cz-texte-doux); }
+.assistant__envoyer {
+    width: 46px;
+    height: 46px;
+    background: var(--cz-chocolat-lait);
+    color: var(--cz-blanc-creme);
+    border-color: var(--cz-chocolat-noir);
+}
+.assistant--enfants .assistant__envoyer { background: var(--cz-pate-doree); color: var(--cz-chocolat-noir); border-width: 3px; }
+.assistant__saisie[aria-busy="true"] .assistant__envoyer { opacity: 0.5; }
+.assistant__mention {
+    margin: 0;
+    padding: 0 16px 12px;
+    background: var(--cz-creme-claire);
+    color: var(--cz-texte-doux);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+.assistant--enfants .assistant__mention { font-family: var(--t-police-badge); }
+
+/* ===== Lanceur ===== */
+.assistant__lanceur { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.assistant__bouton {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 20px 6px 6px;
+    border: 3px solid var(--cz-chocolat-noir);
+    border-radius: 999px;
+    background: var(--cz-chocolat-lait);
+    color: var(--cz-blanc-creme);
+    font: 700 1.1rem var(--t-police-titre);
+    box-shadow: 0 5px 0 var(--cz-chocolat-noir);
+    cursor: pointer;
+    transition: transform var(--m-normal);
+}
+.assistant__bouton:hover { transform: translateY(-2px); }
+.assistant__bouton-mascotte {
+    width: 42px;
+    height: 42px;
+    padding: 3px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: var(--cz-blanc-creme);
+}
+.assistant--enfants .assistant__bouton {
+    width: 96px;
+    height: 96px;
+    padding: 0;
+    justify-content: center;
+    border-width: 4px;
+    background: var(--cz-citron);
+    box-shadow: 0 6px 0 var(--cz-chocolat-noir);
+    overflow: visible;
+}
+.assistant--enfants .assistant__bouton-mascotte {
+    width: 92px;
+    height: auto;
+    padding: 0;
+    margin-top: 14px;
+    background: none;
+    border-radius: 0;
+    clip-path: circle(46px at 50% 40%);
+    animation: assistant-dandine 2.6s ease-in-out infinite;
+    transform-origin: 50% 90%;
+}
+@keyframes assistant-dandine { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.assistant--ouvert .assistant__bouton-mascotte { animation: none; }
+.assistant__pastille {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--cz-chocolat-noir);
+    border-radius: 50%;
+    background: #ed6ca6;
+    color: #fff;
+    font: 800 0.95rem var(--t-police-badge);
+}
+.assistant--ouvert .assistant__pastille,
+.assistant--ouvert .assistant__info { display: none; }
+.assistant__info {
+    margin: 0;
+    padding: 10px 16px;
+    border: 3px solid var(--cz-chocolat-noir);
+    border-radius: 22px 22px 6px 22px;
+    background: var(--cz-blanc-creme);
+    font: 800 1rem/1.2 var(--t-police-badge);
+    box-shadow: 0 4px 0 var(--cz-chocolat-noir);
+    animation: assistant-bulle 400ms ease-out 600ms backwards;
+}
+.assistant__info[hidden] { display: none; }
+
+.assistant button:focus-visible,
+.assistant a:focus-visible,
+.assistant__champ:focus-visible { outline: 3px solid var(--r-focus, #1f6feb); outline-offset: 2px; }
+
+/* Petits écrans : la fenêtre prend la largeur, le bouton reste dans le coin. */
+@media (max-width: 560px) {
+    .assistant { right: 10px; bottom: 10px; left: 10px; }
+    .assistant__fenetre { width: 100%; max-height: calc(100dvh - 130px); }
+    .assistant--enfants .assistant__bouton { width: 80px; height: 80px; }
+    .assistant--enfants .assistant__bouton-mascotte { width: 76px; clip-path: circle(38px at 50% 40%); }
+}
+
+/* Sans animation : réglage du système ou mode confort du site. */
+@media (prefers-reduced-motion: reduce) {
+    .assistant *, .assistant *::before { animation: none !important; transition: none !important; }
+}
+.confort .assistant * { animation: none !important; transition: none !important; }
+.confort .assistant { --as-texte: 1.15rem; }
+
+@media print { .assistant { display: none; } }

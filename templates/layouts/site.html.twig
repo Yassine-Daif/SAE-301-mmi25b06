@@ -36,4 +36,7 @@
     {% else %}
         <twig:Adulte:Pied />
     {% endif %}
+    {# Un enfant qui revient sur l'accueil après la zone enfants retrouve Chou'zy, qui lui propose d'y retourner. #}
+    {% set retour_cuisine = block('univers') != 'enfants' and app.request.attributes.get('_route') == 'app_accueil' and (porte ?? null) == 'enfants' %}
+    {{ include('partials/_assistant.html.twig', {univers: block('univers') == 'enfants' or retour_cuisine ? 'enfants' : 'grands', retour: retour_cuisine}) }}
 {% endblock %}

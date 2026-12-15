@@ -1,0 +1,75 @@
+{#
+    Assistant Chou'zy (maquette Figma « 09 · Assistant Chou'zy ») : un bouton en bas à droite ouvre une fenêtre de discussion.
+    Côté enfants il joue et lit ses réponses à voix haute, côté grands il reste sobre.
+    Les questions partent vers AssistantController, qui ne connaît que les informations publiques du site.
+    retour : l'enfant revient sur l'accueil après la zone enfants, Chou'zy lui propose d'y retourner.
+#}
+{% set enfant = univers == 'enfants' %}
+{% set suggestions = enfant
+    ? ["C'est quoi un chou ?", 'Je peux venir avec papa ou maman ?', 'Quel dessert je peux faire ?', 'Comment je gagne des étoiles ?']
+    : ['Quels sont vos horaires ?', 'Quel atelier pour un enfant de 5 ans ?', 'Combien coûte un atelier ?', 'Comment offrir un atelier ?', 'Et pour les allergies ?'] %}
+{% set accueil = retour
+    ? "Coucou petit chef ! Ta cuisine t'attend. On reprend ta recette ?"
+    : (enfant ? "Coucou petit chef ! Je suis Chou'zy. Pose-moi une question sur la cuisine ou sur l'atelier !" : "Bonjour ! Je réponds aux questions sur l'atelier Chou'zy : ateliers, dates, tarifs, accès. Que voulez-vous savoir ?") %}
+<aside class="assistant assistant--{{ enfant ? 'enfants' : 'grands' }}" aria-label="Assistant Chou'zy"
+    data-controller="assistant" data-assistant-url-value="{{ path('app_assistant') }}" data-assistant-univers-value="{{ univers }}">
+    <section class="assistant__fenetre" id="assistant-fenetre" aria-labelledby="assistant-titre" data-assistant-target="fenetre" hidden>
+        <header class="assistant__haut">
+            <img class="assistant__mascotte" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+            <div class="assistant__titres">
+                <h2 class="assistant__titre" id="assistant-titre">{{ enfant ? "Chou'zy t'aide !" : 'Une question ?' }}</h2>
+                <p class="assistant__sous-titre">{{ enfant ? 'Ton copain de cuisine' : 'Ateliers, tarifs, horaires, accès' }}</p>
+            </div>
+            <button type="button" class="assistant__rond assistant__effacer" data-action="assistant#effacer" title="{{ enfant ? 'Recommencer' : 'Effacer la conversation' }}">
+                <twig:Base:Icone nom="recommencer" /><span class="b-cache">{{ enfant ? 'Recommencer' : 'Effacer la conversation' }}</span>
+            </button>
+            <button type="button" class="assistant__rond" data-action="assistant#fermer">
+                <twig:Base:Icone nom="fermer" /><span class="b-cache">Fermer l'assistant</span>
+            </button>
+        </header>
+
+        <div class="assistant__fil" role="log" aria-label="Conversation" data-assistant-target="fil">
+            <div class="assistant__message assistant__message--chouzy" data-accueil>
+                <p class="assistant__texte">{{ accueil }}</p>
+                {% if retour %}<a class="assistant__lien" href="{{ path('app_enfants') }}">Retourner en cuisine <twig:Base:Icone nom="fleche-droite" /></a>{% endif %}
+                {% if enfant %}<button type="button" class="assistant__ecouter" data-action="assistant#ecouter" hidden><twig:Base:Icone nom="ecouter" /> Écouter</button>{% endif %}
+            </div>
+        </div>
+
+        <div class="assistant__suggestions" role="group" aria-label="Questions toutes prêtes">
+            {% for s in suggestions %}
+                <button type="button" class="assistant__suggestion" data-action="assistant#suggerer" data-question="{{ s }}">{{ s }}</button>
+            {% endfor %}
+        </div>
+
+        <form class="assistant__saisie" data-action="assistant#envoyer" data-assistant-target="saisie">
+            <label class="b-cache" for="assistant-champ">{{ enfant ? 'Ta question' : 'Votre question' }}</label>
+            <input class="assistant__champ" id="assistant-champ" type="text" maxlength="300" autocomplete="off" required
+                placeholder="{{ enfant ? 'Pose ta question…' : 'Écrivez votre question…' }}" data-assistant-target="champ">
+            <button type="submit" class="assistant__rond assistant__envoyer"><twig:Base:Icone nom="envoyer" /><span class="b-cache">Envoyer</span></button>
+        </form>
+        <p class="assistant__mention">{{ enfant
+            ? "Je suis un robot gourmand : je ne parle que de Chou'zy. Ne me donne jamais ton nom ni ton adresse."
+            : "Assistant automatique : il ne connaît que Chou'zy et peut se tromper. Pour une allergie, appelez l'atelier au 03 25 00 00 00." }}</p>
+    </section>
+
+    <div class="assistant__lanceur">
+        {% if retour %}<p class="assistant__info" data-assistant-target="info" aria-hidden="true">Ta cuisine t'attend !</p>{% endif %}
+        <button type="button" class="assistant__bouton" aria-expanded="false" aria-controls="assistant-fenetre"
+            data-assistant-target="bouton" data-action="assistant#basculer">
+            <img class="assistant__bouton-mascotte" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+            <span class="{{ enfant ? 'b-cache' : 'assistant__bouton-texte' }}">{{ enfant ? (retour ? "Chou'zy : ta cuisine t'attend" : "Poser une question à Chou'zy") : 'Une question ?' }}</span>
+            {% if retour %}<span class="assistant__pastille" aria-hidden="true">1</span>{% endif %}
+        </button>
+    </div>
+
+    <template data-assistant-target="modeleChouzy">
+        <div class="assistant__message assistant__message--chouzy">
+            <p class="assistant__texte"></p>
+            {% if enfant %}<button type="button" class="assistant__ecouter" data-action="assistant#ecouter" hidden><twig:Base:Icone nom="ecouter" /> Écouter</button>{% endif %}
+        </div>
+    </template>
+    <template data-assistant-target="modeleVisiteur">
+        <div class="assistant__message assistant__message--visiteur"><p class="assistant__texte"></p></div>
+    </template>
+</aside>

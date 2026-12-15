@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.json
+# Assistant Chou'zy (src/Assistant) : client de l'API Gemini et limites par visiteur.
+http_client:
+    scoped_clients:
+        gemini.client:
+            base_uri: 'https://generativelanguage.googleapis.com'
+            headers:
+                x-goog-api-key: '%env(GEMINI_API_KEY)%'
+            timeout: 20
+
+# L'offre gratuite de Gemini a un quota par jour : la limite du site reste en dessous.
+rate_limiter:
+    limiters:
+        assistant:
+            policy: sliding_window
+            limit: 20
+            interval: '1 hour'
+        assistant_jour:
+            policy: fixed_window
+            limit: 300
+            interval: '1 day'
+
+when@test:
+    http_client:
+        scoped_clients:
+            gemini.client:
+                base_uri: 'https://generativelanguage.googleapis.com'
+                mock_response_factory: App\Tests\Assistant\GeminiFactice
+
+    services:
+        App\Tests\Assistant\GeminiFactice:
+            public: true
