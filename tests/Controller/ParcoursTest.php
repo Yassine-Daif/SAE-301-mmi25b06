@@ -189,6 +189,16 @@ final class ParcoursTest extends WebTestCase
         self::assertSelectorNotExists('.retour-porte');
     }
 
+    public function testLAccueilNommeLesDeuxEspacesDesLArrivee(): void
+    {
+        $this->client->request('GET', '/');
+
+        self::assertSelectorCount(2, '.a-duo__choix-bouton');
+        self::assertSelectorTextContains('.a-duo__choix-bouton[data-index="0"]', 'Les enfants');
+        self::assertSelectorTextContains('.a-duo__choix-bouton[data-index="1"]', 'Les grands');
+        self::assertSelectorExists('.a-duo__choix-bouton[aria-pressed="true"][data-index="0"]');
+    }
+
     public function testPageIntrouvableALaDa(): void
     {
         $this->client->request('GET', '/cette-page-n-existe-pas');

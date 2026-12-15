@@ -14,7 +14,7 @@ const DECALAGE = -.45; // place du poulpe du fond, en part du rayon (vers la gau
 const LEVE = 70; // le poulpe du fond est plus haut sur le plateau, en px
 
 export default class extends Controller {
-    static targets = ['poulpe', 'carte'];
+    static targets = ['poulpe', 'carte', 'choix'];
     static values = { actif: Number };
 
     connect() {
@@ -37,6 +37,11 @@ export default class extends Controller {
     }
 
     precedent() { this.tourner(-1); }
+
+    // Bouton « Les enfants » ou « Les grands » : un demi-tour si ce n'est pas déjà l'espace de devant.
+    aller(e) {
+        if (Number(e.currentTarget.dataset.index) !== this.actif) this.suivant();
+    }
 
     suivant() { this.tourner(1); }
 
@@ -93,6 +98,7 @@ export default class extends Controller {
         this.actif = i;
         this.element.dataset.espace = i === 0 ? 'enfants' : 'grands';
         this.carteTargets.forEach((carte, j) => carte.classList.toggle('est-active', j === i));
+        this.choixTargets.forEach((b, j) => { b.classList.toggle('est-actif', j === i); b.setAttribute('aria-pressed', String(j === i)); });
         this.sauter(i);
     }
 

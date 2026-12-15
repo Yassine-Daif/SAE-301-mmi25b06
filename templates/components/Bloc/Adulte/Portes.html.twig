@@ -17,6 +17,15 @@
         </div>
         <div class="a-duo" data-controller="duo-poulpes" data-duo-poulpes-actif-value="0" data-espace="enfants"
             role="group" aria-roledescription="carrousel" aria-label="Choisir son espace">
+            {# Les deux choix restent visibles ici : le plateau montre l'un des poulpes, ces boutons nomment les deux. #}
+            <div class="a-duo__choix" role="group" aria-label="Espaces">
+                <button type="button" class="a-duo__choix-bouton est-actif" aria-pressed="true" data-duo-poulpes-target="choix" data-action="duo-poulpes#aller" data-index="0">
+                    <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310"><span><strong>Les enfants</strong> de 4 à 11 ans</span>
+                </button>
+                <button type="button" class="a-duo__choix-bouton" aria-pressed="false" data-duo-poulpes-target="choix" data-action="duo-poulpes#aller" data-index="1">
+                    <img src="{{ asset('images/cz/poulpe-parent.svg') }}" alt="" width="377" height="310"><span><strong>Les grands</strong> dès 12 ans</span>
+                </button>
+            </div>
             {# Positions de départ écrites ici (Chou'zy devant, le parent au fond du plateau) : rien ne saute quand le script démarre. #}
             <div class="a-duo__scene" tabindex="0" aria-label="Présentoir des deux espaces : flèches gauche et droite pour tourner"
                 data-action="keydown->duo-poulpes#clavier pointerdown->duo-poulpes#saisir pointermove->duo-poulpes#glisser pointerup->duo-poulpes#lacher pointercancel->duo-poulpes#lacher">
