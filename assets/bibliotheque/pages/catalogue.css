@@ -75,13 +75,22 @@
 .creneau strong { font-size: 14px; line-height: 1.15; }
 .creneau__public { color: var(--r-texte-doux); font-size: 12px; line-height: 1.2; }
 .creneau__places { margin-top: 2px; font-size: 12px; font-weight: 700; }
-.creneau--complet { border-style: dashed; background: transparent; }
-.creneau--complet .creneau__places { color: #b0124e; }
+/* Complet : gris hachuré et badge foncé, pour le voir d'un coup d'œil sans lire le texte. */
+.creneau--complet { border: 2px dashed #8a7f73; background: repeating-linear-gradient(135deg, #ebe5db 0 7px, #e0d9cd 7px 14px); color: #4f453c; box-shadow: none; }
+.creneau--complet::before { background: #b5aca1; }
+.creneau--complet .creneau__public { color: #5f554b; }
+.creneau--complet .creneau__places { justify-self: start; margin-top: 4px; padding: 2px 8px; border-radius: 10px; background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); letter-spacing: .03em; text-transform: uppercase; }
+.semaine__grille.est-chargement { opacity: .45; transition: opacity .2s; pointer-events: none; }
 .creneau.est-pale { opacity: .22; filter: grayscale(1); scale: .97; pointer-events: none; }
 .creneau__etoile { position: absolute; top: 6px; right: 6px; width: 15px; height: 15px; fill: var(--cz-citron); stroke: var(--cz-chocolat-noir); stroke-width: 2; stroke-linejoin: round; opacity: 0; scale: 0; transition: scale .45s var(--m-ressort), opacity .2s; }
 .creneau.est-prefere .creneau__etoile { opacity: 1; scale: 1; }
 .semaine__legende { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; color: var(--r-texte-doux); font-size: var(--t-s); }
 .semaine__legende > span { display: inline-flex; align-items: center; gap: var(--e-2); }
+.semaine__complet { flex: none; width: 22px; height: 14px; border: 2px dashed #8a7f73; border-radius: 4px; background: repeating-linear-gradient(135deg, #ebe5db 0 4px, #e0d9cd 4px 8px); }
+.semaine__preparation { display: grid; justify-items: center; gap: 6px; margin-top: 4px; padding: 14px 10px; border: 2px solid var(--cz-chocolat-noir); border-radius: 14px; background: var(--cz-blanc-creme); text-align: center; }
+.semaine__preparation img { width: 56px; height: 56px; }
+.semaine__preparation strong { font: var(--t-graisse-titre) 15px / 1.15 var(--t-police-titre); }
+.semaine__preparation p { margin: 0; color: var(--r-texte-doux); font-size: 13px; line-height: 1.35; }
 .semaine__legende [hidden] { display: none; }
 
 /* ---------- Habillage des créneaux : puce à la couleur du public, jour courant, créneaux qui arrivent, « Réserver » au survol ---------- */
