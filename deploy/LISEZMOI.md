@@ -21,6 +21,8 @@ Les données de démo ne sont jamais rechargées : les réservations, les compte
 ## Sur le VPS
 
 - Code : `/var/www/sae301`. Réglages de production : `/var/www/sae301/.env.local` (jamais dans git).
+  La mise à jour compile ces réglages dans `.env.local.php` : après une modification de `.env.local`, relancez `~/bin/deploy-sae301.sh`.
+- Cache des navigateurs : le vhost sert `public/assets/` avec `Cache-Control: max-age=31536000, immutable` (les noms de fichiers changent à chaque version) et `public/uploads/` avec un cache d'une semaine.
 - Base MariaDB `sae301`, compte `sae301`.
 - Vhost Apache : `sae301.mmi25b06.mmi-troyes.fr`, HTTPS par certbot.
 - La clé SSH de la GitHub Action (secret `VPS_SSH_KEY`) ne peut lancer que `~/bin/deploy-sae301.sh`.

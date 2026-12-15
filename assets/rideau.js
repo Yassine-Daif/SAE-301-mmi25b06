@@ -16,11 +16,14 @@ import { RemplissageToque } from './bibliotheque/outils/remplissage-toque.js';
  * Si l'on réduit les animations, les liens partent tout de suite et le rideau ne s'affiche jamais.
  */
 const CLE = 'cz-rideau';
-const ATTENTE_ECLABOUSSURE = 250; // laisse voir l'éclaboussure du bouton nappage avant de fermer
-const FERMETURE = 1000;
-const OUVERTURE = 1300;
-const ATTENTE_MAX = 3500;
-const SECOURS_CSS = 6000; // blocs/rideau.css efface le rideau 6 s après son premier affichage si ce script ne tourne pas
+// Durées réglées sur le site en ligne (mesure du 15/12) : une page complète charge en 0,1 à 0,4 s.
+// La fermeture (450 ms) couvre ce chargement grâce au préchargement ; tout le rideau dure environ 1,3 s.
+const ATTENTE_ECLABOUSSURE = 120; // laisse voir l'éclaboussure du bouton nappage avant de fermer
+const FERMETURE = 450;
+const PLEIN = 180; // la toque reste pleine un instant avant l'ouverture
+const OUVERTURE = 650;
+const ATTENTE_MAX = 2500;
+const SECOURS_CSS = 4000; // blocs/rideau.css efface le rideau 4 s après son premier affichage si ce script ne tourne pas
 const FICHIER = /\.(pdf|zip|jpe?g|png|webp|gif|svg|ics|csv|txt|mp4)$/i;
 
 // L'adresse vers laquelle le lien part avec le rideau, ou null s'il part sans.
@@ -38,6 +41,7 @@ class Rideau {
     constructor(element) {
         this.element = element;
         this.toque = new RemplissageToque(element.querySelector('.rideau__toque'), element.querySelector('.rideau__pourcent-valeur'));
+        this.toque.vitesse = 10; // le rideau est court : la toque doit suivre vite
         this.pret = this.toque.charger(element.dataset.svg).catch(() => null);
 
         document.addEventListener('click', (e) => this.partir(e));
@@ -96,7 +100,7 @@ class Rideau {
         }
         this.toque.but = 100;
         // Le temps de voir la toque se remplir jusqu'au bout.
-        await new Promise((r) => { this.minuterie = setTimeout(r, 650); });
+        await new Promise((r) => { this.minuterie = setTimeout(r, PLEIN); });
         // Le secours CSS a déjà effacé le rideau : ne pas le rouvrir une seconde fois.
         if (performance.now() - (window.czRideauDebut ?? 0) > SECOURS_CSS - 300) return this.reinitialiser();
         this.element.classList.add('est-ouvert');
