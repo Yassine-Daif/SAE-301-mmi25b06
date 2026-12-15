@@ -4,7 +4,7 @@
  * Reprend la rivière du labo vol. 2 de Lilian (h8-fluides.js) : une surface en ressorts couplés, une houle,
  * des reflets qui glissent, et le pointeur qui remue le chocolat. Elle pend du haut de la page.
  * Les coulures suivent un chocolat épais : chacune garde à peu près sa largeur, se raccorde à la nappe par un
- * congé arrondi et finit par une tête ronde plus large que le corps. Elle ralentit en s'allongeant et la plupart
+ * conge arrondi et finit par une tête ronde plus large que le corps. Elle ralentit en s'allongeant et la plupart
  * s'arrêtent. De temps en temps, une vague de chocolat descend le long d'une coulure et la relance. Une coulure
  * assez longue alourdit sa tête, son cou se pince, puis la goutte se détache (un fil qui casse, une gouttelette)
  * et oscille en tombant ; la coulure remonte d'un coup.
@@ -65,7 +65,8 @@ function riviere(el, courtes = false) {
     }
 
     function physique() {
-        for (let i = 0; i < N; i++) { v[i] += -.028 * h[i] - .04 * v[i]; h[i] += v[i]; }
+        // Le creux reste borné : un pointeur très rapide ne creuse plus la nappe en pointe.
+        for (let i = 0; i < N; i++) { v[i] += -.028 * h[i] - .04 * v[i]; h[i] = borne(h[i] + v[i], -22, 22); }
         const G = new Array(N).fill(0), D = new Array(N).fill(0);
         for (let p = 0; p < 4; p++) {
             for (let i = 0; i < N; i++) {
@@ -133,7 +134,7 @@ function riviere(el, courtes = false) {
 
     const smax = (a, b) => (a + b + Math.sqrt((a - b) ** 2 + 2.2)) / 2;
 
-    // Demi-largeur de la coulure à la distance y sous la nappe : congé, corps à peine effilé, vagues, cou, tête ronde.
+    // Demi-largeur de la coulure à la distance y sous la nappe : conge, corps à peine effilé, vagues, cou, tête ronde.
     function demiLargeur(c, y) {
         const r = R(c), yc = c.L;
         let corps = c.w / 2 * (1 - .14 * borne(y / Math.max(c.L, 1), 0, 1)) + c.w * .8 * Math.exp(-Math.max(0, y) / (c.w * .55));
@@ -146,10 +147,13 @@ function riviere(el, courtes = false) {
 
     function dessinerCoulure(c) {
         const s = surface(c.x) - 2, fin = c.L + R(c);
-        const gauche = [], droite = [];
+        const gauche = [], droite = [], conge = c.w * 1.5;
+        // Le haut de la coulure (le conge) suit la surface sur ses bords : quand le pointeur creuse la nappe,
+        // un haut plat dépassait sous la surface et dessinait une lame horizontale.
+        const bord = (xb, yy) => { const m = borne(yy / conge, 0, 1); return (surface(xb) - 2) * (1 - m) + s * m + yy; };
         for (let y = -6; ; y += y > c.L ? .8 : 2) {
             const yy = Math.min(y, fin), d = demiLargeur(c, yy), x = c.x + c.penche * Math.max(0, yy);
-            gauche.push(x - d, s + yy); droite.push(x + d, s + yy);
+            gauche.push(x - d, bord(x - d, yy)); droite.push(x + d, bord(x + d, yy));
             if (yy >= fin) break;
         }
         ctx.moveTo(gauche[0], gauche[1]);
@@ -159,9 +163,12 @@ function riviere(el, courtes = false) {
     }
 
     function dessinerCreux(k) {
-        const s = surface(k.x) - 3, p = k.p * (.75 + .25 * Math.sin(t * .7 + k.ph)) * (1 + elan * .3), d = k.w / 2;
-        ctx.moveTo(k.x - d, s);
-        ctx.bezierCurveTo(k.x - d * .45, s + p * 1.25, k.x + d * .45, s + p * 1.25, k.x + d, s);
+        const p = k.p * (.75 + .25 * Math.sin(t * .7 + k.ph)) * (1 + elan * .3), d = k.w / 2;
+        // Les deux bords du creux partent de la surface là où ils sont, pas à la hauteur du milieu.
+        const sg = surface(k.x - d) - 3, sd = surface(k.x + d) - 3, s = surface(k.x) - 3;
+        ctx.moveTo(k.x - d, sg);
+        ctx.bezierCurveTo(k.x - d * .45, s + p * 1.25, k.x + d * .45, s + p * 1.25, k.x + d, sd);
+        ctx.lineTo(k.x + d, -2); ctx.lineTo(k.x - d, -2);
         ctx.closePath();
     }
 
@@ -235,7 +242,7 @@ function riviere(el, courtes = false) {
         const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, maintenant = performance.now();
         if (avant && x >= 0 && x <= W) {
             const dt = Math.max(8, maintenant - avant.t) / 1000, vy = (y - avant.y) / dt, vx = (x - avant.x) / dt, s = surface(x);
-            if (y > s - 40 && y < s + 50) pousser(x, borne(vy * .016, -6, 6) + Math.min(3, Math.abs(vx) * .002), 2);
+            if (y > s - 40 && y < s + 50) pousser(x, borne(vy * .012, -4, 4) + Math.min(2, Math.abs(vx) * .0015), 2);
         }
         avant = { x, y, t: maintenant };
     });
