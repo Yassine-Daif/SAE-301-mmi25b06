@@ -13,13 +13,13 @@
     transform-origin: 0 100%;
     animation: e-bulle-apparait var(--m-lent) var(--m-ressort) both;
 }
-.e-bulle__texte::before {
-    content: ""; position: absolute; left: -14px; bottom: 18px;
-    width: 22px; height: 22px;
-    border-left: var(--f-contour); border-bottom: var(--f-contour);
-    background: inherit; transform: skewY(-30deg) rotate(10deg);
-}
+/* Queue : un triangle chocolat (le contour), puis un triangle crème plus petit qui recouvre le bord de la bulle. */
+.e-bulle__texte::before, .e-bulle__texte::after { content: ""; position: absolute; clip-path: polygon(100% 0, 0 72%, 100% 100%); }
+.e-bulle__texte::before { left: -23px; bottom: 12px; width: 26px; height: 28px; background: var(--cz-chocolat-noir); }
+.e-bulle__texte::after { left: -15px; bottom: 17px; width: 19px; height: 18px; background: var(--cz-blanc-creme); }
 .e-bulle--droite .e-bulle__texte { transform-origin: 100% 100%; }
-.e-bulle--droite .e-bulle__texte::before { left: auto; right: -14px; border-left: 0; border-right: var(--f-contour); transform: skewY(30deg) rotate(-10deg); }
+.e-bulle--droite .e-bulle__texte::before, .e-bulle--droite .e-bulle__texte::after { clip-path: polygon(0 0, 100% 72%, 0 100%); }
+.e-bulle--droite .e-bulle__texte::before { left: auto; right: -23px; }
+.e-bulle--droite .e-bulle__texte::after { left: auto; right: -15px; }
 @keyframes e-bulle-apparait { from { opacity: 0; transform: scale(.6) rotate(-4deg); } }
 @keyframes e-bulle-flotte { 50% { transform: translateY(calc(-6px * var(--m-amplitude))) rotate(-2deg); } }
