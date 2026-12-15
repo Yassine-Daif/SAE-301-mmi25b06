@@ -9,7 +9,7 @@
 {% set boutons = bouton ? [bouton]|merge(boutons) : boutons %}
 <div class="lz">
 <section class="hero" id="haut"{% if phrases %} data-phrases="{{ phrases|json_encode }}"{% endif %}>
-  <div class="nappe crown" data-a="#432617" data-b="#F1DDBA" data-drips="1" aria-hidden="true"></div>
+  <div class="nappe crown" aria-hidden="true"></div>{# rivière de chocolat : assets/riviere.js #}
   <img class="tcoin hero-t" src="{{ asset('images/cz/t-enroulee.svg') }}" alt="" aria-hidden="true">
   <div class="wrap herogrid">
     <div class="herotxt">
@@ -32,3 +32,4 @@
   <div class="orbit" id="orbit" aria-hidden="true"></div>
 </section>
 </div>
+<script type="module" src="{{ asset('riviere.js') }}" async></script>

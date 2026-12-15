@@ -1,5 +1,6 @@
 /* Copie du labo vol. 3 de Lilian (public/labo-fichiers/lilian/js/cz-base.js). Seules retouches : adresses des images
-   (window.CZ_IMAGES), titre et phrases lus dans la page, et arrêt propre quand le héros ou la mer est absent. */
+   (window.CZ_IMAGES), titre et phrases lus dans la page, arrêt propre quand le héros ou la mer est absent, et la couronne du héros
+   confiée à assets/riviere.js (rivière de chocolat du vol. 2). */
 /* Labo Huit mains · vol. 3 Chou'zy — socle : logo vivant (calques animables), humeurs,
    nappages qui ondulent entre les sections, héros (01) et mer de chocolat (20). */
 window.CZ = (() => {
@@ -53,7 +54,7 @@ function blinker(el, getMood) {
 let boost = 0, lastY = scrollY;
 addEventListener('scroll', () => { boost = Math.min(2.2, boost + Math.abs(scrollY - lastY) * .006); lastY = scrollY; }, { passive: true });
 loop(document.body, dt => { boost *= Math.pow(.25, dt); });
-$$('.nappe').forEach(el => {
+$$('.nappe:not(.crown)').forEach(el => { // la couronne du héros est la rivière de assets/riviere.js
   const a = el.dataset.a, b = el.dataset.b, drips = !!el.dataset.drips, ph = rnd(0, 6);
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('preserveAspectRatio', 'none'); el.appendChild(svg);
   if (!el.classList.contains('crown')) el.style.background = b;

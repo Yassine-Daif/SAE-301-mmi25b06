@@ -37,6 +37,7 @@
   .nappe{position:relative;height:96px;margin:-1px 0;z-index:3;pointer-events:none}
   .nappe svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .nappe.crown{position:absolute;top:0;left:0;right:0;height:120px;margin:0}
+  .nappe.crown canvas{position:absolute;top:0;left:0;width:100%;height:calc(100% + 170px);display:block}
   .hero{position:relative;background:var(--fond);padding:150px 0 70px;overflow:hidden}
   .herogrid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;position:relative;z-index:2}
   .herotxt .badge{margin-bottom:18px}
