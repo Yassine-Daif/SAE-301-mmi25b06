@@ -91,7 +91,7 @@ final class AdminTest extends WebTestCase
         $crawler = $this->client->request('GET', '/admin/creneau/serie');
         $form = $crawler->selectButton('Créer les créneaux')->form();
         $lundi = new \DateTimeImmutable('monday next week');
-        $form['serie_creneaux[jours]'][4]->tick(); // samedi (la liste commence au mardi), soir libre
+        $form['serie_creneaux[jours]'][3]->tick(); // samedi (la liste commence au mardi), soir libre
         $this->client->submit($form, [
             'serie_creneaux[heure]' => '18:00',
             'serie_creneaux[du]' => $lundi->format('Y-m-d'),

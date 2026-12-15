@@ -25,12 +25,12 @@
                 </div>
                 <nav class="semaine__nav" aria-label="Changer de semaine">
                     {% if semaine_precedente %}
-                        <a class="rond" href="{{ path('app_creneaux', {semaine: semaine_precedente|date('Y-m-d'), public: public}|filter(v => v)) }}"><twig:Base:Icone nom="fleche-gauche" /><span class="b-cache">Semaine précédente</span></a>
+                        <a class="rond" href="{{ path('app_creneaux', {semaine: semaine_precedente|date('Y-m-d'), public: public}|filter(v => v)) }}" data-action="semaine#changerSemaine" data-sens="precedente"><twig:Base:Icone nom="fleche-gauche" /><span class="b-cache">Semaine précédente</span></a>
                     {% else %}
                         <span class="rond rond--inactif" aria-hidden="true"><twig:Base:Icone nom="fleche-gauche" /></span>
                     {% endif %}
                     <strong aria-live="polite">Du {{ mardi|format_datetime(pattern: 'd', locale: 'fr') }}{{ mardi|date('m') != samedi|date('m') ? ' ' ~ mardi|format_datetime(pattern: 'MMMM', locale: 'fr') }} au {{ samedi|format_datetime(pattern: 'd MMMM', locale: 'fr') }}</strong>
-                    <a class="rond" href="{{ path('app_creneaux', {semaine: lundi|date_modify('+7 days')|date('Y-m-d'), public: public}|filter(v => v)) }}"><twig:Base:Icone nom="fleche-droite" /><span class="b-cache">Semaine suivante</span></a>
+                    <a class="rond" href="{{ path('app_creneaux', {semaine: lundi|date_modify('+7 days')|date('Y-m-d'), public: public}|filter(v => v)) }}" data-action="semaine#changerSemaine" data-sens="suivante"><twig:Base:Icone nom="fleche-droite" /><span class="b-cache">Semaine suivante</span></a>
                 </nav>
             </div>
 
@@ -65,7 +65,17 @@
                                 {% if lien %}<span class="creneau__aller" aria-hidden="true">{{ c.complet ? 'Liste d\'attente' : 'Réserver' }} <twig:Base:Icone nom="fleche-droite" /></span>{% endif %}
                             </a>
                         {% else %}
-                            <p class="semaine__rien">{{ date in feries ? 'Fermé, jour férié' : 'Pas d\'atelier' }}</p>
+                            {% if date in feries %}
+                                <p class="semaine__rien">Fermé, jour férié</p>
+                            {% elseif n == 5 %}
+                                <div class="semaine__preparation">
+                                    <img src="{{ illustration('fouet') }}" alt="" width="56" height="56" loading="lazy">
+                                    <strong>Jour de préparation</strong>
+                                    <p>Pas d'atelier le vendredi : on va chez nos producteurs, on cueille au potager, on prépare les pâtes et on teste les recettes de la semaine.</p>
+                                </div>
+                            {% else %}
+                                <p class="semaine__rien">Pas d'atelier</p>
+                            {% endif %}
                         {% endfor %}
                     </section>
                 {% endfor %}
@@ -73,6 +83,7 @@
 
             <p class="semaine__legende">
                 {% for valeur, nom in puces|filter((n, v) => v != 'confort') %}<span><span class="semaine__point semaine__point--{{ couleurs[valeur] }}" aria-hidden="true"></span>{{ valeur == 'duo_4_5' ? 'Enfants 4 et 5 ans en duo' : nom }}</span>{% endfor %}
+                <span><span class="semaine__complet" aria-hidden="true"></span>Complet</span>
                 <span>Fermé le dimanche et le lundi</span>
                 <span data-semaine-target="aide" hidden>Double-cliquez un créneau pour l'ajouter à vos préférés ★</span>
             </p>

@@ -42,6 +42,23 @@ final class CoherenceDossierTest extends WebTestCase
         }
     }
 
+    public function testLeVendrediLaPageDesCreneauxExpliqueLaPreparation(): void
+    {
+        $this->client->request('GET', '/creneaux');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.semaine__preparation', 'Jour de préparation');
+    }
+
+    public function testLaSerieDeCreneauxNeProposePasLeVendredi(): void
+    {
+        $this->client->loginUser(self::utilisateur('gerant@chouzy.fr'));
+        $this->client->request('GET', '/admin/creneau/serie');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextNotContains('form', 'Vendredi');
+    }
+
     public function testLaCarteDuDuoParentEnfantPorteLeNomDuComparatif(): void
     {
         $crawler = $this->client->request('GET', '/offres');

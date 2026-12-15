@@ -23,8 +23,8 @@ final class SerieCreneauxType extends AbstractType
             ->add('activite', EntityType::class, ['class' => Activite::class, 'label' => 'Atelier'])
             ->add('jours', ChoiceType::class, [
                 'label' => 'Jours',
-                // L'atelier est fermé le dimanche et le lundi.
-                'choices' => ['Mardi' => 2, 'Mercredi' => 3, 'Jeudi' => 4, 'Vendredi' => 5, 'Samedi' => 6],
+                // L'atelier est fermé le dimanche et le lundi, et le vendredi sert aux préparations.
+                'choices' => ['Mardi' => 2, 'Mercredi' => 3, 'Jeudi' => 4, 'Samedi' => 6],
                 'multiple' => true,
                 'expanded' => true,
                 'constraints' => [new Assert\Count(min: 1, minMessage: 'Choisissez au moins un jour.')],
