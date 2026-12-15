@@ -1,10 +1,10 @@
-/* a-places : places restantes. Une jauge sobre et un texte (la couleur ne porte jamais seule l'info). */
+/* a-places : places restantes. Une petite tablette de chocolat (un carré par place, les places prises en chocolat) et un texte (la couleur ne porte jamais seule l'info). */
 .a-places { display: inline-flex; white-space: nowrap; align-items: center; gap: var(--e-2); font-size: var(--t-s); font-weight: 500; color: var(--r-texte); }
 .a-places__jauge {
-    display: inline-flex; gap: 3px;
+    display: inline-flex; gap: 2px; padding: 2px; border: 2px solid var(--r-contour); border-radius: 5px; background: var(--r-contour);
 }
-.a-places__place { width: 7px; height: 14px; border: 1.5px solid var(--r-contour); border-radius: 3px; background: transparent; }
-.a-places__place--prise { background: var(--r-contour); }
+.a-places__place { width: 7px; height: 10px; border-radius: 2px; background: var(--cz-creme); box-shadow: inset 0 -2px 0 rgb(67 38 23 / .15); }
+.a-places__place--prise { background: var(--cz-chocolat-lait); box-shadow: inset 0 1px 0 rgb(255 251 240 / .25); }
 .a-places--peu { color: var(--r-alerte); font-weight: 700; }
 .a-places--peu .a-places__place:not(.a-places__place--prise) { background: var(--cz-pate-doree); }
 .a-places--complet { color: var(--r-texte-doux); }

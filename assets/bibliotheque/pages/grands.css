@@ -22,6 +22,29 @@
 .offres__autres a:hover { translate: 0 -3px; }
 .offres__autres span { color: var(--r-texte-doux); font-size: var(--t-xs); }
 
+/* Habillage des offres : cartes qui arrivent et s'inclinent (contrôleur carte-recette), pâtisserie au coin, étiquette de prix, nappage sur la formule mise en avant. */
+.offre { --rx: 0deg; --ry: 0deg; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .12s linear, translate .4s var(--m-ressort), box-shadow .3s; animation: offre-arrive .6s var(--m-ressort) calc(var(--i) * 80ms) both; }
+.offre:hover { translate: 0 -8px; box-shadow: 9px 10px 0 var(--cz-chocolat-noir); }
+.offre__gourmandise { position: absolute; top: -26px; right: -12px; z-index: 2; width: 58px; height: auto; rotate: 10deg; filter: drop-shadow(3px 3px 0 var(--cz-pate-doree)); pointer-events: none; transition: rotate .6s var(--m-ressort), scale .6s var(--m-ressort); }
+.offre:hover .offre__gourmandise { rotate: -12deg; scale: 1.2; }
+.offre__prix { align-self: start; position: relative; padding: 4px 14px 4px 24px; border: 2px solid var(--cz-chocolat-noir); border-radius: 6px 14px 14px 6px; background: var(--cz-citron); rotate: -3deg; transition: rotate .5s var(--m-ressort); }
+.offre__prix::before { content: ""; position: absolute; left: 8px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme); }
+.offre:hover .offre__prix { rotate: 2deg; }
+.offre__points .b-icone { flex: none; padding: 2px; border: 1.5px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-citron); --b-icone-taille: 1.1em; }
+.offre:hover .offre__points li { animation: offre-point .45s var(--m-ressort) calc(var(--k) * 70ms) both; }
+/* La formule la plus avantageuse : un nappage de chocolat déborde du haut, et coule plus au survol. */
+.offre--avant { padding-top: calc(var(--e-5) + 14px); background: var(--cz-blanc-creme); }
+.offre__nappage { position: absolute; top: -1px; left: 0; width: 100%; height: 34px; overflow: visible; clip-path: inset(0 round 17px 17px 0 0); pointer-events: none; }
+.offre__nappage path { fill: var(--cz-chocolat-lait); transform-origin: 50% 0; transform: scaleY(.55); transition: transform .7s var(--m-ressort); }
+.offre--avant:hover .offre__nappage path { transform: scaleY(1.1); }
+.offre--avant .offre__ruban { position: relative; z-index: 1; background: var(--cz-citron); color: var(--cz-chocolat-noir); border: 2px solid var(--cz-chocolat-noir); rotate: -3deg; }
+.offres__autres a { grid-template-columns: auto 1fr; column-gap: var(--e-3); align-items: center; }
+.offres__autres a img { grid-row: span 2; width: 48px; height: auto; transition: rotate .5s var(--m-ressort), scale .5s var(--m-ressort); }
+.offres__autres a:hover img { rotate: -14deg; scale: 1.15; }
+@keyframes offre-arrive { from { opacity: 0; translate: 0 30px; } }
+@keyframes offre-point { from { opacity: 0; translate: -10px 0; } }
+@media (prefers-reduced-motion: reduce) { .offre, .offre *, .offres__autres a img { transition: none; animation: none; } }
+
 /* Comparatif : onglets en pilules, tableau à contour épais. */
 .comparer__onglets { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-bottom: var(--e-4); }
 .comparer__onglets button { min-height: 44px; padding: 0 var(--e-4); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font: 700 var(--t-s) / 1 var(--t-police-texte); cursor: pointer; }

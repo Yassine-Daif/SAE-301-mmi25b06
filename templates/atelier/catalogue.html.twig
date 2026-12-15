@@ -3,6 +3,8 @@
     et chaque carte donne les cinq infos qui décident (public, durée, prix, places restantes, bio).
     Avec JavaScript, cocher une case filtre tout de suite et les cartes glissent à leur nouvelle place.
     Sans JavaScript, le bouton « Filtrer » envoie le formulaire en GET : l'adresse se partage.
+    Habillage (pages/catalogue.css) : Chou'zy guette au-dessus des filtres, les cartes arrivent l'une après l'autre,
+    s'inclinent vers la souris (contrôleur carte-recette), un nappage coule sous la photo et la pâtisserie de l'atelier s'y pose.
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -10,10 +12,12 @@
 {% block description %}Tous les ateliers de pâtisserie healthy de Chou'zy à Troyes : enfants dès 4 ans en duo, en famille, adultes et mode confort.{% endblock %}
 
 {% set courts = {duo_4_5: '4 et 5 ans + parent', enfant_6_11: 'Enfant 6 à 11 ans', famille: 'Parent + enfant', adulte: 'Adulte', confort: 'Mode confort'} %}
+{% set couleurs = {duo_4_5: 'e45', enfant_6_11: 'e611', famille: 'fam', adulte: 'adu', confort: 'conf'} %}
 {% block contenu %}
     <div class="bloc bloc--burly">
         <div class="bloc__contenu catalogue" data-controller="filtre-ateliers">
             <form method="get" class="catalogue__filtres" data-filtre-ateliers-target="formulaire" data-action="change->filtre-ateliers#filtrer">
+                <img class="catalogue__chouzy" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
                 <h2 class="catalogue__filtres-titre">Filtrer</h2>
                 {% for nom, g in groupes %}
                     <fieldset>
@@ -52,15 +56,18 @@
                     {% for i, c in cartes %}
                         {% set a = c.activite %}
                         {% set prochain = a.creneauxAVenir|first %}
-                        <li class="cat-carte" style="view-transition-name: atelier-{{ a.id }}" {{ i not in visibles ? 'hidden' }}
+                        <li class="cat-carte" style="view-transition-name: atelier-{{ a.id }}; --i: {{ loop.index0 }}; --c: var(--c-{{ couleurs[a.public] ?? 'adu' }})" {{ i not in visibles ? 'hidden' }}
+                            data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser"
                             data-filtre-ateliers-target="carte" data-public="{{ c.public|join(' ') }}" data-quand="{{ c.quand|join(' ') }}" data-niveau="{{ c.niveau|join(' ') }}"
                             data-ordre="{{ i }}" data-prix="{{ a.prixMin ?? 999999 }}" data-duree="{{ a.dureeMinutes }}">
                             <div class="cat-carte__photo">
                                 <img src="{{ photo(a) }}" alt="" width="400" height="260" loading="lazy">
                                 {% if prochain and prochain.complet %}<span class="cat-carte__complet">Complet</span>{% endif %}
                             </div>
+                            <img class="cat-carte__gourmandise" src="{{ illustration(a.titre) }}" alt="" width="64" height="64" loading="lazy">
                             <div class="cat-carte__corps">
-                                <p class="cat-carte__pilules"><span>{{ courts[a.public] ?? a.publicLibelle }}</span>{% if a.bio %}<span><span aria-hidden="true">❦</span> Bio</span>{% endif %}</p>
+                                <svg class="cat-carte__nappage" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg>
+                                <p class="cat-carte__pilules"><span class="cat-carte__public">{{ courts[a.public] ?? a.publicLibelle }}</span>{% if a.bio %}<span><span aria-hidden="true">❦</span> Bio</span>{% endif %}</p>
                                 <h2 class="cat-carte__titre"><a href="{{ path('app_atelier', {slug: a.slug}) }}">{{ a.titre }}</a></h2>
                                 <p class="cat-carte__quand">{{ a.dureeMinutes|duree }}{% if prochain %} · {{ prochain.debut|format_datetime(pattern: 'EEEE d MMM', locale: 'fr') }} à {{ prochain.debut|date('G \\h i')|replace({' 00': ''}) }}{% else %} · bientôt{% endif %}</p>
                                 <div class="cat-carte__pied">
