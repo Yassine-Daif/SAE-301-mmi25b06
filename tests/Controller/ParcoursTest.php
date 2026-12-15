@@ -184,9 +184,9 @@ final class ParcoursTest extends WebTestCase
         $this->client->followRedirect();
         self::assertSelectorTextContains('.e-mode [aria-pressed="true"]', 'Tout seul');
 
-        // L'accueil se souvient de la porte choisie.
+        // L'accueil n'affiche plus de bandeau de retour.
         $this->client->request('GET', '/');
-        self::assertSelectorTextContains('.retour-porte', 'Retourner en cuisine');
+        self::assertSelectorNotExists('.retour-porte');
     }
 
     public function testPageIntrouvableALaDa(): void
