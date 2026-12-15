@@ -2,7 +2,7 @@
 
 {% block contenu %}
     <p>Bonjour {{ commande.utilisateur.prenom }},</p>
-    <p>Merci pour votre commande <strong>{{ commande.numero }}</strong>. Elle est payée et nous la préparons.</p>
+    <p>Merci pour votre commande <strong>{{ commande.numero }}</strong>. {{ commande.modePaiement == 'sur_place' ? 'Vous la réglerez à l\'atelier, au retrait. Nous la préparons.' : 'Elle est payée et nous la préparons.' }}</p>
     <ul>
         {% for ligne in commande.lignes %}<li>{{ ligne.quantite }} × {{ ligne.libelle }} : {{ ligne.sousTotal|prix }}</li>{% endfor %}
     </ul>

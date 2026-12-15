@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Commande;
 use App\Entity\Produit;
 use App\Entity\Utilisateur;
+use App\Entity\Reservation;
 use App\Form\PaiementType;
 use App\Repository\CategorieRepository;
 use App\Repository\ProduitRepository;
@@ -105,17 +106,21 @@ final class BoutiqueController extends AbstractController
             return $this->redirectToRoute('app_boutique');
         }
         $total = $this->panier->total();
-        $form = $this->createForm(PaiementType::class, null, ['libelle_conditions' => 'J\'accepte les conditions de vente (retrait à l\'atelier sous 15 jours)']);
+        $form = $this->createForm(PaiementType::class, null, [
+            'modes' => ['Carte bancaire (simulée)' => Reservation::PAIEMENT_CARTE, 'Sur place, au retrait à l\'atelier' => Reservation::PAIEMENT_SUR_PLACE],
+            'libelle_conditions' => 'J\'accepte les conditions de vente (retrait à l\'atelier sous 15 jours)',
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            if (!$paiement->autoriser($form->get('numero')->getData(), $total)) {
+            $mode = $form->get('mode')->getData();
+            if (Reservation::PAIEMENT_CARTE === $mode && !$paiement->autoriser((string) $form->get('numero')->getData(), $total)) {
                 $this->addFlash('error', 'Paiement refusé par la banque (simulation). Essayez une autre carte.');
             } else {
                 try {
                     /** @var Utilisateur $client */
                     $client = $this->getUser();
-                    $commande = $commandes->passer($client, 'carte');
+                    $commande = $commandes->passer($client, $mode);
 
                     return $this->redirectToRoute('app_commande_confirmation', ['numero' => $commande->getNumero()]);
                 } catch (\DomainException $e) {

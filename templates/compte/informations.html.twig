@@ -2,27 +2,123 @@
 
 {% block title %}Mes informations{% endblock %}
 
+{# Un champ avec son étiquette (étoile si obligatoire), sa saisie, son aide et ses erreurs. #}
+{% macro champ(champ, requis = false, secret = false) %}
+    <div class="infos__champ">
+        {{ form_label(champ, null, {label_html: true, label: champ.vars.label ~ (requis ? ' <span class="infos__etoile" aria-hidden="true">*</span>' : '')}) }}
+        {% if secret %}
+            <div class="infos__secret" data-controller="champ-secret">
+                {{ form_widget(champ, {attr: {'data-champ-secret-target': 'champ'}}) }}
+                <button type="button" class="infos__oeil" data-action="champ-secret#basculer" aria-pressed="false" aria-label="Afficher le texte saisi">
+                    <twig:Base:Icone nom="oeil" data-champ-secret-target="montrer" /><twig:Base:Icone nom="oeil-barre" data-champ-secret-target="cacher" hidden />
+                </button>
+            </div>
+        {% else %}
+            {{ form_widget(champ) }}
+        {% endif %}
+        {{ form_help(champ) }}
+        {{ form_errors(champ) }}
+    </div>
+{% endmacro %}
+
 {% block compte %}
-    <h1 class="b-titre b-titre--2">Mes informations</h1>
-    {{ form_start(form, {attr: {class: 'formulaire-cz compte__carte', novalidate: 'novalidate'}}) }}
-        <fieldset>
-            <legend>Coordonnées</legend>
-            {{ form_row(form.prenom) }}
-            {{ form_row(form.nom) }}
-            {{ form_row(form.email) }}
-            {{ form_row(form.telephone) }}
-        </fieldset>
-        <fieldset>
-            <legend>Zone enfants</legend>
-            <p>{{ app.user.codeParent ? 'Un code parent est enregistré.' : 'Aucun code parent pour l\'instant.' }}</p>
-            {{ form_row(form.codeParentNouveau) }}
-        </fieldset>
-        <fieldset>
-            <legend>Mot de passe</legend>
-            {{ form_row(form.nouveauMotDePasse.first) }}
-            {{ form_row(form.nouveauMotDePasse.second) }}
-        </fieldset>
-        {{ form_row(form.motDePasseActuel) }}
-        <twig:Adulte:Bouton>Enregistrer</twig:Adulte:Bouton>
+    {% set modifie = app.user.informationsModifieesLe %}
+    <header class="infos__tete">
+        <div>
+            <h1 class="b-titre b-titre--2">Mes informations</h1>
+            <p>Gérez vos coordonnées, vos paramètres de sécurité et votre accès à la zone enfants.</p>
+            <p class="infos__date"><twig:Base:Icone nom="calendrier" /> Dernière modification : {{ modifie ? modifie|format_datetime(pattern: "d MMMM yyyy 'à' H'h'mm", locale: 'fr') : 'jamais' }}</p>
+        </div>
+        <div class="infos__deco" aria-hidden="true">
+            <img src="{{ asset('images/cz/p-cupcake.svg') }}" alt="" width="84" height="84">
+            <img src="{{ asset('images/cz/p-cookie.svg') }}" alt="" width="64" height="64">
+        </div>
+    </header>
+
+    {{ form_start(form, {attr: {class: 'formulaire-cz infos', novalidate: 'novalidate'}}) }}
+        {{ form_errors(form) }}
+        <section class="infos__carte" aria-labelledby="infos-coordonnees">
+            <div class="infos__titre">
+                <span class="infos__pastille"><twig:Base:Icone nom="carte-identite" /></span>
+                <div>
+                    <h2 id="infos-coordonnees">Coordonnées</h2>
+                    <p>Ces informations sont utilisées pour vos réservations et pour vous contacter.</p>
+                </div>
+            </div>
+            <div class="infos__grille">
+                {{ _self.champ(form.prenom, true) }}
+                {{ _self.champ(form.nom, true) }}
+                {{ _self.champ(form.email, true) }}
+                {{ _self.champ(form.telephone) }}
+            </div>
+        </section>
+
+        <section class="infos__carte" aria-labelledby="infos-enfants">
+            <div class="infos__titre">
+                <span class="infos__pastille"><twig:Base:Icone nom="cadenas" /></span>
+                <div>
+                    <h2 id="infos-enfants">Zone enfants
+                        {% if app.user.codeParent %}<span class="infos__statut infos__statut--ok">Configuré</span>{% else %}<span class="infos__statut">Non configuré</span>{% endif %}
+                    </h2>
+                    <p>{{ app.user.codeParent ? 'Un code parent est enregistré.' : 'Aucun code parent pour l\'instant.' }}</p>
+                </div>
+            </div>
+            <p class="infos__note"><twig:Base:Icone nom="info" /> Le code parent protège la sortie de la zone enfants : il faut le saisir pour revenir à l'espace des grands.</p>
+            <div class="infos__champ-court">
+                {{ _self.champ(form.codeParentNouveau, false, true) }}
+            </div>
+        </section>
+
+        <section class="infos__carte" aria-labelledby="infos-securite" data-controller="regle-mot-de-passe">
+            <div class="infos__titre">
+                <span class="infos__pastille"><twig:Base:Icone nom="bouclier" /></span>
+                <div>
+                    <h2 id="infos-securite">Sécurité du compte</h2>
+                    <p>Modifiez votre mot de passe uniquement si nécessaire. Laissez les champs vides pour conserver votre mot de passe actuel.</p>
+                </div>
+            </div>
+            <div class="infos__securite">
+                <div class="infos__securite-champs">
+                    <div class="infos__champ">
+                        {{ form_label(form.nouveauMotDePasse.first, null, {label_html: true, label: 'Nouveau mot de passe <span class="infos__facultatif">Facultatif</span>'}) }}
+                        <div class="infos__secret" data-controller="champ-secret">
+                            {{ form_widget(form.nouveauMotDePasse.first, {attr: {'data-champ-secret-target': 'champ', 'data-regle-mot-de-passe-target': 'nouveau', 'data-action': 'input->regle-mot-de-passe#verifier', 'aria-describedby': 'infos-regles infos-force'}}) }}
+                            <button type="button" class="infos__oeil" data-action="champ-secret#basculer" aria-pressed="false" aria-label="Afficher le texte saisi">
+                                <twig:Base:Icone nom="oeil" data-champ-secret-target="montrer" /><twig:Base:Icone nom="oeil-barre" data-champ-secret-target="cacher" hidden />
+                            </button>
+                        </div>
+                        <div class="infos__force" id="infos-force" data-regle-mot-de-passe-target="force" hidden>
+                            <span class="infos__jauge"><span data-regle-mot-de-passe-target="jauge"></span></span>
+                            <span class="infos__niveau" data-regle-mot-de-passe-target="niveau" aria-live="polite"></span>
+                        </div>
+                        {{ form_errors(form.nouveauMotDePasse.first) }}
+                    </div>
+                    <div class="infos__champ">
+                        {{ form_label(form.nouveauMotDePasse.second) }}
+                        <div class="infos__secret" data-controller="champ-secret">
+                            {{ form_widget(form.nouveauMotDePasse.second, {attr: {'data-champ-secret-target': 'champ', 'data-regle-mot-de-passe-target': 'confirmation', 'data-action': 'input->regle-mot-de-passe#verifier'}}) }}
+                            <button type="button" class="infos__oeil" data-action="champ-secret#basculer" aria-pressed="false" aria-label="Afficher le texte saisi">
+                                <twig:Base:Icone nom="oeil" data-champ-secret-target="montrer" /><twig:Base:Icone nom="oeil-barre" data-champ-secret-target="cacher" hidden />
+                            </button>
+                        </div>
+                        <p class="infos__different" data-regle-mot-de-passe-target="different" aria-live="polite" hidden><twig:Base:Icone nom="erreur" /> Les mots de passe ne correspondent pas.</p>
+                        {{ form_errors(form.nouveauMotDePasse) }}
+                    </div>
+                    {{ _self.champ(form.motDePasseActuel, true, true) }}
+                </div>
+                <div class="infos__regles" id="infos-regles">
+                    <p>Votre mot de passe doit contenir :</p>
+                    <ul>
+                        <li data-regle-mot-de-passe-target="regle" data-regle="longueur">Au moins 10 caractères</li>
+                        <li data-regle-mot-de-passe-target="regle" data-regle="majuscule">Une majuscule (A-Z)</li>
+                        <li data-regle-mot-de-passe-target="regle" data-regle="chiffre">Un chiffre (0-9)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="infos__actions">
+                <twig:Adulte:Bouton icone="disquette" iconeAvant>Enregistrer les modifications</twig:Adulte:Bouton>
+                <twig:Adulte:Bouton href="{{ path('app_compte_informations') }}" variante="secondaire">Annuler</twig:Adulte:Bouton>
+            </div>
+        </section>
     {{ form_end(form) }}
 {% endblock %}

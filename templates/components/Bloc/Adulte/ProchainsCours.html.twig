@@ -10,7 +10,7 @@
                 {% for c in creneaux %}
                     {% set a = c.activite %}
                     <twig:Adulte:LigneCreneau :date="c.debut" :atelier="a.titre" :href="path('app_atelier', {slug: a.slug})" :heure="c.debut|date('G \\h i')|replace({' 00': ''}) ~ ' – ' ~ c.fin|date('G \\h i')|replace({' 00': ''})"
-                        :public="a.publicLibelle" :restantes="c.placesRestantes" :total="c.capacite" :reserver="path('app_atelier', {slug: a.slug})" :photo="photo(a)" />
+                        :public="a.publicLibelle" :restantes="c.placesRestantes" :total="c.capacite" :reserver="path('app_atelier', {slug: a.slug, creneau: c.id, _fragment: 'reserver'})" :photo="photo(a)" />
                 {% endfor %}
             </div>
         {% elseif creneaux %}

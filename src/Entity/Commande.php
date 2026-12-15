@@ -28,6 +28,11 @@ class Commande
         'Annulée' => self::STATUT_ANNULEE,
     ];
 
+    /** Regroupement des statuts pour Mes commandes : compteurs et filtre. */
+    public const ETAT_EN_COURS = 'en_cours';
+    public const ETAT_TERMINEE = 'terminee';
+    public const ETAT_ANNULEE = 'annulee';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -70,7 +75,20 @@ class Commande
 
     public function getStatutLibelle(): string
     {
+        if (self::STATUT_A_PREPARER === $this->statut && Reservation::PAIEMENT_SUR_PLACE === $this->modePaiement) {
+            return 'À régler au retrait';
+        }
+
         return (string) array_search($this->statut, self::STATUTS, true);
+    }
+
+    public function getEtat(): string
+    {
+        return match ($this->statut) {
+            self::STATUT_RETIREE => self::ETAT_TERMINEE,
+            self::STATUT_ANNULEE => self::ETAT_ANNULEE,
+            default => self::ETAT_EN_COURS,
+        };
     }
 
     public function getNbArticles(): int

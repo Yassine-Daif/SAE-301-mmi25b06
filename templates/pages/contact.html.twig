@@ -1,47 +1,108 @@
 {#
-    Contact : le formulaire (enregistré dans le back-office, menu Messages, où le gérant répond par e-mail)
-    et, à côté, les autres moyens de nous joindre.
+    Contact (maquette « Contact et accès ») : le formulaire, enregistré dans le back-office (menu Messages,
+    où le gérant répond par e-mail), et à côté le téléphone, l'adresse et l'accès.
 #}
-{% extends 'layouts/grands.html.twig' %}
+{% extends 'layouts/site.html.twig' %}
 
 {% block title %}Contact et accès{% endblock %}
 {% block description %}Écrire à Chou'zy ou nous appeler : formulaire de contact, téléphone, adresse et accès de l'atelier de pâtisserie à Troyes.{% endblock %}
 
-{% block contenu %}
-    <div class="page-texte">
-        <h1>Contact et accès</h1>
-        <p>Une question sur un atelier, une réservation ou un anniversaire ? Écrivez-nous : nous répondons par e-mail, en général sous deux jours.</p>
+{% macro champ(champ, requis = true) %}
+    <div class="contact__champ">
+        {{ form_label(champ, null, {label_html: true, label: champ.vars.label ~ (requis ? ' <span aria-hidden="true">*</span>' : '')}) }}
+        {{ form_widget(champ) }}
+        {{ form_help(champ) }}
+        {{ form_errors(champ) }}
     </div>
-    <div class="contact">
-        <section class="contact__formulaire carte" id="formulaire" aria-labelledby="contact-ecrire">
-            <h2 class="h3" id="contact-ecrire">Nous écrire</h2>
-            {{ form_start(form, {attr: {class: 'formulaire-cz', novalidate: 'novalidate'}}) }}
-                <p class="texte-doux">Tous les champs sont obligatoires.</p>
-                {{ form_row(form.nom) }}
-                {{ form_row(form.email) }}
-                {{ form_row(form.sujet) }}
-                {{ form_row(form.message) }}
-                {{ form_row(form.site) }}
-                <twig:Adulte:Bouton>Envoyer le message</twig:Adulte:Bouton>
-            {{ form_end(form) }}
-        </section>
-        <div class="contact__infos">
-            <div class="carte">
-                <h2 class="h3">Téléphone</h2>
-                <p><a href="tel:+33325000000">03 25 00 00 00</a></p>
-                <p class="texte-doux">Du mardi au samedi, de 10 h à 18 h. Les ateliers ont lieu de 9 h 30 à 21 h 30, fermé le dimanche et le lundi.</p>
+{% endmacro %}
+
+{% block contenu %}
+    <div class="bloc bloc--serre">
+        <div class="bloc__contenu contact">
+            <header class="contact__tete">
+                <div>
+                    <h1 class="b-titre b-titre--1">Contact et accès</h1>
+                    <p>Une question sur un atelier, une réservation ou un anniversaire ? Écrivez-nous : nous répondons généralement sous deux jours.</p>
+                    <p class="contact__badge"><twig:Base:Icone nom="calendrier" /> Notre équipe vous répond du mardi au samedi.</p>
+                </div>
+                <div class="contact__deco" aria-hidden="true">
+                    <img class="contact__deco-image" src="{{ asset('images/cz/p-cupcake.svg') }}" alt="" width="120" height="120">
+                </div>
+            </header>
+
+            <div class="contact__grille">
+                <section class="contact__formulaire" id="formulaire" aria-labelledby="contact-ecrire">
+                    <div class="contact__titre-carte">
+                        <span class="contact__pastille"><twig:Base:Icone nom="enveloppe" /></span>
+                        <div>
+                            <h2 class="b-titre b-titre--2" id="contact-ecrire">Écrivez-nous</h2>
+                            <p>Tous les champs sont obligatoires, sauf indication contraire.</p>
+                        </div>
+                    </div>
+                    {{ form_start(form, {attr: {class: 'formulaire-cz contact__form', novalidate: 'novalidate', 'data-controller': 'compteur'}}) }}
+                        {{ form_errors(form) }}
+                        {{ _self.champ(form.nom) }}
+                        {{ _self.champ(form.email) }}
+                        {{ _self.champ(form.sujet) }}
+                        <div class="contact__champ">
+                            {{ form_label(form.message, null, {label_html: true, label: form.message.vars.label ~ ' <span aria-hidden="true">*</span>'}) }}
+                            {{ form_widget(form.message, {attr: {'data-compteur-target': 'saisie', 'data-action': 'input->compteur#compter', 'aria-describedby': 'contact-compteur'}}) }}
+                            <p class="contact__compteur" id="contact-compteur"><span data-compteur-target="nombre">{{ form.message.vars.value|length }}</span> / 1000 caractères</p>
+                            {{ form_errors(form.message) }}
+                        </div>
+                        <div class="contact__consentement">
+                            {{ form_widget(form.consentement) }}
+                            <div>
+                                {{ form_label(form.consentement) }}
+                                <a href="{{ path('app_confidentialite') }}">En savoir plus</a>.
+                                {{ form_errors(form.consentement) }}
+                            </div>
+                        </div>
+                        {{ form_row(form.site) }}
+                        <twig:Adulte:Bouton icone="envoyer" iconeAvant plein>Envoyer ma demande</twig:Adulte:Bouton>
+                        <p class="contact__delai"><twig:Base:Icone nom="horloge" /> Réponse généralement sous deux jours ouvrés.</p>
+                    {{ form_end(form) }}
+                </section>
+
+                <div class="contact__infos">
+                    <section class="contact__carte" aria-labelledby="contact-telephone">
+                        <span class="contact__pastille"><twig:Base:Icone nom="telephone" /></span>
+                        <div>
+                            <h2 class="b-titre b-titre--3" id="contact-telephone">Téléphone</h2>
+                            <p><a class="contact__tel" href="tel:+33325000000">03 25 00 00 00</a></p>
+                            <p>Du mardi au samedi, de 10 h à 18 h.<br>Les ateliers ont lieu de 9 h 30 à 21 h 30.<br>Fermé le dimanche et le lundi.</p>
+                        </div>
+                    </section>
+                    <section class="contact__carte" aria-labelledby="contact-adresse">
+                        <span class="contact__pastille"><twig:Base:Icone nom="lieu" /></span>
+                        <div>
+                            <h2 class="b-titre b-titre--3" id="contact-adresse">Adresse</h2>
+                            <p>12 rue de la Pâtisserie<br>10000 Troyes</p>
+                            <p>Parking à 100 m.<br>Bus : arrêt Hôtel de ville.</p>
+                            <twig:Adulte:Bouton href="https://www.openstreetmap.org/search?query=12%20rue%20de%20la%20P%C3%A2tisserie%2010000%20Troyes" variante="secondaire" petit icone="lieu" iconeAvant target="_blank" rel="noopener">Voir l'itinéraire<span class="b-cache"> (nouvel onglet)</span></twig:Adulte:Bouton>
+                        </div>
+                        <img class="contact__illustration" src="{{ asset('images/cz/p-croissant.svg') }}" alt="" width="64" height="64">
+                    </section>
+                    <section class="contact__carte" aria-labelledby="contact-acces">
+                        <span class="contact__pastille"><twig:Base:Icone nom="accessibilite" /></span>
+                        <div>
+                            <h2 class="b-titre b-titre--3" id="contact-acces">Accès</h2>
+                            <p>L'atelier est de plain-pied.<br>Les plans de travail se règlent en hauteur.</p>
+                            <p>Le <a href="{{ path('app_confort') }}">mode confort</a> agrandit le site.</p>
+                        </div>
+                        <img class="contact__illustration" src="{{ asset('images/cz/p-cupcake.svg') }}" alt="" width="64" height="64">
+                    </section>
+                </div>
             </div>
-            <div class="carte">
-                <h2 class="h3">Adresse</h2>
-                <p>12 rue de la Pâtisserie<br>10000 Troyes</p>
-                <p class="texte-doux">Parking à 100 m. Bus : arrêt Hôtel de ville.</p>
-            </div>
-            <div class="carte">
-                <h2 class="h3">Accès</h2>
-                <p>L'atelier est de plain-pied. Les plans de travail se règlent en hauteur.</p>
-                <p class="texte-doux">Le <a href="{{ path('app_confort') }}">mode confort</a> agrandit le site.</p>
-            </div>
-            <p class="texte-doux">Pour annuler ou reporter une réservation, passez par <a href="{{ path('app_compte_reservations') }}">vos réservations</a> : c'est immédiat.</p>
+
+            <aside class="contact__aide" aria-labelledby="contact-aide">
+                <span class="contact__pastille contact__pastille--grande"><twig:Base:Icone nom="bulles" /></span>
+                <h2 class="b-titre b-titre--3" id="contact-aide">Besoin d'aide rapidement ?</h2>
+                <div class="contact__aide-liens">
+                    <twig:Adulte:Bouton href="{{ path('app_offres', {_fragment: 'faq'}) }}" variante="secondaire" petit icone="question" iconeAvant>Consulter les questions fréquentes</twig:Adulte:Bouton>
+                    <twig:Adulte:Bouton href="{{ path('app_compte_reservations') }}" variante="secondaire" petit icone="calendrier" iconeAvant>Gérer ma réservation</twig:Adulte:Bouton>
+                </div>
+            </aside>
         </div>
     </div>
 {% endblock %}

@@ -11,6 +11,7 @@ use App\Form\InformationsType;
 use App\Form\ProfilType;
 use App\Repository\CarteCadeauRepository;
 use App\Repository\DemandeEnfantRepository;
+use App\Service\PanierService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -75,7 +76,7 @@ final class CompteController extends AbstractController
         if ($profil && $profil->getUtilisateur() !== $this->getUser()) {
             throw $this->createNotFoundException();
         }
-        $profil ??= new Profil();
+        $profil ??= (new Profil())->setAvatar(ProfilType::AVATARS[0]);
         $form = $this->createForm(ProfilType::class, $profil);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
@@ -114,20 +115,90 @@ final class CompteController extends AbstractController
         ]);
     }
 
+    /** Périodes du filtre « dates » de Mes commandes. */
+    private const PERIODES = ['30j' => '-30 days', '3m' => '-3 months', 'annee' => 'first day of january this year midnight'];
+
     #[Route('/commandes', name: 'app_compte_commandes')]
-    public function commandes(): Response
+    public function commandes(Request $request): Response
     {
-        return $this->render('compte/commandes.html.twig', ['commandes' => $this->utilisateur()->getCommandes()]);
+        $toutes = $this->utilisateur()->getCommandes()->toArray();
+        usort($toutes, static fn (Commande $a, Commande $b) => $b->getDateCommande() <=> $a->getDateCommande());
+
+        $recherche = mb_strtolower(trim($request->query->getString('q')));
+        $etat = $request->query->getString('etat');
+        $periode = $request->query->getString('periode');
+        $depuis = isset(self::PERIODES[$periode]) ? new \DateTimeImmutable(self::PERIODES[$periode]) : null;
+
+        $commandes = array_filter($toutes, static function (Commande $c) use ($recherche, $etat, $depuis): bool {
+            if ('' !== $recherche) {
+                $textes = [$c->getNumero(), ...array_map(static fn ($l) => $l->getLibelle(), $c->getLignes()->toArray())];
+                if (!array_filter($textes, static fn (?string $t) => str_contains(mb_strtolower((string) $t), $recherche))) {
+                    return false;
+                }
+            }
+            if ('' !== $etat && $c->getEtat() !== $etat) {
+                return false;
+            }
+
+            return !$depuis || $c->getDateCommande() >= $depuis;
+        });
+
+        $compte = static fn (string $etat) => \count(array_filter($toutes, static fn (Commande $c) => $c->getEtat() === $etat));
+
+        return $this->render('compte/commandes.html.twig', [
+            'commandes' => $commandes,
+            'total' => \count($toutes),
+            'enCours' => $compte(Commande::ETAT_EN_COURS),
+            'terminees' => $compte(Commande::ETAT_TERMINEE),
+            'filtres' => ['q' => $request->query->getString('q'), 'etat' => $etat, 'periode' => isset(self::PERIODES[$periode]) ? $periode : ''],
+        ]);
     }
 
     #[Route('/commandes/{numero}', name: 'app_compte_commande')]
     public function commande(#[MapEntity(mapping: ['numero' => 'numero'])] Commande $commande): Response
     {
+        return $this->render('compte/commande.html.twig', ['commande' => $this->commandeDuCompte($commande)]);
+    }
+
+    /** Justificatif imprimable : le navigateur l'enregistre en PDF depuis sa fenêtre d'impression. */
+    #[Route('/commandes/{numero}/justificatif', name: 'app_compte_commande_justificatif')]
+    public function justificatif(#[MapEntity(mapping: ['numero' => 'numero'])] Commande $commande): Response
+    {
+        return $this->render('compte/justificatif.html.twig', ['commande' => $this->commandeDuCompte($commande)]);
+    }
+
+    /** Remet dans le panier les articles d'une commande, dans la limite du stock. */
+    #[Route('/commandes/{numero}/recommander', name: 'app_compte_commande_recommander', methods: ['POST'])]
+    public function recommander(#[MapEntity(mapping: ['numero' => 'numero'])] Commande $commande, Request $request, PanierService $panier): Response
+    {
+        $this->commandeDuCompte($commande);
+        if (!$this->isCsrfTokenValid('recommander', $request->getPayload()->getString('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+        $ajoutes = 0;
+        foreach ($commande->getLignes() as $ligne) {
+            $produit = $ligne->getProduit();
+            if ($produit && $produit->getStock() > 0) {
+                $panier->ajouter($produit, $ligne->getQuantite());
+                ++$ajoutes;
+            }
+        }
+        if ($ajoutes) {
+            $this->addFlash('success', \sprintf('Les articles de la commande %s sont dans votre panier.', $commande->getNumero()));
+        } else {
+            $this->addFlash('warning', 'Ces articles ne sont plus en stock pour le moment.');
+        }
+
+        return $this->redirectToRoute($ajoutes ? 'app_panier' : 'app_compte_commandes');
+    }
+
+    private function commandeDuCompte(Commande $commande): Commande
+    {
         if ($commande->getUtilisateur() !== $this->getUser()) {
             throw $this->createNotFoundException();
         }
 
-        return $this->render('compte/commande.html.twig', ['commande' => $commande]);
+        return $commande;
     }
 
     #[Route('/cartes-cadeaux', name: 'app_compte_cartes')]
@@ -149,8 +220,9 @@ final class CompteController extends AbstractController
             if ($code = $form->get('codeParentNouveau')->getData()) {
                 $utilisateur->setCodeParent($hasher->hashPassword($utilisateur, $code));
             }
+            $utilisateur->setInformationsModifieesLe(new \DateTimeImmutable());
             $this->em->flush();
-            $this->addFlash('success', 'Vos informations sont enregistrées.');
+            $this->addFlash('success', 'Vos informations ont bien été enregistrées.');
 
             return $this->redirectToRoute('app_compte_informations');
         }

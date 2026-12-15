@@ -15,21 +15,28 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 /** Ajouter ou modifier un membre de la famille. */
 final class ProfilType extends AbstractType
 {
+    /** Les 12 animaux de la maquette, puis 4 personnes (utilisées par les profils adultes de démo). */
+    public const AVATARS = ['🦊', '🐻', '🐸', '🐼', '🐰', '🐵', '🐯', '🐨', '🐙', '🦄', '🐶', '🐱', '👩', '🧑', '👵', '👴'];
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('prenom', TextType::class, ['label' => 'Prénom'])
-            ->add('type', ChoiceType::class, ['label' => 'C\'est…', 'choices' => Profil::TYPES, 'expanded' => true])
+            ->add('prenom', TextType::class, [
+                'label' => 'Prénom',
+                'help' => 'Ce prénom sera utilisé pour personnaliser les réservations et les cartes cadeaux.',
+                'attr' => ['placeholder' => 'Exemple : Sacha', 'maxlength' => 60],
+            ])
+            ->add('type', ChoiceType::class, ['label' => 'Type de profil', 'choices' => Profil::TYPES, 'expanded' => true])
             ->add('dateNaissance', DateType::class, [
                 'label' => 'Date de naissance',
-                'help' => 'Obligatoire pour un enfant : elle ouvre le bon mode (duo ou apprenti) et vérifie l\'âge des ateliers.',
+                'help' => 'Cette information nous permet de proposer les ateliers adaptés à l\'âge de l\'enfant. Facultative pour un adulte.',
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
                 'required' => false,
             ])
             ->add('avatar', ChoiceType::class, [
-                'label' => 'Son dessin',
-                'choices' => array_combine($a = ['🦊', '🐻', '🐙', '🐰', '🦁', '🐼', '🐸', '🦄', '👩', '👨', '👵', '👴', '🧑'], $a),
+                'label' => 'Choisissez son avatar',
+                'choices' => array_combine($a = self::AVATARS, $a),
                 'expanded' => true,
                 'required' => false,
                 'placeholder' => false,

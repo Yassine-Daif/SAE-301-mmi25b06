@@ -62,6 +62,10 @@ class CarteCadeau
     #[ORM\Column]
     private ?\DateTimeImmutable $dateExpiration = null;
 
+    /** Achetée avec « Payer sur place » : la carte ne sert qu'une fois réglée à l'atelier (le gérant décoche la case). */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $aRegler = false;
+
     public function __construct()
     {
         $this->dateAchat = new \DateTimeImmutable();
@@ -75,7 +79,7 @@ class CarteCadeau
 
     public function isUtilisable(?\DateTimeImmutable $le = null): bool
     {
-        return $this->solde > 0 && $this->dateExpiration > ($le ?? new \DateTimeImmutable());
+        return !$this->aRegler && $this->solde > 0 && $this->dateExpiration > ($le ?? new \DateTimeImmutable());
     }
 
     public function getId(): ?int
@@ -211,6 +215,18 @@ class CarteCadeau
     public function setDateExpiration(\DateTimeImmutable $dateExpiration): static
     {
         $this->dateExpiration = $dateExpiration;
+
+        return $this;
+    }
+
+    public function isARegler(): bool
+    {
+        return $this->aRegler;
+    }
+
+    public function setARegler(bool $aRegler): static
+    {
+        $this->aRegler = $aRegler;
 
         return $this;
     }

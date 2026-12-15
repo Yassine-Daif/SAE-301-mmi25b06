@@ -21,8 +21,9 @@
 .cat-carte { position: relative; display: flex; flex-direction: column; border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); overflow: hidden; transition: translate var(--m-rapide); }
 .cat-carte[hidden] { display: none; }
 .cat-carte:hover { translate: 0 -3px; }
-.cat-carte__photo { position: relative; aspect-ratio: 16 / 10; border-bottom: var(--f-contour); }
-.cat-carte__photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Toutes les photos au même format : l'image est posée dans le cadre, sa taille d'origine ne compte plus. */
+.cat-carte__photo { position: relative; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: var(--f-contour); }
+.cat-carte__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cat-carte__complet { position: absolute; top: var(--e-3); right: var(--e-3); padding: .2em .8em; border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); color: #b0124e; font-size: var(--t-xs); font-weight: 700; }
 .cat-carte__corps { flex: 1; display: grid; align-content: start; gap: var(--e-2); padding: var(--e-4); }
 .cat-carte__pilules { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; }

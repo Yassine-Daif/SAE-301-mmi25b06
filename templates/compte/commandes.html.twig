@@ -1,20 +1,105 @@
 {% extends 'layouts/compte.html.twig' %}
+{% import 'compte/_commande.html.twig' as cmd %}
 
 {% block title %}Mes commandes{% endblock %}
 
 {% block compte %}
-    <h1 class="b-titre b-titre--2">Mes commandes</h1>
-    <twig:Adulte:Tableau :colonnes="['Numéro', 'Date', 'Articles', 'Statut', 'Total']" :nombres="[2, 4]">
-        {% for c in commandes %}
-            <tr>
-                <th scope="row"><a href="{{ path('app_compte_commande', {numero: c.numero}) }}">{{ c.numero }}</a></th>
-                <td data-titre="Date">{{ c.dateCommande|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
-                <td data-titre="Articles" class="a-tableau__nombre">{{ c.nbArticles }}</td>
-                <td data-titre="Statut"><span class="a-statut a-statut--{{ c.statut in ['retiree'] ? 'neutre' : (c.statut == 'prete' ? 'succes' : 'alerte') }}">{{ c.statutLibelle }}</span></td>
-                <td data-titre="Total" class="a-tableau__nombre">{{ c.total|prix }}</td>
-            </tr>
+    <header class="cmds__tete">
+        <h1 class="b-titre b-titre--2">Mes commandes</h1>
+        <p>Retrouvez ici l'historique de vos achats et le suivi de vos commandes.</p>
+    </header>
+
+    {% if total == 0 %}
+        <div class="cmds__vide">
+            <span class="cmds__vide-image" aria-hidden="true"><twig:Base:Icone nom="panier" /></span>
+            <h2>Aucune commande pour le moment</h2>
+            <p>Vos achats apparaîtront ici dès que vous passerez votre première commande.</p>
+            <twig:Adulte:Bouton href="{{ path('app_boutique') }}" icone="panier" iconeAvant>Découvrir la boutique</twig:Adulte:Bouton>
+        </div>
+    {% else %}
+        <ul class="cmds__compteurs">
+            <li><span class="cmds__pastille"><twig:Base:Icone nom="panier" /></span><span><strong>{{ total }}</strong> {{ total > 1 ? 'Toutes les commandes' : 'Commande' }}</span></li>
+            <li class="cmds__compteur--cours"><span class="cmds__pastille"><twig:Base:Icone nom="boite" /></span><span><strong>{{ enCours }}</strong> En cours</span></li>
+            <li class="cmds__compteur--finie"><span class="cmds__pastille"><twig:Base:Icone nom="coche" /></span><span><strong>{{ terminees }}</strong> {{ terminees > 1 ? 'Terminées' : 'Terminée' }}</span></li>
+        </ul>
+
+        <form class="cmds__filtres" method="get" role="search" aria-label="Filtrer mes commandes" data-controller="filtres-auto">
+            <label class="cmds__recherche">
+                <span class="b-cache">Rechercher une commande</span>
+                <twig:Base:Icone nom="recherche" />
+                <input type="search" name="q" value="{{ filtres.q }}" placeholder="Rechercher une commande ou un article…" data-action="input->filtres-auto#saisir">
+            </label>
+            <label class="cmds__choix">
+                <span class="b-cache">État</span>
+                <select name="etat" data-action="filtres-auto#changer">
+                    {% for valeur, libelle in {'': 'Toutes', en_cours: 'En cours', terminee: 'Terminées', annulee: 'Annulées'} %}
+                        <option value="{{ valeur }}"{{ filtres.etat == valeur ? ' selected' }}>{{ libelle }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="cmds__choix cmds__choix--icone">
+                <span class="b-cache">Période</span>
+                <twig:Base:Icone nom="calendrier" />
+                <select name="periode" data-action="filtres-auto#changer">
+                    {% for valeur, libelle in {'': 'Toutes les dates', '30j': '30 derniers jours', '3m': '3 derniers mois', annee: 'Cette année'} %}
+                        <option value="{{ valeur }}"{{ filtres.periode == valeur ? ' selected' }}>{{ libelle }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button type="submit" class="b-cache">Filtrer</button>
+            <a class="cmds__bouton" href="{{ path('app_compte_commandes') }}"><twig:Base:Icone nom="recommencer" /> Réinitialiser les filtres</a>
+        </form>
+
+        {% if commandes is empty %}
+            <p class="cmds__aucune" role="status">Aucune commande ne correspond à ces filtres. <a href="{{ path('app_compte_commandes') }}">Voir toutes mes commandes</a></p>
         {% else %}
-            <tr><td colspan="5">Aucune commande. <a href="{{ path('app_boutique') }}">Voir la boutique</a></td></tr>
-        {% endfor %}
-    </twig:Adulte:Tableau>
+            <div class="cmds__cadre">
+                <table class="cmds__tableau">
+                    <caption class="b-cache">Mes commandes, de la plus récente à la plus ancienne</caption>
+                    <thead>
+                        <tr><th scope="col">Numéro de commande</th><th scope="col">Date</th><th scope="col">Articles</th><th scope="col">Total</th><th scope="col">Statut</th><th scope="col">Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for c in commandes %}
+                            {% set detail = path('app_compte_commande', {numero: c.numero}) %}
+                            <tr>
+                                <th scope="row"><a href="{{ detail }}" title="Voir le détail de la commande">{{ c.numero }}</a></th>
+                                <td data-titre="Date">{{ c.dateCommande|format_date(pattern: 'd MMMM yyyy', locale: 'fr') }}</td>
+                                <td data-titre="Articles">{{ c.nbArticles }} article{{ c.nbArticles > 1 ? 's' }}</td>
+                                <td data-titre="Total" class="cmds__total">{{ c.total|prix }}</td>
+                                <td data-titre="Statut">
+                                    {{ cmd.statut(c) }}
+                                    {% set phrase = cmd.explication(c)|trim %}
+                                    {% if phrase %}<p class="cmds__phrase">{{ phrase }}</p>{% endif %}
+                                </td>
+                                <td class="cmds__action">
+                                    {% if c.statut == 'a_preparer' %}
+                                        <a class="cmds__bouton cmds__bouton--plein" href="{{ detail }}">Voir le détail <twig:Base:Icone nom="fleche-droite" /></a>
+                                    {% elseif c.statut == 'prete' %}
+                                        <a class="cmds__bouton cmds__bouton--plein" href="{{ detail }}#retrait"><twig:Base:Icone nom="lieu" /> Infos de retrait</a>
+                                    {% else %}
+                                        <details class="cmds__menu" data-controller="menu-actions">
+                                            <summary class="cmds__bouton">Voir le détail <twig:Base:Icone nom="chevron-bas" /></summary>
+                                            <ul>
+                                                <li><a href="{{ detail }}"><twig:Base:Icone nom="document" /> Voir le détail</a></li>
+                                                {% if c.statut == 'retiree' %}
+                                                    <li><a href="{{ path('app_compte_commande_justificatif', {numero: c.numero}) }}" target="_blank" rel="noopener"><twig:Base:Icone nom="telecharger" /> Télécharger le justificatif</a></li>
+                                                {% endif %}
+                                                <li>
+                                                    <form method="post" action="{{ path('app_compte_commande_recommander', {numero: c.numero}) }}">
+                                                        <input type="hidden" name="_token" value="{{ csrf_token('recommander') }}">
+                                                        <button type="submit"><twig:Base:Icone nom="recommencer" /> Commander à nouveau</button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </details>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    {% endif %}
 {% endblock %}
