@@ -215,12 +215,12 @@ $$('.nappe:not(.crown)').forEach(el => { // la couronne du héros est la rivièr
   }));
   // Le clic ne doit pas éclabousser une seconde fois la mer sous la pâtisserie.
   floats.forEach(f => f.im.addEventListener('click', e => e.stopPropagation()));
-  // la tentacule qui sort de la mer
+  // la tentacule qui sort de la mer (sans dépasser le haut de la mer, qui la couperait : pied enfants de 300 px, mobile)
   async function peek() {
     await wait(rnd(3500, 7000));
     if (!RM.matches && el.getBoundingClientRect().top < innerHeight) {
       riseX = rnd(W * .15, W * .85); riseUp = true;
-      const y0 = base() + 40, y1 = base() - 150, flip = Math.random() < .5 ? -1 : 1;
+      const y0 = base() + 40, y1 = Math.max(6, base() - 150), flip = Math.random() < .5 ? -1 : 1;
       rise.style.left = (riseX - 43) + 'px';
       splash(riseX, 8, .7);
       await anim(rise, [{ transform: `translateY(${y0}px) scaleX(${flip}) rotate(0)` }, { transform: `translateY(${y1}px) scaleX(${flip}) rotate(-6deg)`, offset: .3 }, { transform: `translateY(${y1 + 6}px) scaleX(${flip}) rotate(8deg)`, offset: .55 }, { transform: `translateY(${y1}px) scaleX(${flip}) rotate(-5deg)`, offset: .75 }, { transform: `translateY(${y0}px) scaleX(${flip}) rotate(0)` }], { duration: 3000, easing: 'ease-in-out' }).finished;

@@ -251,6 +251,8 @@
 
 /* ===== Lanceur ===== */
 .assistant__lanceur { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+/* Liseré crème fin : le bouton reste visible quand il passe sur le chocolat du pied de page. */
+.assistant__lanceur { --assistant-lisere: rgb(255 251 240 / .8); }
 .assistant__bouton {
     position: relative;
     display: inline-flex;
@@ -262,7 +264,7 @@
     background: var(--cz-chocolat-lait);
     color: var(--cz-blanc-creme);
     font: 700 1.1rem var(--t-police-titre);
-    box-shadow: 0 5px 0 var(--cz-chocolat-noir);
+    box-shadow: 0 5px 0 var(--cz-chocolat-noir), 0 0 0 2px var(--assistant-lisere), 0 5px 0 2px var(--assistant-lisere);
     cursor: pointer;
     transition: transform var(--m-normal);
 }
@@ -282,7 +284,7 @@
     justify-content: center;
     border-width: 4px;
     background: var(--cz-citron);
-    box-shadow: 0 6px 0 var(--cz-chocolat-noir);
+    box-shadow: 0 6px 0 var(--cz-chocolat-noir), 0 0 0 2px var(--assistant-lisere), 0 6px 0 2px var(--assistant-lisere);
     overflow: visible;
 }
 .assistant--enfants .assistant__bouton-mascotte {
