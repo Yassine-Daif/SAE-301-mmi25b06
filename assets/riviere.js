@@ -29,7 +29,8 @@ function riviere(el, courtes = false) {
     let W = 1, H = 1, N = 0, h = [], v = [], t = hasard(0, 20), acc = 0, coulures = [], creux = [], gouttes = [], visible = true, elan = 0;
     // Tous les réglages propres aux deux usages : héros, ou bandeau sous l'en-tête (moins de coulures, plus larges, nappe plus haute).
     const reglages = courtes ? {
-        nappe: (h) => h * .46,
+        // Même épaisseur dans le héros, plus haut, que dans le bandeau de 56 px.
+        nappe: (h) => Math.min(26, h * .46),
         longueur: .52,
         largeur: (L) => (Math.random() < .35 ? hasard(30, 38) : hasard(22, 30)) + L * .08,
         emplacements: (largeur) => {
@@ -311,7 +312,8 @@ function fondSuivant(el) {
 
 document.querySelectorAll('.nappe.crown').forEach((el) => {
     const bande = el.closest('.riviere-page');
-    if (!bande) { riviere(el); return; }
+    // Le héros prend les coulures du bandeau : un seul chocolat sur tout le site.
+    if (!bande) { riviere(el, true); return; }
     if (document.querySelector('.hero .nappe.crown')) { bande.remove(); return; }
     bande.style.backgroundColor = fondSuivant(bande);
     riviere(el, true);
