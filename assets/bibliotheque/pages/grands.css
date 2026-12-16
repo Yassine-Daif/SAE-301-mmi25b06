@@ -268,6 +268,8 @@
 .profil-carte:hover { transform: translateY(-6px) rotate(-1.5deg); }
 .profil-carte:focus-visible { outline: 4px solid var(--r-focus); outline-offset: 4px; }
 .profil-carte__avatar { display: grid; place-items: center; width: 84px; aspect-ratio: 1; border: var(--f-contour); border-radius: 50%; background: var(--avatar); font: var(--t-graisse-titre) 40px / 1 var(--t-police-titre); }
+.profil-carte__avatar--emoji { font: 46px / 1 var(--t-police-texte); }
+.compte__initiale--emoji { font-size: 22px; font-weight: 400; }
 .profil-carte__prenom { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
 .profil-carte__info { color: var(--r-texte-doux); font-size: var(--t-s); }
 .profil-carte__zone { margin-top: var(--e-1); padding: .2em .8em; border-radius: var(--f-rayon-rond); background: var(--cz-pate); font-size: var(--t-xs); font-weight: 600; }

@@ -60,7 +60,7 @@
             <ul class="famille-profils" role="list">
                 {% for profil in app.user.profils %}
                     <li class="famille-profil famille-profil--{{ profil.enfant ? 'enfant' : 'adulte' }}">
-                        <span class="compte__initiale" aria-hidden="true">{{ profil.prenom|first|upper }}</span>
+                        <span class="compte__initiale{{ profil.avatar ? ' compte__initiale--emoji' }}" aria-hidden="true">{{ profil.avatar ?: profil.prenom|first|upper }}</span>
                         <span class="famille-profil__texte">
                             <strong>{{ profil.prenom }}</strong>
                             <span>{% if profil.enfant %}{{ profil.age }} ans · {{ profil.modeEnfant == 'duo' ? 'en duo' : 'apprenti' }} · {{ profil.badgesObtenus|length }} badge{{ profil.badgesObtenus|length > 1 ? 's' }}{% elseif profil.type == 'confort' %}Mode confort{% else %}Adulte{% endif %}</span>
