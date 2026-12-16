@@ -61,10 +61,11 @@
         <div class="halo" aria-hidden="true"></div>
         <button type="button" class="czlogo big" id="heroLogo"{% if mascotte == 'parent' %} data-svg="{{ svg_parent }}" aria-label="Le poulpe parent à moustache : clique pour le faire sauter"{% else %} aria-label="La toque vivante : clique pour la faire sauter"{% endif %}></button>
       {% endif %}
-      <div class="bub" id="heroBub" aria-live="polite"></div>
     </div>
   </div>
   <div class="orbit" id="orbit" aria-hidden="true"></div>
+  {# Hors de .wrap (z-index 2) : la bulle passe devant les pâtisseries de l'orbite (z-index 3). cz-base.js la place sur la scène. #}
+  <div class="bub" id="heroBub" aria-live="polite"></div>
 </section>
 </div>
 <script type="module" src="{{ asset('riviere.js') }}" async></script>
