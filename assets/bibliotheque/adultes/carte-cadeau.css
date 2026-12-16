@@ -1,33 +1,139 @@
-/* a-carte-cadeau : visuel de la carte (aperçu avant achat, carte reçue). Ratio carte bancaire, légère inclinaison qui se redresse au survol. */
+/* a-carte-cadeau : la carte cadeau Chou'zy (bandeau d'accueil, aperçu de la page Offrir, fiche de la bibliothèque).
+   Un seul dessin : chapeau marque et étiquette, montant, bénéficiaire, médaille de la mascotte, message et pied optionnels.
+   La carte est un conteneur : les tailles en cqi suivent sa largeur. */
 .a-carte-cadeau {
+    --cc-fond: var(--cz-chocolat-lait);
+    --cc-texte: var(--cz-blanc-creme);
+    --cc-doux: color-mix(in srgb, var(--cc-texte) 76%, transparent);
+    --cc-trait: color-mix(in srgb, var(--cc-texte) 28%, transparent);
+    --cc-voile: color-mix(in srgb, var(--cz-blanc-creme) 12%, transparent);
+    --cc-halo: color-mix(in srgb, var(--cz-pate-doree) 26%, transparent);
+    --cc-medaille: var(--cz-blanc-creme);
+    --cc-pointille: color-mix(in srgb, var(--cz-blanc-creme) 8%, transparent);
     position: relative;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-4);
     width: 100%;
     max-width: 420px;
-    aspect-ratio: 85.6 / 54;
-    padding: 6% 7%;
+    padding: 1.25rem 1.35rem 1.15rem;
     overflow: hidden;
     border: var(--f-contour);
-    border-radius: var(--f-rayon-l);
-    background: var(--cz-chocolat-lait);
-    color: var(--cz-blanc-creme);
-    box-shadow: var(--f-ombre-forte);
+    border-radius: 22px;
+    background-color: var(--cc-fond);
+    background-image: radial-gradient(var(--cc-pointille) 1.1px, transparent 1.4px);
+    background-size: 11px 11px;
+    color: var(--cc-texte);
+    box-shadow: 7px 8px 0 var(--cz-chocolat-noir);
     container-type: inline-size;
-    transform: rotate(calc(-2deg * var(--m-amplitude)));
-    transition: transform var(--m-lent) var(--m-ressort);
+    rotate: -1.2deg;
+    transition: rotate var(--m-normal) var(--m-ressort), translate var(--m-normal) var(--m-ressort);
 }
-.a-carte-cadeau:hover { transform: rotate(0) translateY(calc(-4px * var(--m-amplitude))); }
-.a-carte-cadeau::before { content: ""; position: absolute; right: -12%; bottom: -30%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: var(--cz-pate-doree); opacity: .9; }
-.a-carte-cadeau::after { content: ""; position: absolute; right: 8%; bottom: 14%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--cz-citron); }
-.a-carte-cadeau--creme { background: var(--cz-creme); color: var(--cz-chocolat-noir); }
-.a-carte-cadeau--creme::before { background: var(--cz-chocolat-lait); opacity: .15; }
+.a-carte-cadeau::before { content: ""; position: absolute; z-index: 0; top: -22%; right: -14%; width: 56%; aspect-ratio: 1; border-radius: 50%; background: var(--cc-halo); pointer-events: none; }
 .a-carte-cadeau > * { position: relative; z-index: 1; }
-.a-carte-cadeau__haut { display: flex; align-items: center; justify-content: space-between; gap: 4%; }
-.a-carte-cadeau__marque { font: var(--t-graisse-titre) 7cqi / 1 var(--t-police-titre); }
-.a-carte-cadeau__type { font-size: 3.6cqi; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
-.a-carte-cadeau__montant { align-self: center; font: var(--t-graisse-titre) 16cqi / 1 var(--t-police-titre); }
-.a-carte-cadeau__pour { font-size: 4cqi; line-height: 1.3; }
-.a-carte-cadeau__pour strong { display: block; font-family: var(--t-police-titre); font-size: 5.5cqi; }
-.a-carte-cadeau__code { position: absolute; left: 7%; bottom: 6%; font: 700 3.4cqi / 1 var(--t-police-texte); letter-spacing: .12em; opacity: .8; }
-.a-carte-cadeau:has(.a-carte-cadeau__code) .a-carte-cadeau__pour { margin-bottom: 6cqi; }
+.a-carte-cadeau--creme {
+    --cc-fond: var(--cz-creme);
+    --cc-texte: var(--cz-chocolat-noir);
+    --cc-doux: color-mix(in srgb, var(--cz-chocolat-noir) 78%, transparent);
+    --cc-trait: color-mix(in srgb, var(--cz-chocolat-noir) 24%, transparent);
+    --cc-voile: color-mix(in srgb, var(--cz-blanc-creme) 62%, transparent);
+    --cc-halo: color-mix(in srgb, var(--cz-pate-doree) 34%, transparent);
+    --cc-pointille: color-mix(in srgb, var(--cz-chocolat-noir) 8%, transparent);
+}
+@media (hover: hover) {
+    .a-carte-cadeau:not(.a-carte-cadeau--apercu):hover { rotate: 0deg; translate: 0 calc(-4px * var(--m-amplitude)); }
+}
+.a-carte-cadeau__haut { display: flex; align-items: center; justify-content: space-between; gap: 3cqi; }
+.a-carte-cadeau__marque { font: var(--t-graisse-titre) 8cqi / 1 var(--t-police-titre); letter-spacing: -.01em; }
+.a-carte-cadeau__type {
+    flex: none;
+    padding: .42em .95em .38em;
+    border: 2px solid var(--cz-chocolat-noir);
+    border-radius: var(--f-rayon-rond);
+    background: var(--cz-citron);
+    color: var(--cz-chocolat-noir);
+    box-shadow: 2px 2px 0 var(--cz-chocolat-noir);
+    font: 700 3.2cqi / 1 var(--t-police-texte);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    rotate: -2deg;
+    white-space: nowrap;
+}
+.a-carte-cadeau__corps { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2.5cqi; }
+.a-carte-cadeau__infos { display: grid; align-content: center; min-width: 0; }
+.a-carte-cadeau__sous { margin: 0 0 2.2cqi; color: var(--cc-doux); font-size: 4.1cqi; font-weight: 600; line-height: 1.25; }
+.a-carte-cadeau__montant {
+    margin: 0;
+    font: var(--t-graisse-titre) 16.5cqi / .95 var(--t-police-titre);
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: var(--cz-citron);
+    text-decoration-thickness: .1em;
+    text-underline-offset: .08em;
+    text-decoration-skip-ink: none;
+}
+.a-carte-cadeau__pour { margin: 2.4cqi 0 0; font-size: 4.1cqi; line-height: 1.2; overflow-wrap: anywhere; }
+.a-carte-cadeau__pour-label { color: var(--cc-doux); }
+.a-carte-cadeau__pour strong { font-family: var(--t-police-titre); font-weight: 700; font-size: 6.2cqi; overflow-wrap: anywhere; }
+.a-carte-cadeau__de { display: block; margin-top: .6cqi; color: var(--cc-doux); font-size: 3.6cqi; }
+.a-carte-cadeau__mascotte {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 31cqi;
+    aspect-ratio: 1;
+    padding: 2.6cqi 2.2cqi 2.2cqi;
+    border: 2px solid var(--cz-chocolat-noir);
+    border-radius: 50%;
+    background: var(--cc-medaille);
+    box-shadow: 2.4cqi 2.6cqi 0 var(--cz-chocolat-noir);
+    rotate: 4deg;
+}
+.a-carte-cadeau__mascotte::before { content: ""; position: absolute; inset: 1.35cqi; border: 1.5px dashed var(--cc-trait); border-radius: 50%; pointer-events: none; }
+.a-carte-cadeau__mascotte img { position: relative; z-index: 1; width: 92%; height: auto; }
+.a-carte-cadeau__message {
+    margin: 0;
+    padding: 2.6cqi 3.4cqi;
+    border-left: 3px solid var(--cz-citron);
+    border-radius: 4px 12px 12px 4px;
+    background: var(--cc-voile);
+    color: var(--cc-texte);
+    font-size: 4.1cqi;
+    font-style: italic;
+    line-height: 1.4;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+.a-carte-cadeau__message::before { content: "« "; color: var(--cc-doux); font-style: normal; }
+.a-carte-cadeau__message::after { content: " »"; color: var(--cc-doux); font-style: normal; }
+.a-carte-cadeau__pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2cqi 3cqi;
+    padding-top: 2.8cqi;
+    border-top: 2px dashed var(--cc-trait);
+    color: var(--cc-doux);
+    font-size: 3.8cqi;
+    line-height: 1.4;
+}
+.a-carte-cadeau__note { margin: 0; }
+.a-carte-cadeau__note strong { color: var(--cc-texte); font-weight: 700; }
+.a-carte-cadeau__code {
+    padding: .4em .75em .35em;
+    border: 1.5px solid var(--cz-chocolat-noir);
+    border-radius: 8px;
+    background: var(--cz-citron);
+    color: var(--cz-chocolat-noir);
+    box-shadow: 1.5px 1.5px 0 var(--cz-chocolat-noir);
+    font: 700 3.5cqi / 1 var(--t-police-texte);
+    letter-spacing: .08em;
+    white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+    .a-carte-cadeau { transition: none; }
+    .a-carte-cadeau:hover { rotate: none; translate: none; }
+}

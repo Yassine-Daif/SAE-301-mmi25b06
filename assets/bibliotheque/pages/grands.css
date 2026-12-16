@@ -306,16 +306,14 @@ body.confort :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offre
 .choix-pilule:has(input:focus-visible) { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
 
 
-/* Carte cadeau à imprimer. */
+/* Carte cadeau à imprimer : la même carte que l'aperçu Offrir, avec le code et les conditions autour. */
 .carte-imprimable { display: grid; justify-items: center; gap: var(--e-5); }
-.carte-imprimable__carte { display: grid; justify-items: center; gap: var(--e-2); max-width: 560px; padding: var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); text-align: center; }
-.carte-imprimable__carte p { margin: 0; }
-.carte-imprimable__surtitre { padding: .2em .9em; border-radius: var(--f-rayon-rond); background: var(--cz-citron); font-size: var(--t-xs); font-weight: 700; }
-.carte-imprimable__montant { font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
-.carte-imprimable__code strong { font-size: 1.4em; letter-spacing: .1em; }
-.carte-imprimable__aide { color: var(--r-texte-doux); font-size: var(--t-s); }
+.carte-imprimable__tete { display: grid; justify-items: center; gap: var(--e-2); text-align: center; }
+.carte-imprimable__tete .b-titre { margin: 0; }
+.carte-imprimable__surtitre { margin: 0; padding: .2em .9em; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-citron); font-size: var(--t-xs); font-weight: 700; }
+.carte-imprimable__aide { margin: 0; max-width: 52ch; color: var(--r-texte-doux); font-size: var(--t-s); text-align: center; }
 .carte-imprimable__actions { display: flex; gap: var(--e-3); }
-@media print { .a-entete, .a-pied, .carte-imprimable__actions, .bloc-vague { display: none !important; } .carte-imprimable__carte { box-shadow: none; } }
+@media print { .a-entete, .a-pied, .carte-imprimable__actions, .bloc-vague { display: none !important; } .a-carte-cadeau { box-shadow: none; rotate: none; } }
 
 /* Espace parent : menu à gauche, cartes blanches à contour épais. */
 .compte { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--e-6); align-items: start; }
@@ -399,30 +397,29 @@ body.confort :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offre
     .resa__actions { grid-column: 1 / -1; }
 }
 
-/* Connexion et création de compte : scène photo gourmande à gauche (toque vivante et sa bulle), panneau crème à droite. */
+/* Connexion et création de compte : à gauche la photo « Espace famille » puis un panneau rangé (toque vivante, bulle et avantages), à droite le panneau du formulaire. */
 .acces { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: var(--e-7); align-items: start; }
-.acces__scene { position: relative; display: grid; gap: var(--e-4); align-content: start; min-width: 0; padding-top: var(--e-5); }
-.acces__cadre { position: relative; rotate: -1.3deg; transition: rotate .5s var(--m-ressort); }
-.acces__cadre:hover { rotate: -.3deg; }
-.acces__photo { display: block; width: 100%; aspect-ratio: 5 / 5; max-height: 520px; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: 8px 9px 0 var(--cz-chocolat-noir); }
-.acces__pastille { position: absolute; z-index: 3; top: 18px; left: -16px; display: inline-flex; align-items: center; gap: var(--e-2); padding: 4px 14px 4px 6px; border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-citron); color: var(--cz-chocolat-noir); box-shadow: 3px 3px 0 var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-s) / 1 var(--t-police-titre); rotate: -4deg; }
-.acces__pastille img { width: 34px; height: 34px; object-fit: contain; }
+.acces__scene { display: grid; gap: var(--e-4); align-content: start; min-width: 0; }
+.acces__visuel { position: relative; }
+.acces__photo { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 440px; object-fit: cover; object-position: center 42%; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: 7px 8px 0 var(--cz-chocolat-noir); }
+.acces__pastille { position: absolute; z-index: 3; top: 16px; left: -12px; display: inline-flex; align-items: center; gap: var(--e-2); padding: 4px 14px 4px 6px; border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-citron); color: var(--cz-chocolat-noir); box-shadow: 3px 3px 0 var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-s) / 1 var(--t-police-titre); rotate: -3deg; }
+.acces__pastille img { width: 32px; height: 32px; object-fit: contain; }
 .acces__gourmandise { position: absolute; z-index: 4; height: auto; pointer-events: none; filter: drop-shadow(3px 3px 0 var(--cz-chocolat-noir)); animation: acces-flotte 4.2s ease-in-out infinite alternate; }
-.acces__gourmandise--1 { top: -16px; right: -14px; width: 64px; rotate: 10deg; animation-delay: -1.2s; }
-.acces__gourmandise--2 { right: -26px; bottom: 150px; width: 72px; rotate: -9deg; animation-delay: -2.4s; }
-.acces__gourmandise--3 { top: 44%; left: -28px; width: 58px; rotate: 7deg; animation-delay: -.4s; }
-@keyframes acces-flotte { from { translate: 0 0; } to { translate: 0 -12px; } }
-.acces__bulle-groupe { position: relative; z-index: 5; display: flex; align-items: flex-end; gap: var(--e-3); margin-top: calc(-1 * var(--e-7)); padding: 0 var(--e-3) 0 var(--e-2); }
-.acces__mascotte { flex: none; display: block; width: 104px; aspect-ratio: 1; padding: 7px; border: var(--f-contour); border-radius: 50%; background: var(--cz-blanc-creme); box-shadow: 4px 4px 0 var(--cz-chocolat-noir); rotate: -3deg; cursor: pointer; transition: rotate .3s var(--m-ressort), scale .3s var(--m-ressort); }
+.acces__gourmandise--1 { top: -16px; right: -12px; width: 60px; rotate: 8deg; animation-delay: -1.4s; }
+.acces__gourmandise--2 { bottom: 16px; left: -20px; width: 54px; rotate: -8deg; animation-delay: -.5s; }
+@keyframes acces-flotte { from { translate: 0 0; } to { translate: 0 -8px; } }
+.acces__accueil { display: grid; gap: var(--e-4); padding: var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: 6px 7px 0 var(--cz-chocolat-noir); }
+.acces__bulle-groupe { display: flex; align-items: center; gap: var(--e-3); }
+.acces__mascotte { flex: none; display: block; width: 88px; aspect-ratio: 1; padding: 7px; border: var(--f-contour); border-radius: 50%; background: var(--cz-creme); box-shadow: 3px 3px 0 var(--cz-chocolat-noir); rotate: -3deg; cursor: pointer; transition: rotate .3s var(--m-ressort), scale .3s var(--m-ressort); }
 .acces__mascotte:hover { rotate: 4deg; scale: 1.06; }
 .acces__mascotte:focus-visible { outline: 4px solid var(--r-focus); outline-offset: 4px; }
-.acces__bulle { position: relative; flex: 1; min-height: 60px; margin: 0 0 6px; padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: 18px; background: var(--cz-blanc-creme); box-shadow: 3px 3px 0 var(--cz-pate-doree); color: var(--cz-chocolat-noir); font: 600 var(--t-s) / 1.4 var(--t-police-texte); }
-.acces__bulle::before { content: ""; position: absolute; left: -8px; bottom: 20px; width: 14px; height: 14px; border-left: var(--f-contour); border-bottom: var(--f-contour); background: var(--cz-blanc-creme); rotate: 45deg; }
-.acces__atouts { display: grid; gap: var(--e-2); justify-items: start; margin: var(--e-1) 0 0; padding: 0; list-style: none; }
-.acces__atouts li { display: inline-flex; align-items: center; gap: var(--e-2); max-width: 100%; padding: var(--e-2) var(--e-4); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-creme-claire); box-shadow: 2px 2px 0 var(--cz-chocolat-noir); font-size: var(--t-s); font-weight: 600; }
-.acces__atouts li:nth-child(2) { margin-left: var(--e-5); background: var(--cz-blanc-creme); }
-.acces__atouts li:nth-child(3) { margin-left: var(--e-2); }
-.acces__atouts .b-icone { --b-icone-taille: 1.15em; color: var(--cz-chocolat-lait); }
+.acces__bulle { position: relative; flex: 1; display: flex; align-items: center; min-height: 60px; margin: 0; padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: 18px; background: var(--cz-creme-claire); box-shadow: 3px 3px 0 var(--cz-pate-doree); color: var(--cz-chocolat-noir); font: 600 var(--t-s) / 1.4 var(--t-police-texte); }
+.acces__bulle::before { content: ""; position: absolute; left: -8px; top: 50%; translate: 0 -50%; width: 14px; height: 14px; border-left: var(--f-contour); border-bottom: var(--f-contour); background: var(--cz-creme-claire); rotate: 45deg; }
+.acces__atouts { display: grid; gap: var(--e-2); margin: 0; padding: var(--e-3) 0 0; border-top: 2px dashed var(--cz-pate); list-style: none; }
+.acces__atouts li { display: flex; align-items: center; gap: var(--e-3); font-size: var(--t-s); font-weight: 600; line-height: 1.3; }
+.acces__atout-icone { flex: none; display: grid; place-items: center; width: 34px; aspect-ratio: 1; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-citron); box-shadow: 1.5px 1.5px 0 var(--cz-chocolat-noir); color: var(--cz-chocolat-noir); --b-icone-taille: 1rem; }
+.acces__atouts li:nth-child(2) .acces__atout-icone { background: var(--cz-pate-doree); }
+.acces__atouts li:nth-child(3) .acces__atout-icone { background: var(--cz-pate); }
 .acces__panneau { position: relative; display: grid; gap: var(--e-5); align-content: start; min-width: 0; padding: var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: 8px 9px 0 var(--cz-chocolat-noir); }
 .acces__onglets { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-creme-claire); }
 .acces__onglets a { display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: 44px; padding: 0 var(--e-3); border-radius: var(--f-rayon-rond); color: var(--cz-chocolat-noir); font: 700 var(--t-s) / 1 var(--t-police-texte); text-decoration: none; transition: background-color .2s, color .2s, box-shadow .2s, translate .25s var(--m-ressort); }
@@ -499,35 +496,32 @@ body.confort :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offre
 .acces__footer { margin: 0; padding-top: var(--e-4); border-top: 2px dashed var(--cz-pate); color: var(--r-texte-doux); font-size: var(--t-s); }
 @media (max-width: 980px) {
     .acces { grid-template-columns: minmax(0, 1fr); gap: var(--e-5); }
-    .acces__scene { padding-top: var(--e-3); }
-    .acces__photo { aspect-ratio: 16 / 7; max-height: 220px; }
+    .acces__photo { aspect-ratio: 16 / 7; max-height: 230px; }
     .acces__atouts { display: none; }
-    .acces__gourmandise--3 { display: none; }
-    .acces__gourmandise--2 { bottom: 74px; right: -8px; width: 58px; }
-    .acces__bulle-groupe { margin-top: calc(-1 * var(--e-6)); padding: 0 var(--e-2); }
-    .acces__mascotte { width: 82px; }
+    .acces__gourmandise--2 { bottom: 10px; left: -10px; width: 46px; }
+    .acces__mascotte { width: 78px; }
     .acces__panneau { padding: var(--e-5); }
 }
 @media (max-width: 600px) {
     .acces__panneau { gap: var(--e-4); padding: var(--e-4); box-shadow: 5px 6px 0 var(--cz-chocolat-noir); }
     .acces__deux { grid-template-columns: minmax(0, 1fr); }
-    .acces__photo { aspect-ratio: 16 / 8; }
-    .acces__gourmandise--1 { top: -10px; right: -4px; width: 48px; }
-    .acces__gourmandise--2 { bottom: 60px; width: 46px; }
-    .acces__pastille { left: 4px; top: 8px; font-size: var(--t-xs); }
+    .acces__photo { aspect-ratio: 16 / 9; }
+    .acces__gourmandise--1 { top: -12px; right: -6px; width: 46px; }
+    .acces__gourmandise--2 { bottom: 8px; left: -8px; width: 40px; }
+    .acces__pastille { left: 6px; top: 8px; font-size: var(--t-xs); }
     .acces__pastille img { width: 26px; height: 26px; }
-    .acces__bulle-groupe { align-items: flex-end; gap: var(--e-2); margin-top: calc(-1 * var(--e-5)); }
-    .acces__mascotte { width: 66px; padding: 5px; }
+    .acces__accueil { gap: var(--e-3); padding: var(--e-3); box-shadow: 4px 5px 0 var(--cz-chocolat-noir); }
+    .acces__bulle-groupe { gap: var(--e-2); }
+    .acces__mascotte { width: 64px; padding: 5px; }
     .acces__bulle { min-height: 0; padding: var(--e-2) var(--e-3); font-size: var(--t-xs); }
-    .acces__bulle::before { bottom: 14px; }
     .acces__onglets a { padding: 0 var(--e-2); font-size: var(--t-xs); }
     .acces__tentacule { margin-top: var(--e-4); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .acces__gourmandise, .acces__cadre, .acces__mascotte, .acces__mascotte .cheek, .acces__bulle, .acces__onglets a, .acces__rester, .acces__confort, .acces__case, .acces__jauge span, .acces__regles li::before, .acces .champ-tentacule__clip img, .acces .champ-tentacule.est-valide .champ-tentacule__clip img { animation: none; transition: none; }
-    .acces__cadre:hover, .acces__mascotte:hover, .acces__onglets a:hover, .acces__rester:hover, .acces__confort:hover { rotate: none; scale: none; translate: none; }
+    .acces__gourmandise, .acces__mascotte, .acces__mascotte .cheek, .acces__bulle, .acces__onglets a, .acces__rester, .acces__confort, .acces__case, .acces__jauge span, .acces__regles li::before, .acces .champ-tentacule__clip img, .acces .champ-tentacule.est-valide .champ-tentacule__clip img { animation: none; transition: none; }
+    .acces__mascotte:hover, .acces__onglets a:hover, .acces__rester:hover, .acces__confort:hover { rotate: none; scale: none; translate: none; }
 }
-body.confort :is(.acces__gourmandise, .acces__cadre, .acces__mascotte, .acces__mascotte .cheek, .acces__bulle, .acces__onglets a, .acces__rester, .acces__confort, .acces__case, .acces__jauge span, .acces__regles li::before) { animation: none; transition: none; }
+body.confort :is(.acces__gourmandise, .acces__mascotte, .acces__mascotte .cheek, .acces__bulle, .acces__onglets a, .acces__rester, .acces__confort, .acces__case, .acces__jauge span, .acces__regles li::before) { animation: none; transition: none; }
 body.confort .acces .champ-tentacule__clip img, body.confort .acces .champ-tentacule.est-valide .champ-tentacule__clip img { animation: none; transition: none; }
 
 /* Événements : une carte par soirée, la date en pastille. */
@@ -548,7 +542,7 @@ body.confort .acces .champ-tentacule__clip img, body.confort .acces .champ-tenta
 
 
 /* Offrir (maquette « Offrir un atelier ») : les trois étapes dans une carte à gauche, l'aperçu et le récapitulatif collants à droite. */
-.offrir { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--e-6); align-items: start; }
+.offrir { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--e-6); align-items: start; }
 .offrir__formulaire { display: grid; gap: var(--e-6); padding: var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre-forte); }
 .offrir__etapes { display: flex; align-items: center; justify-content: center; gap: var(--e-3); margin: calc(-1 * var(--e-3)) 0 0; padding: var(--e-2) var(--e-4); list-style: none; border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); }
 .offrir__etapes li { display: flex; align-items: center; gap: var(--e-3); }
@@ -583,17 +577,6 @@ body.confort .acces .champ-tentacule__clip img, body.confort .acces .champ-tenta
 
 .offrir__cote { position: sticky; top: var(--e-5); display: grid; gap: var(--e-4); }
 .offrir__surtitre { margin: 0 0 calc(-1 * var(--e-2)); font-size: var(--t-s); }
-.offrir-carte { position: relative; display: grid; gap: var(--e-1); padding: var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-creme); box-shadow: var(--f-ombre); overflow: hidden; }
-.offrir-carte p { position: relative; z-index: 1; margin: 0; max-width: 58%; }
-.offrir-carte__haut { display: flex; justify-content: space-between; align-items: baseline; }
-.offrir-carte__haut strong { font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); }
-.offrir-carte__haut span { font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.offrir-carte__sous { font-size: var(--t-xs); }
-.offrir-carte__montant { margin: var(--e-2) 0 !important; font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
-.offrir-carte__pour { font-weight: 700; }
-.offrir-carte__message { min-height: 2.6em; font-size: var(--t-s); font-style: italic; overflow-wrap: anywhere; }
-.offrir-carte__mascotte { position: absolute; right: 8px; top: 44px; width: 38%; height: auto; }
-.offrir-carte__pied { max-width: none !important; margin-top: var(--e-2) !important; font-size: var(--t-xs); }
 .offrir__selection { display: grid; gap: var(--e-3); padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre); }
 .offrir__selection h2 { margin: 0; }
 .offrir__selection dl { display: grid; margin: 0; }

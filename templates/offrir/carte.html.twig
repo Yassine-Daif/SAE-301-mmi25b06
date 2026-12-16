@@ -9,17 +9,20 @@
             {% if carte.aRegler %}
                 <twig:Base:Message type="alerte" titre="Carte à régler à l'atelier">Payez {{ carte.montantInitial|prix }} sur place (carte, espèces ou chèque). La carte sera utilisable dès le paiement enregistré{{ carte.emailDestinataire ? ' ; nous l\'enverrons alors par e-mail à ' ~ carte.emailDestinataire }}.</twig:Base:Message>
             {% endif %}
-            <div class="carte-imprimable__carte">
-                <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="120" height="99">
+            <header class="carte-imprimable__tete">
                 <p class="carte-imprimable__surtitre">Carte cadeau Chou'zy</p>
-                <h1 class="b-titre b-titre--1">Pour {{ carte.destinataire }}</h1>
-                <p>Un atelier de pâtisserie chez Chou'zy · {{ carte.libelle }}</p>
-                {% if carte.message %}<p><em>« {{ carte.message }} »</em></p>{% endif %}
-                <p class="carte-imprimable__montant">{{ carte.montantInitial|prix }}</p>
-                <p class="carte-imprimable__code">Code : <strong>{{ carte.code }}</strong></p>
-                <p class="carte-imprimable__aide">À saisir au récapitulatif de la réservation sur chouzy.fr. Valable jusqu'au {{ carte.dateExpiration|format_date(pattern: 'd MMMM yyyy', locale: 'fr') }}.
-                    Solde actuel : {{ carte.solde|prix }}.</p>
-            </div>
+                <h1 class="b-titre b-titre--2">Pour {{ carte.destinataire }}</h1>
+            </header>
+            <twig:Adulte:CarteCadeau
+                :centimes="carte.montantInitial"
+                :pour="carte.destinataire"
+                :code="carte.code"
+                :message="carte.message"
+                sous="Un atelier de pâtisserie chez Chou'zy"
+                :pied="carte.libelle ~ ' · Valable jusqu\'au ' ~ carte.dateExpiration|format_date(pattern: 'd MMMM yyyy', locale: 'fr')"
+                :piedFort="'· Solde actuel : ' ~ carte.solde|prix ~ '.'"
+                ton="creme" />
+            <p class="carte-imprimable__aide">À saisir au récapitulatif de la réservation sur chouzy.fr.</p>
             <div class="carte-imprimable__actions">
                 <twig:Adulte:Bouton type="button" onclick="window.print()">Imprimer</twig:Adulte:Bouton>
                 <twig:Adulte:Bouton :href="path('app_compte_cartes')" variante="secondaire">Mes cartes cadeaux</twig:Adulte:Bouton>

@@ -97,15 +97,15 @@
 
                 <aside class="offrir__cote" aria-label="Aperçu et récapitulatif">
                     <p class="offrir__surtitre">Aperçu</p>
-                    <div class="offrir-carte" aria-hidden="true">
-                        <div class="offrir-carte__haut"><strong>Chou'zy</strong><span>Carte cadeau</span></div>
-                        <p class="offrir-carte__sous">Un atelier gourmand à partager</p>
-                        <p class="offrir-carte__montant" data-apercu-cadeau-target="montant">{{ montant }}</p>
-                        <p class="offrir-carte__pour">Pour <span data-apercu-cadeau-target="prenom">{{ prenom ?: 'Sacha' }}</span></p>
-                        <p class="offrir-carte__message" data-apercu-cadeau-target="message">{{ form.message.vars.value ?: 'Pour mon petit chef préféré. Bisous, Mamie.' }}</p>
-                        <img class="offrir-carte__mascotte" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="120" height="120">
-                        <p class="offrir-carte__pied">Valable 1 an chez Chou'zy. <strong>Le code arrive après le paiement.</strong></p>
-                    </div>
+                    <twig:Adulte:CarteCadeau
+                        :montant="montant"
+                        :pour="prenom ?: 'Sacha'"
+                        :message="form.message.vars.value ?: 'Pour mon petit chef préféré. Bisous, Mamie.'"
+                        sous="Un atelier gourmand à partager"
+                        pied="Valable 1 an chez Chou'zy."
+                        piedFort="Le code arrive après le paiement."
+                        ton="creme"
+                        apercu />
 
                     <section class="offrir__selection" aria-labelledby="offrir-selection">
                         <h2 class="b-titre b-titre--3" id="offrir-selection">Votre sélection</h2>

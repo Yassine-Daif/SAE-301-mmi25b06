@@ -1,7 +1,8 @@
 {#
-    Écran d'accès (connexion et création de compte) : à gauche une scène photo gourmande avec la toque Chou'zy
-    qui commente la saisie dans sa bulle ; à droite le panneau crème avec les onglets Connexion / Créer un compte.
-    Le contrôleur acces (assets/controllers/acces_controller.js) fait vivre la bulle et la toque.
+    Écran d'accès (connexion et création de compte) : à gauche la photo « Espace famille », puis un panneau rangé
+    avec la toque Chou'zy qui commente la saisie dans sa bulle et les avantages du compte ; à droite le panneau crème
+    avec les onglets Connexion / Créer un compte. Le contrôleur acces (assets/controllers/acces_controller.js)
+    fait vivre la bulle et la toque.
 #}
 {% extends 'layouts/site.html.twig' %}
 
@@ -13,24 +14,25 @@
     <div class="bloc bloc--burly">
         <div class="bloc__contenu acces" data-controller="acces" data-acces-mode-value="{{ mode_acces ?? 'connexion' }}" data-action="focusin->acces#focusin focusout->acces#flou keydown->acces#majuscules keyup->acces#majuscules input->acces#input change->acces#change">
             <aside class="acces__scene" aria-label="L'accueil Chou'zy">
-                <div class="acces__cadre">
-                    <img class="acces__photo" src="{{ asset('images/cz/' ~ photo ~ '.jpg') }}" alt="" width="600" height="760" fetchpriority="high">
+                <div class="acces__visuel">
+                    <img class="acces__photo" src="{{ asset('images/cz/' ~ photo ~ '.jpg') }}" alt="" width="600" height="450" fetchpriority="high">
                     <span class="acces__pastille" aria-hidden="true"><img src="{{ asset('images/cz/p-cupcake.svg') }}" alt="" width="52" height="52"> Espace famille</span>
+                    <img class="acces__gourmandise acces__gourmandise--1" src="{{ asset('images/cz/p-macaron-rose.svg') }}" alt="" width="68" height="68" aria-hidden="true">
+                    <img class="acces__gourmandise acces__gourmandise--2" src="{{ asset('images/cz/p-donut.svg') }}" alt="" width="64" height="64" aria-hidden="true">
                 </div>
-                <img class="acces__gourmandise acces__gourmandise--1" src="{{ asset('images/cz/p-macaron-rose.svg') }}" alt="" width="68" height="68" aria-hidden="true">
-                <img class="acces__gourmandise acces__gourmandise--2" src="{{ asset('images/cz/p-croissant.svg') }}" alt="" width="76" height="76" aria-hidden="true">
-                <img class="acces__gourmandise acces__gourmandise--3" src="{{ asset('images/cz/p-donut.svg') }}" alt="" width="64" height="64" aria-hidden="true">
-                <div class="acces__bulle-groupe">
-                    <button type="button" class="toque-vivante acces__mascotte" data-controller="toque-vivante" data-toque-vivante-svg-value="{{ asset('images/cz/logo-vivant.svg') }}" data-toque-vivante-humeur-value="ravi" data-action="toque-vivante#sauter" data-acces-target="mascotte" aria-label="La toque Chou'zy : clique pour la faire sauter">
-                        <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
-                    </button>
-                    <p class="acces__bulle" data-acces-target="bulle" aria-live="polite">{{ phrase }}</p>
+                <div class="acces__accueil">
+                    <div class="acces__bulle-groupe">
+                        <button type="button" class="toque-vivante acces__mascotte" data-controller="toque-vivante" data-toque-vivante-svg-value="{{ asset('images/cz/logo-vivant.svg') }}" data-toque-vivante-humeur-value="ravi" data-action="toque-vivante#sauter" data-acces-target="mascotte" aria-label="La toque Chou'zy : clique pour la faire sauter">
+                            <img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
+                        </button>
+                        <p class="acces__bulle" data-acces-target="bulle" aria-live="polite">{{ phrase }}</p>
+                    </div>
+                    <ul class="acces__atouts" role="list">
+                        <li><span class="acces__atout-icone"><twig:Base:Icone nom="calendrier" /></span><span>Vos réservations au même endroit</span></li>
+                        <li><span class="acces__atout-icone"><twig:Base:Icone nom="etoile" /></span><span>Les badges de vos enfants</span></li>
+                        <li><span class="acces__atout-icone"><twig:Base:Icone nom="enveloppe" /></span><span>Des nouvelles de vos commandes</span></li>
+                    </ul>
                 </div>
-                <ul class="acces__atouts" role="list">
-                    <li><twig:Base:Icone nom="calendrier" /> Vos réservations au même endroit</li>
-                    <li><twig:Base:Icone nom="etoile" /> Les badges de vos enfants</li>
-                    <li><twig:Base:Icone nom="enveloppe" /> Des nouvelles de vos commandes</li>
-                </ul>
             </aside>
 
             <div class="acces__panneau">

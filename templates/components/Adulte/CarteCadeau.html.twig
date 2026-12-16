@@ -1,8 +1,34 @@
 {# <twig:Adulte:CarteCadeau :centimes="5000" pour="Mamie Jo" de="Léna et Théo" code="CZ-7K2P-91QX" ton="chocolat|creme" /> #}
-{% props centimes, pour = null, de = null, code = null, ton = 'chocolat' %}
-<div class="a-carte-cadeau{{ ton == 'creme' ? ' a-carte-cadeau--creme' }}" role="img" aria-label="Carte cadeau Chou'zy de {{ (centimes / 100)|number_format(0) }} euros{{ pour ? ' pour ' ~ pour }}">
-    <div class="a-carte-cadeau__haut"><span class="a-carte-cadeau__marque">Chou'zy</span><span class="a-carte-cadeau__type">Carte cadeau</span></div>
-    <span class="a-carte-cadeau__montant">{{ (centimes / 100)|number_format(centimes % 100 ? 2 : 0, ',', ' ') }} €</span>
-    {% if pour or de %}<span class="a-carte-cadeau__pour">{% if pour %}<strong>Pour {{ pour }}</strong>{% endif %}{% if de %}de la part de {{ de }}{% endif %}</span>{% else %}<span></span>{% endif %}
-    {% if code %}<span class="a-carte-cadeau__code">{{ code }}</span>{% endif %}
+{# Un seul dessin pour tous les écrans : bandeau d'accueil, aperçu de la page Offrir et fiche de la bibliothèque.
+   sous, message, pied et piedFort sont optionnels. apercu ajoute les cibles du contrôleur apercu-cadeau. #}
+{% props centimes = null, montant = null, pour = null, de = null, code = null, ton = 'chocolat', sous = null, message = null, pied = null, piedFort = null, apercu = false %}
+{% set somme = montant %}
+{% if somme is null %}
+    {% set somme = centimes is not null ? (centimes / 100)|number_format(centimes % 100 ? 2 : 0, ',', ' ') ~ ' €' : '– – €' %}
+{% endif %}
+<div class="a-carte-cadeau a-carte-cadeau--{{ ton }}{{ apercu ? ' a-carte-cadeau--apercu' }}"{% if apercu %} aria-hidden="true"{% else %} role="img" aria-label="Carte cadeau Chou'zy de {{ ((centimes ?? 0) / 100)|number_format((centimes ?? 0) % 100 ? 2 : 0, ',', ' ') }} euros{{ pour ? ' pour ' ~ pour }}"{% endif %}>
+    <header class="a-carte-cadeau__haut">
+        <span class="a-carte-cadeau__marque">Chou'zy</span>
+        <span class="a-carte-cadeau__type">Carte cadeau</span>
+    </header>
+    <div class="a-carte-cadeau__corps">
+        <div class="a-carte-cadeau__infos">
+            {% if sous %}<p class="a-carte-cadeau__sous">{{ sous }}</p>{% endif %}
+            <p class="a-carte-cadeau__montant{{ apercu ? ' offrir-carte__montant' }}"{% if apercu %} data-apercu-cadeau-target="montant"{% endif %}>{{ somme }}</p>
+            {% if pour or de %}
+                <p class="a-carte-cadeau__pour">
+                    {% if pour %}<span class="a-carte-cadeau__pour-label">Pour</span> <strong{% if apercu %} data-apercu-cadeau-target="prenom"{% endif %}>{{ pour }}</strong>{% endif %}
+                    {% if de %}<span class="a-carte-cadeau__de">de la part de {{ de }}</span>{% endif %}
+                </p>
+            {% endif %}
+        </div>
+        <span class="a-carte-cadeau__mascotte" aria-hidden="true"><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="120" height="99" loading="lazy"></span>
+    </div>
+    {% if message %}<p class="a-carte-cadeau__message"{% if apercu %} data-apercu-cadeau-target="message"{% endif %}>{{ message }}</p>{% endif %}
+    {% if pied or code %}
+        <footer class="a-carte-cadeau__pied">
+            {% if pied %}<p class="a-carte-cadeau__note">{{ pied }}{% if piedFort %} <strong>{{ piedFort }}</strong>{% endif %}</p>{% endif %}
+            {% if code %}<span class="a-carte-cadeau__code">{{ code }}</span>{% endif %}
+        </footer>
+    {% endif %}
 </div>
