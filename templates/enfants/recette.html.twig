@@ -16,7 +16,7 @@
                 <p class="e-recette__infos"><span>{{ recette.dureeMinutes|duree }}</span><span>{{ recette.etapes|length }} étapes</span>{% if recette.sucreEnMoins %}<span>−{{ recette.sucreEnMoins }} % de sucre</span>{% endif %}</p>
             </div>
             <div class="e-courses" data-controller="liste-courses">
-                <h1 class="b-titre b-titre--2">Prépare ton matériel</h1>
+                <h1 class="b-titre b-titre--1">Prépare ton matériel</h1>
                 {% if mode == 'duo' %}<p class="e-recette__duo">Avec ton grand : lisez la liste ensemble.</p>{% endif %}
                 <p class="e-courses__avancement"><span data-liste-courses-target="compte">0 sur {{ recette.listeIngredients|length }}</span><span class="e-courses__barre"><span data-liste-courses-target="barre"></span></span></p>
                 <ul class="e-courses__liste" role="list">

@@ -49,7 +49,7 @@
                     {% set libre = n == 3 or n == 6 %}
                     {% set courant = date|date('Y-m-d') == aujourdhui %}
                     <section class="semaine__jour{{ libre ? ' semaine__jour--libre' }}{{ courant ? ' semaine__jour--aujourdhui' }}" aria-labelledby="jour-{{ date }}" style="--j: {{ loop.index0 }}">
-                        <h2 id="jour-{{ date }}">{{ date|format_datetime(pattern: 'EEE d', locale: 'fr')|replace({'.': ''})|capitalize }}{% if courant %}<em class="semaine__aujourdhui">Aujourd'hui</em>{% endif %}{% if libre %}<small>Enfants libres</small>{% endif %}</h2>
+                        <h2 id="jour-{{ date }}">{{ date|format_datetime(pattern: 'EEE d', locale: 'fr')|replace({'.': ''})|capitalize }}{% if courant %}<em class="semaine__aujourdhui">Aujourd'hui</em>{% endif %}{% if libre %}<small>Pas d'école</small>{% endif %}</h2>
                         {% for c in liste %}
                             {% set a = c.activite %}
                             {% set heure = c.debut|date('G \\h i')|replace({' 00': ''}) %}

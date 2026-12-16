@@ -1,3 +1,3 @@
-{# <twig:Adulte:Avatar prenom="Léna" type="enfant|duo|adulte" image="…" taille="64px" /> : photo, sinon l'initiale sur une couleur selon le type. #}
-{% props prenom, type = 'adulte', image = null, taille = null %}
-<span class="a-avatar a-avatar--{{ type }}"{% if taille %} style="--a-avatar-taille: {{ taille }}"{% endif %} aria-hidden="true">{% if image %}<img src="{{ image }}" alt="">{% else %}{{ prenom|first|upper }}{% endif %}</span>
+{# <twig:Adulte:Avatar prenom="Léna" type="enfant|duo|adulte" image="…" emoji="🦊" taille="64px" /> : photo, sinon l'emoji choisi pour le profil, sinon l'initiale sur une couleur selon le type. #}
+{% props prenom, type = 'adulte', image = null, emoji = null, taille = null %}
+<span class="a-avatar a-avatar--{{ type }}"{% if taille %} style="--a-avatar-taille: {{ taille }}"{% endif %} aria-hidden="true">{% if image %}<img src="{{ image }}" alt="">{% elseif emoji %}{{ emoji }}{% else %}{{ prenom|first|upper }}{% endif %}</span>

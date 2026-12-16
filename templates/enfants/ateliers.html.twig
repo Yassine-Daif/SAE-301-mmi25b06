@@ -10,7 +10,7 @@
 {% block contenu %}
     <div class="bloc zone-enfants" data-univers="enfants">
         <div class="bloc__contenu">
-            <h1 class="b-titre b-titre--2">Tu veux le faire avec un vrai chef ?</h1>
+            <h1 class="b-titre b-titre--1">Tu veux le faire avec un vrai chef{{ profil_enfant ? ', ' ~ profil_enfant.prenom }} ?</h1>
             {% if not profil_enfant %}<twig:Enfant:GarderBadges :attente="badges_en_attente|length" />{% endif %}
             <ul class="e-ateliers" role="list">
                 {% for activite in activites %}

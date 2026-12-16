@@ -9,7 +9,7 @@
 
 {% block contenu %}
     {% set prenom = profil_enfant ? profil_enfant.prenom : null %}
-    <twig:Bloc:Enfant:Heros titre="À toi de cuisiner !"
+    <twig:Bloc:Enfant:Heros :titre="'À toi de cuisiner' ~ (prenom ? ', ' ~ prenom) ~ ' !'"
         texte="Ici, on fait des desserts moins sucrés et c'est toi qui cuisines. Choisis ta recette, gagne des étoiles et refais-la à la maison."
         :bouton="{texte: 'Je choisis ma recette', href: '#recettes'}" />
     <div class="bloc zone-enfants" data-univers="enfants" id="recettes">

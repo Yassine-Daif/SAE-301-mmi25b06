@@ -11,9 +11,9 @@
     --couleur-bord: var(--cz-chocolat-noir);
     --couleur-accent: var(--r-action);
     --couleur-accent-texte: var(--r-action-texte);
-    --couleur-succes: #2f6b2a;
-    --couleur-alerte: #8a5a00;
-    --couleur-erreur: #a11a1a;
+    --couleur-succes: var(--r-succes);
+    --couleur-alerte: var(--r-alerte);
+    --couleur-erreur: var(--r-erreur);
     --rayon: var(--f-rayon-m);
     --espace: 1rem;
     --hauteur-bouton: 48px;
@@ -144,8 +144,9 @@
     .a-completer { background: #fff3a0; }
     /* Touches de la DA : titres en Baloo, contours chocolat et ombres décalées, comme les composants. */
     h1, h2, h3 { font-family: var(--t-police-titre); font-weight: var(--t-graisse-titre); }
-    h1 { font-size: var(--t-4xl); }
-    h2 { font-size: var(--t-2xl); }
+    /* Même échelle que .b-titre--1 et .b-titre--2 (assets/bibliotheque/base/texte.css). */
+    h1 { font-size: clamp(calc(var(--t-base) * 2.125), 1.4rem + 3vw, calc(var(--t-base) * 3.375)); }
+    h2 { font-size: clamp(calc(var(--t-base) * 1.75), 1.2rem + 1.6vw, calc(var(--t-base) * 2.5)); }
     .bouton, button { border: var(--f-contour); border-radius: var(--f-rayon-m); box-shadow: var(--f-ombre); font-weight: 700; }
     .bouton-secondaire { background: var(--cz-blanc-creme); color: var(--r-texte); }
     .carte, .panneau { border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre-forte); }

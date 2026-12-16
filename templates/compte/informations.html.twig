@@ -25,7 +25,7 @@
     {% set modifie = app.user.informationsModifieesLe %}
     <header class="infos__tete">
         <div>
-            <h1 class="b-titre b-titre--2">Mes informations</h1>
+            <h1 class="b-titre b-titre--1">Mes informations</h1>
             <p>Gérez vos coordonnées, vos paramètres de sécurité et votre accès à la zone enfants.</p>
             <p class="infos__date"><twig:Base:Icone nom="calendrier" /> Dernière modification : {{ modifie ? modifie|format_datetime(pattern: "d MMMM yyyy 'à' H'h'mm", locale: 'fr') : 'jamais' }}</p>
         </div>

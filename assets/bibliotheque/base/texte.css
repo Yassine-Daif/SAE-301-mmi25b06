@@ -7,9 +7,11 @@
     color: var(--r-texte);
     text-wrap: balance;
 }
-.b-titre--1 { font-size: clamp(var(--t-2xl), 5vw, var(--t-4xl)); letter-spacing: -.01em; }
-.b-titre--2 { font-size: clamp(var(--t-xl), 3.6vw, var(--t-3xl)); }
-.b-titre--3 { font-size: var(--t-xl); }
+/* Une seule échelle fluide (audit design, 3.4) : h1 de 34 à 54 px, h2 de 28 à 40 px, h3 de 20 à 24 px chez les adultes.
+   Les bornes suivent --t-base, donc la zone enfants et le mode confort gardent des titres plus grands. */
+.b-titre--1 { font-size: clamp(calc(var(--t-base) * 2.125), 1.4rem + 3vw, calc(var(--t-base) * 3.375)); letter-spacing: -.01em; }
+.b-titre--2 { font-size: clamp(calc(var(--t-base) * 1.75), 1.2rem + 1.6vw, calc(var(--t-base) * 2.5)); }
+.b-titre--3 { font-size: clamp(calc(var(--t-base) * 1.25), 1rem + .5vw, calc(var(--t-base) * 1.5)); }
 .b-titre--4 { font-size: var(--t-l); }
 .b-surtitre {
     display: block;

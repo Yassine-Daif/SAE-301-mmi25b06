@@ -5,7 +5,7 @@
 {% block compte %}
     {% set creneau = reservation.creneau %}
     <twig:FilAriane :liens="{'Mes réservations': path('app_compte_reservations'), (reservation.numero): null}" />
-    <h1 class="b-titre b-titre--2">{{ creneau.activite.titre }}</h1>
+    <h1 class="b-titre b-titre--1">{{ creneau.activite.titre }}</h1>
     <p><strong>{{ creneau.debut|format_datetime(pattern: "EEEE d MMMM yyyy 'à' H'h'mm", locale: 'fr')|capitalize }}</strong>
         · Réservation {{ reservation.numero }} · <span class="resa__statut">{{ reservation.statutLibelle }}</span></p>
 

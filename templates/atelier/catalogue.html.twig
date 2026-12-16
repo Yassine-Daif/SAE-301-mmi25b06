@@ -19,6 +19,12 @@
             <form method="get" class="catalogue__filtres" data-filtre-ateliers-target="formulaire" data-action="change->filtre-ateliers#filtrer">
                 <img class="catalogue__chouzy" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310">
                 <h2 class="catalogue__filtres-titre">Filtrer</h2>
+                {# Téléphone et tablette en portrait : les filtres restent repliés pour montrer les ateliers tout de suite. #}
+                <button type="button" class="catalogue__ouvrir" aria-expanded="false" aria-controls="catalogue-groupes"
+                    data-filtre-ateliers-target="ouvrir" data-action="filtre-ateliers#basculer">
+                    <twig:Base:Icone nom="menu" /> Filtrer les ateliers <span class="catalogue__actifs" data-filtre-ateliers-target="actifs"></span>
+                </button>
+                <div class="catalogue__groupes" id="catalogue-groupes">
                 {% for nom, g in groupes %}
                     <fieldset>
                         <legend>{{ g.titre }}</legend>
@@ -33,6 +39,7 @@
                 <div class="catalogue__filtres-pied">
                     <button type="submit" class="pilule" data-filtre-ateliers-target="envoyer">Filtrer</button>
                     <a class="lien" href="{{ path('app_ateliers') }}" data-action="filtre-ateliers#effacer">Effacer les filtres</a>
+                </div>
                 </div>
             </form>
 

@@ -4,6 +4,8 @@
 .e-entete__salut { display: flex; align-items: center; gap: var(--e-3); color: var(--cz-chocolat-noir); text-decoration: none; }
 .e-entete__salut img { width: 64px; height: 64px; transition: transform var(--m-lent) var(--m-ressort); }
 .e-entete__salut:hover img { transform: rotate(-12deg) scale(1.1); }
+.e-entete__avatar { display: inline-grid; place-items: center; width: 64px; height: 64px; border: var(--f-contour); border-radius: 50%; background: var(--cz-citron); font-size: 36px; line-height: 1; transition: transform var(--m-lent) var(--m-ressort); }
+.e-entete__salut:hover .e-entete__avatar { transform: rotate(-12deg) scale(1.1); }
 .e-entete__salut span { font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
 .e-entete__nav { flex: 1; display: flex; justify-content: center; }
 .e-entete__droite { display: flex; align-items: center; gap: var(--e-3); }
@@ -13,7 +15,18 @@
 .e-entete__parents .b-icone { width: 16px; height: 16px; }
 .e-entete__parents:hover { text-decoration: underline; }
 .e-mode { display: inline-flex; padding: 4px; border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); }
-.e-mode button { padding: .35em .9em; border: 0; border-radius: var(--f-rayon-rond); background: transparent; color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-s) / 1 var(--t-police-titre); cursor: pointer; transition: background var(--m-normal) var(--m-ressort); }
+.e-mode button { min-height: 44px; padding: .35em .9em; border: 0; border-radius: var(--f-rayon-rond); background: transparent; color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-s) / 1 var(--t-police-titre); cursor: pointer; transition: background var(--m-normal) var(--m-ressort); }
 .e-mode button[aria-pressed="true"] { background: var(--cz-pate-doree); box-shadow: inset 0 0 0 2px var(--cz-chocolat-noir); }
 @media (max-width: 1000px) { .e-entete__nav { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: var(--e-2); } .e-entete__nav .e-onglets { flex-wrap: nowrap; } .e-entete__droite { margin-left: auto; } }
-@media (max-width: 600px) { .e-entete__salut span { font-size: var(--t-l); } .e-entete__salut img { width: 48px; height: 48px; } .e-entete__parents span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (max-width: 600px) { .e-entete__salut span { font-size: var(--t-l); } .e-entete__salut img, .e-entete__avatar { width: 48px; height: 48px; } .e-entete__avatar { font-size: 26px; } .e-entete__parents span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+/* Tablette : l'en-tête passe sur deux lignes (bonjour et réglages, puis les onglets). On le resserre pour garder la page visible. */
+@media (max-width: 1100px) {
+    .e-entete__barre { row-gap: var(--e-2); padding-block: var(--e-2); }
+    .e-entete__salut img, .e-entete__avatar { width: 48px; height: 48px; }
+    .e-entete__avatar { font-size: 26px; }
+    .e-entete__salut span { font-size: var(--t-l); }
+}
+@media (max-width: 1000px) {
+    .e-entete__nav { padding-bottom: 4px; }
+    .e-entete__nav .e-onglet { min-height: 48px; padding-block: 4px; }
+}

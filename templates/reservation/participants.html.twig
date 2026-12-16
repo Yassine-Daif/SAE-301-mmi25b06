@@ -22,7 +22,7 @@
                     {% set age = profil.enfant ? profil.age(creneau.debut) : null %}
                     {% set trop_jeune = age is not null and age_min and age < age_min %}
                     {% set trop_grand = age is not null and age_max and age > age_max %}
-                    <twig:Adulte:Participant nom="profils[]" :valeur="profil.id" :prenom="profil.prenom" :type="profil.enfant ? 'enfant' : 'adulte'"
+                    <twig:Adulte:Participant nom="profils[]" :valeur="profil.id" :prenom="profil.prenom" :emoji="profil.avatar" :type="profil.enfant ? 'enfant' : 'adulte'"
                         :info="profil.enfant ? age ~ ' ans le jour de l\'atelier' : 'Adulte'" :coche="profil.id in choisis"
                         :desactive="trop_jeune or trop_grand" :raison="trop_jeune ? age ~ ' ans · pas encore l\'âge pour cet atelier' : (trop_grand ? age ~ ' ans · atelier prévu jusqu\'à ' ~ age_max ~ ' ans' : null)" />
                 {% else %}

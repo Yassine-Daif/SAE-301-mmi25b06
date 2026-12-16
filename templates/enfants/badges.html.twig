@@ -17,7 +17,7 @@
     <div class="bloc zone-enfants" data-univers="enfants">
         <div class="bloc__contenu">
             <div class="e-badges__entete">
-                <h1 class="b-titre b-titre--2">Ma collection</h1>
+                <h1 class="b-titre b-titre--1">Ma collection</h1>
                 <p class="e-badges__jauge" style="--part: {{ total ? gagnes / total : 0 }}"><strong>{{ gagnes }} badge{{ gagnes > 1 ? 's' }} sur {{ total }}</strong></p>
             </div>
             {% if not profil_enfant %}<twig:Enfant:GarderBadges :attente="badges_en_attente|length" />{% endif %}

@@ -43,11 +43,18 @@
 .a-entete__reserver:hover { translate: -1px -1px; box-shadow: 4px 4px 0 var(--cz-chocolat-noir); }
 .a-entete__reserver:active { translate: 3px 3px; box-shadow: 0 0 0 var(--cz-chocolat-noir); }
 .a-entete__menu { display: none; }
+/* Compte connecté : l'initiale dans une pastille citron, et le prénom à côté quand la barre a la place. */
+.a-entete__compte--moi { display: inline-flex; gap: var(--e-2); width: auto; min-width: 44px; padding: 0 3px; border-radius: var(--f-rayon-rond); }
+.a-entete__initiale { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--r-contour); border-radius: 50%; background: var(--cz-citron); font: 800 16px / 1 var(--t-police-titre); }
+.a-entete__prenom { display: none; max-width: 9em; overflow: hidden; padding-right: var(--e-3); font: 700 var(--t-s) / 1 var(--t-police-texte); text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 1280px) { .a-entete__prenom { display: block; } }
 @media (max-width: 1100px) {
     .a-entete__barre { flex-wrap: wrap; gap: var(--e-3); }
     .a-entete__actions { margin-left: auto; }
     .a-entete.menu-pret .a-entete__menu { display: inline-grid; }
-    .a-entete.menu-pret .a-entete__compte, .a-entete.menu-pret .a-entete__hors-menu { display: none; }
+    /* « Réserver » reste dans la barre sur tablette et téléphone : c'est l'action principale du site. */
+    /* Sans compte, « Se connecter » passe dans le menu. Connecté, la pastille reste : on voit avec quel compte on est. */
+    .a-entete.menu-pret .a-entete__compte:not(.a-entete__compte--moi) { display: none; }
     .a-entete.menu-pret .a-entete__nav { display: none; order: 3; flex-basis: 100%; }
     .a-entete.menu-ouvert .a-entete__nav { display: block; animation: a-entete-menu var(--m-normal) var(--m-sortie); }
     .a-entete.menu-ouvert .a-entete__menu { background: var(--cz-citron); }
@@ -57,5 +64,13 @@
     .a-entete__nav a[aria-current="page"] { background: var(--cz-pate); }
     .a-entete__nav .a-entete__reserver { justify-content: center; margin-top: var(--e-4); border: 0; background: var(--cz-chocolat-lait); color: var(--cz-blanc-creme); font-size: var(--t-m); }
 }
-@media (max-width: 340px) { .a-entete .b-logo__nom { display: none; } }
+@media (max-width: 480px) { .a-entete__actions { gap: 6px; } .a-entete__reserver { padding: 0 var(--e-3); } }
+/* Petit téléphone : la mascotte seule (le lien garde son nom « Chou'zy, accueil »), pour garder la barre sur une ligne avec « Réserver ». */
+@media (max-width: 480px) { .a-entete .b-logo__nom { display: none; } .a-entete__barre { padding-inline: var(--e-4); } }
 @keyframes a-entete-menu { from { opacity: 0; transform: translateY(-8px); } }
+/* Connecté, la pastille du compte ajoute 50 px : sur les téléphones de 360 px, la barre se resserre pour tenir sur une ligne. */
+@media (max-width: 380px) {
+    .a-entete .a-entete__barre { gap: var(--e-2); padding-inline: var(--e-3); }
+    .a-entete__actions { gap: 4px; }
+    .a-entete__actions .a-entete__reserver { padding: 0 var(--e-2); }
+}

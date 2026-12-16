@@ -1,30 +1,56 @@
 {% extends 'security/_gabarit_acces.html.twig' %}
+{% set mode_acces = 'connexion' %}
+{% set phrase_acces = "Ravi de vous revoir ! Connectez-vous pour retrouver votre espace famille." %}
 
 {% block title %}Connexion{% endblock %}
 {% block description %}Connectez-vous à votre espace famille Chou'zy pour réserver et suivre les badges des enfants.{% endblock %}
 
 {% block acces %}
-    <h1 class="b-titre b-titre--1">Connexion</h1>
+    <header class="acces__intro">
+        <h1 class="b-titre b-titre--1">Connexion</h1>
+        <p>Retrouvez vos réservations, les badges des enfants et vos commandes.</p>
+    </header>
     {% if erreur %}<twig:Base:Message type="erreur" class="message-error">{{ erreur.messageKey|trans(erreur.messageData, 'security') }}</twig:Base:Message>{% endif %}
-    <form method="post" action="{{ path('app_connexion') }}" class="formulaire-cz">
-        <div>
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" value="{{ dernier_email }}" autocomplete="email" required autofocus>
+    <form method="post" action="{{ path('app_connexion') }}" class="formulaire-cz acces__form" data-action="submit->acces#envoi">
+        <div class="champ-tentacule acces__tentacule" data-controller="champ-tentacule" data-action="input->champ-tentacule#verifier focusin->champ-tentacule#verifier focusout->champ-tentacule#verifier">
+            <span class="champ-tentacule__clip" aria-hidden="true"><img src="{{ asset('images/cz/t-crochet.svg') }}" alt="" width="44" height="96"></span>
+            <div class="acces__champ">
+                <label for="email">E-mail</label>
+                <div class="acces__saisie">
+                    <twig:Base:Icone nom="enveloppe" />
+                    <input type="email" id="email" name="email" value="{{ dernier_email }}" autocomplete="email" placeholder="vous@exemple.fr" required>
+                </div>
+            </div>
         </div>
-        <div data-controller="mot-de-passe" class="acces__mdp">
-            <label for="motDePasse">Mot de passe</label>
-            <input type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" required data-mot-de-passe-target="champ">
-            <button type="button" class="lien" data-action="mot-de-passe#basculer" data-mot-de-passe-target="bouton" aria-controls="motDePasse" aria-pressed="false">Afficher</button>
+        <div class="acces__champ">
+            <div class="acces__label-ligne">
+                <label for="motDePasse">Mot de passe</label>
+                <a class="acces__oubli" href="{{ path('app_contact') }}">Mot de passe oublié ?</a>
+            </div>
+            <div class="acces__secret" data-controller="champ-secret">
+                <twig:Base:Icone nom="cadenas" class="acces__secret-icone" />
+                <input type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" placeholder="Votre mot de passe" required data-champ-secret-target="champ">
+                <button type="button" class="acces__oeil" data-action="champ-secret#basculer" aria-pressed="false" aria-label="Afficher le mot de passe">
+                    <twig:Base:Icone nom="oeil" data-champ-secret-target="montrer" /><twig:Base:Icone nom="oeil-barre" data-champ-secret-target="cacher" hidden />
+                </button>
+            </div>
+            <p class="acces__majuscules" hidden><twig:Base:Icone nom="alerte" /> Majuscules activées.</p>
         </div>
-        <div><input type="checkbox" id="rester" name="_remember_me"><label for="rester">Rester connecté sur cet appareil</label></div>
+        <label class="acces__rester">
+            <input type="checkbox" id="rester" name="_remember_me">
+            <span class="acces__case" aria-hidden="true"><twig:Base:Icone nom="coche" /></span>
+            <span class="acces__rester-texte"><strong>Rester connecté</strong><small>Pratique sur votre appareil personnel.</small></span>
+        </label>
         <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
         {% if app.request.query.get('retour') %}<input type="hidden" name="_target_path" value="{{ app.request.query.get('retour') }}">{% endif %}
-        <twig:Adulte:Bouton plein>Se connecter</twig:Adulte:Bouton>
+        <twig:Adulte:Bouton icone="fleche-droite" plein nappage>Se connecter</twig:Adulte:Bouton>
     </form>
     <div class="acces__autre">
         <h2>Pas encore de compte ?</h2>
         <p>Un compte famille garde les badges de vos enfants et toutes vos réservations au même endroit.</p>
-        <twig:Adulte:Bouton :href="path('app_inscription')" variante="secondaire" plein>Créer un compte famille</twig:Adulte:Bouton>
-        <twig:Adulte:Bouton :href="path('app_ateliers')" variante="discret" plein>Continuer sans compte</twig:Adulte:Bouton>
+        <div class="acces__autre-actions">
+            <twig:Adulte:Bouton :href="path('app_inscription')" variante="secondaire" icone="plus" iconeAvant plein>Créer un compte famille</twig:Adulte:Bouton>
+            <twig:Adulte:Bouton :href="path('app_ateliers')" variante="discret" plein>Continuer sans compte</twig:Adulte:Bouton>
+        </div>
     </div>
 {% endblock %}

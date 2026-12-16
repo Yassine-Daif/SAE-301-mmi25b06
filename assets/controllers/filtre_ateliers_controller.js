@@ -6,10 +6,23 @@ import { Controller } from '@hotwired/stimulus';
  * les connaît et que l'utilisateur n'a pas demandé moins d'animations. L'adresse suit les filtres.
  */
 export default class extends Controller {
-    static targets = ['formulaire', 'envoyer', 'carte', 'grille', 'compte', 'pluriel', 'vide', 'tri'];
+    static targets = ['formulaire', 'envoyer', 'carte', 'grille', 'compte', 'pluriel', 'vide', 'tri', 'ouvrir', 'actifs'];
 
     connect() {
         this.envoyerTarget.hidden = true;
+        this.compterActifs();
+    }
+
+    basculer() {
+        const ouvert = this.ouvrirTarget.getAttribute('aria-expanded') !== 'true';
+        this.ouvrirTarget.setAttribute('aria-expanded', String(ouvert));
+        this.formulaireTarget.classList.toggle('est-ouvert', ouvert);
+    }
+
+    compterActifs() {
+        if (!this.hasActifsTarget) return;
+        const n = this.formulaireTarget.querySelectorAll('input:checked').length;
+        this.actifsTarget.textContent = n ? `(${n})` : '';
     }
 
     filtrer() { this.animer(() => this.appliquer()); }
@@ -43,6 +56,7 @@ export default class extends Controller {
         this.compteTarget.textContent = n;
         this.plurielTarget.textContent = n > 1 ? 's' : '';
         this.videTarget.hidden = n > 0;
+        this.compterActifs();
         const params = new URLSearchParams(donnees);
         history.replaceState(null, '', params.toString() ? `?${params}` : location.pathname);
     }

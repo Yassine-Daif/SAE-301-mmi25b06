@@ -36,9 +36,10 @@
     --cz-fond: #F1DDBA;
     --cz-creme-claire: #F1E2C8;
     --cz-blanc-creme: #FFFBF0;
-    --cz-texte-doux: #736048;
+    --cz-texte-doux: #5A4530;
     --cz-pate-doree: #EAA951;
     --cz-citron: #FFD84D;
+    --cz-rose: #FC8CBE;
 
     /* ---------- Typographie ---------- */
     --t-police-titre: "Baloo 2", system-ui, sans-serif;
@@ -114,6 +115,8 @@
     --r-succes: #2F6B2A;
     --r-alerte: #8A5A00;
     --r-erreur: #A11A1A;
+    --r-succes-fond: #DCEBD0;   /* fond des messages et pastilles « bio », « moins sucré », « à jour » */
+    --r-mise-en-avant-claire: #FCE7A8; /* jaune pâle : élément choisi, total, statut en cours */
 }
 
 /* ---------- Niveau 3 : univers ---------- */

@@ -31,7 +31,7 @@
                     </div>
                     <div class="e-defisemaine__texte">
                         <p class="e-defisemaine__bandeau">Défi du {{ defi.dateDebut|format_date(pattern: 'd', locale: 'fr') }} au {{ defi.dateFin|format_date(pattern: 'd MMMM', locale: 'fr') }}</p>
-                        <h1 class="b-titre b-titre--2">{{ defi.titre }}</h1>
+                        <h1 class="b-titre b-titre--1">{{ defi.titre }}</h1>
                         <twig:Enfant:Bulle>{{ defi.consigne }}</twig:Enfant:Bulle>
 
                         <div class="e-defisemaine__semaine">
@@ -70,7 +70,7 @@
                     </div>
                 </div>
             {% else %}
-                <h1 class="b-titre b-titre--2">Pas de défi cette semaine</h1>
+                <h1 class="b-titre b-titre--1">Pas de défi cette semaine</h1>
                 <p class="b-chapeau">Reviens bientôt ! En attendant, essaie les jeux.</p>
             {% endif %}
             {% if not profil_enfant %}<twig:Enfant:GarderBadges :attente="badges_en_attente|length" />{% endif %}

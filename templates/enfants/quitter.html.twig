@@ -11,7 +11,7 @@
     <div class="e-quitter" data-univers="enfants">
         <div class="e-quitter__fenetre">
             <img class="e-quitter__toque" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="90" height="74">
-            <h1 class="b-titre b-titre--2">Espace parent</h1>
+            <h1 class="b-titre b-titre--1">Espace parent</h1>
             <twig:Enfant:CodeParent :action="action ?? path('app_enfants_quitter')" :erreur="erreur" />
             <twig:Enfant:Bouton :href="path('app_enfants')" ton="clair" icone="fleche-gauche">Retour</twig:Enfant:Bouton>
         </div>

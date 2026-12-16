@@ -11,7 +11,7 @@
         retiree: 'commande retirée',
     }[commande.statut] ?? null %}
     <a class="cmd__retour" href="{{ path('app_compte_commandes') }}"><twig:Base:Icone nom="fleche-gauche" /> Retour à mes commandes</a>
-    <h1 class="b-titre b-titre--2 cmd__titre">Détail de la commande {{ commande.numero }}</h1>
+    <h1 class="b-titre b-titre--1 cmd__titre">Détail de la commande {{ commande.numero }}</h1>
 
     <dl class="cmd__infos">
         <div><dt><twig:Base:Icone nom="calendrier" /> Date de commande</dt><dd>{{ commande.dateCommande|format_date(pattern: 'd MMMM yyyy', locale: 'fr') }}</dd></div>

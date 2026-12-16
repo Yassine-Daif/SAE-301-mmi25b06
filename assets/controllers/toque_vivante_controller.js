@@ -7,7 +7,7 @@ export default class extends Controller {
 
     async connect() {
         await inlinerToque(this.element, this.svgValue);
-        humeur(this.element, this.humeurValue);
+        humeur(this.element, this.element.dataset.humeurVoulue || this.humeurValue);
         sauter(this.element);
     }
 

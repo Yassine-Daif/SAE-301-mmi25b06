@@ -36,7 +36,7 @@
     {% set attente = a_venir|filter(r => r.statut in ['liste_attente', 'place_proposee']) %}
     {% set venir = a_venir|filter(r => r.statut not in ['liste_attente', 'place_proposee']) %}
     {% set onglets = {('À venir (' ~ venir|length ~ ')'): venir, ('Passées (' ~ passees|length ~ ')'): passees, ('Liste d\'attente (' ~ attente|length ~ ')'): attente} %}
-    <h1 class="b-titre b-titre--2">Mes réservations</h1>
+    <h1 class="b-titre b-titre--1">Mes réservations</h1>
     <div data-controller="onglets">
         <div class="comparer__onglets" role="tablist" aria-label="Mes réservations">
             {% for titre in onglets|keys %}

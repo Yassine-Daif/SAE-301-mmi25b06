@@ -1,7 +1,8 @@
 {#
     Entrée commune, maquette 01 V1 (page d'accueil commune).
-    On n'y demande pas l'âge : deux portes de même taille, une par intention.
-    Sous les portes, on rassure : comment ça marche, puis les prochains créneaux avec les places restantes.
+    Le titre dit ce qu'est le lieu : un atelier de pâtisserie healthy à Troyes. On n'y demande pas l'âge :
+    « Qui cuisine aujourd'hui ? » retourne la pièce du héros, Chou'zy pour les enfants, le poulpe parent pour les grands.
+    Sous le héros, on rassure : comment ça marche, puis les prochains créneaux avec les places restantes.
     La V2 de la maquette (accroche, trois boutons, rubans) est devenue la page Entre grands.
 #}
 {% extends 'layouts/site.html.twig' %}
@@ -24,9 +25,14 @@
 {% endblock %}
 
 {% block contenu %}
-    <twig:Bloc:Vague haut="fond" bas="burly" />
-    <twig:Bloc:Adulte:Portes />
-    <twig:Bloc:Vague haut="burly" bas="fond" />
+    {% set entree_enfants = app.user and app.user.profils|length > 1 ? path('app_profils') : path('app_enfants') %}
+    <twig:Bloc:Enfant:Heros titre="Atelier de pâtisserie healthy à Troyes"
+        texte="Des desserts moins sucrés, bio et de saison, qu'on cuisine de ses mains avec un coach pâtissier : pour les enfants, en famille ou entre grands."
+        :phrases="['Moins sucré, aussi bon !', 'Qui cuisine aujourd\'hui ?', 'Bake it healthy & easy !']"
+        :piece="{question: 'Qui cuisine aujourd\'hui ?', faces: [
+            {choix: 'Les enfants', detail: 'de 4 à 11 ans · recettes, défis, badges', bouton: {texte: 'Entrer dans la zone enfants', href: entree_enfants}},
+            {choix: 'Les grands', detail: 'dès 12 ans · ateliers, boutique, cadeaux', bouton: {texte: 'Entrer dans la zone grands', href: path('app_entre_grands')}},
+        ]}" />
     <twig:Bloc:Adulte:TroisPoints surtitre="Comment ça marche" titre="Trois étapes, zéro stress" :points="[
         {titre: 'Je choisis un atelier', texte: 'Seul, en duo avec un parent ou entre grands. On réserve en deux minutes.', image: 'images/cz/p-cupcake.svg'},
         {titre: 'On cuisine ensemble', texte: 'Un coach pâtissier montre chaque geste. Tout le monde met les mains dans la pâte.', image: 'images/cz/p-chou.svg'},

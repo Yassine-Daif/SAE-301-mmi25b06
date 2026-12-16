@@ -134,6 +134,8 @@ final class ParcoursTest extends WebTestCase
         $this->entrerDansLaZone($lena->getId());
         $this->client->followRedirect();
         self::assertSelectorTextContains('header', 'Salut '.$lena->getPrenom());
+        self::assertSelectorTextSame('.e-entete__avatar', $lena->getAvatar());
+        self::assertSelectorTextContains('h1', $lena->getPrenom());
 
         // Une page hors de la zone renvoie vers « Quitter ».
         $this->client->request('GET', '/boutique');
@@ -211,10 +213,38 @@ final class ParcoursTest extends WebTestCase
     {
         $this->client->request('GET', '/');
 
-        self::assertSelectorCount(2, '.a-duo__choix-bouton');
-        self::assertSelectorTextContains('.a-duo__choix-bouton[data-index="0"]', 'Les enfants');
-        self::assertSelectorTextContains('.a-duo__choix-bouton[data-index="1"]', 'Les grands');
-        self::assertSelectorExists('.a-duo__choix-bouton[aria-pressed="true"][data-index="0"]');
+        self::assertSelectorCount(2, '.piece-choix__bouton');
+        self::assertSelectorTextContains('.piece-choix__bouton[data-index="0"]', 'Les enfants');
+        self::assertSelectorTextContains('.piece-choix__bouton[data-index="1"]', 'Les grands');
+        self::assertSelectorExists('.piece-choix__bouton[aria-pressed="true"][data-index="0"]');
+    }
+
+    public function testLeTitreDeLAccueilDitCeQuEstLeLieu(): void
+    {
+        $this->client->request('GET', '/');
+
+        self::assertSelectorTextSame('h1', 'Atelier de pâtisserie healthy à Troyes');
+        self::assertSelectorExists('.piece__face--dos .czlogo[data-svg*="poulpe-parent"]');
+    }
+
+    public function testLaPageDesGrandsMontreLePoulpeParent(): void
+    {
+        $this->client->request('GET', '/entre-grands');
+
+        self::assertSelectorExists('#heroLogo[data-svg*="poulpe-parent"]');
+    }
+
+    public function testLEnTeteMontreLeCompteConnecte(): void
+    {
+        $this->client->request('GET', '/ateliers');
+        self::assertSelectorNotExists('.a-entete__compte--moi');
+
+        $this->client->loginUser(self::utilisateur('sophie@exemple.fr'));
+        $this->client->request('GET', '/ateliers');
+
+        self::assertSelectorTextContains('.a-entete__compte--moi .a-entete__prenom', 'Sophie');
+        self::assertSelectorTextContains('.a-entete__compte--moi .a-entete__initiale', '👩');
+        self::assertSelectorTextContains('.a-entete__compte--moi .b-cache', 'Sophie Martin');
     }
 
     public function testPageIntrouvableALaDa(): void

@@ -13,11 +13,13 @@
 /* Fil d'Ariane des pages intérieures. */
 .page-ariane ol { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0 0 var(--e-5); padding: 0; list-style: none; font-size: var(--t-s); color: var(--r-texte-doux); }
 .page-ariane li + li::before { content: "›"; margin-right: var(--e-2); }
-.page-ariane a { color: inherit; }
+.page-ariane a { display: inline-block; padding-block: 4px; color: inherit; }
 .page-ariane [aria-current] { color: var(--r-texte); font-weight: 700; }
 /* Fiche d'un atelier : deux colonnes, le panneau de réservation reste visible. */
-.page-fiche { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: var(--e-7); align-items: start; }
-.page-fiche__infos { display: grid; gap: var(--e-4); }
+.page-fiche { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); grid-template-areas: "infos panneau" "details panneau"; column-gap: var(--e-7); row-gap: var(--e-4); align-items: start; }
+.page-fiche__infos, .page-fiche__details { display: grid; gap: var(--e-4); }
+.page-fiche__infos { grid-area: infos; }
+.page-fiche__details { grid-area: details; }
 .page-fiche__infos .b-titre { margin: var(--e-3) 0 0; }
 .page-fiche__photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: var(--f-contour); border-radius: var(--f-rayon-l); box-shadow: var(--f-ombre-forte); }
 .page-fiche__reperes { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; }
@@ -25,7 +27,7 @@
 .page-fiche__point h2 { margin: 0 0 var(--e-1); font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
 .page-fiche__point p, .page-fiche__point ul { margin: 0; color: var(--r-texte-doux); }
 .page-fiche__icone { display: grid; place-items: center; width: 44px; height: 44px; border: var(--f-contour); border-radius: 50%; background: var(--cz-pate); }
-.page-fiche__panneau { position: sticky; top: var(--e-5); display: grid; gap: var(--e-3); padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre-forte); }
+.page-fiche__panneau { grid-area: panneau; position: sticky; top: var(--e-5); display: grid; gap: var(--e-3); padding: var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-creme-claire); box-shadow: var(--f-ombre-forte); }
 .page-fiche__panneau .b-titre { margin: var(--e-3) 0 0; }
 .page-fiche__prix { margin: 0; }
 .page-fiche__prix small, .page-fiche__note { color: var(--r-texte-doux); font-size: var(--t-s); }
@@ -33,7 +35,7 @@
 .page-creneau { display: grid; gap: var(--e-2); padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); }
 .page-creneau--complet { border-style: dashed; background: transparent; }
 .page-fiche__rassure { display: flex; gap: var(--e-2); align-items: start; margin: 0; padding: var(--e-3); border-radius: var(--f-rayon-m); background: var(--cz-creme); color: var(--r-texte-doux); font-size: var(--t-s); }
-@media (max-width: 900px) { .page-fiche { grid-template-columns: 1fr; } .page-fiche__panneau { position: static; } }
+@media (max-width: 900px) { .page-fiche { grid-template-columns: 1fr; grid-template-areas: "infos" "panneau" "details"; row-gap: var(--e-5); } .page-fiche__panneau { position: static; } }
 
 /* Créneaux V3 : la grille des moments libres à gauche, les créneaux compatibles à droite. */
 .page-creneaux-v3 { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: var(--e-7); align-items: start; }
@@ -63,7 +65,7 @@
 @media (max-width: 900px) { .page-creneaux-v3 { grid-template-columns: 1fr; } .page-creneau-ligne { grid-template-columns: auto minmax(0, 1fr); } .page-creneau-ligne > :nth-child(n+3) { grid-column: 2; justify-self: start; } }
 
 /* Fiche atelier : le créneau cliqué ailleurs (page Créneaux, accueil, recette) est mis en avant, les autres dates sont repliées. */
-.page-creneau--choisi { border-width: 3px; background: #FCE7A8; box-shadow: 0 5px 0 var(--cz-chocolat-noir); }
+.page-creneau--choisi { border-width: 3px; background: var(--r-mise-en-avant-claire); box-shadow: 0 5px 0 var(--cz-chocolat-noir); }
 .page-creneau__choisi { display: inline-flex; justify-self: start; align-items: center; gap: var(--e-1); padding: 2px var(--e-3); border-radius: var(--f-rayon-rond); background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); font-size: var(--t-xs); font-weight: 800; --b-icone-taille: 14px; }
 .page-creneaux__autres { margin-top: var(--e-4); }
 .page-creneaux__autres summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; cursor: pointer; }

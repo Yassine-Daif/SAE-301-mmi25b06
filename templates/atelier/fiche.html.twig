@@ -39,6 +39,7 @@
                 <li aria-current="page">{{ activite.titre }}</li>
             </ol></nav>
             <div class="page-fiche">
+                {# Ordre de lecture : présentation, réservation, puis détails. Sur tablette et téléphone, la réservation arrive sans faire défiler les 5 cartes. #}
                 <article class="page-fiche__infos">
                     <img class="page-fiche__photo" src="{{ photo(activite) }}" alt="" width="1200" height="700" fetchpriority="high">
                     <h1 class="b-titre b-titre--1">{{ activite.titre }}</h1>
@@ -51,28 +52,6 @@
                     </p>
                     <p class="b-chapeau">{{ activite.description }}</p>
                     {% if activite.aEmporter %}<p class="b-paragraphe"><strong>Vous repartez avec :</strong> {{ activite.aEmporter }}.</p>{% endif %}
-                    {% for point in [
-                        {titre: 'Le déroulé', texte: activite.deroule, icone: 'horloge'},
-                        {titre: 'Allergènes', texte: activite.allergenes, icone: 'info'},
-                        {titre: 'L\'animateur', texte: activite.animateur, icone: 'utilisateur'},
-                        {titre: 'Faut-il rester ?', texte: activite.infoParents, icone: 'personnes'},
-                    ]|filter(p => p.texte) %}
-                        <section class="page-fiche__point">
-                            <span class="page-fiche__icone"><twig:Base:Icone :nom="point.icone" /></span>
-                            <div><h2>{{ point.titre }}</h2><p>{{ point.texte }}</p></div>
-                        </section>
-                    {% endfor %}
-                    <section class="page-fiche__point">
-                        <span class="page-fiche__icone"><twig:Base:Icone nom="coche" /></span>
-                        <div><h2>Conditions</h2>
-                            <ul>
-                                {% if activite.ageMin %}<li>À partir de {{ activite.ageMin }} ans{{ activite.ageMax ? ' et jusqu\'à ' ~ activite.ageMax ~ ' ans' }}.</li>{% endif %}
-                                {% if activite.accompagnementObligatoire %}<li>Un adulte doit accompagner l'enfant.</li>{% endif %}
-                                <li>Quand un créneau est complet, la liste d'attente vous prévient si une place se libère.</li>
-                            </ul>
-                        </div>
-                    </section>
-                    {% if activite.recette %}<twig:Base:Lien :href="path('app_recette', {slug: activite.recette.slug})" fleche>Voir la recette : {{ activite.recette.titre }}</twig:Base:Lien>{% endif %}
                 </article>
 
                 <aside class="page-fiche__panneau" id="reserver" aria-labelledby="titre-reserver">
@@ -104,6 +83,31 @@
                     {% endif %}
                     <p class="page-fiche__rassure"><twig:Base:Icone nom="coche" /> Annulation gratuite jusqu'à 48 h avant. Report possible une fois.</p>
                 </aside>
+
+                <div class="page-fiche__details">
+                    {% for point in [
+                        {titre: 'Le déroulé', texte: activite.deroule, icone: 'horloge'},
+                        {titre: 'Allergènes', texte: activite.allergenes, icone: 'info'},
+                        {titre: 'L\'animateur', texte: activite.animateur, icone: 'utilisateur'},
+                        {titre: 'Faut-il rester ?', texte: activite.infoParents, icone: 'personnes'},
+                    ]|filter(p => p.texte) %}
+                        <section class="page-fiche__point">
+                            <span class="page-fiche__icone"><twig:Base:Icone :nom="point.icone" /></span>
+                            <div><h2>{{ point.titre }}</h2><p>{{ point.texte }}</p></div>
+                        </section>
+                    {% endfor %}
+                    <section class="page-fiche__point">
+                        <span class="page-fiche__icone"><twig:Base:Icone nom="coche" /></span>
+                        <div><h2>Conditions</h2>
+                            <ul>
+                                {% if activite.ageMin %}<li>À partir de {{ activite.ageMin }} ans{{ activite.ageMax ? ' et jusqu\'à ' ~ activite.ageMax ~ ' ans' }}.</li>{% endif %}
+                                {% if activite.accompagnementObligatoire %}<li>Un adulte doit accompagner l'enfant.</li>{% endif %}
+                                <li>Quand un créneau est complet, la liste d'attente vous prévient si une place se libère.</li>
+                            </ul>
+                        </div>
+                    </section>
+                    {% if activite.recette %}<twig:Base:Lien :href="path('app_recette', {slug: activite.recette.slug})" fleche>Voir la recette : {{ activite.recette.titre }}</twig:Base:Lien>{% endif %}
+                </div>
             </div>
         </div>
     </section>

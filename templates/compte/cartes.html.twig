@@ -3,7 +3,7 @@
 {% block title %}Cartes cadeaux{% endblock %}
 
 {% block compte %}
-    <div class="compte__haut"><h1 class="b-titre b-titre--2">Cartes cadeaux offertes</h1><twig:Adulte:Bouton :href="path('app_offrir')" icone="cadeau" iconeAvant>Offrir un atelier</twig:Adulte:Bouton></div>
+    <div class="compte__haut"><h1 class="b-titre b-titre--1">Cartes cadeaux offertes</h1><twig:Adulte:Bouton :href="path('app_offrir')" icone="cadeau" iconeAvant>Offrir un atelier</twig:Adulte:Bouton></div>
     <twig:Adulte:Tableau :colonnes="['Code', 'Pour', 'Offert', 'Solde', 'Valable jusqu\'au']" :nombres="[3]">
         {% for carte in cartes %}
             <tr>
