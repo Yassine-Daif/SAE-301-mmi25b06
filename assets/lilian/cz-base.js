@@ -115,6 +115,9 @@ $$('.nappe:not(.crown)').forEach(el => { // la couronne du héros est la rivièr
   });
   const say = (txt, x, y) => {
     bub.textContent = txt;
+    // La bulle est un enfant du héros, pas de la scène : on la pose à 62 % / 6 % de la scène.
+    const rs = stage.getBoundingClientRect(), rh = hero.getBoundingClientRect();
+    bub.style.left = (rs.left - rh.left + rs.width * .62) + 'px'; bub.style.top = (rs.top - rh.top + rs.height * .06) + 'px';
     anim(bub, [{ transform: 'translate(0,10px) scale(0) rotate(-12deg)', opacity: 1 }, { transform: 'translate(0,0) scale(1) rotate(-5deg)', opacity: 1, offset: .2 }, { transform: 'translate(0,-6px) scale(1) rotate(-5deg)', opacity: 1, offset: .82 }, { transform: 'translate(0,-16px) scale(.8)', opacity: 0 }], { duration: 1700, easing: 'ease-out' });
   };
   const hop = () => { logo.classList.remove('hop'); void logo.offsetWidth; logo.classList.add('hop'); };
