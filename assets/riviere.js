@@ -301,11 +301,12 @@ function riviere(el, courtes = false) {
 
 // La bande sous l'en-tête (templates/base.html.twig) prend la couleur de la section qui la suit.
 function fondSuivant(el) {
-    for (let n = el.nextElementSibling; n; n = n.firstElementChild) {
-        const c = getComputedStyle(n).backgroundColor;
-        if (c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)') return c;
-    }
-    return '';
+    // Le script du module est placé entre la bande et le contenu de la page.
+    let n = el.nextElementSibling;
+    while (n && (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'LINK' || n.tagName === 'TEMPLATE')) n = n.nextElementSibling;
+    if (!n) return '';
+    const c = getComputedStyle(n).backgroundColor;
+    return c === 'transparent' || c === 'rgba(0, 0, 0, 0)' ? '' : c;
 }
 
 document.querySelectorAll('.nappe.crown').forEach((el) => {
