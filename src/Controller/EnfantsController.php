@@ -14,6 +14,7 @@ use App\Repository\DefiRepository;
 use App\Repository\DemandeEnfantRepository;
 use App\Repository\RecetteRepository;
 use App\Service\BadgeService;
+use App\Service\BadgesEnAttente;
 use App\Service\ZoneEnfants;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -22,15 +23,19 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Util\TargetPathTrait;
 
 /**
  * Zone enfants (parcours A, tablette en paysage) : recettes pas à pas, badges, défi, labo, ateliers.
- * Aucun prix ni paiement ici. Ouverte aussi sans compte (mode invité, sans sauvegarde des badges).
+ * Aucun prix ni paiement ici. Ouverte aussi sans compte : sans profil, les badges gagnés attendent en session
+ * (BadgesEnAttente) qu'un parent crée le profil de l'enfant.
  */
 #[Route('/enfants')]
 final class EnfantsController extends AbstractController
 {
-    public function __construct(private readonly ZoneEnfants $zone)
+    use TargetPathTrait;
+
+    public function __construct(private readonly ZoneEnfants $zone, private readonly BadgesEnAttente $enAttente)
     {
     }
 
@@ -129,16 +134,16 @@ final class EnfantsController extends AbstractController
                 throw $this->createAccessDeniedException();
             }
             $profil = $this->zone->profil();
-            $gagnes = $profil ? $badges->recetteTerminee($profil, $recette) : [];
+            $gagnes = $profil ? $badges->recetteTerminee($profil, $recette) : $this->enAttente->recetteTerminee($recette);
             $request->getSession()->set('badges_gagnes', array_map(static fn ($b) => $b->getId(), $gagnes));
 
             return $this->redirectToRoute('app_enfants_recette_bravo', ['slug' => $recette->getSlug()]);
         }
         $ids = $request->getSession()->remove('badges_gagnes') ?? [];
-        $gagnes = $this->zone->profil() ? array_filter(
-            array_map(static fn ($o) => $o->getBadge(), $this->zone->profil()->getBadgesObtenus()->toArray()),
+        $gagnes = array_filter(
+            $this->zone->profil() ? array_map(static fn ($o) => $o->getBadge(), $this->zone->profil()->getBadgesObtenus()->toArray()) : $this->enAttente->badges(),
             static fn ($b) => \in_array($b->getId(), $ids, true),
-        ) : [];
+        );
 
         return $this->afficher('enfants/bravo.html.twig', ['recette' => $recette, 'gagnes' => $gagnes]);
     }
@@ -147,6 +152,32 @@ final class EnfantsController extends AbstractController
     public function badges(BadgeRepository $badges): Response
     {
         return $this->afficher('enfants/badges.html.twig', ['badges' => $badges->findBy([], ['ordre' => 'ASC'])]);
+    }
+
+    /**
+     * « Parent : créer son profil ». Le code parent est demandé s'il existe. Sans compte, le parent passe par l'inscription,
+     * puis l'ajout du profil le ramène dans la zone avec ses badges (voir CompteController::profil).
+     */
+    #[Route('/garder-mes-badges', name: 'app_enfants_garder', methods: ['GET', 'POST'])]
+    public function garder(Request $request, PasswordHasherFactoryInterface $hashers): Response
+    {
+        if ($this->zone->isVerrouillee() && !$this->codeParentValide($request, $hashers)) {
+            return $this->afficher('enfants/quitter.html.twig', [
+                'erreur' => $request->isMethod('POST') ? 'Ce n\'est pas le bon code.' : null,
+                'action' => $this->generateUrl('app_enfants_garder'),
+            ]);
+        }
+        $session = $request->getSession();
+        $this->zone->quitter();
+        $session->remove(AccueilController::SESSION_PROFIL);
+        $session->set(BadgesEnAttente::RETOUR_ZONE, true);
+        if (!$this->getUser()) {
+            $this->saveTargetPath($session, 'main', $this->generateUrl('app_compte_profil_ajouter'));
+
+            return $this->redirectToRoute('app_inscription');
+        }
+
+        return $this->redirectToRoute('app_compte_profil_ajouter');
     }
 
     #[Route('/defi', name: 'app_enfants_defi')]
@@ -163,7 +194,10 @@ final class EnfantsController extends AbstractController
         }
         $profil = $this->zone->profil();
         if (!$profil) {
-            $this->addFlash('info', 'Bravo ! Demande à un parent de te connecter pour garder ton badge.');
+            if ($defi->getBadge()) {
+                $this->enAttente->defiReussi($defi->getBadge());
+            }
+            $this->addFlash('success', 'Bravo, défi réussi ! Ton badge t\'attend : demande à ton papa ou ta maman de te créer un profil pour le garder.');
         } elseif ($defi->getBadge() && $badges->defiReussi($profil, $defi->getBadge())) {
             $this->addFlash('success', 'Bravo ! Tu as gagné le badge « '.$defi->getBadge()->getNom().' » !');
         } else {
@@ -225,22 +259,24 @@ final class EnfantsController extends AbstractController
 
             return $this->redirectToRoute($this->getUser() ? 'app_espace' : 'app_accueil');
         }
-        $erreur = null;
-        if ($request->isMethod('POST')) {
-            /** @var Utilisateur $parent */
-            $parent = $this->getUser();
-            $code = $request->getPayload()->getString('code');
-            if ($this->isCsrfTokenValid('quitter', $request->getPayload()->getString('_token'))
-                && $hashers->getPasswordHasher($parent)->verify($parent->getCodeParent(), $code)) {
-                $this->zone->quitter();
-                $request->getSession()->remove(AccueilController::SESSION_PROFIL);
+        if ($this->codeParentValide($request, $hashers)) {
+            $this->zone->quitter();
+            $request->getSession()->remove(AccueilController::SESSION_PROFIL);
 
-                return $this->redirectToRoute('app_espace');
-            }
-            $erreur = 'Ce n\'est pas le bon code.';
+            return $this->redirectToRoute('app_espace');
         }
 
-        return $this->afficher('enfants/quitter.html.twig', ['erreur' => $erreur]);
+        return $this->afficher('enfants/quitter.html.twig', ['erreur' => $request->isMethod('POST') ? 'Ce n\'est pas le bon code.' : null]);
+    }
+
+    private function codeParentValide(Request $request, PasswordHasherFactoryInterface $hashers): bool
+    {
+        /** @var Utilisateur $parent */
+        $parent = $this->getUser();
+
+        return $request->isMethod('POST')
+            && $this->isCsrfTokenValid('quitter', $request->getPayload()->getString('_token'))
+            && $hashers->getPasswordHasher($parent)->verify($parent->getCodeParent(), $request->getPayload()->getString('code'));
     }
 
     // ------------------------------------------------------------------ outils
@@ -249,6 +285,7 @@ final class EnfantsController extends AbstractController
     {
         return $this->render($template, $variables + [
             'profil_enfant' => $this->zone->profil(),
+            'badges_en_attente' => $this->zone->profil() ? [] : $this->enAttente->badges(),
             'mode' => $this->zone->mode(),
         ]);
     }

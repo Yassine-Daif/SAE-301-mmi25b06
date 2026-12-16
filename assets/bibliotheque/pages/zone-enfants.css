@@ -50,7 +50,6 @@
 @keyframes e-bravo-etoile { from { rotate: -12deg; scale: .9; } to { rotate: 12deg; scale: 1.1; } }
 .e-bravo__badges { display: flex; justify-content: center; gap: var(--e-4); margin: 0 0 var(--e-4); padding: 0; list-style: none; }
 .e-bravo__secret { max-width: 640px; margin: 0 auto var(--e-5); padding: var(--e-3) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); }
-.e-bravo__note { color: var(--r-texte-doux); }
 .e-bravo__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); }
 
 /* Médaillons de badges (bravo). La collection et le défi : pages/enfants-collection.css. */

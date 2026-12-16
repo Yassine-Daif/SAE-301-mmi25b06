@@ -11,7 +11,9 @@ use App\Form\InformationsType;
 use App\Form\ProfilType;
 use App\Repository\CarteCadeauRepository;
 use App\Repository\DemandeEnfantRepository;
+use App\Service\BadgesEnAttente;
 use App\Service\PanierService;
+use App\Service\ZoneEnfants;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -71,7 +73,7 @@ final class CompteController extends AbstractController
 
     #[Route('/profils/ajouter', name: 'app_compte_profil_ajouter')]
     #[Route('/profils/{id}/modifier', name: 'app_compte_profil_modifier')]
-    public function profil(Request $request, ?Profil $profil = null): Response
+    public function profil(Request $request, BadgesEnAttente $enAttente, ZoneEnfants $zone, ?Profil $profil = null): Response
     {
         if ($profil && $profil->getUtilisateur() !== $this->getUser()) {
             throw $this->createNotFoundException();
@@ -80,8 +82,20 @@ final class CompteController extends AbstractController
         $form = $this->createForm(ProfilType::class, $profil);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            $nouveau = null === $profil->getId();
             $this->utilisateur()->addProfil($profil);
             $this->em->flush();
+            // Un nouvel enfant reçoit les badges gagnés sans profil pendant la visite.
+            if ($nouveau && $profil->isEnfant()) {
+                $gagnes = $enAttente->donnerA($profil);
+                if ($request->getSession()->remove(BadgesEnAttente::RETOUR_ZONE)) {
+                    $zone->entrer($profil);
+                    $request->getSession()->set(AccueilController::SESSION_PROFIL, $profil->getId());
+                    $this->addFlash('success', \sprintf('Bienvenue %s ! %s', $profil->getPrenom(), $gagnes ? 'Tes badges sont gardés pour toujours.' : 'Tes prochains badges seront gardés.'));
+
+                    return $this->redirectToRoute('app_enfants_badges');
+                }
+            }
             $this->addFlash('success', \sprintf('Le profil de %s est enregistré.', $profil->getPrenom()));
 
             return $this->redirectToRoute('app_compte');

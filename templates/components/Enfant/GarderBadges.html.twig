@@ -1,0 +1,13 @@
+{#
+    <twig:Enfant:GarderBadges :attente="badges_en_attente|length" />
+    Pour un enfant sans profil : la mascotte lui dit que ses badges l'attendent, et un bouton à part s'adresse au parent.
+#}
+{% props attente = 0 %}
+<aside class="e-garder" aria-labelledby="e-garder-titre">
+    <img class="e-garder__mascotte" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="72" height="60">
+    <div class="e-garder__texte">
+        <p class="e-garder__titre" id="e-garder-titre">{% if attente %}{{ attente }} badge{{ attente > 1 ? 's' }} t'attend{{ attente > 1 ? 'ent' }} !{% else %}Tu veux garder tes badges ?{% endif %}</p>
+        <p>Demande à ton papa ou à ta maman de te créer un profil : tes badges seront gardés pour toujours.</p>
+    </div>
+    <a class="e-garder__parent" href="{{ path('app_enfants_garder') }}"><twig:Base:Icone nom="utilisateur" />{{ app.user ? 'Parent : créer son profil' : 'Parent : créer un compte' }}</a>
+</aside>

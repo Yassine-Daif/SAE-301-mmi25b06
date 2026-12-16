@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Profil;
 use App\Entity\Utilisateur;
 use App\Form\InscriptionType;
+use App\Service\BadgesEnAttente;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -59,8 +60,13 @@ final class SecurityController extends AbstractController
             $em->persist($utilisateur);
             $em->flush();
 
-            $this->addFlash('success', 'Bienvenue chez Chou\'zy ! Ajoutez vos enfants pour réserver plus vite et ouvrir leur espace.');
             $security->login($utilisateur, 'form_login', 'main');
+            if ($request->getSession()->get(BadgesEnAttente::RETOUR_ZONE)) {
+                $this->addFlash('success', 'Bienvenue chez Chou\'zy ! Créez maintenant le profil de votre enfant : il retrouvera ses badges.');
+
+                return $this->redirectToRoute('app_compte_profil_ajouter');
+            }
+            $this->addFlash('success', 'Bienvenue chez Chou\'zy ! Ajoutez vos enfants pour réserver plus vite et ouvrir leur espace.');
 
             return $this->redirectToRoute('app_compte');
         }
