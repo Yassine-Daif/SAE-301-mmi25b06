@@ -87,8 +87,9 @@
 .e-bouton--nappage:hover > span, .e-bouton--nappage:focus-visible > span { color: var(--cz-blanc-creme); transition: color .3s .1s; }
 
 /* Champ à tentacule (page Offrir) */
+/* La tentacule sort de derrière le champ : on ne coupe que le bas. overflow: hidden coupait aussi la pointe quand elle se balance. */
 .champ-tentacule { position: relative; }
-.champ-tentacule__clip { position: absolute; right: 24px; bottom: calc(100% - 30px); width: 58px; height: 130px; overflow: hidden; pointer-events: none; }
+.champ-tentacule__clip { position: absolute; right: 24px; bottom: calc(100% - 30px); width: 58px; height: 130px; clip-path: inset(-100px -60px 0 -60px); pointer-events: none; }
 .champ-tentacule__clip img { position: absolute; left: 0; bottom: 0; width: 58px; height: auto; transform-origin: 50% 100%; transform: translateY(100%); transition: transform .7s var(--m-ressort); }
 .champ-tentacule.est-saisie .champ-tentacule__clip img { transform: translateY(62%) rotate(-4deg); }
 .champ-tentacule.est-valide .champ-tentacule__clip img { transform: translateY(30%); animation: champ-tentacule-salut .6s ease-in-out .3s infinite alternate; }

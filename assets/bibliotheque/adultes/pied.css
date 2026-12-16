@@ -34,3 +34,9 @@ body.confort .a-pied__mer::before, body.confort .a-pied__mer::after, body.confor
 /* Zone enfants : la même mer, plus basse, au-dessus de la barre enfants (templates/layouts/site.html.twig). */
 .a-pied--enfants .lz .sea { height: 300px; }
 .a-pied--enfants .lz .mer { background-image: linear-gradient(transparent 0 160px, var(--cz-chocolat-noir) 160px); }
+/* Le bouton de l'assistant (assets/bibliotheque/blocs/assistant.css) reste fixé en bas à droite : en bas de page,
+   la dernière ligne du pied lui laisse sa place à droite pour qu'il ne cache ni les mentions légales ni l'aide. */
+@media (min-width: 600px) {
+    .a-pied__bas { padding-right: max(calc(200px + clamp(12px, 2.5vw, 28px) + var(--e-4)), calc((100% - var(--largeur-max)) / 2)); }
+    .a-pied--enfants .e-pied { padding-right: max(calc(96px + clamp(12px, 2.5vw, 28px) + var(--e-4)), calc((100% - var(--largeur-max)) / 2)); }
+}
