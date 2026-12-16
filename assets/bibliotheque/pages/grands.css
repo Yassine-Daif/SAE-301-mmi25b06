@@ -244,19 +244,18 @@
 .compte__texte span { color: var(--r-texte-doux); font-size: var(--t-xs); }
 .compte__plus { font-size: var(--t-s); }
 
-/* Profils de la famille dans l'espace parent : une ligne par profil, actions à droite. Au-delà de six profils, la liste défile. */
-.famille-profils { container-type: inline-size; display: grid; max-height: 27rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; overscroll-behavior: contain; }
-.famille-profil { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--e-3); padding: var(--e-3) 0; border-bottom: 2px dashed var(--cz-pate); }
-.famille-profil:last-child { border-bottom: 0; }
+/* Ma famille : les cartes l'une sous l'autre, les profils en tuiles sur toute la largeur. */
+.compte__pile { display: grid; gap: var(--e-5); }
+.famille-profils { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+.famille-profil { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--e-1) var(--e-3); padding: var(--e-3); border: 2px solid var(--cz-pate); border-radius: var(--f-rayon-m); background: var(--cz-creme-claire); }
 .famille-profil--enfant .compte__initiale { background: var(--cz-citron); }
 .famille-profil__texte { display: grid; min-width: 0; }
 .famille-profil__texte strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .famille-profil__texte span { color: var(--r-texte-doux); font-size: var(--t-xs); }
-.famille-profil__actions { display: flex; align-items: center; gap: var(--e-3); font-size: var(--t-s); }
+.famille-profil__actions { grid-column: 2; display: flex; align-items: center; gap: var(--e-3); font-size: var(--t-s); }
 .famille-profil__actions form { margin: 0; }
 .famille-profil__actions a, .famille-profil__supprimer { padding: 0; border: 0; background: none; color: var(--cz-chocolat-noir); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .famille-profil__supprimer { color: #b4441c; }
-@container (max-width: 400px) { .famille-profil { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--e-1); } .famille-profil__actions { grid-column: 2; } }
 
 /* « Qui cuisine aujourd'hui ? » : une carte par profil, en grille qui passe à la ligne quel que soit le nombre d'enfants. */
 .profils-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--e-5); max-width: 980px; margin: var(--e-6) auto 0; padding: 0; list-style: none; }
