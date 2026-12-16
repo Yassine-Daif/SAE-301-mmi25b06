@@ -70,6 +70,21 @@ final class ParcoursTest extends WebTestCase
         self::assertSelectorTextContains('h2', 'Participants');
     }
 
+    /** Chaque profil est une carte de la grille, et ses actions restent groupées sur sa ligne dans l'espace parent. */
+    public function testProfilsRangesEnGrille(): void
+    {
+        $sophie = self::utilisateur('sophie@exemple.fr');
+        $this->client->loginUser($sophie);
+        $nombre = \count($sophie->getProfils());
+
+        $page = $this->client->request('GET', '/profils');
+        self::assertCount($nombre + 1, $page->filter('.profils-grille > li'));
+        self::assertCount($nombre, $page->filter('.profils-grille form .profil-carte__avatar'));
+
+        $compte = $this->client->request('GET', '/compte');
+        self::assertCount($nombre, $compte->filter('.famille-profils > li .famille-profil__actions'));
+    }
+
     public function testReservationEnTroisEtapes(): void
     {
         $this->client->loginUser(self::utilisateur('lucas@exemple.fr'));

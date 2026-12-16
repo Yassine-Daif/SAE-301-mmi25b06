@@ -15,33 +15,34 @@
                 <h1 class="b-titre b-titre--1 lettres-pate" data-controller="lettres-pate">Qui cuisine aujourd'hui ?</h1>
                 <p class="b-chapeau">Choisis ton profil : la bonne zone s'ouvre toute seule.</p>
             </div>
-            <ul class="tartelettes">
+            <ul class="profils-grille" role="list">
                 {% for profil in app.user.profils %}
+                    {% set genre = profil.enfant ? (profil.modeEnfant == 'duo' ? 'duo' : 'enfant') : (profil.type == 'confort' ? 'confort' : 'adulte') %}
                     <li>
                         <form method="post" action="{{ path('app_profil_choisir', {id: profil.id}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('profil') }}">
-                            <button type="submit" class="tartelette{{ profil.enfant ? ' tartelette--enfant' }}">
-                                <img class="tartelette__toque" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="64" height="53">
-                                <span class="tartelette__croute" aria-hidden="true"><span>{{ profil.prenom|first|upper }}</span></span>
-                                <strong class="tartelette__prenom">{{ profil.prenom }}</strong>
-                                <span class="tartelette__info">
+                            <button type="submit" class="profil-carte profil-carte--{{ genre }}">
+                                <span class="profil-carte__avatar" aria-hidden="true">{{ profil.prenom|first|upper }}</span>
+                                <strong class="profil-carte__prenom">{{ profil.prenom }}</strong>
+                                <span class="profil-carte__info">
                                     {%- if profil.enfant -%}
-                                        {{ profil.age }} ans · {{ profil.modeEnfant == 'duo' ? 'mode duo' : 'apprenti' }}
-                                    {%- elseif profil.type == 'confort' -%}
+                                        {{ profil.age }} ans · {{ genre == 'duo' ? 'en duo' : 'apprenti' }}
+                                    {%- elseif genre == 'confort' -%}
                                         Mode confort
                                     {%- else -%}
-                                        Parent · zone grands
+                                        Parent
                                     {%- endif -%}
                                 </span>
+                                <span class="profil-carte__zone">{{ profil.enfant ? 'Zone enfants' : 'Zone grands' }}</span>
                             </button>
                         </form>
                     </li>
                 {% endfor %}
                 <li>
-                    <a class="tartelette tartelette--ajouter" href="{{ path('app_compte_profil_ajouter') }}">
-                        <span class="tartelette__croute" aria-hidden="true"><span>+</span></span>
-                        <strong class="tartelette__prenom">Ajouter</strong>
-                        <span class="tartelette__info">un profil</span>
+                    <a class="profil-carte profil-carte--ajouter" href="{{ path('app_compte_profil_ajouter') }}">
+                        <span class="profil-carte__avatar" aria-hidden="true">+</span>
+                        <strong class="profil-carte__prenom">Ajouter</strong>
+                        <span class="profil-carte__info">un profil</span>
                     </a>
                 </li>
             </ul>
