@@ -16,7 +16,7 @@
             <form method="post" action="{{ path('app_enfants_entrer') }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('enfants') }}">
                 <h1 class="b-titre b-titre--2 e-choisir__titre">Qui es-tu, petit chef ?</h1>
-                <twig:Enfant:Profils :profils="enfants|map(e => {id: e.id, prenom: e.prenom})" />
+                <twig:Enfant:Profils :profils="enfants|map(e => {id: e.id, prenom: e.prenom, avatar: e.avatar})" />
             </form>
             {% if not app.user.codeParent %}
                 <p class="e-choisir__aide">Parent : choisissez un code parent dans votre espace pour verrouiller la zone enfants.</p>

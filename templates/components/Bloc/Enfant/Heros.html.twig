@@ -1,14 +1,21 @@
 {#
-    <twig:Bloc:Enfant:Heros titre="…" surtitre="…" texte="…" :boutons="[{texte: '…', href: '…'}]" :phrases="['…']" />
+    <twig:Bloc:Enfant:Heros titre="…" surtitre="…" texte="…" :boutons="[{texte: '…', href: '…'}]" :phrases="['…']" mascotte="enfant|parent" />
     Héros du labo vol. 3 de Lilian, repris tel quel (balisage de chouzy.html, CSS assets/lilian/lilian.css,
     script assets/lilian/cz-base.js) : nappage chocolat, toque vivante, titre dont les lettres sautent,
     pâtisseries en orbite à glisser dans la bouche de la toque. Le premier bouton est chocolat, les suivants clairs.
     Un seul héros par page : le script de Lilian le trouve par ses id.
+
+    mascotte : Chou'zy (« enfant ») ou le poulpe parent à moustache (« parent »), qui a les mêmes calques animés.
+    piece : pour l'accueil, le rond devient une pièce à deux faces, Chou'zy devant et le poulpe parent au dos.
+        :piece="{question: '…', faces: [{choix: '…', detail: '…', bouton: {texte: '…', href: '…'}}, {…}]}"
+        Les deux boutons de choix retournent la pièce et changent le lien. Sans JavaScript, les deux liens restent affichés.
 #}
-{% props titre, surtitre = null, texte = null, bouton = null, boutons = [], phrases = null %}
+{% props titre, surtitre = null, texte = null, bouton = null, boutons = [], phrases = null, mascotte = 'enfant', piece = null %}
 {% set boutons = bouton ? [bouton]|merge(boutons) : boutons %}
+{% set goutte %}<svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg>{% endset %}
+{% set svg_parent = asset('images/cz/poulpe-parent.svg') %}
 <div class="lz">
-<section class="hero" id="haut"{% if phrases %} data-phrases="{{ phrases|json_encode }}"{% endif %}>
+<section class="hero{{ piece ? ' hero--piece' }}" id="haut"{% if phrases %} data-phrases="{{ phrases|json_encode }}"{% endif %}{% if piece %} data-controller="piece"{% endif %}>
   <div class="nappe crown" aria-hidden="true"></div>{# rivière de chocolat : assets/riviere.js #}
   <img class="tcoin hero-t" src="{{ asset('images/cz/t-enroulee.svg') }}" alt="" aria-hidden="true">
   <div class="wrap herogrid">
@@ -16,17 +23,44 @@
       {% if surtitre %}<p class="badge">{{ surtitre }}</p>{% endif %}
       <h1 id="h1">{{ titre }}</h1>
       {% if texte %}<p class="lead">{{ texte }}</p>{% endif %}
-      {% if boutons %}
+      {% if piece %}
+        <div class="piece-choix" role="group" aria-labelledby="piece-question">
+          <p class="piece-choix__question" id="piece-question">{{ piece.question }}</p>
+          <div class="piece-choix__boutons">
+            {% for face in piece.faces %}
+              <button type="button" class="piece-choix__bouton" aria-pressed="{{ loop.first ? 'true' : 'false' }}" data-piece-target="choix" data-action="piece#choisir" data-index="{{ loop.index0 }}"><strong>{{ face.choix }}</strong> <span>{{ face.detail }}</span></button>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="cta">
+          {% for face in piece.faces %}
+            <a class="btn choc" href="{{ face.bouton.href }}" data-piece-target="lien">{{ goutte }}<span>{{ face.bouton.texte }}</span></a>
+          {% endfor %}
+        </div>
+      {% elseif boutons %}
         <div class="cta">
           {# bouton chocolat du labo « zone grands » de Lilian : du chocolat noir coule du haut au survol #}
-          {% for b in boutons %}<a class="btn {{ loop.first ? 'choc' : 'line' }}" href="{{ b.href }}">{% if loop.first %}<svg class="drip" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v3c-3 0-4 9-8 9s-4-6-7-6-3 12-8 12-4-10-8-10-3 5-7 5-4-7-7-7-4 13-9 13-4-11-8-11-3 6-7 6-5-8-8-8-4 5-8 5-3-4-6-4-5 7-9 7Z"/></svg><span>{{ b.texte }}</span>{% else %}{{ b.texte }}{% endif %}</a>{% endfor %}
+          {% for b in boutons %}<a class="btn {{ loop.first ? 'choc' : 'line' }}" href="{{ b.href }}">{% if loop.first %}{{ goutte }}<span>{{ b.texte }}</span>{% else %}{{ b.texte }}{% endif %}</a>{% endfor %}
         </div>
       {% endif %}
       <p class="mini-stars"><svg class="st-contour" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z"/></svg><svg class="st-contour" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z"/></svg><svg class="st-contour" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z"/></svg> Bake it healthy &amp; easy</p>
     </div>
     <div class="stage" id="stage">
-      <div class="halo" aria-hidden="true"></div>
-      <button type="button" class="czlogo big" id="heroLogo" aria-label="La toque vivante : clique pour la faire sauter"></button>
+      {% if piece %}
+        <div class="piece" data-piece-target="piece">
+          <div class="piece__face">
+            <div class="halo" aria-hidden="true"></div>
+            <button type="button" class="czlogo big" id="heroLogo" aria-label="Chou'zy, la toque vivante : clique pour la faire sauter"></button>
+          </div>
+          <div class="piece__face piece__face--dos" aria-hidden="true">
+            <div class="halo"></div>
+            <div class="czlogo big" data-svg="{{ svg_parent }}"></div>
+          </div>
+        </div>
+      {% else %}
+        <div class="halo" aria-hidden="true"></div>
+        <button type="button" class="czlogo big" id="heroLogo"{% if mascotte == 'parent' %} data-svg="{{ svg_parent }}" aria-label="Le poulpe parent à moustache : clique pour le faire sauter"{% else %} aria-label="La toque vivante : clique pour la faire sauter"{% endif %}></button>
+      {% endif %}
       <div class="bub" id="heroBub" aria-live="polite"></div>
     </div>
   </div>

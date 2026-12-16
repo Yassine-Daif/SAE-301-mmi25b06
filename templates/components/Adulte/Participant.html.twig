@@ -1,8 +1,8 @@
 {# <twig:Adulte:Participant prenom="Léna" info="8 ans · allergie aux noix" type="enfant" :tarif="4800" tarifNote="tarif enfant" nom="profils[]" valeur="12" coche /> #}
-{% props prenom, nom, valeur, info = null, type = 'adulte', image = null, tarif = null, tarifNote = null, coche = false, desactive = false, raison = null %}
+{% props prenom, nom, valeur, info = null, type = 'adulte', image = null, emoji = null, tarif = null, tarifNote = null, coche = false, desactive = false, raison = null %}
 <label class="a-participant">
     <input class="b-choix__entree" type="checkbox" name="{{ nom }}" value="{{ valeur }}"{{ coche ? ' checked' }}{{ desactive ? ' disabled' }}>
-    <twig:Adulte:Avatar :prenom="prenom" :type="type" :image="image" />
+    <twig:Adulte:Avatar :prenom="prenom" :type="type" :image="image" :emoji="emoji" />
     <span><span class="a-participant__nom">{{ prenom }}</span>{% if info or raison %}<span class="a-participant__info">{{ raison ?? info }}</span>{% endif %}</span>
     {% if tarif is not null %}<span class="a-participant__tarif">{{ (tarif / 100)|number_format(tarif % 100 ? 2 : 0, ',', ' ') }} €{% if tarifNote %}<small>{{ tarifNote }}</small>{% endif %}</span>{% endif %}
 </label>

@@ -6,7 +6,7 @@
 {% block contenu %}
     <div class="bloc zone-enfants" data-univers="enfants">
         <div class="bloc__contenu">
-            <h1 class="b-titre b-titre--1">Choisis ta recette</h1>
+            <h1 class="b-titre b-titre--1">Choisis ta recette{{ profil_enfant ?? false ? ', ' ~ profil_enfant.prenom }}</h1>
             <ul class="e-recettes" role="list">
                 {% for recette in recettes %}{{ include('enfants/_carte_recette.html.twig') }}{% endfor %}
             </ul>

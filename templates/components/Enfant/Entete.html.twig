@@ -1,8 +1,9 @@
 {#
-    <twig:Enfant:Entete prenom="Léna" courante="app_enfants_recettes" mode="duo|apprenti" />
+    <twig:Enfant:Entete prenom="Léna" avatar="🦊" courante="app_enfants_recettes" mode="duo|apprenti" />
+    L'enfant voit son prénom et l'emoji qu'il a choisi pour son profil ; sans profil, c'est Chou'zy qui dit bonjour.
     Les onglets pointent vers les vraies routes ; le choix du mode envoie le formulaire app_enfants_mode.
 #}
-{% props prenom = null, courante = null, mode = 'duo', etoiles = null %}
+{% props prenom = null, avatar = null, courante = null, mode = 'duo', etoiles = null %}
 {# Trois onglets, comme dans les maquettes 02. Le labo de jeux range sous « Défis », la demande d'atelier sous « Recettes ». #}
 {% set rubrique = {app_enfants_jeux: 'app_enfants_defi', app_enfants_defi_reussi: 'app_enfants_defi', app_enfants_ateliers: 'app_enfants_recettes', app_enfants_demander: 'app_enfants_recettes', app_enfants_recette: 'app_enfants_recettes', app_enfants_recette_etape: 'app_enfants_recettes', app_enfants_recette_bravo: 'app_enfants_recettes'}[courante ?? ''] ?? courante %}
 {% set onglets = [
@@ -12,7 +13,7 @@
 ] %}
 <header class="e-entete">
     <div class="e-entete__barre">
-        <a class="e-entete__salut" href="{{ path('app_enfants') }}"><img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="64" height="64"><span>{{ prenom ? 'Salut ' ~ prenom ~ ' !' : 'Salut, petit chef !' }}</span></a>
+        <a class="e-entete__salut" href="{{ path('app_enfants') }}">{% if avatar %}<span class="e-entete__avatar" aria-hidden="true">{{ avatar }}</span>{% else %}<img src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="64" height="64">{% endif %}<span>{{ prenom ? 'Salut ' ~ prenom ~ ' !' : 'Salut, petit chef !' }}</span></a>
         <div class="e-entete__nav">
             <twig:Enfant:Onglets etiquette="Zone enfants" :onglets="onglets|map(o => o|merge({href: path(o.route), courant: o.route == rubrique}))" />
         </div>
