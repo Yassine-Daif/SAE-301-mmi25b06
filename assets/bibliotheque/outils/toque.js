@@ -24,20 +24,33 @@ export async function inlinerToque(el, url) {
 
 export async function humeur(el, nom) {
     const h = HUMEURS[nom];
-    const [yeux, bouche, langue] = ['.eyes', '.mouth', '.tongue'].map((s) => el.querySelector(s));
-    if (!h || !yeux || el.dataset.humeur === nom) return;
+    if (!h) return;
+    // Retenu pour être appliqué dès que le SVG est inséré : le fetch peut finir après la première saisie.
+    el.dataset.humeurVoulue = nom;
+    const yeux = el.querySelector('.eyes');
+    if (!yeux || el.dataset.humeur === nom) return;
+    const bouche = el.querySelector('.mouth');
+    const langue = el.querySelector('.tongue');
     el.dataset.humeur = nom;
+    const appliquer = () => {
+        yeux.setAttribute('d', h.eyes[0]); yeux.setAttribute('fill', h.eyes[1]);
+        bouche.setAttribute('d', h.mouth[0]); bouche.setAttribute('fill', h.mouth[1]);
+        langue.setAttribute('d', h.tongue[0]); langue.style.opacity = h.tongue[1];
+        el.querySelectorAll('.cheek').forEach((c) => { c.style.scale = h.cheek; });
+    };
+    if (RM.matches) {
+        appliquer();
+        return;
+    }
     const fermer = [yeux, bouche, langue].map((p) => p.animate([{ transform: 'none' }, { transform: 'scale(1,.08)' }], { duration: 110, easing: 'ease-in', fill: 'forwards' }));
     await fermer[0].finished;
-    yeux.setAttribute('d', h.eyes[0]); yeux.setAttribute('fill', h.eyes[1]);
-    bouche.setAttribute('d', h.mouth[0]); bouche.setAttribute('fill', h.mouth[1]);
-    langue.setAttribute('d', h.tongue[0]); langue.style.opacity = h.tongue[1];
-    el.querySelectorAll('.cheek').forEach((c) => { c.style.scale = h.cheek; });
+    appliquer();
     fermer.forEach((a) => a.cancel());
     [yeux, bouche, langue].forEach((p, i) => p.animate([{ transform: 'scale(1,.08)' }, { transform: 'none' }], { duration: 520, delay: i * 40, easing: RESSORT }));
 }
 
 export function sauter(el) {
+    if (RM.matches) return;
     el.classList.remove('est-saut');
     void el.offsetWidth;
     el.classList.add('est-saut');

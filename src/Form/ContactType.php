@@ -21,7 +21,8 @@ final class ContactType extends AbstractType
         $builder
             ->add('nom', TextType::class, ['label' => 'Votre nom', 'attr' => ['autocomplete' => 'name', 'placeholder' => 'Ex. Camille Dupont']])
             ->add('email', EmailType::class, ['label' => 'Votre e-mail', 'help' => 'Nous utiliserons cette adresse uniquement pour vous répondre.', 'attr' => ['autocomplete' => 'email', 'placeholder' => 'exemple@email.com']])
-            ->add('sujet', ChoiceType::class, ['label' => 'Votre demande', 'choices' => MessageContact::SUJETS, 'placeholder' => 'Sélectionnez une option'])
+            // Quatre cartes à choix (boutons radio) plutôt qu'une liste déroulante.
+            ->add('sujet', ChoiceType::class, ['label' => 'Votre demande', 'choices' => MessageContact::SUJETS, 'expanded' => true, 'placeholder' => false])
             ->add('message', TextareaType::class, ['label' => 'Votre message', 'attr' => ['rows' => 5, 'maxlength' => 1000, 'placeholder' => 'Expliquez-nous votre demande…']])
             ->add('consentement', CheckboxType::class, [
                 'mapped' => false,
