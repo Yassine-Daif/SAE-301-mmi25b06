@@ -403,7 +403,8 @@ class AppFixtures extends Fixture
     {
         $aujourdhui = new \DateTimeImmutable('today');
         $mercredi = new \DateTimeImmutable('wednesday this week');
-        if ($mercredi < $aujourdhui) {
+        // Un mercredi strictement à venir : le jour même, le créneau de 14 h ferme à midi et les tests de réservation échouaient l'après-midi.
+        if ($mercredi <= $aujourdhui) {
             $mercredi = $mercredi->modify('+7 days');
         }
         $samedi = $mercredi->modify('+3 days');
