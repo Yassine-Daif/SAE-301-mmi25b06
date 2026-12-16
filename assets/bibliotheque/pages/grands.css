@@ -13,14 +13,6 @@
 .offre__points { display: grid; gap: var(--e-2); margin: var(--e-3) 0 var(--e-4); padding: var(--e-3) 0 0; border-top: 1px solid var(--cz-pate); list-style: none; font-size: var(--t-s); }
 .offre__points li { display: flex; gap: var(--e-2); align-items: baseline; }
 .offre .a-bouton { margin-top: auto; }
-.offres__bio { display: flex; gap: var(--e-5); align-items: center; margin-top: var(--e-7); padding: var(--e-5) var(--e-6); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-pate); }
-.offres__bio h2 { margin: 0 0 var(--e-2); font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
-.offres__bio p { margin: 0; }
-.offres__pastille-bio { flex: none; display: grid; place-items: center; width: 64px; aspect-ratio: 1; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: #dcebd0; font-weight: 700; }
-.offres__autres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-4); margin: var(--e-5) 0 0; padding: 0; list-style: none; }
-.offres__autres a { display: grid; gap: var(--e-1); height: 100%; padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); color: inherit; text-decoration: none; transition: translate var(--m-normal) var(--m-ressort); }
-.offres__autres a:hover { translate: 0 -3px; }
-.offres__autres span { color: var(--r-texte-doux); font-size: var(--t-xs); }
 
 /* Habillage des offres : cartes qui arrivent et s'inclinent (contrôleur carte-recette), pâtisserie au coin, étiquette de prix, nappage sur la formule mise en avant. */
 .offre { --rx: 0deg; --ry: 0deg; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .12s linear, translate .4s var(--m-ressort), box-shadow .3s; animation: offre-arrive .6s var(--m-ressort) calc(var(--i) * 80ms) both; }
@@ -38,38 +30,139 @@
 .offre__nappage path { fill: var(--cz-chocolat-lait); transform-origin: 50% 0; transform: scaleY(.55); transition: transform .7s var(--m-ressort); }
 .offre--avant:hover .offre__nappage path { transform: scaleY(1.1); }
 .offre--avant .offre__ruban { position: relative; z-index: 1; background: var(--cz-citron); color: var(--cz-chocolat-noir); border: 2px solid var(--cz-chocolat-noir); rotate: -3deg; }
-.offres__autres a { grid-template-columns: auto 1fr; column-gap: var(--e-3); align-items: center; }
-.offres__autres a img { grid-row: span 2; width: 48px; height: auto; transition: rotate .5s var(--m-ressort), scale .5s var(--m-ressort); }
-.offres__autres a:hover img { rotate: -14deg; scale: 1.15; }
+
+/* Bio + autres offres : une grande étiquette crème, une pastille verte et quatre cartes à pâtisserie. */
+.offres__bio {
+    position: relative; display: flex; gap: var(--e-5); align-items: center;
+    margin-top: var(--e-7); padding: var(--e-5) var(--e-7) var(--e-5) var(--e-5);
+    border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte);
+}
+.offres__bio h2 { margin: 0 0 var(--e-2); padding-right: 70px; font: var(--t-graisse-titre) var(--t-xl) / 1.15 var(--t-police-titre); }
+.offres__bio p { max-width: 82ch; margin: 0; line-height: 1.55; }
+.offres__bio-fort { padding: 0 .22em; border-radius: 4px; background: var(--cz-citron); color: var(--cz-chocolat-noir); font-weight: 700; }
+.offres__pastille-bio { position: relative; flex: none; display: grid; place-items: center; width: 84px; aspect-ratio: 1; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: #dcebd0; box-shadow: 4px 4px 0 var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-l) / 1 var(--t-police-titre); rotate: -5deg; transition: rotate .5s var(--m-ressort), translate .5s var(--m-ressort); }
+.offres__pastille-bio::before { content: ""; position: absolute; inset: 5px; border: 1.5px dashed var(--cz-chocolat-noir); border-radius: 50%; opacity: .35; }
+.offres__bio:hover .offres__pastille-bio { rotate: 4deg; translate: 0 -3px; }
+.offres__bio-gourmandise { position: absolute; z-index: 2; top: -24px; right: 30px; width: 66px; height: auto; rotate: 12deg; filter: drop-shadow(3px 3px 0 var(--cz-chocolat-noir)); pointer-events: none; transition: rotate .6s var(--m-ressort), scale .6s var(--m-ressort); }
+.offres__bio:hover .offres__bio-gourmandise { rotate: -8deg; scale: 1.08; }
+.offres__autres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-4); margin: var(--e-5) 0 0; padding: 0; list-style: none; }
+.offres__autres li { --i: 0; perspective: 900px; animation: offre-arrive .55s var(--m-ressort) calc(var(--i) * 70ms + 100ms) both; }
+.offres__autres a {
+    --rx: 0deg; --ry: 0deg; position: relative; isolation: isolate;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--e-3);
+    height: 100%; min-height: 94px; padding: var(--e-4) var(--e-5) var(--e-4) var(--e-3);
+    border: var(--f-contour); border-radius: var(--f-rayon-m); background: var(--cz-blanc-creme); color: inherit; text-decoration: none;
+    box-shadow: var(--f-ombre); transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform .12s linear, translate .35s var(--m-ressort), box-shadow .3s;
+}
+/* Le nappage de chocolat coule du haut de la carte au survol (même masque que les cartes recettes). */
+.offres__autres a::before {
+    content: ""; position: absolute; z-index: 0; inset: 0 0 auto; height: 24px; border-radius: calc(var(--f-rayon-m) - 2px) calc(var(--f-rayon-m) - 2px) 0 0;
+    background: var(--cz-chocolat-lait); -webkit-mask: var(--nappage-masque) 0 0 / 100% 100% no-repeat; mask: var(--nappage-masque) 0 0 / 100% 100% no-repeat;
+    transform-origin: 50% 0; transform: scaleY(.38); transition: transform .65s var(--m-ressort); pointer-events: none;
+}
+.offres__autres a > * { position: relative; z-index: 1; }
+.offres__autres a:hover, .offres__autres a:focus-visible { translate: 0 -5px; box-shadow: 6px 8px 0 var(--cz-chocolat-noir); }
+.offres__autres a:hover::before, .offres__autres a:focus-visible::before { transform: scaleY(1.08); }
+.offres__autres a img { width: 52px; height: 52px; padding: 6px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-pate); object-fit: contain; box-shadow: 2px 2px 0 var(--cz-chocolat-noir); transition: rotate .5s var(--m-ressort), scale .5s var(--m-ressort), background-color .2s; }
+.offres__autres li:nth-child(1) a img { background: var(--cz-citron); }
+.offres__autres li:nth-child(2) a img { background: var(--cz-pate); }
+.offres__autres li:nth-child(3) a img { background: #dcebd0; }
+.offres__autres li:nth-child(4) a img { background: var(--cz-creme); }
+.offres__autres a:hover img, .offres__autres a:focus-visible img { rotate: -10deg; scale: 1.1; }
+.offres__autre-texte { display: grid; gap: 2px; min-width: 0; }
+.offres__autres strong { font: var(--t-graisse-titre) var(--t-m) / 1.2 var(--t-police-titre); }
+.offres__autre-texte > span { color: var(--r-texte-doux); font-size: var(--t-xs); line-height: 1.4; }
 @keyframes offre-arrive { from { opacity: 0; translate: 0 30px; } }
 @keyframes offre-point { from { opacity: 0; translate: -10px 0; } }
-@media (prefers-reduced-motion: reduce) { .offre, .offre *, .offres__autres a img { transition: none; animation: none; } }
+@keyframes offre-rebond { 0% { scale: .86; } 60% { scale: 1.06; } 100% { scale: 1; } }
 
-/* Comparatif : onglets en pilules, tableau à contour épais. */
+/* Comparatif : onglets en pilules à icônes, tableau en fiche de menu, colonne conseillée en citron. */
+.comparer__entete { display: flex; align-items: center; gap: var(--e-4); margin-bottom: var(--e-4); }
+.comparer__entete .b-titre { margin: 0; }
+.comparer__gourmandise { flex: none; width: 56px; height: auto; rotate: 9deg; filter: drop-shadow(3px 3px 0 var(--cz-chocolat-noir)); pointer-events: none; animation: gh-flotte 3.6s ease-in-out infinite; transition: rotate .6s var(--m-ressort), scale .6s var(--m-ressort); }
+.comparer__entete:hover .comparer__gourmandise { rotate: -6deg; scale: 1.08; }
+/* Base partagée par les onglets du compte (Mes réservations) ; le comparatif ajoute ses pilules à icônes sous .comparer. */
 .comparer__onglets { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-bottom: var(--e-4); }
 .comparer__onglets button { min-height: 44px; padding: 0 var(--e-4); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font: 700 var(--t-s) / 1 var(--t-police-texte); cursor: pointer; }
 .comparer__onglets [aria-selected="true"] { background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
+.comparer .comparer__onglets button { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 46px; box-shadow: 2px 2px 0 var(--cz-chocolat-noir); transition: translate .25s var(--m-ressort), box-shadow .25s var(--m-ressort), background-color .2s, color .2s; }
+.comparer .comparer__onglets button .b-icone { --b-icone-taille: 1.15em; }
+.comparer .comparer__onglets button:hover { translate: 0 -3px; box-shadow: 4px 5px 0 var(--cz-chocolat-noir); background: var(--cz-creme-claire); }
+.comparer .comparer__onglets button[aria-selected="true"] { background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); box-shadow: 3px 3px 0 var(--cz-pate-doree); animation: offre-rebond .4s var(--m-ressort); }
+.comparer__defile { display: none; align-items: center; gap: var(--e-2); margin: 0 0 var(--e-3); color: var(--r-texte-doux); font-size: var(--t-xs); font-weight: 700; }
+.comparer__defile .b-icone { --b-icone-taille: 1.05em; }
 .comparer__panneau { overflow-x: auto; border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); }
-.comparer__tableau { width: 100%; min-width: 560px; border-collapse: collapse; font-size: var(--t-s); }
-.comparer__tableau th, .comparer__tableau td { padding: var(--e-3) var(--e-4); border-bottom: 1px solid var(--cz-pate); text-align: left; }
-.comparer__tableau thead th { background: var(--cz-pate); }
-.comparer__tableau thead .comparer__fort { background: var(--cz-citron); }
-.comparer__tableau tbody th { width: 22%; }
-.comparer__tableau tfoot td { border-bottom: 0; }
-.offres__regles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-6); margin-top: var(--e-7); }
-.offres__regles h2 { margin: 0 0 var(--e-3); font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
-.offres__regles ul { display: grid; gap: var(--e-2); margin: 0; padding-left: 1.2em; }
+.comparer__panneau[hidden] { display: none; }
+.comparer__tableau { width: 100%; min-width: 700px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: var(--t-s); }
+.comparer__tableau th, .comparer__tableau td { padding: var(--e-3) var(--e-4); border-bottom: 1px solid var(--cz-pate); text-align: left; vertical-align: middle; }
+.comparer__tableau thead th { padding-top: var(--e-3); padding-bottom: var(--e-3); background: var(--cz-pate); border-bottom: 2px solid var(--cz-chocolat-noir); vertical-align: bottom; }
+.comparer__tableau thead th.comparer__fort { background: var(--cz-citron); }
+.comparer__tableau thead th.comparer__coin { width: 21%; position: sticky; left: 0; z-index: 2; background: var(--cz-pate); background: repeating-linear-gradient(-45deg, var(--cz-pate) 0 12px, color-mix(in srgb, var(--cz-pate) 70%, var(--cz-blanc-creme)) 12px 24px); }
+.comparer__badge { display: inline-flex; align-items: center; gap: 4px; margin-bottom: var(--e-2); padding: 2px 9px; border: 1.5px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); font: 700 11px/1.4 var(--t-police-texte); letter-spacing: .02em; white-space: nowrap; }
+.comparer__badge .b-icone { --b-icone-taille: 1em; }
+.comparer__formule { display: flex; align-items: center; gap: var(--e-2); font: var(--t-graisse-titre) var(--t-m) / 1.15 var(--t-police-titre); }
+.comparer__formule img { flex: none; width: 34px; height: 34px; padding: 3px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-blanc-creme); object-fit: contain; box-shadow: 2px 2px 0 var(--cz-chocolat-noir); rotate: -6deg; }
+.comparer__fort .comparer__formule img { rotate: 6deg; }
+.comparer__tableau tbody th { width: 21%; position: sticky; left: 0; z-index: 1; background: var(--cz-creme-claire); border-right: 1px solid var(--cz-pate); color: var(--cz-chocolat-noir); font-weight: 700; }
+.comparer__tableau tbody td { background: var(--cz-blanc-creme); }
+.comparer__tableau tbody tr:hover th { background: var(--cz-creme); }
+.comparer__tableau tbody tr:nth-child(-n + 2) td:not(:first-child) { font: var(--t-graisse-titre) var(--t-l) / 1.1 var(--t-police-titre); }
+.comparer__tableau tbody tr:last-child th, .comparer__tableau tbody tr:last-child td { border-bottom: 0; }
+.comparer__tableau tbody tr > *, .comparer__tableau tfoot tr > * { animation: comparer-ligne .4s var(--m-sortie) calc(var(--k, 0) * 45ms + 40ms) both; }
+.comparer__tableau tfoot td { padding: var(--e-4); border-top: 2px solid var(--cz-chocolat-noir); border-bottom: 0; background: var(--cz-creme-claire); }
+.comparer__tableau tfoot td:first-child { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--cz-pate); }
+.comparer__tableau tbody td.comparer__fort, .comparer__tableau tfoot td.comparer__fort { background: #fff2c2; background: color-mix(in srgb, var(--cz-citron) 34%, var(--cz-blanc-creme)); }
+.comparer__tableau tfoot .a-bouton { width: 100%; }
+@keyframes comparer-ligne { from { opacity: 0; translate: 0 6px; } }
+
+/* Conditions : deux fiches cartonnées, une pastille par règle et une pâtisserie au coin. */
+.offres__regles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6); margin-top: var(--e-7); }
+.offres__regle { position: relative; padding: var(--e-5) var(--e-5) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); rotate: -.6deg; transition: rotate .45s var(--m-ressort), translate .45s var(--m-ressort), box-shadow .3s ease; animation: offre-arrive .6s var(--m-ressort) calc(var(--i, 0) * 110ms) both; }
+.offres__regle--reductions { background: var(--cz-blanc-creme); background: linear-gradient(180deg, color-mix(in srgb, var(--cz-citron) 20%, var(--cz-blanc-creme)) 0, var(--cz-blanc-creme) 48%); }
+.offres__regle--annulation { background: var(--cz-blanc-creme); background: linear-gradient(180deg, color-mix(in srgb, var(--cz-pate-doree) 16%, var(--cz-blanc-creme)) 0, var(--cz-blanc-creme) 48%); rotate: .6deg; }
+.offres__regle:hover { rotate: 0deg; translate: 0 -5px; box-shadow: 8px 9px 0 var(--cz-chocolat-noir); }
+.offres__regle h2 { display: flex; align-items: center; gap: var(--e-3); margin: 0 0 var(--e-4); padding: 0 52px var(--e-3) 0; border-bottom: 2px dashed var(--cz-pate); font: var(--t-graisse-titre) var(--t-xl) / 1.15 var(--t-police-titre); }
+.offres__regle-icone { flex: none; display: grid; place-items: center; width: 42px; aspect-ratio: 1; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-citron); box-shadow: 2px 2px 0 var(--cz-chocolat-noir); --b-icone-taille: 1.35rem; rotate: -6deg; }
+.offres__regle--annulation .offres__regle-icone { background: var(--cz-pate-doree); rotate: 5deg; }
+.offres__regle-gourmandise { position: absolute; top: -22px; right: 20px; width: 58px; height: auto; rotate: 10deg; filter: drop-shadow(3px 3px 0 var(--cz-chocolat-noir)); pointer-events: none; transition: rotate .55s var(--m-ressort), scale .55s var(--m-ressort); }
+.offres__regle:hover .offres__regle-gourmandise { rotate: -8deg; scale: 1.1; }
+.offres__regle ul { display: grid; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+.offres__regle li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-3); align-items: start; padding-bottom: var(--e-3); border-bottom: 1px dashed var(--cz-pate); line-height: 1.5; }
+.offres__regle li:last-child { padding-bottom: 0; border-bottom: 0; }
+.offres__puce { display: grid; place-items: center; width: 28px; aspect-ratio: 1; margin-top: 1px; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-citron); box-shadow: 1.5px 1.5px 0 var(--cz-chocolat-noir); --b-icone-taille: .95rem; }
+.offres__regle--annulation .offres__puce { background: var(--cz-creme); }
+.offres__regle strong { font-weight: 700; color: var(--cz-chocolat-noir); }
 .offres__faq { scroll-margin-top: var(--e-6); }
 
 @media (max-width: 1100px) {
     .offres__cartes { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
     .offre--avant { margin-top: 0; }
     .offres__autres { grid-template-columns: 1fr 1fr; }
+    .comparer__tableau { min-width: 680px; }
+}
+@media (max-width: 900px) {
+    .offres__regles { grid-template-columns: 1fr; gap: var(--e-6); }
+}
+@media (max-width: 760px) {
+    .comparer__defile { display: inline-flex; }
 }
 @media (max-width: 700px) {
-    .offres__autres, .offres__regles { grid-template-columns: 1fr; }
-    .offres__bio { flex-direction: column; align-items: start; }
+    .offres__autres { grid-template-columns: 1fr; }
+    .offres__bio { flex-direction: column; align-items: start; gap: var(--e-3); padding: var(--e-6) var(--e-4) var(--e-5); }
+    .offres__bio h2 { padding-right: 46px; }
+    .offres__pastille-bio { width: 64px; }
+    .offres__bio-gourmandise { top: -18px; right: 14px; width: 50px; }
+    .comparer__gourmandise { width: 44px; }
+    .comparer__entete { gap: var(--e-3); }
+    .offres__regle { padding: var(--e-5) var(--e-4) var(--e-4); }
+    .offres__regle h2 { padding-right: 44px; }
+    .offres__regle-gourmandise { width: 50px; top: -18px; right: 12px; }
 }
+@media (prefers-reduced-motion: reduce) {
+    :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offres__autres a *, .offres__bio *, .comparer .comparer__onglets button, .comparer__gourmandise, .comparer__tableau tbody tr > *, .comparer__tableau tfoot tr > *, .offres__regle, .offres__regle *) { transition: none; animation: none; }
+}
+body.confort :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offres__autres a *, .offres__bio *, .comparer .comparer__onglets button, .comparer__gourmandise, .comparer__tableau tbody tr > *, .comparer__tableau tfoot tr > *, .offres__regle, .offres__regle *) { transition: none; animation: none; }
 
 /* Éléments communs des pages grands : pilules de filtre, bouton rond, bouton qui ressemble à un lien. */
 .pilule { min-height: 40px; padding: 0 var(--e-4); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font: 600 var(--t-s) / 1 var(--t-police-texte); cursor: pointer; }

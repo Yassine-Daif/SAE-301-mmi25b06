@@ -25,7 +25,7 @@
         {nom: 'Stage vacances', prix: t.stage.prix ?? 13500, seance: 4500, nombre: '3 matinées', pour: t.stage.critere ?? '', manquee: 'Report une fois'},
     ],
     'Famille': [
-        {nom: 'Duo 4-5 ans + parent', prix: t.duo_4_5.prix ?? 6000, seance: t.duo_4_5.prix ?? 6000, nombre: '1', pour: t.duo_4_5.critere ?? '', manquee: 'Report une fois'},
+        {nom: 'Duo 4-5 ans + parent', prix: t.duo_4_5.prix ?? 6000, seance: t.duo_4_5.prix ?? 6000, nombre: '1', pour: t.duo_4_5.critere ?? '', manquee: 'Report une fois', public: 'duo_4_5'},
         {nom: 'Duo parent + enfant', prix: t.duo_parent_enfant.prix ?? 8500, seance: t.duo_parent_enfant.prix ?? 8500, nombre: '1', pour: t.duo_parent_enfant.critere ?? '', manquee: 'Report une fois', fort: true},
         {nom: 'Famille (2 + 2)', prix: t.famille.prix ?? 15000, seance: t.famille.prix ?? 15000, nombre: '1', pour: t.famille.critere ?? '', manquee: 'Report une fois'},
     ],
@@ -39,6 +39,8 @@
         {nom: 'Grand-parent + petit-enfant', prix: t.grand_parent_enfant.prix ?? 8000, seance: t.grand_parent_enfant.prix ?? 8000, nombre: '1', pour: t.grand_parent_enfant.critere ?? '', manquee: 'Report une fois'},
     ],
 } %}
+{# Public de créneaux ouvert par le bouton Choisir de chaque onglet. #}
+{% set publics = {'Enfants': 'enfant_6_11', 'Famille': 'famille', 'Adultes': 'adulte', 'Mode confort': 'confort'} %}
 
 {% block contenu %}
     <twig:Bloc:Vague haut="fond" bas="burly" />
@@ -67,16 +69,17 @@
                 <span class="offres__pastille-bio" aria-hidden="true">Bio</span>
                 <div>
                     <h2>Pourquoi nos prix sont un peu plus élevés ?</h2>
-                    <p>Nous cuisinons avec des produits bio et locaux : un panier de fruits et légumes bio coûte environ 60 % de plus qu'un panier classique.
-                        Nos groupes sont petits pour que chacun apprenne vraiment.{% if fratrie %} {{ fratrie.libelle }} : {{ fratrie.valeurLibelle }}.{% endif %}</p>
+                    <p>Nous cuisinons avec des produits bio et locaux : un panier de fruits et légumes bio coûte environ <strong class="offres__bio-fort">60 %</strong> de plus qu'un panier classique.
+                        Nos groupes sont <strong class="offres__bio-fort">petits</strong> pour que chacun apprenne vraiment.{% if fratrie %} <strong class="offres__bio-fort">{{ fratrie.libelle }} : {{ fratrie.valeurLibelle }}</strong>.{% endif %}</p>
                 </div>
+                <img class="offres__bio-gourmandise" src="{{ asset('images/cz/p-tarte-citron.svg') }}" alt="" width="66" height="66" loading="lazy">
             </div>
 
             <ul class="offres__autres" role="list">
-                <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><img src="{{ illustration('chocolat') }}" alt="" width="48" height="48" loading="lazy"><strong>Soirée avec un expert</strong><span>Coach, diététicienne · {{ (t.soiree_expert.prix ?? 5900)|prix }}</span></a></li>
-                <li><a href="{{ path('app_creneaux', {public: 'adulte'}) }}"><img src="{{ illustration('éclair') }}" alt="" width="48" height="48" loading="lazy"><strong>Atelier express du soir</strong><span>1 h · {{ (t.express.prix ?? 4900)|prix }}</span></a></li>
-                <li><a href="{{ path('app_creneaux', {public: 'enfant_6_11'}) }}"><img src="{{ illustration('tarte') }}" alt="" width="48" height="48" loading="lazy"><strong>Stage vacances</strong><span>3 matinées · {{ (t.stage.prix ?? 13500)|prix }}</span></a></li>
-                <li><a href="{{ path('app_offrir') }}"><img src="{{ illustration('gâteau') }}" alt="" width="48" height="48" loading="lazy"><strong>Carte cadeau</strong><span>Un atelier, ou un montant dès 49 €</span></a></li>
+                <li style="--i: 0"><a href="{{ path('app_creneaux', {public: 'adulte'}) }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser"><img src="{{ illustration('chocolat') }}" alt="" width="52" height="52" loading="lazy"><span class="offres__autre-texte"><strong>Soirée avec un expert</strong><span>Coach, diététicienne · {{ (t.soiree_expert.prix ?? 5900)|prix }}</span></span></a></li>
+                <li style="--i: 1"><a href="{{ path('app_creneaux', {public: 'adulte'}) }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser"><img src="{{ illustration('éclair') }}" alt="" width="52" height="52" loading="lazy"><span class="offres__autre-texte"><strong>Atelier express du soir</strong><span>1 h · {{ (t.express.prix ?? 4900)|prix }}</span></span></a></li>
+                <li style="--i: 2"><a href="{{ path('app_creneaux', {public: 'enfant_6_11'}) }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser"><img src="{{ illustration('tarte') }}" alt="" width="52" height="52" loading="lazy"><span class="offres__autre-texte"><strong>Stage vacances</strong><span>3 matinées · {{ (t.stage.prix ?? 13500)|prix }}</span></span></a></li>
+                <li style="--i: 3"><a href="{{ path('app_offrir') }}" data-controller="carte-recette" data-action="pointermove->carte-recette#incliner pointerleave->carte-recette#redresser"><img src="{{ illustration('gâteau') }}" alt="" width="52" height="52" loading="lazy"><span class="offres__autre-texte"><strong>Carte cadeau</strong><span>Un atelier, ou un montant dès 49 €</span></span></a></li>
             </ul>
         </div>
     </div>
@@ -84,46 +87,57 @@
 
     <div class="bloc bloc--fond">
         <div class="bloc__contenu">
-            <h2 class="b-titre b-titre--2">Comparer les formules</h2>
+            <div class="comparer__entete">
+                <h2 class="b-titre b-titre--2">Comparer les formules</h2>
+                <img class="comparer__gourmandise" src="{{ asset('images/cz/p-macaron-rose.svg') }}" alt="" width="58" height="58" loading="lazy">
+            </div>
+            {% set icones_onglets = {'Enfants': 'cupcake', 'Famille': 'personnes', 'Adultes': 'utilisateur', 'Mode confort': 'fauteuil'} %}
+            {% set stickers_formules = ['p-cookie', 'p-cupcake', 'p-tartelette'] %}
             <div class="comparer" data-controller="onglets">
                 <div class="comparer__onglets" role="tablist" aria-label="Public">
                     {% for public in comparatifs|keys %}
-                        <button type="button" role="tab" id="onglet-{{ loop.index }}" aria-controls="panneau-{{ loop.index }}" aria-selected="{{ loop.first ? 'true' : 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-onglets-target="onglet" data-action="onglets#choisir keydown->onglets#clavier">{{ public }}</button>
+                        <button type="button" role="tab" id="onglet-{{ loop.index }}" aria-controls="panneau-{{ loop.index }}" aria-selected="{{ loop.first ? 'true' : 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-onglets-target="onglet" data-action="onglets#choisir keydown->onglets#clavier"><twig:Base:Icone :nom="icones_onglets[public] ?? 'personnes'" /><span>{{ public }}</span></button>
                     {% endfor %}
                 </div>
+                <p class="comparer__defile" aria-hidden="true">Glissez pour comparer <twig:Base:Icone nom="fleche-droite" /></p>
                 {% for public, formules in comparatifs %}
-                    <div class="comparer__panneau" role="tabpanel" id="panneau-{{ loop.index }}" aria-labelledby="onglet-{{ loop.index }}" data-onglets-target="panneau"{% if not loop.first %} hidden{% endif %}>
+                    <div class="comparer__panneau" role="tabpanel" id="panneau-{{ loop.index }}" aria-labelledby="onglet-{{ loop.index }}" data-onglets-target="panneau" tabindex="0"{% if not loop.first %} hidden{% endif %}>
                         <table class="comparer__tableau">
                             <caption class="b-cache">Formules {{ public|lower }}</caption>
-                            <thead><tr><td></td>{% for f in formules %}<th scope="col"{{ f.fort ?? false ? ' class="comparer__fort"' }}>{{ f.nom }}</th>{% endfor %}</tr></thead>
+                            <thead><tr><th scope="col" class="comparer__coin"><span class="b-cache">Formule</span></th>{% for f in formules %}<th scope="col"{{ f.fort ?? false ? ' class="comparer__fort"' }}>
+                                {% if f.fort ?? false %}<span class="comparer__badge"><twig:Base:Icone nom="etoile" /> Le plus avantageux</span>{% endif %}
+                                <span class="comparer__formule"><img src="{{ asset('images/cz/' ~ stickers_formules[loop.index0 % 3] ~ '.svg') }}" alt="" width="34" height="34" loading="lazy"><span>{{ f.nom }}</span></span>
+                            </th>{% endfor %}</tr></thead>
                             <tbody>
-                                <tr><th scope="row">Prix</th>{% for f in formules %}<td>{{ f.prix|prix }}</td>{% endfor %}</tr>
-                                <tr><th scope="row">Prix par séance</th>{% for f in formules %}<td>{{ f.seance|prix }}</td>{% endfor %}</tr>
-                                <tr><th scope="row">Nombre de séances</th>{% for f in formules %}<td>{{ f.nombre }}</td>{% endfor %}</tr>
-                                <tr><th scope="row">Pour qui</th>{% for f in formules %}<td>{{ f.pour }}</td>{% endfor %}</tr>
-                                <tr><th scope="row">Séance manquée</th>{% for f in formules %}<td>{{ f.manquee }}</td>{% endfor %}</tr>
+                                <tr style="--k: 0"><th scope="row">Prix</th>{% for f in formules %}<td{{ f.fort ?? false ? ' class="comparer__fort"' }}>{{ f.prix|prix }}</td>{% endfor %}</tr>
+                                <tr style="--k: 1"><th scope="row">Prix par séance</th>{% for f in formules %}<td{{ f.fort ?? false ? ' class="comparer__fort"' }}>{{ f.seance|prix }}</td>{% endfor %}</tr>
+                                <tr style="--k: 2"><th scope="row">Nombre de séances</th>{% for f in formules %}<td{{ f.fort ?? false ? ' class="comparer__fort"' }}>{{ f.nombre }}</td>{% endfor %}</tr>
+                                <tr style="--k: 3"><th scope="row">Pour qui</th>{% for f in formules %}<td{{ f.fort ?? false ? ' class="comparer__fort"' }}>{{ f.pour }}</td>{% endfor %}</tr>
+                                <tr style="--k: 4"><th scope="row">Séance manquée</th>{% for f in formules %}<td{{ f.fort ?? false ? ' class="comparer__fort"' }}>{{ f.manquee }}</td>{% endfor %}</tr>
                             </tbody>
-                            <tfoot><tr><td></td>{% for f in formules %}<td><twig:Adulte:Bouton :href="path('app_creneaux')" :variante="(f.fort ?? false) ? 'principal' : 'secondaire'" petit plein>Choisir</twig:Adulte:Bouton></td>{% endfor %}</tr></tfoot>
+                            <tfoot><tr style="--k: 5"><td></td>{% for f in formules %}<td{{ f.fort ?? false ? ' class="comparer__fort"' }}><twig:Adulte:Bouton :href="path('app_creneaux', {public: f.public ?? publics[public]})" :variante="(f.fort ?? false) ? 'principal' : 'secondaire'" :nappage="f.fort ?? false" petit plein>Choisir<span class="b-cache"> : {{ f.nom }}</span></twig:Adulte:Bouton></td>{% endfor %}</tr></tfoot>
                         </table>
                     </div>
                 {% endfor %}
             </div>
 
             <div class="offres__regles" id="conditions">
-                <section>
-                    <h2>Réductions</h2>
+                <section class="offres__regle offres__regle--reductions" style="--i: 0">
+                    <img class="offres__regle-gourmandise" src="{{ asset('images/cz/p-macaron-citron.svg') }}" alt="" width="58" height="58" loading="lazy">
+                    <h2><span class="offres__regle-icone" aria-hidden="true"><twig:Base:Icone nom="cadeau" /></span>Réductions</h2>
                     <ul>
-                        {% if fratrie %}<li><strong>{{ fratrie.libelle }} : {{ fratrie.valeurLibelle }}</strong>, appliqué tout seul à chaque enfant après le premier d'une même réservation.</li>{% endif %}
-                        <li><strong>Codes partenaires</strong> (coach, diététicienne…) : à saisir au récapitulatif de la réservation.</li>
-                        <li><strong>Cartes cadeaux</strong> : le code se saisit au même endroit.</li>
+                        {% if fratrie %}<li><span class="offres__puce" aria-hidden="true"><twig:Base:Icone nom="coche" /></span><span><strong>{{ fratrie.libelle }} : {{ fratrie.valeurLibelle }}</strong>, appliqué tout seul à chaque enfant après le premier d'une même réservation.</span></li>{% endif %}
+                        <li><span class="offres__puce" aria-hidden="true"><twig:Base:Icone nom="coche" /></span><span><strong>Codes partenaires</strong> (coach, diététicienne…) : à saisir au récapitulatif de la réservation.</span></li>
+                        <li><span class="offres__puce" aria-hidden="true"><twig:Base:Icone nom="coche" /></span><span><strong>Cartes cadeaux</strong> : le code se saisit au même endroit.</span></li>
                     </ul>
                 </section>
-                <section>
-                    <h2>Annulation, report et liste d'attente</h2>
+                <section class="offres__regle offres__regle--annulation" style="--i: 1">
+                    <img class="offres__regle-gourmandise" src="{{ asset('images/cz/p-cookie.svg') }}" alt="" width="58" height="58" loading="lazy">
+                    <h2><span class="offres__regle-icone" aria-hidden="true"><twig:Base:Icone nom="calendrier" /></span>Annulation, report et liste d'attente</h2>
                     <ul>
-                        <li><strong>Annulation gratuite</strong> jusqu'à 48 h avant l'atelier (le délai exact est affiché sur chaque créneau).</li>
-                        <li><strong>Après ce délai</strong>, pas de remboursement, mais vous pouvez <strong>reporter une fois</strong>.</li>
-                        <li><strong>Créneau complet</strong> : la liste d'attente est gratuite. Si une place se libère, vous avez <strong>2 heures</strong> pour confirmer.</li>
+                        <li><span class="offres__puce" aria-hidden="true"><twig:Base:Icone nom="calendrier" /></span><span><strong>Annulation gratuite</strong> jusqu'à 48 h avant l'atelier (le délai exact est affiché sur chaque créneau).</span></li>
+                        <li><span class="offres__puce" aria-hidden="true"><twig:Base:Icone nom="recommencer" /></span><span><strong>Après ce délai</strong>, pas de remboursement, mais vous pouvez <strong>reporter une fois</strong>.</span></li>
+                        <li><span class="offres__puce" aria-hidden="true"><twig:Base:Icone nom="horloge" /></span><span><strong>Créneau complet</strong> : la liste d'attente est gratuite. Si une place se libère, vous avez <strong>2 heures</strong> pour confirmer.</span></li>
                     </ul>
                 </section>
             </div>
