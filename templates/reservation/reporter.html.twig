@@ -3,7 +3,7 @@
 {% block title %}Reporter{% endblock %}
 
 {% block compte %}
-    <h1 class="b-titre b-titre--2">Reporter {{ reservation.creneau.activite.titre }}</h1>
+    <h1 class="b-titre b-titre--1">Reporter {{ reservation.creneau.activite.titre }}</h1>
     <p>Actuellement : {{ reservation.creneau.debut|format_datetime(pattern: "EEEE d MMMM 'à' H'h'mm", locale: 'fr') }}. Un seul report est possible.</p>
     {% if possibles %}
         <form method="post" class="formulaire-cz compte__carte">

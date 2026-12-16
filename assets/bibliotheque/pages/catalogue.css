@@ -46,7 +46,7 @@
 /* Créneaux V1 : la semaine en sept colonnes, un bloc par créneau, liseré à la couleur du public. */
 /* Plus large que les autres pages : cinq colonnes doivent tenir sans écraser les titres des ateliers. */
 .bloc__contenu.semaine { max-width: 1480px; }
-.semaine { --c-e45: #fc8cbe; --c-e611: #eaa951; --c-fam: #ffd84d; --c-adu: #906f4e; --c-conf: #deb887; display: grid; gap: var(--e-5); }
+.semaine { --c-e45: var(--cz-rose); --c-e611: var(--cz-pate-doree); --c-fam: var(--cz-citron); --c-adu: var(--cz-moka); --c-conf: var(--cz-burlywood); display: grid; gap: var(--e-5); }
 .semaine__entete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-4); }
 .semaine__entete .b-titre { margin: 0; }
 .semaine__nav { display: flex; align-items: center; gap: var(--e-4); }
@@ -119,7 +119,7 @@
 @keyframes e-jour-palpite { 0% { box-shadow: 0 0 0 0 var(--cz-pate-doree); } 100% { box-shadow: 0 0 0 10px transparent; } }
 
 /* ---------- Habillage du catalogue : Chou'zy, cartes qui s'inclinent, nappage, pâtisserie, étiquette de prix ---------- */
-.catalogue { --c-e45: #fc8cbe; --c-e611: #eaa951; --c-fam: #ffd84d; --c-adu: #906f4e; --c-conf: #deb887; }
+.catalogue { --c-e45: var(--cz-rose); --c-e611: var(--cz-pate-doree); --c-fam: var(--cz-citron); --c-adu: var(--cz-moka); --c-conf: var(--cz-burlywood); }
 .catalogue__filtres { isolation: isolate; margin-top: 46px; }
 .catalogue__chouzy { position: absolute; top: 0; right: 18px; z-index: -1; width: 78px; height: auto; translate: 0 -64%; rotate: 6deg; transition: translate .5s var(--m-ressort), rotate .5s var(--m-ressort); }
 .catalogue__filtres:hover .catalogue__chouzy, .catalogue__filtres:focus-within .catalogue__chouzy { translate: 0 -78%; rotate: -4deg; }

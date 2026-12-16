@@ -28,7 +28,9 @@ body.confort .a-pied__mer::before, body.confort .a-pied__mer::after, body.confor
 .a-pied .lz { margin-bottom: calc(-1 * var(--a-pied-recouvre)); }
 .a-pied__grille { position: relative; z-index: 5; }
 @media (max-width: 700px) { .a-pied { --a-pied-recouvre: 150px; } }
-.a-pied--enfants { --a-pied-recouvre: 0px; }
+/* Zone enfants : la barre remonte de 110 px sur le chocolat du bas de la mer, comme les colonnes du pied adulte. */
+.a-pied--enfants { --a-pied-recouvre: 110px; }
+.a-pied--enfants .e-pied { position: relative; z-index: 5; }
 /* Zone enfants : la même mer, plus basse, au-dessus de la barre enfants (templates/layouts/site.html.twig). */
 .a-pied--enfants .lz .sea { height: 300px; }
 .a-pied--enfants .lz .mer { background-image: linear-gradient(transparent 0 160px, var(--cz-chocolat-noir) 160px); }

@@ -65,7 +65,7 @@
 @media (max-width: 900px) { .page-creneaux-v3 { grid-template-columns: 1fr; } .page-creneau-ligne { grid-template-columns: auto minmax(0, 1fr); } .page-creneau-ligne > :nth-child(n+3) { grid-column: 2; justify-self: start; } }
 
 /* Fiche atelier : le créneau cliqué ailleurs (page Créneaux, accueil, recette) est mis en avant, les autres dates sont repliées. */
-.page-creneau--choisi { border-width: 3px; background: #FCE7A8; box-shadow: 0 5px 0 var(--cz-chocolat-noir); }
+.page-creneau--choisi { border-width: 3px; background: var(--r-mise-en-avant-claire); box-shadow: 0 5px 0 var(--cz-chocolat-noir); }
 .page-creneau__choisi { display: inline-flex; justify-self: start; align-items: center; gap: var(--e-1); padding: 2px var(--e-3); border-radius: var(--f-rayon-rond); background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); font-size: var(--t-xs); font-weight: 800; --b-icone-taille: 14px; }
 .page-creneaux__autres { margin-top: var(--e-4); }
 .page-creneaux__autres summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; cursor: pointer; }

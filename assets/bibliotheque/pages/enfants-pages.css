@@ -103,7 +103,7 @@
 .tampon-reserve { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); margin: var(--e-4) 0; padding: var(--e-4) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); }
 .tampon-reserve p { margin: 0; }
 .tampon-reserve strong { display: inline-block; min-width: 1.5em; font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); text-align: center; }
-.tampon-reserve__tampon { padding: 6px 16px; border: 4px solid #2f6b2a; border-radius: 10px; color: #2f6b2a; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); text-transform: uppercase; letter-spacing: .08em; rotate: -8deg; }
+.tampon-reserve__tampon { padding: 6px 16px; border: 4px solid var(--r-succes); border-radius: 10px; color: var(--r-succes); font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); text-transform: uppercase; letter-spacing: .08em; rotate: -8deg; }
 
 /* Présentoir (accueil) */
 .a-presentoir { position: relative; min-height: 420px; overflow: hidden; border: var(--f-contour); border-radius: var(--f-rayon-l); background: radial-gradient(120% 80% at 50% 100%, var(--cz-creme), var(--cz-creme-claire) 70%); box-shadow: var(--f-ombre-forte); touch-action: pan-y; cursor: grab; }
