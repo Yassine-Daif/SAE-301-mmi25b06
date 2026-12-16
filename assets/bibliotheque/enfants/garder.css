@@ -1,0 +1,13 @@
+/* e-garder : un enfant sans profil voit ses badges en attente ; le bouton de droite s'adresse au parent. */
+.e-garder { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--e-4); margin: var(--e-5) 0; padding: var(--e-4) var(--e-5); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-citron); box-shadow: var(--f-ombre-forte); color: var(--cz-chocolat-noir); }
+.e-garder__mascotte { width: 72px; animation: e-bulle-flotte 3.2s ease-in-out infinite; }
+.e-garder__texte { text-align: left; }
+.e-garder__texte p { margin: 0; }
+.e-garder__texte p + p { margin-top: var(--e-1); }
+.e-garder__titre { font: var(--t-graisse-titre) var(--t-xl) / 1.2 var(--t-police-titre); }
+.e-garder__parent { display: inline-flex; align-items: center; gap: var(--e-2); padding: var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre); color: var(--cz-chocolat-noir); font-weight: 700; text-decoration: none; white-space: nowrap; transition: transform var(--m-normal) var(--m-ressort); }
+.e-garder__parent:hover { transform: translateY(-3px); }
+@media (max-width: 700px) { .e-garder { grid-template-columns: auto minmax(0, 1fr); } .e-garder__parent { grid-column: 1 / -1; justify-content: center; white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { .e-garder__mascotte { animation: none; } .e-garder__parent:hover { transform: none; } }
+/* Badge gagné sans profil : doré comme les autres, avec un ruban « À garder ». */
+.est-en-attente .e-boite__ruban { background: var(--cz-blanc-creme); }

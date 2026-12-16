@@ -6,7 +6,11 @@
 
 {% block acces %}
     <h1 class="b-titre b-titre--1">Créer un compte famille</h1>
-    <p>Vous ajouterez ensuite les membres de votre famille (enfants, grands-parents).</p>
+    {% if app.session.get('retour_zone_enfants') %}
+        <twig:Base:Message titre="Votre enfant a gagné des badges">Créez votre compte, puis son profil : il retrouvera ses badges et les gardera. Déjà un compte ? <a href="{{ path('app_connexion') }}">Connectez-vous</a>.</twig:Base:Message>
+    {% else %}
+        <p>Vous ajouterez ensuite les membres de votre famille (enfants, grands-parents).</p>
+    {% endif %}
     {{ form_start(form, {attr: {class: 'formulaire-cz', novalidate: 'novalidate'}}) }}
         <div class="acces__deux">{{ form_row(form.prenom) }}{{ form_row(form.nom) }}</div>
         {{ form_row(form.email) }}

@@ -10,7 +10,8 @@
 {% block title %}Mes badges{% endblock %}
 
 {% block contenu %}
-    {% set gagnes = badges|filter(b => profil_enfant and profil_enfant.aLeBadge(b))|length %}
+    {% set attente_ids = badges_en_attente|map(b => b.id) %}
+    {% set gagnes = badges|filter(b => profil_enfant ? profil_enfant.aLeBadge(b) : b.id in attente_ids)|length %}
     {% set total = badges|length %}
     {% set etoile = 'M27 3L33.8 17.4L49.5 19.3L38 30.1L41 45.6L27 38L13 45.6L16 30.1L4.5 19.3L20.2 17.4Z' %}
     <div class="bloc zone-enfants" data-univers="enfants">
@@ -19,21 +20,21 @@
                 <h1 class="b-titre b-titre--2">Ma collection</h1>
                 <p class="e-badges__jauge" style="--part: {{ total ? gagnes / total : 0 }}"><strong>{{ gagnes }} badge{{ gagnes > 1 ? 's' }} sur {{ total }}</strong></p>
             </div>
-            {% if not profil_enfant %}<twig:Enfant:Bulle>Sans compte, tes badges ne sont pas gardés.</twig:Enfant:Bulle>{% endif %}
+            {% if not profil_enfant %}<twig:Enfant:GarderBadges :attente="badges_en_attente|length" />{% endif %}
 
             <div class="e-boite-zone" data-controller="boite-badges">
                 <img class="e-boite__chouzy" src="{{ asset('images/cz/logo-vivant.svg') }}" alt="" width="377" height="310" data-boite-badges-target="chouzy">
                 <div class="e-boite" data-boite-badges-target="boite">
                     <ul class="e-boite__cases" role="list">
                         {% for badge in badges %}
-                            {% set obtenu = profil_enfant and profil_enfant.aLeBadge(badge) %}
-                            <li class="e-boite__case {{ obtenu ? 'est-gagne' : 'est-cache' }}" style="--i: {{ loop.index0 }}" data-boite-badges-target="case">
+                            {% set obtenu = profil_enfant ? profil_enfant.aLeBadge(badge) : badge.id in attente_ids %}
+                            <li class="e-boite__case {{ obtenu ? 'est-gagne' : 'est-cache' }}{{ obtenu and not profil_enfant ? ' est-en-attente' }}" style="--i: {{ loop.index0 }}" data-boite-badges-target="case">
                                 <button type="button" class="e-boite__praline" data-action="boite-badges#toucher"
                                     data-annonce="{{ obtenu ? badge.nom ~ ' : ' ~ badge.description : 'Pas encore ! ' ~ (badge.indice ?? badge.description) }}">
                                     <span class="e-boite__medaille" aria-hidden="true">{{ obtenu ? badge.icone : '?' }}</span>
                                     <span class="b-cache">{{ obtenu ? 'Badge gagné : ' ~ badge.nom : 'Badge à gagner : ' ~ (badge.indice ?? badge.description) }}</span>
                                 </button>
-                                {% if obtenu %}<span class="e-boite__ruban" aria-hidden="true">Gagné</span>{% endif %}
+                                {% if obtenu %}<span class="e-boite__ruban" aria-hidden="true">{{ profil_enfant ? 'Gagné' : 'À garder' }}</span>{% endif %}
                                 <p class="e-boite__nom" aria-hidden="true">{{ obtenu ? badge.nom : (badge.indice ?? badge.description) }}</p>
                             </li>
                         {% endfor %}

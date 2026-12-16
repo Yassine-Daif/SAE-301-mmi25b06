@@ -73,6 +73,7 @@
                 <h1 class="b-titre b-titre--2">Pas de défi cette semaine</h1>
                 <p class="b-chapeau">Reviens bientôt ! En attendant, essaie les jeux.</p>
             {% endif %}
+            {% if not profil_enfant %}<twig:Enfant:GarderBadges :attente="badges_en_attente|length" />{% endif %}
 
             <section class="e-jouer" aria-labelledby="e-jouer-titre">
                 <div class="e-jouer__scene">
