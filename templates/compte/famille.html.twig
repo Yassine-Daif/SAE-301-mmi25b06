@@ -1,6 +1,6 @@
 {#
     Ma famille (maquette 04 « Espace parent ») : les demandes des enfants en premier, encadrées en orange,
-    puis deux cartes côte à côte : les prochains ateliers et les profils.
+    puis les prochains ateliers et, dessous, les profils sur toute la largeur.
 #}
 {% extends 'layouts/compte.html.twig' %}
 
@@ -35,7 +35,7 @@
         </section>
     {% endif %}
 
-    <div class="compte__deux">
+    <div class="compte__pile">
         <section class="compte__carte" aria-labelledby="titre-prochains">
             <h2 id="titre-prochains">Prochains ateliers</h2>
             <ul class="compte__liste" role="list">
@@ -60,7 +60,7 @@
             <ul class="famille-profils" role="list">
                 {% for profil in app.user.profils %}
                     <li class="famille-profil famille-profil--{{ profil.enfant ? 'enfant' : 'adulte' }}">
-                        <span class="compte__initiale" aria-hidden="true">{{ profil.prenom|first|upper }}</span>
+                        <span class="compte__initiale{{ profil.avatar ? ' compte__initiale--emoji' }}" aria-hidden="true">{{ profil.avatar ?: profil.prenom|first|upper }}</span>
                         <span class="famille-profil__texte">
                             <strong>{{ profil.prenom }}</strong>
                             <span>{% if profil.enfant %}{{ profil.age }} ans · {{ profil.modeEnfant == 'duo' ? 'en duo' : 'apprenti' }} · {{ profil.badgesObtenus|length }} badge{{ profil.badgesObtenus|length > 1 ? 's' }}{% elseif profil.type == 'confort' %}Mode confort{% else %}Adulte{% endif %}</span>

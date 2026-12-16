@@ -1,3 +1,7 @@
+/* Tout lien sans style propre prend celui de la DA, jamais le bleu ou le violet du navigateur. :where() garde une spécificité nulle : les composants le remplacent. */
+:where(a) { color: var(--r-action); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+:where(a:hover) { text-decoration-color: var(--r-accent); }
+
 /* b-lien : lien dans le texte, lien fléché « Tout voir ». */
 .b-lien {
     color: var(--r-action);

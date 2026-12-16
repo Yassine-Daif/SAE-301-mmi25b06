@@ -22,7 +22,7 @@
                         <form method="post" action="{{ path('app_profil_choisir', {id: profil.id}) }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('profil') }}">
                             <button type="submit" class="profil-carte profil-carte--{{ genre }}">
-                                <span class="profil-carte__avatar" aria-hidden="true">{{ profil.prenom|first|upper }}</span>
+                                <span class="profil-carte__avatar{{ profil.avatar ? ' profil-carte__avatar--emoji' }}" aria-hidden="true">{{ profil.avatar ?: profil.prenom|first|upper }}</span>
                                 <strong class="profil-carte__prenom">{{ profil.prenom }}</strong>
                                 <span class="profil-carte__info">
                                     {%- if profil.enfant -%}

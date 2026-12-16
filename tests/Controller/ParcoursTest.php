@@ -81,8 +81,11 @@ final class ParcoursTest extends WebTestCase
         self::assertCount($nombre + 1, $page->filter('.profils-grille > li'));
         self::assertCount($nombre, $page->filter('.profils-grille form .profil-carte__avatar'));
 
+        self::assertSame('🦊', $page->filter('.profils-grille form .profil-carte__avatar')->eq(1)->text());
+
         $compte = $this->client->request('GET', '/compte');
         self::assertCount($nombre, $compte->filter('.famille-profils > li .famille-profil__actions'));
+        self::assertSame('🦊', $compte->filter('.famille-profils .compte__initiale')->eq(1)->text());
     }
 
     public function testReservationEnTroisEtapes(): void
