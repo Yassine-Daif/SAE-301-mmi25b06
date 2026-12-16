@@ -22,7 +22,10 @@
     gap: 14px;
     font-family: var(--t-police-texte);
     color: var(--cz-chocolat-noir);
+    /* Sur mobile le conteneur prend toute la largeur : seuls le bouton et la fenêtre reçoivent les clics. */
+    pointer-events: none;
 }
+.assistant__fenetre, .assistant__lanceur { pointer-events: auto; }
 .assistant--enfants {
     --as-haut: var(--cz-citron);
     --as-haut-texte: var(--cz-chocolat-noir);
@@ -331,6 +334,9 @@
 @media (max-width: 560px) {
     .assistant { right: 10px; bottom: 10px; left: 10px; }
     .assistant__fenetre { width: 100%; max-height: calc(100dvh - 130px); }
+    /* Le bouton adulte devient un rond : la pilule « Une question ? » couvrait les boutons et les cartes. */
+    .assistant--grands .assistant__bouton { padding: 6px; }
+    .assistant--grands .assistant__bouton-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .assistant--enfants .assistant__bouton { width: 80px; height: 80px; }
     .assistant--enfants .assistant__bouton-mascotte { width: 76px; clip-path: circle(38px at 50% 40%); }
 }
