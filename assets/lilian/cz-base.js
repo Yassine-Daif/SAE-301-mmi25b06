@@ -202,15 +202,17 @@ $$('.nappe:not(.crown)').forEach(el => { // la couronne du héros est la rivièr
     lp = { x: q.x, y: q.y, t: now };
   });
   el.addEventListener('click', e => { const q = local(e, el); splash(q.x, 14, 1); });
-  // Ajout Chou'zy : un clic fait éclater la pâtisserie en chocolat sur tout l'écran (explosion de la bibliothèque,
+  // Ajout Chou'zy : un appui fait éclater la pâtisserie en quelques gouttes autour d'elle (explosion de la bibliothèque,
   // assets/bibliotheque/outils/explosion.js, chargée à la demande par l'importmap de la page).
   // pointerdown et pas click : une pâtisserie qui flotte peut glisser sous le doigt entre l'appui et le relâchement.
   floats.forEach(f => f.im.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     e.stopPropagation();
-    splash(local(e, el).x, 10, .8);
+    splash(local(e, el).x, 6, .5);
     import('/assets/bibliotheque/outils/explosion.js').then(m => m.exploser(f.im)).catch(() => {});
   }));
+  // Le clic ne doit pas éclabousser une seconde fois la mer sous la pâtisserie.
+  floats.forEach(f => f.im.addEventListener('click', e => e.stopPropagation()));
   // la tentacule qui sort de la mer
   async function peek() {
     await wait(rnd(3500, 7000));
@@ -252,7 +254,8 @@ $$('.nappe:not(.crown)').forEach(el => { // la couronne du héros est la rivièr
       c.fillStyle = 'rgba(241,226,200,.5)'; c.beginPath(); c.arc(d.x - d.r * .3, d.y - d.r * .35, d.r * .28, 0, 7); c.fill();
     }
     for (const f of floats) {
-      if (!RM.matches) f.f += f.sp * dt;
+      // Pendant son explosion, la pâtisserie reste sur place au lieu de continuer à glisser.
+      if (!RM.matches && !f.im.dataset.explosion) f.f += f.sp * dt;
       if (f.f > 1.1) f.f = -.1;
       const x = f.f * W, slope = (surf(x + 14) - surf(x - 14)) / 28;
       let dy = 0;

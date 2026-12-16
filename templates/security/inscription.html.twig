@@ -1,20 +1,120 @@
 {% extends 'security/_gabarit_acces.html.twig' %}
-
+{% set mode_acces = 'inscription' %}
 {% set photo_acces = 'ph-famille' %}
+{% set phrase_acces = "Bienvenue ! Créons ensemble votre espace famille." %}
+
 {% block title %}Créer un compte{% endblock %}
 {% block description %}Créez un compte famille Chou'zy : réservations, profils des enfants et badges gardés.{% endblock %}
 
+{% macro champ(champ, icone = null, placeholder = null) %}
+    <div class="acces__champ">
+        {{ form_label(champ) }}
+        <div class="acces__saisie">
+            {% if icone %}<twig:Base:Icone :nom="icone" />{% endif %}
+            {{ form_widget(champ, placeholder ? {attr: {placeholder: placeholder}} : {}) }}
+        </div>
+        {{ form_help(champ) }}
+        {{ form_errors(champ) }}
+    </div>
+{% endmacro %}
+
 {% block acces %}
-    <h1 class="b-titre b-titre--1">Créer un compte famille</h1>
-    <p>Vous ajouterez ensuite les membres de votre famille (enfants, grands-parents).</p>
-    {{ form_start(form, {attr: {class: 'formulaire-cz', novalidate: 'novalidate'}}) }}
-        <div class="acces__deux">{{ form_row(form.prenom) }}{{ form_row(form.nom) }}</div>
-        {{ form_row(form.email) }}
-        {{ form_row(form.telephone) }}
-        {{ form_row(form.motDePasse.first) }}
-        {{ form_row(form.motDePasse.second) }}
-        {{ form_row(form.modeConfort) }}
-        <twig:Adulte:Bouton plein>Créer mon compte</twig:Adulte:Bouton>
+    <header class="acces__intro">
+        <h1 class="b-titre b-titre--1">Créer un compte famille</h1>
+        <p>Un seul compte pour réserver, suivre les badges des enfants et retrouver vos commandes. Vous ajouterez ensuite les membres de votre famille.</p>
+    </header>
+
+    {{ form_start(form, {attr: {class: 'formulaire-cz acces__form', novalidate: 'novalidate', 'data-action': 'submit->acces#envoi'}}) }}
+        {{ form_errors(form) }}
+
+        <section class="acces__etape" aria-labelledby="acces-vous">
+            <header class="acces__etape-tete"><span class="acces__numero" aria-hidden="true">1</span><h2 id="acces-vous">Vous</h2></header>
+            <div class="acces__deux">
+                {{ _self.champ(form.prenom, 'utilisateur', 'Camille') }}
+                {{ _self.champ(form.nom, 'carte-identite', 'Dupont') }}
+            </div>
+            <div class="champ-tentacule acces__tentacule" data-controller="champ-tentacule" data-action="input->champ-tentacule#verifier focusin->champ-tentacule#verifier focusout->champ-tentacule#verifier">
+                <span class="champ-tentacule__clip" aria-hidden="true"><img src="{{ asset('images/cz/t-crochet.svg') }}" alt="" width="44" height="96"></span>
+                <div class="acces__champ">
+                    {{ form_label(form.email) }}
+                    <div class="acces__saisie">
+                        <twig:Base:Icone nom="enveloppe" />
+                        {{ form_widget(form.email, {attr: {placeholder: 'vous@exemple.fr', autocomplete: 'email'}}) }}
+                    </div>
+                    {{ form_help(form.email) }}
+                    {{ form_errors(form.email) }}
+                </div>
+            </div>
+            {{ _self.champ(form.telephone, 'telephone', '06 12 34 56 78') }}
+        </section>
+
+        <section class="acces__etape" aria-labelledby="acces-securite" data-controller="regle-mot-de-passe">
+            <header class="acces__etape-tete"><span class="acces__numero" aria-hidden="true">2</span><h2 id="acces-securite">Votre mot de passe</h2></header>
+            <div class="acces__champ">
+                {{ form_label(form.motDePasse.first) }}
+                <div class="acces__secret" data-controller="champ-secret">
+                    <twig:Base:Icone nom="cadenas" class="acces__secret-icone" />
+                    {{ form_widget(form.motDePasse.first, {attr: {
+                        'data-champ-secret-target': 'champ',
+                        'data-regle-mot-de-passe-target': 'nouveau',
+                        'data-action': 'input->regle-mot-de-passe#verifier',
+                        'aria-describedby': 'acces-force acces-regles',
+                        'placeholder': '10 caractères minimum',
+                    }}) }}
+                    <button type="button" class="acces__oeil" data-action="champ-secret#basculer" aria-pressed="false" aria-label="Afficher le mot de passe">
+                        <twig:Base:Icone nom="oeil" data-champ-secret-target="montrer" /><twig:Base:Icone nom="oeil-barre" data-champ-secret-target="cacher" hidden />
+                    </button>
+                </div>
+                <p class="acces__majuscules" hidden><twig:Base:Icone nom="alerte" /> Majuscules activées.</p>
+                <div class="acces__force" id="acces-force" data-regle-mot-de-passe-target="force" hidden>
+                    <span class="acces__jauge"><span data-regle-mot-de-passe-target="jauge"></span></span>
+                    <span class="acces__niveau" data-regle-mot-de-passe-target="niveau" aria-live="polite"></span>
+                </div>
+                {{ form_errors(form.motDePasse.first) }}
+            </div>
+            <div class="acces__regles" id="acces-regles">
+                <p>Pour un mot de passe solide :</p>
+                <ul>
+                    <li data-regle-mot-de-passe-target="regle" data-regle="longueur">Au moins 10 caractères</li>
+                    <li data-regle-mot-de-passe-target="regle" data-regle="majuscule">Une majuscule (A-Z)</li>
+                    <li data-regle-mot-de-passe-target="regle" data-regle="chiffre">Un chiffre (0-9)</li>
+                </ul>
+            </div>
+            <div class="acces__champ">
+                {{ form_label(form.motDePasse.second) }}
+                <div class="acces__secret" data-controller="champ-secret">
+                    <twig:Base:Icone nom="cadenas" class="acces__secret-icone" />
+                    {{ form_widget(form.motDePasse.second, {attr: {
+                        'data-champ-secret-target': 'champ',
+                        'data-regle-mot-de-passe-target': 'confirmation',
+                        'data-action': 'input->regle-mot-de-passe#verifier',
+                        'placeholder': 'Retapez votre mot de passe',
+                    }}) }}
+                    <button type="button" class="acces__oeil" data-action="champ-secret#basculer" aria-pressed="false" aria-label="Afficher le mot de passe">
+                        <twig:Base:Icone nom="oeil" data-champ-secret-target="montrer" /><twig:Base:Icone nom="oeil-barre" data-champ-secret-target="cacher" hidden />
+                    </button>
+                </div>
+                <p class="acces__majuscules" hidden><twig:Base:Icone nom="alerte" /> Majuscules activées.</p>
+                <p class="acces__different" data-regle-mot-de-passe-target="different" aria-live="polite" hidden><twig:Base:Icone nom="erreur" /> Les mots de passe ne correspondent pas.</p>
+                {{ form_errors(form.motDePasse) }}
+                {{ form_errors(form.motDePasse.second) }}
+            </div>
+        </section>
+
+        <section class="acces__etape" aria-labelledby="acces-confort">
+            <header class="acces__etape-tete"><span class="acces__numero" aria-hidden="true">3</span><h2 id="acces-confort">À votre mesure</h2></header>
+            <label class="acces__confort">
+                {{ form_widget(form.modeConfort) }}
+                <span class="acces__confort-icone" aria-hidden="true"><twig:Base:Icone nom="lunettes" /></span>
+                <span class="acces__confort-texte"><strong>Un affichage plus grand</strong><small>Active le mode confort : textes et boutons agrandis, pour lire plus facilement.</small></span>
+                <span class="acces__case" aria-hidden="true"><twig:Base:Icone nom="coche" /></span>
+            </label>
+            {{ form_errors(form.modeConfort) }}
+        </section>
+
+        <twig:Adulte:Bouton icone="fleche-droite" plein nappage>Créer mon compte</twig:Adulte:Bouton>
+        <p class="acces__mentions">Vos informations servent uniquement à préparer vos ateliers et garder vos badges. <a href="{{ path('app_confidentialite') }}">Politique de confidentialité</a>.</p>
     {{ form_end(form) }}
-    <p class="acces__autre">Déjà un compte ? <a href="{{ path('app_connexion') }}">Se connecter</a></p>
+
+    <p class="acces__footer">Déjà un compte ? <a href="{{ path('app_connexion') }}">Se connecter</a></p>
 {% endblock %}
