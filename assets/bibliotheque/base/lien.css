@@ -12,7 +12,9 @@
     transition: text-decoration-color var(--m-rapide);
 }
 .b-lien:hover { text-decoration-color: var(--r-accent); }
-.b-lien--fleche { display: inline-flex; align-items: center; gap: var(--e-2); font-weight: 700; text-decoration: none; }
+.b-lien--fleche { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 44px; font-weight: 700; text-decoration: none; }
+/* Un lien seul sur sa ligne est une cible tactile : 44 px. Dans une phrase, il garde la hauteur de la ligne. */
+p > .b-lien:only-child { display: inline-flex; align-items: center; min-height: 44px; }
 .b-lien--fleche .b-icone { transition: transform var(--m-normal) var(--m-sortie); }
 .b-lien--fleche:hover .b-icone { transform: translateX(calc(4px * var(--m-amplitude) + 1px)); }
 .b-lien--fleche:hover { text-decoration: underline; text-underline-offset: .25em; }

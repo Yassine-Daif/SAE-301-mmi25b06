@@ -165,9 +165,9 @@
 body.confort :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offres__autres a *, .offres__bio *, .comparer .comparer__onglets button, .comparer__gourmandise, .comparer__tableau tbody tr > *, .comparer__tableau tfoot tr > *, .offres__regle, .offres__regle *) { transition: none; animation: none; }
 
 /* Éléments communs des pages grands : pilules de filtre, bouton rond, bouton qui ressemble à un lien. */
-.pilule { min-height: 40px; padding: 0 var(--e-4); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font: 600 var(--t-s) / 1 var(--t-police-texte); cursor: pointer; }
+.pilule { min-height: 44px; padding: 0 var(--e-4); border: 2px solid var(--cz-chocolat-noir); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); color: var(--cz-chocolat-noir); font: 600 var(--t-s) / 1 var(--t-police-texte); cursor: pointer; }
 .pilule[aria-pressed="true"], .pilule[aria-current] { background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
-.rond { display: inline-grid; place-items: center; width: 40px; aspect-ratio: 1; padding: 0; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-pate); color: var(--cz-chocolat-noir); cursor: pointer; }
+.rond { display: inline-grid; place-items: center; width: 44px; aspect-ratio: 1; padding: 0; border: 2px solid var(--cz-chocolat-noir); border-radius: 50%; background: var(--cz-pate); color: var(--cz-chocolat-noir); cursor: pointer; }
 .lien { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
 /* Recettes : titre et recherche sur une ligne, grille de quatre. */
@@ -252,7 +252,7 @@ body.confort :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offre
 .panier__nom a { color: inherit; font-weight: 700; text-decoration: none; }
 .panier__nom span { color: var(--r-texte-doux); font-size: var(--t-xs); }
 .panier__quantite { display: flex; align-items: center; gap: var(--e-2); font-weight: 700; }
-.panier__quantite .rond { width: 34px; }
+.panier__quantite .rond { width: 44px; }
 .panier__quantite .rond:disabled { opacity: .4; cursor: not-allowed; }
 .panier__prix { min-width: 5ch; text-align: right; }
 .panier-vide { display: grid; justify-items: start; gap: var(--e-3); }
@@ -407,7 +407,7 @@ body.confort :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offre
 .acces__formulaire .b-titre, .acces__formulaire > p { margin: 0; }
 .acces__mdp { position: relative; }
 .acces__mdp input { padding-right: 6rem !important; }
-.acces__mdp .lien { position: absolute; right: var(--e-3); bottom: 14px; font-size: var(--t-s); }
+.acces__mdp .lien { position: absolute; right: var(--e-2); bottom: 2px; min-height: 44px; padding-inline: var(--e-2); font-size: var(--t-s); }
 .acces__deux { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
 .acces__autre { display: grid; gap: var(--e-3); padding-top: var(--e-4); border-top: 1px solid var(--cz-chocolat-lait); }
 .acces__autre h2 { margin: 0; font-size: var(--t-l); }
@@ -710,7 +710,7 @@ body.confort :is(.offre, .offre *, .offres__autres li, .offres__autres a, .offre
 .contact__carte h2 { margin: 0 0 var(--e-2); }
 .contact__carte p { margin: 0 0 var(--e-2); }
 .contact__carte .a-bouton { margin-top: var(--e-2); }
-.contact__tel { font-weight: 700; font-size: var(--t-l); }
+.contact__tel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: var(--t-l); }
 .contact__illustration { position: absolute; right: var(--e-5); top: 50%; width: 64px; height: auto; transform: translateY(-50%) rotate(-8deg); }
 .contact__carte:has(.contact__illustration) > div { padding-right: 76px; }
 .contact__aide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4); padding: var(--e-4) var(--e-5); background: var(--cz-pate); }

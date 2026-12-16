@@ -25,7 +25,7 @@
 .e-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-4); padding: var(--e-6) max(var(--e-5), calc((100% - var(--largeur-max)) / 2)); background: var(--cz-chocolat-noir); color: var(--cz-blanc-creme); }
 .e-pied__marque { display: inline-flex; align-items: center; gap: var(--e-3); font: var(--t-graisse-titre) var(--t-2xl) / 1 var(--t-police-titre); }
 .e-pied nav { display: flex; gap: var(--e-5); }
-.e-pied a { color: inherit; }
+.e-pied a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 
 /* Entrée de la zone enfants : la mascotte demande qui tient le fouet. */
 .e-choisir { display: grid; gap: var(--e-5); justify-items: center; text-align: center; }

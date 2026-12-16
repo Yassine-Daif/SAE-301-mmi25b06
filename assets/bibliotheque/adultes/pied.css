@@ -6,7 +6,9 @@
 .a-pied__marque p { max-width: 30ch; margin: var(--e-3) 0; }
 .a-pied address { font-style: normal; line-height: 1.7; color: var(--cz-burlywood); }
 .a-pied h2 { margin: 0 0 var(--e-3); font: var(--t-graisse-titre) var(--t-m) / 1.2 var(--t-police-titre); color: var(--cz-citron); }
-.a-pied ul { display: grid; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
+.a-pied ul { display: grid; gap: var(--e-1); margin: 0; padding: 0; list-style: none; }
+/* Liens de texte : au moins 28 px de haut (le minimum AA est 24 px), sans rallonger le pied. */
+.a-pied li a, .a-pied__bas a { display: inline-flex; align-items: center; min-height: 28px; }
 .a-pied a { color: var(--cz-blanc-creme); text-decoration: none; }
 .a-pied a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .a-pied :focus-visible { outline-color: var(--cz-citron); }

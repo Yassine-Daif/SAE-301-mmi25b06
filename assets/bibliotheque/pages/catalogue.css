@@ -10,13 +10,16 @@
 .catalogue__choix input:checked { background: var(--cz-chocolat-noir) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ee' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 75% no-repeat; }
 .catalogue__choix input:focus-visible { outline: 3px solid var(--cz-citron); outline-offset: 2px; }
 .catalogue__nombre { font-size: var(--t-xs); color: var(--r-texte-doux); }
+.catalogue__groupes { display: grid; gap: var(--e-4); }
+.catalogue__ouvrir { display: none; align-items: center; justify-content: center; gap: var(--e-2); width: 100%; min-height: 48px; padding: var(--e-2) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-pate); color: var(--cz-chocolat-noir); font: var(--t-graisse-titre) var(--t-m) var(--t-police-titre); cursor: pointer; }
+.catalogue__ouvrir[aria-expanded="true"] { background: var(--cz-citron); }
 .catalogue__filtres-pied { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); }
 .catalogue__entete { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--e-3) var(--e-5); margin-bottom: var(--e-5); }
 .catalogue__entete > div { flex: 1; }
 .catalogue__entete .b-titre { margin: 0; }
 .catalogue__compte { margin: 0; font-weight: 700; }
-.catalogue__tri { display: inline-flex; align-items: center; gap: var(--e-2); padding: var(--e-2) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font-weight: 700; }
-.catalogue__tri select { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.catalogue__tri { display: inline-flex; align-items: center; gap: var(--e-2); padding: 0 var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-rond); background: var(--cz-blanc-creme); font-weight: 700; }
+.catalogue__tri select { min-height: 44px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .catalogue__grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--e-5); margin: 0; padding: 0; list-style: none; }
 .cat-carte { position: relative; display: flex; flex-direction: column; border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); overflow: hidden; transition: translate var(--m-rapide); }
 .cat-carte[hidden] { display: none; }
@@ -152,11 +155,19 @@
 
 @media (max-width: 900px) {
     .catalogue { grid-template-columns: 1fr; }
-    .catalogue__filtres { position: static; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-    .catalogue__filtres-titre, .catalogue__filtres-pied { grid-column: 1 / -1; }
-    /* Sur un petit écran, les sept jours défilent de côté, un jour et demi visible pour montrer qu'il y a une suite. */
-    .semaine__grille { grid-template-columns: repeat(5, minmax(190px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--e-2); }
-    .semaine__jour { min-height: 0; scroll-snap-align: start; }
+    .catalogue__filtres { position: static; }
+    .catalogue__groupes { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .catalogue__filtres-pied { grid-column: 1 / -1; }
+    .js .catalogue__filtres-titre { display: none; }
+    .js .catalogue__ouvrir { display: flex; }
+    .js .catalogue__filtres:not(.est-ouvert) .catalogue__groupes { display: none; }
+    .js .catalogue__filtres:not(.est-ouvert) { padding-block: var(--e-3); }
+    /* Téléphone et tablette en portrait : les jours s'empilent, aucun jour n'est caché sur le côté.
+       Dans un jour, les créneaux se rangent en colonnes quand la largeur le permet (2 ou 3 sur tablette). */
+    .semaine__grille { grid-template-columns: 1fr; }
+    .semaine__jour { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); align-content: start; gap: 8px; min-height: 0; }
+    .semaine__jour h2 { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .semaine__jour--libre h2 { margin: 0 -8px 2px; }
     .semaine__favoris { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .creneau, .creneau__etoile, .creneau__aller, .semaine__puce, .semaine__jour, .semaine__aujourdhui, .cat-carte, .cat-carte * { transition: none; animation: none; } .catalogue__choix input:checked { animation: none; } }

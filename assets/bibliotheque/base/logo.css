@@ -1,5 +1,5 @@
 /* b-logo : logo fixe, avec ou sans nom et slogan. Le logo animé sera anim-toque-vivante. */
-.b-logo { display: inline-flex; align-items: center; gap: var(--e-3); color: var(--r-texte); text-decoration: none; }
+.b-logo { display: inline-flex; align-items: center; min-height: 44px; gap: var(--e-3); color: var(--r-texte); text-decoration: none; }
 .b-logo img { width: var(--b-logo-taille, 52px); height: auto; }
 .b-logo__nom { display: block; font: var(--t-graisse-titre) var(--t-xl) / 1 var(--t-police-titre); }
 .b-logo__slogan { display: block; margin-top: 2px; font-size: var(--t-xs); font-weight: 500; color: var(--r-texte-doux); }
