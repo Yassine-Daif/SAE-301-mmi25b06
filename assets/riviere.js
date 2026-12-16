@@ -1,6 +1,6 @@
 /*
  * Rivière de chocolat en haut du héros (élément .nappe.crown de templates/components/Bloc/Enfant/Heros.html.twig)
- * et sous l'en-tête des autres pages (bande .riviere-page de templates/base.html.twig, coulures plus courtes).
+ * et sous l'en-tête des autres pages (bande .riviere-page de templates/base.html.twig : nappe plus haute, coulures moins nombreuses et plus larges).
  * Reprend la rivière du labo vol. 2 de Lilian (h8-fluides.js) : une surface en ressorts couplés, une houle,
  * des reflets qui glissent, et le pointeur qui remue le chocolat. Elle pend du haut de la page.
  * Les coulures suivent un chocolat épais : chacune garde à peu près sa largeur, se raccorde à la nappe par un
@@ -27,12 +27,39 @@ function riviere(el, courtes = false) {
     const ctx = toile.getContext('2d');
 
     let W = 1, H = 1, N = 0, h = [], v = [], t = hasard(0, 20), acc = 0, coulures = [], creux = [], gouttes = [], visible = true, elan = 0;
-    const base = () => Math.min(46, H * .38);
+    // Tous les réglages propres aux deux usages : héros, ou bandeau sous l'en-tête (moins de coulures, plus larges, nappe plus haute).
+    const reglages = courtes ? {
+        nappe: (h) => h * .46,
+        longueur: .52,
+        largeur: (L) => (Math.random() < .35 ? hasard(30, 38) : hasard(22, 30)) + L * .08,
+        emplacements: (largeur) => {
+            // 1 à 2 coulures sur mobile, 3 à 4 sur tablette, 4 à 5 sur grand écran, jamais près des bords.
+            const n = largeur < 600 ? (Math.random() < .45 ? 1 : 2) : largeur < 1200 ? (Math.random() < .5 ? 3 : 4) : (Math.random() < .5 ? 4 : 5);
+            const marge = 55, pas = (largeur - 2 * marge) / n;
+            return Array.from({ length: n }, (_, i) => marge + pas * (i + .5) + (Math.random() - .5) * pas * .5);
+        },
+        creux: { pas: [140, 280], largeur: [70, 150], p: [7, 18] },
+        seuil: () => 36,
+        plafond: 52,
+    } : {
+        nappe: (h) => Math.min(46, h * .38),
+        longueur: 1,
+        largeur: (L) => (Math.random() < .2 ? hasard(15, 21) : hasard(10, 14)) + L * .06,
+        emplacements: (largeur) => {
+            const xs = [];
+            for (let x = hasard(15, 60); x < largeur - 15; x += hasard(38, 150)) xs.push(x);
+            return xs;
+        },
+        creux: { pas: [110, 240], largeur: [50, 120], p: [5, 15] },
+        seuil: (c) => 70 + c.w,
+        plafond: Infinity,
+    };
+    const base = () => reglages.nappe(H);
 
     function nouvelleCoulure(x) {
-        const u = Math.random(), Lfin = (u < .45 ? hasard(6, 26) : u < .85 ? hasard(28, 66) : hasard(72, 125)) * (courtes ? .45 : 1);
+        const u = Math.random(), Lfin = (u < .45 ? hasard(6, 26) : u < .85 ? hasard(28, 66) : hasard(72, 125)) * reglages.longueur;
         // une longue coulure porte plus de chocolat : elle est aussi plus large
-        const w = (Math.random() < .2 ? hasard(15, 21) : hasard(10, 14)) + Lfin * .06;
+        const w = reglages.largeur(Lfin);
         const c = { x, w, Lfin, L: hasard(2, Lfin), vL: 0, v: hasard(16, 32), tete: hasard(1.1, 1.25), pince: 0, penche: hasard(-.05, .05), ondes: [], etat: 'coule', attente: 0 };
         if (c.L > Lfin * .8) { c.L = Lfin; c.etat = 'repos'; c.attente = hasard(1, 9); }
         return c;
@@ -45,11 +72,12 @@ function riviere(el, courtes = false) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const n = Math.max(24, Math.round(W / PAS));
         if (n !== N) { N = n; h = new Array(N).fill(0); v = new Array(N).fill(0); }
-        coulures = [];
-        for (let x = hasard(15, 60); x < W - 15; x += hasard(38, 150)) coulures.push(nouvelleCoulure(x));
+        coulures = reglages.emplacements(W).map(nouvelleCoulure);
         // larges creux où le chocolat s'affaisse entre les coulures : le bord n'est jamais une ligne droite
         creux = [];
-        for (let x = hasard(0, 80); x < W + 40; x += hasard(110, 240)) creux.push({ x, w: hasard(50, 120), p: hasard(5, 15), ph: hasard(0, 6) });
+        for (let x = hasard(0, 80); x < W + 40; x += hasard(...reglages.creux.pas)) {
+            creux.push({ x, w: hasard(...reglages.creux.largeur), p: hasard(...reglages.creux.p), ph: hasard(0, 6) });
+        }
         if (RM.matches) dessiner(0);
     }
 
@@ -77,8 +105,8 @@ function riviere(el, courtes = false) {
         }
     }
 
-    // Au-delà de cette longueur, la tête finit par se détacher. Sous l'en-tête, les coulures restent courtes pour ne pas cacher les titres.
-    const seuil = (c) => courtes ? 30 : 70 + c.w, PLAFOND = courtes ? 46 : Infinity;
+    // Au-delà de cette longueur, la tête finit par se détacher. Sous l'en-tête, les coulures restent contenues pour ne pas cacher les titres.
+    const seuil = reglages.seuil, PLAFOND = reglages.plafond;
     const R = (c) => c.w / 2 * c.tete;
     const boutDe = (c) => surface(c.x) - 2 + c.L + R(c);
 
