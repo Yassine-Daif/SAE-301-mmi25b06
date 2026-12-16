@@ -243,6 +243,39 @@
 .compte__texte { flex: 1; display: grid; min-width: 12rem; }
 .compte__texte span { color: var(--r-texte-doux); font-size: var(--t-xs); }
 .compte__plus { font-size: var(--t-s); }
+
+/* Profils de la famille dans l'espace parent : une ligne par profil, actions à droite. Au-delà de six profils, la liste défile. */
+.famille-profils { container-type: inline-size; display: grid; max-height: 27rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; overscroll-behavior: contain; }
+.famille-profil { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--e-3); padding: var(--e-3) 0; border-bottom: 2px dashed var(--cz-pate); }
+.famille-profil:last-child { border-bottom: 0; }
+.famille-profil--enfant .compte__initiale { background: var(--cz-citron); }
+.famille-profil__texte { display: grid; min-width: 0; }
+.famille-profil__texte strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.famille-profil__texte span { color: var(--r-texte-doux); font-size: var(--t-xs); }
+.famille-profil__actions { display: flex; align-items: center; gap: var(--e-3); font-size: var(--t-s); }
+.famille-profil__actions form { margin: 0; }
+.famille-profil__actions a, .famille-profil__supprimer { padding: 0; border: 0; background: none; color: var(--cz-chocolat-noir); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.famille-profil__supprimer { color: #b4441c; }
+@container (max-width: 400px) { .famille-profil { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--e-1); } .famille-profil__actions { grid-column: 2; } }
+
+/* « Qui cuisine aujourd'hui ? » : une carte par profil, en grille qui passe à la ligne quel que soit le nombre d'enfants. */
+.profils-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--e-5); max-width: 980px; margin: var(--e-6) auto 0; padding: 0; list-style: none; }
+.profils-grille > li, .profils-grille form { display: grid; margin: 0; }
+.profil-carte { --avatar: var(--cz-pate); display: grid; justify-items: center; align-content: start; gap: var(--e-2); width: 100%; padding: var(--e-5) var(--e-3) var(--e-4); border: var(--f-contour); border-radius: var(--f-rayon-l); background: var(--cz-blanc-creme); box-shadow: var(--f-ombre-forte); color: var(--cz-chocolat-noir); font: inherit; text-align: center; text-decoration: none; cursor: pointer; transition: transform var(--m-normal) var(--m-ressort), box-shadow var(--m-normal) ease; }
+.profil-carte--enfant { --avatar: var(--cz-citron); }
+.profil-carte--duo { --avatar: var(--cz-pate-doree); }
+.profil-carte--confort { --avatar: var(--cz-creme); }
+.profil-carte:hover { transform: translateY(-6px) rotate(-1.5deg); }
+.profil-carte:focus-visible { outline: 4px solid var(--r-focus); outline-offset: 4px; }
+.profil-carte__avatar { display: grid; place-items: center; width: 84px; aspect-ratio: 1; border: var(--f-contour); border-radius: 50%; background: var(--avatar); font: var(--t-graisse-titre) 40px / 1 var(--t-police-titre); }
+.profil-carte__prenom { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-graisse-titre) var(--t-l) / 1.2 var(--t-police-titre); }
+.profil-carte__info { color: var(--r-texte-doux); font-size: var(--t-s); }
+.profil-carte__zone { margin-top: var(--e-1); padding: .2em .8em; border-radius: var(--f-rayon-rond); background: var(--cz-pate); font-size: var(--t-xs); font-weight: 600; }
+.profil-carte--enfant .profil-carte__zone, .profil-carte--duo .profil-carte__zone { background: var(--cz-citron); }
+.profil-carte--ajouter { border-style: dashed; background: transparent; box-shadow: none; }
+.profil-carte--ajouter .profil-carte__avatar { border-style: dashed; background: transparent; }
+.profils-famille__pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e-5); margin: var(--e-6) 0 0; }
+@media (prefers-reduced-motion: reduce) { .profil-carte:hover { transform: none; } }
 .compte__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); }
 .detail__prix { width: 100%; border-collapse: collapse; font-size: var(--t-s); }
 .detail__prix td, .detail__prix th { padding: var(--e-1) 0; text-align: left; }
